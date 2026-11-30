@@ -5,11 +5,11 @@ categoria: fintech
 pulsoTipo: daily
 tags:
   - Wall Street
-  - OPEC+
-  - Petróleo
-  - AWS re:Invent
+  - Anthropic
   - Nvidia
-resumen: 'Wall Street abre la semana sosteniendo el rebote de Black Friday mientras el petróleo sube después de que la OPEP+ aplazó a junio de 2027 su decisión sobre cuotas de producción, y arranca AWS re:Invent con Nvidia bajo la lupa del Congreso esta semana.'
+  - Semiconductores
+  - Jensen Huang
+resumen: 'Wall Street cerró al alza el lunes —Nasdaq +1.45%, S&P 500 +0.65%— pero terminó noviembre en rojo. Anthropic subió con fuerza después de que Dario Amodei retrasó seis semanas el preentrenamiento de su próximo modelo por seguridad, y los fabricantes de memoria lideraron un repunte de semiconductores que dejó a Nvidia rezagada.'
 imagen: /blog/portadas/mercados-hoy-fija.jpg
 socialImagen: /blog/social/pulso-mercado-daily-2026-11-30.jpg
 ---
@@ -18,29 +18,29 @@ socialImagen: /blog/social/pulso-mercado-daily-2026-11-30.jpg
 
 | Activo | Nivel | Cambio |
 |---|---|---|
-| S&P 500 | 7,297.49 | +1.60% (cierre del viernes) |
-| Nasdaq Composite | 24,129.50 | +2.30% (cierre del viernes) |
-| Russell 2000 | 2,750.30 | +1.71% (cierre del viernes) |
-| Dow Jones | 50,774.94 | +1.18% (cierre del viernes) |
-| VIX | 23.78 | -0.13% |
-| S&P/BMV IPC | 71,657.88 | — |
-| USD/MXN | 19.77 | +0.34% (el peso se depreció) |
-| US 10Y | 4.941% | +0.5 puntos base |
-| WTI | $84.30 | +1.47% |
+| S&P 500 | 7,344.73 | +0.65% |
+| Nasdaq Composite | 24,479.21 | +1.45% |
+| Russell 2000 | 2,751.27 | +0.04% |
+| Dow Jones | 50,823.73 | +0.10% |
+| VIX | 22.12 | -7.10% |
+| S&P/BMV IPC | 71,934.56 | +0.39% |
+| USD/MXN | 19.68 | -0.13% (el peso se apreció) |
+| US 10Y | 4.923% | -1.3 puntos base |
+| WTI | $82.67 | -1.93% |
 
 ## Market Regime
 
-El régimen sigue siendo de recuperación de riesgo después de la corrección de mediados de noviembre: los tres índices accionarios de EU cerraron el viernes con su mejor sesión en semanas, liderados por semiconductores, y el VIX se sostiene por debajo de 24 puntos tras haber tocado 28.29 apenas el martes pasado. Los mercados de acciones de EU y México aún no abrían al momento de escribir esta nota (antes de las 9:30am ET), así que el Market Snapshot refleja el cierre confirmado del viernes para esos activos; lo que sí se movió de madrugada —VIX, USD/MXN, el bono del Tesoro a 10 años y el petróleo— ya está actualizado.
+El régimen cerró el lunes como una continuación del rebote de Black Friday, pero con una lectura más matizada al ver el mes completo: Nasdaq (+1.45%) y S&P 500 (+0.65%) tuvieron su mejor sesión desde el viernes, el VIX cayó 7.10% a 22.12 puntos —su nivel más bajo en casi dos semanas—, pero noviembre en su conjunto cierra en números rojos para los tres índices mayores de EU, después de la corrección que detonó la salida de Jensen Huang como CEO de Nvidia a mediados de mes. La sesión de hoy no fue un rally generalizado: estuvo concentrada casi por completo en semiconductores de memoria y en Anthropic, mientras varios nombres de software corporativo (Salesforce, ServiceNow, Workday, Adobe, Atlassian, Intuit) cerraron a la baja.
 
-Scorecard: Trend ↑ · Breadth ↑ · Momentum ↑ · Volatility ↓ · Rates → · USD →
+Scorecard: Trend ↑ · Breadth → · Momentum ↑ · Volatility ↓ · Rates ↓ · USD ↓
 
 ## Qué importó hoy
 
-**La OPEP+ aplazó a junio de 2027 su decisión sobre cuotas de producción, y el petróleo subió.** El grupo, que se reunió el domingo 29 de noviembre en su 42ª reunión ministerial por videoconferencia, decidió mantener sin cambios su política de producción actual y postergar hasta el 6 de junio de 2027 —o antes, si las condiciones de mercado lo permiten— la decisión sobre los nuevos niveles de cuota para el año próximo. Varias coberturas atribuyen el aplazamiento a un desacuerdo sobre las estimaciones preliminares de capacidad máxima sostenible entre los miembros, particularmente de Irak y Kazajistán, que buscaban asignaciones más altas; el comité conjunto de monitoreo ministerial se reunirá cada dos meses para darle seguimiento. El WTI subió 1.47% la madrugada de hoy frente al cierre del viernes, consistente con que el mercado había anticipado mayormente que no habría cambios inmediatos en el suministro. Horizonte: Swing.
+**Anthropic subió con fuerza después de que Dario Amodei anunció un retraso de seguridad en su próximo modelo.** El CEO de Anthropic confirmó que el preentrenamiento de su siguiente modelo se retrasará al menos seis semanas por motivos de seguridad y alineación, y la acción (ANT) subió con fuerza en la sesión —reportes coinciden en una ganancia de entre 10% y 16%, sin que esta nota pueda confirmar con precisión cuál cifra es la correcta—, acumulando varios miles de millones de dólares en valor de mercado en apenas tres sesiones desde que tocó un mínimo por debajo de su precio de colocación ($83) el miércoles pasado. Es una reacción inusual: el mercado premió una noticia que, en el fondo, es una empresa de IA frenando deliberadamente su propio ritmo de desarrollo. Horizonte: Swing.
 
-**Arranca la semana de AWS re:Invent, con Nvidia bajo la lupa del Congreso.** La conferencia anual de computación en la nube de Amazon arrancó hoy y corre hasta el viernes 4 de diciembre, en la misma semana en que el CEO interino de Nvidia, Colette Kress, y el propio Jensen Huang —reinstalado la semana pasada sin que terminara la investigación que lo sacó— tienen comparecencias programadas ante el Congreso el 1 y el 3 de diciembre. Cualquier anuncio de infraestructura o precios de IA en re:Invent llega en un momento en el que el mercado todavía está digiriendo la volatilidad que generó la salida y el regreso de Huang en apenas diez días. Horizonte: Position.
+**Los fabricantes de memoria lideraron un repunte de semiconductores que dejó a Nvidia rezagada.** Seagate, Western Digital, SK Hynix y Micron, junto con Broadcom, encabezaron las ganancias del sector de chips el lunes, extendiendo el avance que ya traían desde el viernes después de la peor semana para semiconductores desde 2001. Nvidia, en cambio, avanzó de forma mucho más modesta: Morgan Stanley sustituyó a la empresa por Broadcom como su principal pick del sector esta semana, mientras Jensen Huang se prepara para comparecer ante el Congreso en los próximos días y la compañía anunció nuevas salvaguardas de exportación de chips. La dispersión dentro del propio sector de semiconductores —no todos suben igual aunque el índice como categoría sí— es la señal más clara de que el mercado está diferenciando entre quién se beneficia del ciclo de IA y quién sigue cargando con el riesgo reputacional de las últimas semanas. Horizonte: Position.
 
-**La revancha del rebote del Black Friday se sostiene al abrir la semana.** El cierre del viernes —S&P 500 +1.60%, Nasdaq +2.30%, Dow +1.18%— fue la mejor sesión de la semana pasada, con los semiconductores liderando después de una racha de caídas provocada por la salida de Huang y la investigación abierta en su contra. Con el VIX sosteniéndose cerca de 23.8 puntos esta madrugada, lejos ya de los 28.29 del martes, la pregunta que define la semana es si ese apetito por riesgo sobrevive a los resultados de Nvidia (programados para después de reportes previos de esta serie) y a la nómina de noviembre del viernes, el último dato de empleo relevante antes de la decisión de la Fed del 9 de diciembre. Horizonte: Position.
+**Noviembre cierra en rojo para los tres índices mayores de EU, a pesar del rebote de los últimos cuatro días hábiles.** La volatilidad del mes —marcada por la salida y el regreso de Huang como CEO de Nvidia, la caída de Anthropic por debajo de su precio de IPO y la posterior recuperación— deja a Wall Street entrando a diciembre con el VIX ya en 22 puntos, lejos de los 28.29 de hace dos semanas, pero sin haber recuperado todavía el terreno perdido en el mes. La nómina de noviembre, que se publica el viernes, y las comparecencias de Huang ante el Congreso esta semana son las dos variables que definirán si el apetito por riesgo de los últimos días se sostiene hacia la decisión de la Fed del 9 de diciembre. Horizonte: Position.
 
 ## Macro
 
@@ -48,19 +48,19 @@ Sin publicaciones de datos macroeconómicos de EU programadas para hoy lunes; la
 
 ## Tasas y bonos
 
-El rendimiento del Treasury a 10 años subió marginalmente, 0.5 puntos base, a 4.941%, dentro del rango en el que ha oscilado desde la semana pasada. No hubo comentarios públicos de funcionarios de la Fed hoy: la decisión del 9 de diciembre está cada vez más cerca del inicio del periodo de silencio (blackout period) que precede a cada reunión del FOMC, durante el cual los gobernadores se abstienen de hacer declaraciones públicas sobre el rumbo de la política monetaria.
+El rendimiento del Treasury a 10 años cayó 1.3 puntos base a 4.923%, dentro del rango en el que ha oscilado en los últimos días. No hubo comentarios públicos de funcionarios de la Fed hoy: la decisión del 9 de diciembre está cada vez más cerca del inicio del periodo de silencio (blackout period) que precede a cada reunión del FOMC, durante el cual los gobernadores se abstienen de hacer declaraciones públicas sobre el rumbo de la política monetaria. El mercado de futuros sigue asignando una probabilidad alta a un alza de 25 puntos base ese día.
 
 ## FX y commodities
 
-El USD/MXN subió 0.34% a 19.77 esta madrugada, continuando la depreciación gradual del peso que esta serie ha documentado en las últimas semanas. El WTI subió 1.47% a $84.30 tras el aplazamiento de la decisión de cuotas de la OPEP+ (ver arriba). No se identificaron movimientos relevantes en oro o cobre con una fuente confiable al momento de esta nota.
+El USD/MXN bajó 0.13% a 19.68, con el peso apreciándose ligeramente frente al dólar en la sesión. El WTI cerró en $82.67, una caída de 1.93% frente al cierre del viernes —revirtiendo el avance que se había reportado en la edición matutina de esta nota tras el aplazamiento de la decisión de cuotas de la OPEP+ a junio de 2027—, lo que sugiere que el mercado petrolero terminó dándole más peso a otros factores de oferta/demanda que a ese anuncio durante la sesión. El oro cerró con una caída de alrededor de 0.45%, según datos de mercado; no se identificaron movimientos relevantes en cobre con una fuente confiable al momento de esta nota.
 
 ## Sectores
 
-Los semiconductores lideraron el rebote del viernes después de haber sido el epicentro de la corrección de las dos semanas previas (la salida y posterior reinstalación de Jensen Huang como CEO de Nvidia). El sector retail/consumo seguirá en el radar esta semana conforme se confirmen las cifras agregadas de ventas de Black Friday y Cyber Monday —no se localizó con una fuente confiable el dato consolidado para la temporada 2026 al momento de esta nota—.
+Los semiconductores de memoria (Seagate, Western Digital, SK Hynix, Micron) y Broadcom lideraron las ganancias del sector tecnológico, mientras Nvidia quedó rezagada y varios nombres de software corporativo (Salesforce, ServiceNow, Workday, Adobe, Atlassian, Intuit) cerraron a la baja. Tesla subió por reportes de un posible acuerdo de fusión con SpaceX antes de fin de año; Microchip Technology avanzó tras anunciar planes de escindir su unidad de centros de datos como una empresa separada (PMC Solutions). El sector retail/consumo sigue en el radar: hoy es Cyber Monday, pero los resultados consolidados de ventas de la temporada todavía no están disponibles.
 
 ## Swing
 
-El aplazamiento de la decisión de cuotas de la OPEP+ y el sostenimiento del VIX por debajo de 24 puntos son las dos variables más relevantes para las próximas sesiones. Horizonte: días a pocas semanas.
+La reacción de Anthropic al anuncio de Dario Amodei y el sostenimiento del VIX por debajo de 23 puntos son las dos variables más relevantes para las próximas sesiones. Horizonte: días a pocas semanas.
 
 ## Position
 
@@ -80,25 +80,26 @@ Sin evidencia nueva relevante para el horizonte de meses-años en esta edición.
 
 ## Riesgos
 
-El principal riesgo de la semana es una sorpresa en la nómina de noviembre (viernes) que obligue al mercado a formar su propia lectura sobre el rumbo de la Fed sin el beneficio de comentarios oficiales, ya que la publicación cae dentro o cerca del periodo de silencio previo a la decisión del 9 de diciembre. Un segundo riesgo es que las comparecencias de Huang y Kress ante el Congreso reintroduzcan volatilidad específica sobre Nvidia, dado que la investigación que motivó su salida como CEO no ha concluido formalmente.
+El principal riesgo de la semana es una sorpresa en la nómina de noviembre (viernes) que obligue al mercado a formar su propia lectura sobre el rumbo de la Fed sin el beneficio de comentarios oficiales, ya que la publicación cae dentro o cerca del periodo de silencio previo a la decisión del 9 de diciembre. Un segundo riesgo es que la comparecencia de Huang ante el Congreso esta semana reintroduzca volatilidad específica sobre Nvidia, dado que la investigación que motivó su salida como CEO no ha concluido formalmente. Un tercer riesgo, más específico de hoy, es que el rally de Anthropic resulte más frágil de lo que aparenta: la acción venía de haber cerrado por debajo de su precio de colocación apenas unos días antes.
 
 ## Qué vigilar mañana
 
 - ISM Manufacturero de noviembre (martes 8:30am, hora CDMX)
 - JOLTS (vacantes de empleo) de octubre
 - Resultados de CrowdStrike después del cierre
-- Apertura formal de mercados de EU y México (el Market Snapshot de hoy aún refleja el cierre del viernes para los índices accionarios)
+- Si el rally de Anthropic y de los fabricantes de memoria se sostiene o fue un movimiento de una sola sesión
 - Desarrollo de AWS re:Invent y posibles anuncios de infraestructura de IA
 
 ## Pendientes de esta edición
 
-- S&P/BMV IPC: el mercado mexicano no había abierto al momento de esta nota; se reporta el último cierre confirmado (viernes) sin cambio porcentual del día.
-- Cifras consolidadas de ventas de Black Friday/Cyber Monday 2026: no se localizó un dato confiable y específico de esta temporada al momento de esta nota.
+- Porcentaje exacto de la subida de Anthropic (ANT) hoy: las coberturas disponibles reportan cifras distintas (entre 10% y 16%) sin que esta nota pueda confirmar cuál es la correcta.
+- Cifras consolidadas de ventas de Cyber Monday 2026: la sesión de compras del día apenas transcurre; los resultados agregados todavía no están disponibles.
 
 ## Fuentes
 
-- Niveles de S&P 500, Nasdaq Composite, Dow Jones, Russell 2000, VIX, S&P/BMV IPC, USD/MXN, US 10Y y WTI — Yahoo Finance
+- Niveles de cierre confirmados del 30 de noviembre de 2026 de S&P 500, Nasdaq Composite, Dow Jones, Russell 2000, VIX, S&P/BMV IPC, USD/MXN, US 10Y y WTI — Yahoo Finance
+- [Stock market today: Dow, S&P 500, Nasdaq rally to cap volatile month, Anthropic stock surges as AI trade reignites](https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html) — Yahoo Finance
+- [Wall Street climbs; Alphabet and other AI stocks rebound](https://www.marketscreener.com/news/wall-street-climbs-alphabet-and-other-ai-stocks-rebound-ce7851ded088f72c) — Reuters / MarketScreener
 - [OPEC+ keeps oil production targets unchanged as producers postpone key 2027 supply decision](https://businessupturn.com/usa/money/us-markets/opec-keeps-oil-production-targets-unchanged-as-producers-postpone-key-2027-supply-decision/) — Business Upturn
-- [OPEC+ keeps oil production policy unchanged, defers decision on 2027 targets to June](https://ddindia.co.in/2026/11/opec-keeps-oil-production-policy-unchanged-defers-decision-on-2027-targets-to-june/) — DD India
 - [Pulso de Mercado — Daily · 27/11/2026](/blog/pulso-mercado-daily-2026-11-27) — jgonzalez.app
 - [Lo que se espera esta semana 29/11/2026](/blog/lo-que-se-espera-esta-semana-29-11-2026) — jgonzalez.app
