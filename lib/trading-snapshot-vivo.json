@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T19:35:03.424983+00:00",
+  "generated_at": "2026-11-30T14:38:53.848550+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -13,9 +13,9 @@
           "stop_price": 92.69,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 96.24,
-          "unrealized_pnl": 3.24,
-          "unrealized_pnl_pct": 1.13
+          "current_price": 95.9101,
+          "unrealized_pnl": 2.25,
+          "unrealized_pnl_pct": 0.79
         },
         {
           "symbol": "IJR",
@@ -25,9 +25,9 @@
           "stop_price": 134.89,
           "shares": 2,
           "asset_type": "Equity ETF",
-          "current_price": 138.51,
-          "unrealized_pnl": 1.9,
-          "unrealized_pnl_pct": 0.69
+          "current_price": 138.46,
+          "unrealized_pnl": 1.8,
+          "unrealized_pnl_pct": 0.65
         }
       ],
       "closed_positions": [
@@ -776,6 +776,60 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-11-30",
+          "equity": 466.45,
+          "cash": -98.2,
+          "blend_value": 0.0,
+          "unrealized_pnl": 4.05,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -0.08,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [
+            {
+              "symbol": "DIA",
+              "strategy": "time_series_momentum",
+              "reason": "capital_insuficiente",
+              "entry_price": 508.89,
+              "stop_price": 482.6,
+              "risk_per_share": 26.29,
+              "risk_amount": 9.33,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "SHY",
+              "strategy": "time_series_momentum",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 81.53,
+              "stop_price": 81.13,
+              "risk_per_share": 0.39,
+              "risk_amount": 9.33,
+              "shares_calculadas": 23,
+              "costo_estimado": 1876.95
+            },
+            {
+              "symbol": "USO",
+              "strategy": "time_series_momentum",
+              "reason": "capital_insuficiente",
+              "entry_price": 139.98,
+              "stop_price": 126.93,
+              "risk_per_share": 13.05,
+              "risk_amount": 9.33,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            }
+          ],
+          "daily_loss_pct": 0.23,
+          "drawdown_pct": 0.23,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false
@@ -791,9 +845,9 @@
           "stop_price": 28.03,
           "shares": 7,
           "asset_type": "Stock",
-          "current_price": 28.52,
-          "unrealized_pnl": -2.87,
-          "unrealized_pnl_pct": -1.42
+          "current_price": 28.39,
+          "unrealized_pnl": -3.78,
+          "unrealized_pnl_pct": -1.87
         },
         {
           "symbol": "XLP",
@@ -803,9 +857,9 @@
           "stop_price": 89.34428187779018,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 92.68,
-          "unrealized_pnl": 10.14,
-          "unrealized_pnl_pct": 3.78
+          "current_price": 91.81,
+          "unrealized_pnl": 7.53,
+          "unrealized_pnl_pct": 2.81
         },
         {
           "symbol": "XLF",
@@ -815,9 +869,9 @@
           "stop_price": 56.29607146126883,
           "shares": 5,
           "asset_type": "Equity ETF",
-          "current_price": 57.16,
-          "unrealized_pnl": 0.7,
-          "unrealized_pnl_pct": 0.25
+          "current_price": 57.155,
+          "unrealized_pnl": 0.67,
+          "unrealized_pnl_pct": 0.24
         },
         {
           "symbol": "KO",
@@ -827,9 +881,9 @@
           "stop_price": 95.94571822030204,
           "shares": 2,
           "asset_type": "Stock",
-          "current_price": 97.4,
-          "unrealized_pnl": 6.06,
-          "unrealized_pnl_pct": 3.21
+          "current_price": 96.74,
+          "unrealized_pnl": 4.74,
+          "unrealized_pnl_pct": 2.51
         }
       ],
       "closed_positions": [
@@ -1475,6 +1529,26 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-11-30",
+          "equity": 666.36,
+          "cash": -287.05,
+          "blend_value": 0.0,
+          "unrealized_pnl": 9.16,
+          "open_count": 4,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -3.31,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": 0.72,
+          "drawdown_pct": 6.64,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false
@@ -1490,22 +1564,22 @@
           "stop_price": 73.56660842895508,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 80.71,
-          "unrealized_pnl": 2.94,
-          "unrealized_pnl_pct": 3.78
+          "current_price": 78.105,
+          "unrealized_pnl": 0.34,
+          "unrealized_pnl_pct": 0.43
         },
         {
           "symbol": "BILL",
           "strategy": "trend_following",
           "entry_date": "2026-11-20",
           "entry_price": 61.67,
-          "stop_price": 56.16303403036935,
+          "stop_price": 56.620533398219514,
           "initial_stop_price": 54.34,
           "shares": 3,
           "asset_type": "Stock",
-          "current_price": 61.73,
-          "unrealized_pnl": 0.18,
-          "unrealized_pnl_pct": 0.1
+          "current_price": 61.8,
+          "unrealized_pnl": 0.39,
+          "unrealized_pnl_pct": 0.21
         }
       ],
       "closed_positions": [
@@ -1945,6 +2019,26 @@
           "discarded_candidates_today": [],
           "daily_loss_pct": -0.26,
           "drawdown_pct": 3.32,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
+        },
+        {
+          "date": "2026-11-30",
+          "equity": 450.89,
+          "cash": 187.38,
+          "blend_value": 0.0,
+          "unrealized_pnl": 0.73,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -3.62,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": 0.53,
+          "drawdown_pct": 3.83,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
