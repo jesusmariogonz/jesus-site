@@ -1,63 +1,63 @@
 {
-  "semana_texto": "SEMANA DEL 16 AL 22 DE NOVIEMBRE DE 2026",
+  "semana_texto": "SEMANA DEL 23 AL 29 DE NOVIEMBRE DE 2026",
   "edicion_texto": "EDICIÓN SEMANAL · TOP 13",
-  "intro": "Una semana en la que el Ejército capturó a uno de los capos más buscados del FBI tras 15 años de fuga, Anthropic debutó en Nasdaq y devolvió casi toda su ganancia en días, y el expediente Taddei en el INE llegó hasta la consulta cívica para niños. Abajo, las 13 notas más relevantes de la semana.",
+  "intro": "Una semana en la que México trazó la misma línea de soberanía dos veces en 48 horas —primero frente a la DEA, después frente a su propio gobernador de Querétaro—, Nvidia reinstaló a Jensen Huang sin esperar a que terminara la investigación que lo sacó, y la OPS confirmó que México perdió el estatus de país libre de sarampión que sostuvo desde 2016. Abajo, las 13 notas más relevantes de la semana.",
   "flash": [
-    {"kicker": "GEOPOLÍTICA", "fecha": "20 NOV", "titulo": "Trump le dijo a Sheinbaum, otra vez, que los cárteles gobiernan México. Es al menos la quinta vez documentada este año que repite casi la misma frase",
-     "desc": "Tras reunirse con Sheinbaum en APEC Shenzhen, Trump insistió en la misma acusación de siempre —mientras la negociación arancelaria de fondo, 56 reuniones técnicas sobre la Sección 232, sí avanzó hacia un acuerdo esperado en diciembre."},
-    {"kicker": "GEOPOLÍTICA", "fecha": "19 NOV", "titulo": "Cuatro expresidentes del INE exigieron que el Congreso nombre ya a quien sustituya a Taddei. Morena discute si al puesto le quita poder",
-     "desc": "Woldenberg, Ugalde, Valdés y Córdova pidieron consenso y rapidez. El mismo día, el coordinador de Morena reconoció que su partido estudia revertir las facultades ampliadas que le dio a la presidencia del INE en 2024."},
-    {"kicker": "IA", "fecha": "20 NOV", "titulo": "El 88% de las empresas ya usa agentes de IA. Solo 30% confía en que terminen una tarea sin ayuda humana",
-     "desc": "La encuesta anual de Zapier muestra que la diferencia no es el modelo de IA que usan las empresas, sino si el agente está conectado a un flujo de trabajo automatizado más amplio: 77% de autonomía efectiva contra solo 8% cuando no lo está."}
+    {"kicker": "GEOPOLÍTICA", "fecha": "26 NOV", "titulo": "La DEA abrió una línea de WhatsApp para denunciar al Cártel de Sinaloa \"desde dentro\". Sheinbaum respondió con una pregunta incómoda",
+     "desc": "Terry Cole anunció canales cifrados para denunciar funcionarios ligados al narco. Sheinbaum calificó la medida como \"evidente injerencia\" y preguntó si Washington aceptaría un canal igual para denunciar corrupción allá."},
+    {"kicker": "GEOPOLÍTICA", "fecha": "29 NOV", "titulo": "México perdió el estatus de país libre de sarampión que había sostenido desde 2016",
+     "desc": "La OPS confirmó que el virus circuló sin interrupción por más de 12 meses. El brote, que acumula más de 20,000 casos, empezó con un niño no vacunado de una comunidad menonita en Chihuahua que viajó a Texas."},
+    {"kicker": "FINTECH", "fecha": "26 NOV", "titulo": "Stripe busca una valuación de más de $200,000 millones sin salir a bolsa",
+     "desc": "Es la cuarta oferta de recompra de acciones en menos de dos años, cada una con una cifra más alta que la anterior — y ninguna una oferta pública inicial."}
   ],
   "main": {
-    "kicker": "LO MÁS RELEVANTE DE LA SEMANA · SEGURIDAD", "fecha": "21 NOV",
-    "titulo": "La captura de \"El Chapo Isidro\" dejó 11 muertos en Sinaloa. Es el mismo patrón de violencia que en 2019 obligó al gobierno a soltar a Ovidio Guzmán — esta vez no lo soltaron",
-    "dek": "Fuerzas especiales capturaron a Fausto Isidro Meza Flores, líder del cártel de Guasave y de la lista de los Diez Más Buscados del FBI, tras más de 15 años evadiendo la justicia. El operativo dejó al menos 11 muertos y desató bloqueos y vehículos incendiados en Sinaloa.",
-    "cuerpo": "La secuencia es casi un calco de lo que ocurrió en Culiacán en 2019: una captura de alto perfil, resistencia armada inmediata, calles paralizadas por bloqueos y vehículos en llamas. En aquella ocasión, la violencia fue tan intensa que el propio gobierno mexicano decidió liberar a Ovidio Guzmán para detenerla. Esta semana, pese a un saldo de cuatro militares y siete presuntos agresores muertos, el gobierno sostuvo la detención.\n\nMeza Flores tiene un historial de evasión que documenta, por sí solo, cuántas veces el Estado mexicano lo tuvo cerca sin lograr que la detención se sostuviera: un arresto en 2016 terminó en libertad un año después por irregularidades legales. Esta vez la captura llegó con cooperación binacional explícita entre el FBI y la agencia de Investigaciones de Seguridad Nacional de Estados Unidos. Pero el propio historial del capo es un recordatorio de que sostener una detención en la calle es solo la primera de varias pruebas que un caso de este tipo todavía tiene que pasar — la siguiente se juega en los tribunales en los próximos meses.",
-    "foto": "public/blog/portadas/captura-chapo-isidro-guasave-violencia-culiacanazo-patron.jpg"
+    "kicker": "LO MÁS RELEVANTE DE LA SEMANA · SEGURIDAD", "fecha": "28 NOV",
+    "titulo": "\"El R2\" ingresó al Altiplano casi un año después del asesinato de Carlos Manzo. Su hermano, \"El R1\", es señalado como el autor intelectual",
+    "dek": "Rafael Álvarez Ayala, presunto líder de \"Los Rs\" —el brazo armado del CJNG en Michoacán y Jalisco—, ingresó al penal de máxima seguridad del Altiplano 20 días después de ser detenido en un enfrentamiento armado en Zapopan. Su nombre conecta con uno de los crímenes que más indignación generó en México este año.",
+    "cuerpo": "La Fiscalía de Michoacán señala a su hermano, Ramón Ángel Álvarez Ayala, \"El R1\", como el autor intelectual del asesinato del alcalde de Uruapan, Carlos Manzo, ocurrido el 1 de noviembre de 2025 en plena celebración del Día de Muertos. La investigación acumula ya 34 personas detenidas, incluido un presunto informante que compartía la agenda privada del alcalde directamente con el CJNG.\n\nLa captura de El R2, ocurrida el 8 de noviembre en un enfrentamiento armado donde cayeron otras 19 personas, confirma que la presión sobre la estructura de Los Rs no se detuvo con el paso de los meses. Pero mientras El R1 —el hermano señalado como quien ordenó el crimen, no quien lo ejecutó— siga libre, la pregunta que más le importa al caso que generó la mayor indignación pública del año sigue sin resolverse.",
+    "foto": "public/blog/portadas/r2-altiplano-cjng-carlos-manzo-hermano-r1.jpg"
   },
   "secundaria_larga": {
-    "kicker": "MERCADOS · 2ª MÁS RELEVANTE", "fecha": "19 NOV",
-    "titulo": "Anthropic debutó en Nasdaq con un alza de 34%. Dos días después, devolvió casi toda la ganancia",
-    "desc": "Anthropic abrió su primer día de cotización en $111.50 por acción —34% sobre su precio de colocación de $83— y tocó un máximo de $114.99, con una capitalización cercana a $2 billones de dólares, en la IPO más grande de la historia según reportes de prensa. Cerró ese primer día con una ganancia de apenas 17.1%, ya muy por debajo del máximo intradía. Al día siguiente, en medio de la peor sesión de Wall Street en 2026, la acción cayó otro 9.58% y cerró cotizando casi exactamente en su precio de colocación. La secuencia completa de tres días —34% arriba, 17% arriba, de vuelta al precio de IPO— es, hasta ahora, la prueba más concreta de que el apetito inicial del mercado por esta valuación de frontera en IA no se sostuvo ni una semana completa de cotización libre.",
+    "kicker": "GEOPOLÍTICA · 2ª MÁS RELEVANTE", "fecha": "25 NOV",
+    "titulo": "Inés Gómez Mont fue deportada a España, no a México, después de cinco años prófuga",
+    "desc": "Gómez Mont, prófuga desde 2021 por lavado de dinero y delincuencia organizada, fue detenida en Miami el 30 de octubre y deportada por Estados Unidos a España —no entregada a México, que tiene al menos tres órdenes de aprehensión vigentes en su contra—. Sheinbaum confirmó que México ya solicitó su extradición a España y anunció una nota diplomática a Washington después de que Interpol retirara, sin explicación pública, la ficha roja contra ella hace aproximadamente un mes. La secuencia de fechas es lo que más llama la atención: una persona buscada internacionalmente pierde su alerta de Interpol justo antes de ser detenida en el país donde finalmente estaba, y termina en un tercer país sin que el gobierno que la busca desde 2021 logre su entrega.",
     "foto": null
   },
   "secundaria_corta": {
-    "kicker": "BUSINESS-ANALYTICS · 3ª MÁS RELEVANTE", "fecha": "20 NOV",
-    "titulo": "El shadow AI duplicó su tasa de incidentes en un año. El reporte que propone la solución no prueba que funcione",
-    "desc": "Los incidentes de \"shadow AI\" —uso de IA sin aprobación de TI— pasaron de 20% a 43% de las organizaciones en un año, según IBM y Ponemon Institute. Un reporte patrocinado por un proveedor de linaje de datos propone esa tecnología como solución, pero se apoya en un escenario hipotético, nunca en un caso real medido.",
-    "foto": "public/blog/portadas/shadow-ai-linaje-datos-gobernanza-ibm-cyberhaven.jpg"
+    "kicker": "IA · 3ª MÁS RELEVANTE", "fecha": "27 NOV",
+    "titulo": "79% de las empresas ya tiene agentes de IA en producción. Solo 2% les ha dado controles de identidad diseñados para ellos",
+    "desc": "SailPoint llama a esto una \"brecha de seguridad de agentes\" de 40 a 1, y advierte que las identidades de máquina ya superan 45 a 1 a las identidades humanas dentro de una organización típica. La firma predice un \"Authorized Outage\": un agente mal configurado causando una disrupción de cadena de suministro valuada en miles de millones.",
+    "foto": "public/blog/portadas/sailpoint-brecha-seguridad-identidad-agentes-ia-40-a-1.jpg"
   },
   "datos": [
-    {"valor": "11 muertos", "etiqueta": "Saldo del operativo de captura de \"El Chapo Isidro\" en Guasave, Sinaloa"},
-    {"valor": "$83 → $111.50 → $83", "etiqueta": "El ciclo completo del debut de Anthropic en tres días de cotización"},
-    {"valor": "20% → 43%", "etiqueta": "Organizaciones con incidentes de shadow AI, de 2025 a 2026"},
-    {"valor": "$7.4 millones", "etiqueta": "Pesos sin aclarar que la auditoría del INE encontró en la consulta cívica infantil"}
+    {"valor": "40 a 1", "etiqueta": "Brecha entre empresas con agentes de IA en producción (79%) y las que tienen controles de identidad para ellos (2%)"},
+    {"valor": "20 días", "etiqueta": "Entre la captura de \"El R2\" y su ingreso al penal del Altiplano"},
+    {"valor": "+12 meses", "etiqueta": "Transmisión endémica continua de sarampión que le costó a México su certificación ante la OPS"},
+    {"valor": "$159,000M → $200,000M+", "etiqueta": "Salto en la valuación que busca Stripe en su cuarta oferta de recompra en dos años"}
   ],
   "media": [
-    {"kicker": "GEOPOLÍTICA", "fecha": "22 NOV", "titulo": "La auditoría del INE encontró $7.4 millones de pesos sin aclarar en la consulta cívica para niños",
-     "desc": "El Órgano Interno de Control documentó pagos sin comprobar a 105 personas en la Consulta Infantil y Juvenil 2024 —incluido un niño de nueve años que recibió $400 pesos sin justificación—, mostrando que la falla de control del INE bajo Taddei no se limitó a los contratos grandes.",
-     "foto": "public/blog/portadas/ine-auditoria-consulta-infantil-irregularidades-74-millones.jpg"},
-    {"kicker": "FINTECH", "fecha": "20 NOV", "titulo": "Walmart superó expectativas en su tercer trimestre y elevó su guía anual. El propio rango que elevó sigue por debajo del consenso",
-     "desc": "Ingresos de $188,800 millones y EPS de $0.65, ambos por encima de lo esperado. Pero el nuevo rango de guía de utilidad ($2.84-$2.89) apenas iguala los $2.88 que ya esperaban los analistas de LSEG antes del reporte.",
+    {"kicker": "BUSINESS", "fecha": "23 NOV", "titulo": "Nvidia reinstaló a Jensen Huang diez días después de su renuncia, sin esperar a que termine la investigación",
+     "desc": "El consejo votó por unanimidad su regreso tras recibir información de altos niveles del gobierno de EU, con la acción cayendo cerca de 33% y con Trump y Elon Musk empujando el regreso. Huang declarará ante el Congreso el 1 y el 3 de diciembre.",
+     "foto": "public/blog/portadas/nvidia-reinstala-jensen-huang-diez-dias-investigacion-abierta-presion.jpg"},
+    {"kicker": "GEOPOLÍTICA", "fecha": "24 NOV", "titulo": "México frenó la extradición de \"El Chapo Isidro\" después de haber entregado a 92 capos a Estados Unidos en un año",
+     "desc": "La fiscal Ernestina Godoy confirmó que será juzgado primero en México. El giro ocurre mientras México documenta que Washington no le ha entregado ninguno de los 269 requeridos que ha solicitado desde 2018.",
      "foto": null},
-    {"kicker": "BUSINESS", "fecha": "20 NOV", "titulo": "Anthropic recaudó $81,300 millones en su IPO. Quien compra ANT compra acciones sin control",
-     "desc": "El prospecto muestra que los siete cofundadores concentran 50.1% del voto y un fideicomiso elige a la mayoría del consejo —un diseño explícito para proteger la misión, y una pregunta abierta sobre quién puede exigir cuentas.",
-     "foto": "public/blog/portadas/anthropic-ipo-81300-millones-quien-controla-ant-fundadores-fideicomiso.jpg"}
+    {"kicker": "GEOPOLÍTICA", "fecha": "27 NOV", "titulo": "Sheinbaum dice que Querétaro \"ya tiene claro\" los límites de EU en su academia policial",
+     "desc": "Casi dos meses después de la polémica inicial, es la segunda vez en la misma semana que el gobierno federal traza esa línea de soberanía: el jueves fue frente a la DEA, el viernes frente a uno de sus propios gobernadores.",
+     "foto": "public/blog/portadas/academia-policial-queretaro-limites-kuri-sheinbaum-segunda-vez.jpg"}
   ],
   "abajo": [
-    {"kicker": "GEOPOLÍTICA", "fecha": "17 NOV", "titulo": "Guadalupe Taddei no solo manejó mal los contratos del INE. También sustituyó a 71% de sus mandos en tres años",
-     "desc": "Un cotejo de Excélsior entre reportes de transparencia de 2023 y 2026 encontró que 71.44% de las plazas de mando medio y alto en el INE registran ingreso posterior a abril de 2023, cuando Taddei asumió la presidencia.",
-     "foto": "public/blog/portadas/taddei-desmantelo-71-mandos-ine-tres-anos-acoso.jpg"},
-    {"kicker": "BUSINESS", "fecha": "19 NOV", "titulo": "MercadoLibre creció 45% en ingresos y ganó 32 millones de usuarios nuevos en un año. El mercado la castigó con una caída de 7%",
-     "desc": "Pese a superar el consenso de ingresos, la acción cayó porque el margen operativo se comprimió de 9.8% a 6.3%, resultado de una inversión deliberada en capacidad logística y envíos gratuitos antes de la temporada alta.",
-     "foto": "public/blog/portadas/mercadolibre-resultados-q3-2026-margen-logistica-apuesta.jpg"},
-    {"kicker": "ECONOMÍA", "fecha": "20 NOV", "titulo": "Las ventas minoristas de EU crecieron solo 0.2% en el titular. Excluyendo autos, subieron el doble de lo esperado",
-     "desc": "Las actas de la Fed confirmaron que \"casi todos\" los participantes ya ven apropiada otra alza en diciembre, mientras la minuta de Banxico muestra a su propio consejo dividido sobre el ritmo de los próximos recortes.",
+    {"kicker": "BUSINESS-ANALYTICS", "fecha": "27 NOV", "titulo": "Solo 4.4% del almacenamiento empresarial está realmente en uso",
+     "desc": "Un análisis de 16 petabytes de almacenamiento real encontró que 88.3% de los archivos no se ha tocado en más de un año. Es, casi en su totalidad, el mismo dato no estructurado que las empresas dicen necesitar para su propia IA.",
+     "foto": "public/blog/portadas/4-4-por-ciento-almacenamiento-empresarial-activo-dato-oscuro-ia.jpg"},
+    {"kicker": "FINTECH", "fecha": "26 NOV", "titulo": "Deere rompió una racha de seis trimestres consecutivos superando expectativas",
+     "desc": "Utilidad por acción de $3.89, por debajo del consenso, pero ingresos arriba y la acción subió 4.62% de todos modos — el mercado premió la guía hacia 2027 sobre el resultado ya confirmado del trimestre.",
      "foto": null},
-    {"kicker": "IA", "fecha": "17 NOV", "titulo": "Meta canceló la segunda ola de despidos ligados a agentes de IA cuando el costo de limpiar lo que rompían superó el ahorro",
-     "desc": "Project OT buscaba reducir equipos hasta 60%, pero los incidentes técnicos y de seguridad crecieron 40% y el tiempo para resolverlos aumentó 70%. Un estudio de la Fed de Atlanta encuentra que más de 80% de las empresas no reporta impacto medible de la IA en empleo.",
+    {"kicker": "FINTECH", "fecha": "25 NOV", "titulo": "Dell disparó sus ingresos 103% por servidores de IA. Analog Devices superó expectativas y aun así se desplomó 19%",
+     "desc": "Seis empresas reportaron el mismo martes, con una dispersión inusual entre sus números y cómo reaccionó el mercado — la semana que mejor resume el patrón de que la guía pesa más que el resultado ya confirmado.",
+     "foto": "public/blog/portadas/resultados-trimestrales-dell-best-buy-hp-workday-adi-medtronic-24-noviembre.jpg"},
+    {"kicker": "FINTECH", "fecha": "24 NOV", "titulo": "Nvidia es cliente, inversionista y acreedor de las mismas empresas que le compran chips",
+     "desc": "Un análisis documenta cómo Nvidia, Microsoft, Google, Amazon, OpenAI, Anthropic, Oracle y CoreWeave están conectados por participaciones, contratos y garantías que se mueven entre ellos mismos. El riesgo no es que la demanda sea falsa, es que nadie sabe quién absorbe la pérdida si una pieza falla.",
      "foto": null}
   ]
 }
