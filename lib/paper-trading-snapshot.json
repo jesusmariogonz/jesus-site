@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:42:55.382896+00:00",
+  "generated_at": "2026-11-30T21:38:32.409332+00:00",
   "source": "algo_trading_platform paper trading engine (simulado, sin dinero real)",
   "buckets": {
     "largo_plazo": {
@@ -15,9 +15,22 @@
           "initial_stop_price": 129.42,
           "shares": 1,
           "asset_type": "Equity ETF",
-          "current_price": 138.34,
-          "unrealized_pnl": 1.14,
-          "unrealized_pnl_pct": 0.83
+          "current_price": 137.84,
+          "unrealized_pnl": 0.64,
+          "unrealized_pnl_pct": 0.47
+        },
+        {
+          "symbol": "VNQ",
+          "strategy": "time_series_momentum",
+          "entry_date": "2026-11-30",
+          "entry_price": 95.25,
+          "stop_price": 91.09,
+          "initial_stop_price": 91.09,
+          "shares": 2,
+          "asset_type": "Equity ETF",
+          "current_price": 95.15,
+          "unrealized_pnl": -0.2,
+          "unrealized_pnl_pct": -0.1
         }
       ],
       "closed_positions": [
@@ -722,26 +735,49 @@
         },
         {
           "date": "2026-11-30",
-          "equity": 411.2,
-          "cash": 272.86,
-          "unrealized_pnl": 1.14,
-          "open_count": 1,
+          "equity": 410.51,
+          "cash": 82.37,
+          "unrealized_pnl": 0.44,
+          "open_count": 2,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -4.04,
+          "cumulative_return_pct": -4.2,
           "closed_today_detail": [],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": -0.28,
-          "drawdown_pct": 5.57,
+          "discarded_candidates_today": [
+            {
+              "symbol": "SHY",
+              "strategy": "time_series_momentum",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 81.53,
+              "stop_price": 81.13,
+              "risk_per_share": 0.4,
+              "risk_amount": 8.21,
+              "shares_calculadas": 20,
+              "costo_estimado": 1632.23
+            },
+            {
+              "symbol": "USO",
+              "strategy": "time_series_momentum",
+              "reason": "capital_insuficiente",
+              "entry_price": 137.47,
+              "stop_price": 124.25,
+              "risk_per_share": 13.22,
+              "risk_amount": 8.21,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            }
+          ],
+          "daily_loss_pct": -0.16,
+          "drawdown_pct": 5.68,
           "daily_loss_breaker_tripped": false,
-          "suspended": true,
-          "suspended_reason": "Drawdown 6.0% alcanzó el límite de revisión (6%)",
+          "suspended": false,
+          "suspended_reason": null,
           "newly_suspended_today": false
         }
       ],
-      "suspended": true,
-      "suspended_reason": "Drawdown 6.0% alcanzó el límite de revisión (6%)",
-      "suspended_since": "2026-11-27"
+      "suspended": false,
+      "suspended_reason": null,
+      "suspended_since": null
     },
     "mediano_plazo": {
       "starting_capital": 367.5,
@@ -755,9 +791,9 @@
           "stop_price": 89.34428187779018,
           "shares": 1,
           "asset_type": "Equity ETF",
-          "current_price": 91.835,
-          "unrealized_pnl": -0.2,
-          "unrealized_pnl_pct": -0.21
+          "current_price": 91.21,
+          "unrealized_pnl": -0.82,
+          "unrealized_pnl_pct": -0.89
         },
         {
           "symbol": "XLF",
@@ -768,9 +804,9 @@
           "initial_stop_price": 54.35,
           "shares": 2,
           "asset_type": "Equity ETF",
-          "current_price": 57.12,
-          "unrealized_pnl": -0.02,
-          "unrealized_pnl_pct": -0.02
+          "current_price": 56.87,
+          "unrealized_pnl": -0.52,
+          "unrealized_pnl_pct": -0.46
         },
         {
           "symbol": "KO",
@@ -781,9 +817,9 @@
           "initial_stop_price": 91.12,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 96.78,
-          "unrealized_pnl": 0.8,
-          "unrealized_pnl_pct": 0.83
+          "current_price": 95.94,
+          "unrealized_pnl": -0.04,
+          "unrealized_pnl_pct": -0.04
         }
       ],
       "closed_positions": [
@@ -1641,17 +1677,150 @@
         },
         {
           "date": "2026-11-30",
-          "equity": 355.5,
+          "equity": 353.53,
           "cash": 52.64,
-          "unrealized_pnl": 0.58,
+          "unrealized_pnl": -1.38,
           "open_count": 3,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -3.27,
+          "cumulative_return_pct": -3.8,
           "closed_today_detail": [],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": 0.36,
-          "drawdown_pct": 3.73,
+          "discarded_candidates_today": [
+            {
+              "symbol": "AAPL",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 354.0,
+              "stop_price": 335.04,
+              "risk_per_share": 18.96,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "LLY",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 1394.32,
+              "stop_price": 1303.63,
+              "risk_per_share": 90.69,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "JNJ",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 270.96,
+              "stop_price": 256.05,
+              "risk_per_share": 14.91,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "PG",
+              "strategy": "trend_following",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 172.96,
+              "stop_price": 165.92,
+              "risk_per_share": 7.04,
+              "risk_amount": 7.07,
+              "shares_calculadas": 1,
+              "costo_estimado": 173.13
+            },
+            {
+              "symbol": "DIS",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 128.59,
+              "stop_price": 120.44,
+              "risk_per_share": 8.15,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "V",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 428.75,
+              "stop_price": 406.83,
+              "risk_per_share": 21.92,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "MA",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 663.77,
+              "stop_price": 629.68,
+              "risk_per_share": 34.09,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "PYPL",
+              "strategy": "trend_following",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 59.16,
+              "stop_price": 54.95,
+              "risk_per_share": 4.21,
+              "risk_amount": 7.07,
+              "shares_calculadas": 1,
+              "costo_estimado": 59.22
+            },
+            {
+              "symbol": "ABBV",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 291.1,
+              "stop_price": 274.89,
+              "risk_per_share": 16.21,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "TMO",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 687.9,
+              "stop_price": 645.98,
+              "risk_per_share": 41.92,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "MMM",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 190.04,
+              "stop_price": 179.84,
+              "risk_per_share": 10.2,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "EMR",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 162.72,
+              "stop_price": 149.07,
+              "risk_per_share": 13.65,
+              "risk_amount": 7.07,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            }
+          ],
+          "daily_loss_pct": 0.91,
+          "drawdown_pct": 4.26,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
@@ -1671,13 +1840,13 @@
           "strategy": "trend_following",
           "entry_date": "2026-11-11",
           "entry_price": 23.8,
-          "stop_price": 21.86053548540388,
+          "stop_price": 22.03089189529419,
           "initial_stop_price": 20.14,
           "shares": 2,
           "asset_type": "Stock",
-          "current_price": 25.625,
-          "unrealized_pnl": 3.65,
-          "unrealized_pnl_pct": 7.67
+          "current_price": 25.89,
+          "unrealized_pnl": 4.18,
+          "unrealized_pnl_pct": 8.78
         },
         {
           "symbol": "BILL",
@@ -1688,9 +1857,9 @@
           "initial_stop_price": 52.06,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 61.79,
-          "unrealized_pnl": 4.1,
-          "unrealized_pnl_pct": 7.11
+          "current_price": 62.05,
+          "unrealized_pnl": 4.36,
+          "unrealized_pnl_pct": 7.56
         },
         {
           "symbol": "DOCU",
@@ -1701,9 +1870,9 @@
           "initial_stop_price": 68.51,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 78.01,
-          "unrealized_pnl": 2.0,
-          "unrealized_pnl_pct": 2.63
+          "current_price": 77.35,
+          "unrealized_pnl": 1.34,
+          "unrealized_pnl_pct": 1.76
         }
       ],
       "closed_positions": [],
@@ -2122,17 +2291,51 @@
         },
         {
           "date": "2026-11-30",
-          "equity": 217.72,
+          "equity": 217.85,
           "cash": 26.67,
-          "unrealized_pnl": 9.75,
+          "unrealized_pnl": 9.88,
           "open_count": 3,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": 2.87,
+          "cumulative_return_pct": 2.94,
           "closed_today_detail": [],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": 0.84,
-          "drawdown_pct": 1.61,
+          "discarded_candidates_today": [
+            {
+              "symbol": "NET",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 331.75,
+              "stop_price": 276.84,
+              "risk_per_share": 54.91,
+              "risk_amount": 10.89,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "ZS",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 260.46,
+              "stop_price": 219.85,
+              "risk_per_share": 40.61,
+              "risk_amount": 10.89,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "OKTA",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 216.2,
+              "stop_price": 180.19,
+              "risk_per_share": 36.01,
+              "risk_amount": 10.89,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            }
+          ],
+          "daily_loss_pct": 0.78,
+          "drawdown_pct": 1.55,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
@@ -2472,9 +2675,9 @@
         },
         {
           "date": "2026-11-30",
-          "equity": 352.17,
-          "cumulative_return_pct": -4.98,
-          "drawdown_pct": 7.86
+          "equity": 161.68,
+          "cumulative_return_pct": -4.76,
+          "drawdown_pct": 7.64
         }
       ],
       "suspended": false
@@ -2650,6 +2853,16 @@
       "precio": 131.5145,
       "shares": 0.729774,
       "motivo": "financia la compra de KO"
+    },
+    {
+      "bucket": "largo_plazo",
+      "fecha": "2026-11-30",
+      "tipo": "venta",
+      "simbolo": "BLEND_SPY_GLD",
+      "monto_usd": 190.49,
+      "precio": 132.2102,
+      "shares": 1.440814,
+      "motivo": "financia la compra de VNQ"
     }
   ],
   "usd_mxn_rate": 19.6342,
