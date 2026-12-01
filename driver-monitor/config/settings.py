@@ -49,13 +49,17 @@ class PhoneSettings:
     """Uso del celular. TODOS los valores están SIN VERIFICAR con un celular real:
     se calibran con ``scripts/probe_camera.py --phases phone``."""
     # Señal 1 (sospecha): cabeza abajo + ojos abiertos + mirada hacia abajo, sostenido.
-    head_down_pitch_deg: float = 15.0   # pitch relativo <= -15° (con pitch_sign, - = abajo)
-    gaze_down_min: float = 0.30         # promedio de los blendshapes eyeLookDownLeft/Right (0..1)
+    # Ajustados a UNA sonda (n=1, 4 s por fase): leyendo el celular el pitch fue -15,8° (mediana) contra -6,6° mirando
+    # el escritorio, y la mirada (blendshape) casi no discriminó (0,15 contra 0,11). La señal fuerte es la cabeza.
+    head_down_pitch_deg: float = 12.0   # pitch relativo <= -12° (con pitch_sign, - = abajo)
+    gaze_down_min: float = 0.12         # promedio de eyeLookDownLeft/Right (0..1); solo descarta "mirando arriba/al frente"
     suspected_min_s: float = 2.0
     suspected_release_s: float = 0.4
     # Señal 2 (objeto): detector "cell phone" (EfficientDet-Lite0 de MediaPipe, local).
-    detector_enabled: bool = True
-    detect_every_n_frames: int = 3      # el detector es más caro que el Face Landmarker
+    # DESACTIVADO por defecto: en la sonda dio "celular" en el 94 % de las corridas SIN celular intencional
+    # (score 0,58 contra 0,63 con celular en cuadro). Sin diagnosticar; se activa a mano en el panel lateral.
+    detector_enabled: bool = False
+    detect_every_n_frames: int = 3      # solo la sonda síncrona; la app usa AsyncPhoneDetector
     phone_min_score: float = 0.35
     detected_min_s: float = 1.0
     detected_release_s: float = 0.8

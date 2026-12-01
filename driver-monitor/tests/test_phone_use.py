@@ -175,3 +175,102 @@ def test_real_detector_runs_and_finds_no_phone_in_portrait():
         assert d.detect(img, 0) is None                    # mismo timestamp: se corrige sin error
     finally:
         d.close()
+
+
+# ---------------- detector asíncrono ----------------
+import threading
+import time
+
+from vision.phone_detector import AsyncPhoneDetector, PhoneDetection
+
+
+class SlowFake:
+    def __init__(self, delay=0.05, result=None, boom=False):
+        self.delay, self.result, self.boom, self.calls, self.closed = delay, result, boom, [], False
+
+    def detect(self, frame, ts):
+        time.sleep(self.delay)
+        self.calls.append(ts)
+        if self.boom:
+            raise RuntimeError("fallo simulado")
+        return self.result
+
+    def close(self):
+        self.closed = True
+
+
+def wait_for(cond, timeout=2.0):
+    end = time.time() + timeout
+    while time.time() < end:
+        if cond():
+            return True
+        time.sleep(0.01)
+    return False
+
+
+def frame():
+    import numpy as np
+    return np.zeros((8, 8, 3), np.uint8)
+
+
+def test_async_submit_does_not_block_and_result_arrives():
+    fake = SlowFake(0.2, PhoneDetection(0.7, (1, 2, 3, 4)))
+    a = AsyncPhoneDetector(detector=fake)
+    t0 = time.time()
+    assert a.submit(frame(), 100)
+    assert time.time() - t0 < 0.05                        # no espera al detector
+    assert a.latest(100) is None                          # aún no hay resultado
+    assert wait_for(lambda: a.latest(150) is not None)
+    assert a.latest(150).score == 0.7
+    a.close()
+    assert fake.closed
+
+
+def test_async_drops_frames_while_busy_instead_of_queueing():
+    fake = SlowFake(0.3)
+    a = AsyncPhoneDetector(detector=fake)
+    accepted = [a.submit(frame(), i) for i in range(20)]
+    assert accepted[0] and sum(accepted) <= 2             # el resto se descartó
+    assert wait_for(lambda: len(fake.calls) >= 1)
+    a.close()
+
+
+def test_async_result_expires_after_max_age():
+    fake = SlowFake(0.01, PhoneDetection(0.9, (0, 0, 1, 1)))
+    a = AsyncPhoneDetector(detector=fake, max_age_ms=500)
+    a.submit(frame(), 1000)
+    assert wait_for(lambda: a.latest(1100) is not None)
+    assert a.latest(1100) is not None and a.latest(1501) is None      # más viejo que 500 ms
+    a.close()
+
+
+def test_async_survives_detector_errors():
+    fake = SlowFake(0.01, boom=True)
+    a = AsyncPhoneDetector(detector=fake)
+    a.submit(frame(), 1)
+    assert wait_for(lambda: a.error is not None)
+    assert a.latest(2) is None
+    assert a.submit(frame(), 3)                           # el hilo sigue vivo
+    a.close()
+
+
+def test_async_close_stops_thread():
+    a = AsyncPhoneDetector(detector=SlowFake(0.01))
+    a.close()
+    assert not any(t.name == "phone-detector" and t.is_alive() for t in threading.enumerate())
+    assert not a.submit(frame(), 1)
+
+
+@pytest.mark.skipif(not DEFAULT_MODEL_PATH.is_file(), reason="falta el modelo de objetos")
+def test_async_with_real_model_runs_off_thread():
+    try:
+        a = AsyncPhoneDetector()
+    except OSError as exc:
+        pytest.skip(f"no se pudo cargar MediaPipe: {exc}")
+    import numpy as np
+    try:
+        assert a.submit(np.zeros((480, 640, 3), np.uint8), 5)
+        assert wait_for(lambda: not a._busy and a._pending is None and a._result_ts == 5, timeout=10)
+        assert a.error is None and a.latest(5) is None     # imagen negra: sin celular
+    finally:
+        a.close()

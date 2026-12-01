@@ -21,7 +21,7 @@ from demo.signals import Scenario, generate_signals
 from risk.monitor import FrameMetrics
 from storage.database import EventDatabase
 from vision.face_landmarks import FaceAnalyzer, ModelNotFoundError, draw_overlay, draw_phone_box
-from vision.phone_detector import PhoneDetector, PhoneModelNotFoundError
+from vision.phone_detector import AsyncPhoneDetector, PhoneModelNotFoundError
 
 ROOT = Path(__file__).resolve().parent
 S = dataclasses.replace(DEFAULT_SETTINGS, storage=dataclasses.replace(
@@ -73,7 +73,7 @@ def on_start() -> None:
             ss.camera.open()
             if ss.get("phone_on", True):
                 try:
-                    ss.detector = PhoneDetector()
+                    ss.detector = AsyncPhoneDetector()
                 except PhoneModelNotFoundError as exc:      # no es fatal: se sigue sin detector de objetos
                     ss.notice = f"Detector de celular desactivado: {exc}"
         else:
@@ -231,8 +231,9 @@ def run_loop() -> None:
             ss.frame_failures = 0
             obs = ss.analyzer.analyze(frame, int(t * 1000))
             face = obs is not None
-            if ss.detector is not None and n % S.phone.detect_every_n_frames == 0:
-                ss.last_phone = ss.detector.detect(frame, int(t * 1000))     # el resultado se mantiene entre corridas
+            if ss.detector is not None:
+                ss.detector.submit(frame, int(t * 1000))                      # hilo aparte; descarta si está ocupado
+                ss.last_phone = ss.detector.latest(int(t * 1000))
             phone_score = ss.last_phone.score if ss.last_phone else 0.0
             metrics = (FrameMetrics(t, obs.ear, obs.mar, obs.pose.yaw, obs.pose.pitch, obs.pose.roll, True,
                                     obs.gaze_down, phone_score)

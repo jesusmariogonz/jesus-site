@@ -30,10 +30,11 @@ PHASES = [
     ("CABEZA_ABAJO", "Inclina la cabeza hacia ABAJO (como cabeceando)"),
 ]
 PHONE_PHASES = [
-    ("MIRAR_CELULAR_ABAJO", "Mira tu CELULAR en las manos/regazo como si leyeras (cabeza y ojos abajo, ojos ABIERTOS; el celular fuera de cuadro)"),
-    ("CELULAR_EN_CUADRO", "Sostén el CELULAR frente a ti, visible para la cámara, y mira la pantalla"),
+    ("MIRAR_CELULAR_ABAJO", "Mira tu CELULAR en las manos/regazo como si leyeras (cabeza y ojos abajo, ojos ABIERTOS; celular fuera de cuadro)"),
+    ("CELULAR_EN_MANO_EN_CUADRO", "Sostén el CELULAR en la mano frente a ti, visible para la cámara, y mira la pantalla"),
     ("CELULAR_CERCA_CARA", "Sostén el CELULAR a la altura de la cara/oreja (como en una llamada)"),
-    ("SIN_CELULAR_MIRADA_ABAJO", "SIN celular: mira hacia abajo a tu teclado/escritorio, ojos abiertos"),
+    ("CELULAR_QUIETO_EN_MESA", "Deja el CELULAR QUIETO sobre la mesa DENTRO del cuadro de la cámara, sin tocarlo, y mira al frente"),
+    ("SIN_CELULAR_EN_VISTA", "RETIRA el celular por completo de la vista de la cámara (guárdalo) y mira abajo a tu teclado/escritorio"),
 ]
 
 
@@ -47,6 +48,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--camera", type=int, default=0)
     ap.add_argument("--phase-seconds", type=float, default=4.0)
+    ap.add_argument("--debug-frames", metavar="DIR", default=None,
+                    help="OPCIONAL: guarda UN frame anotado por fase en DIR (contiene tu imagen; queda solo en tu disco)")
     ap.add_argument("--phases", choices=("all", "face", "phone"), default="all",
                     help="face = las 7 fases originales; phone = solo las de celular")
     args = ap.parse_args()
@@ -75,7 +78,8 @@ def main() -> int:
                 f = cam.read()
                 if f is not None:
                     analyzer.analyze(f, int((time.monotonic() - t0) * 1000))
-            rows, frames, no_face, phone_scores = [], 0, 0, []
+            rows, frames, no_face, phone_scores, boxes = [], 0, 0, [], []
+            shot_done, mid = False, time.monotonic() + args.phase_seconds / 2
             end = time.monotonic() + args.phase_seconds
             start = time.monotonic()
             while time.monotonic() < end:
@@ -88,12 +92,20 @@ def main() -> int:
                 if detector is not None and frames % 3 == 0:
                     det = detector.detect(f, ts)
                     phone_scores.append(det.score if det else 0.0)
+                    if det is not None:
+                        boxes.append((det.score, det.box, f.shape[1], f.shape[0]))
+                    if args.debug_frames and not shot_done and time.monotonic() >= mid:
+                        import cv2
+                        from vision.face_landmarks import draw_overlay, draw_phone_box
+                        Path(args.debug_frames).mkdir(parents=True, exist_ok=True)
+                        cv2.imwrite(str(Path(args.debug_frames) / f"{name}.jpg"), draw_phone_box(draw_overlay(f, obs), det))
+                        shot_done = True
                 if obs is None:
                     no_face += 1
                 else:
                     rows.append(obs)
             fps = frames / max(time.monotonic() - start, 1e-6)
-            report[name] = (rows, frames, no_face, fps, phone_scores)
+            report[name] = (rows, frames, no_face, fps, phone_scores, boxes)
             print(f"    listo: {frames} frames, {no_face} sin rostro, {fps:.1f} FPS\n")
     except KeyboardInterrupt:
         print("\nInterrumpido.")
@@ -106,7 +118,7 @@ def main() -> int:
     print("=" * 70)
     print("RESULTADOS (copia y pega esto de vuelta)")
     print("=" * 70)
-    for name, (rows, frames, no_face, fps, phone_scores) in report.items():
+    for name, (rows, frames, no_face, fps, phone_scores, boxes) in report.items():
         print(f"\n[{name}]  frames={frames} sin_rostro={no_face} fps={fps:.1f}")
         print("  EAR   ", summarize([r.ear for r in rows]))
         print("  MAR   ", summarize([r.mar for r in rows]))
@@ -117,6 +129,14 @@ def main() -> int:
         if phone_scores:
             hit = sum(1 for v in phone_scores if v >= 0.35) / len(phone_scores)
             print("  phone ", summarize(phone_scores), f"  (corridas con score>=0.35: {hit:.0%})")
+            if boxes:
+                cx = [(b[0] + b[2] / 2) / w for _, b, w, h in boxes]      # centro x como fracción del ancho
+                cy = [(b[1] + b[3] / 2) / h for _, b, w, h in boxes]
+                sz = [b[3] / h for _, b, w, h in boxes]                    # alto del recuadro / alto del frame
+                jit = (statistics.pstdev([(b[0] + b[2] / 2) for _, b, w, h in boxes]) ** 2 +
+                       statistics.pstdev([(b[1] + b[3] / 2) for _, b, w, h in boxes]) ** 2) ** 0.5
+                print(f"  caja   centro=({statistics.median(cx):.2f},{statistics.median(cy):.2f}) "
+                      f"alto={statistics.median(sz):.2f} jitter={jit:.1f}px  (n={len(boxes)})")
     return 0
 
 

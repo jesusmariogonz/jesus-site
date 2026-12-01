@@ -96,3 +96,19 @@ Conclusiones aplicadas al código:
 - Blendshapes: con `output_face_blendshapes=True` el Face Landmarker devuelve 52 `Category`; se usan `eyeLookDownLeft/Right` (en la foto frontal ≈ 0,07).
 - Umbrales (`PhoneSettings`) sin calibrar. Correr `python scripts/probe_camera.py --phases phone` imprime EAR/pitch/mirada y el score del detector en 4 fases
   (mirar celular abajo, celular en cuadro, celular junto a la cara, mirar abajo sin celular).
+
+### Sonda de celular con webcam real (1 persona, HP HD Camera, 4 s por fase, ~13 FPS con el detector dentro del bucle)
+| Fase | pitch mediana | gaze↓ mediana (máx) | Detector: corridas ≥0,35 | score mediano |
+|---|---|---|---|---|
+| Mirar el celular abajo (fuera de cuadro) | −15,8° | 0,15 (0,80) | 11 % | 0,00 |
+| Celular en cuadro frente a ti | −9,5° | 0,13 (0,72) | 78 % | 0,63 |
+| Celular cerca de la cara | −10,8° | 0,15 (0,33) | 56 % | 0,51 |
+| "Sin celular", mirando abajo | −6,6° | 0,11 (0,26) | **94 %** | **0,58** |
+
+Lectura (honesta, n=1):
+- **El detector no separó "con celular" de "sin celular"** (0,63 contra 0,58). Hipótesis sin comprobar: (a) había un celular a la vista en esa fase, o (b) otro objeto de la escena
+  se clasifica como "cell phone". Por eso se desactivó por defecto y la sonda ahora mide la posición/tamaño/jitter del recuadro y puede guardar un frame anotado (`--debug-frames`).
+- **Un celular quieto a la vista** (mesa, soporte) dispararía "PHONE DETECTED" siempre; aún no hay filtro (no hay datos de jitter para decidir uno).
+- **Postura:** la cabeza discrimina (−15,8° leyendo contra −6,6° mirando el escritorio); la mirada casi no (0,15 contra 0,11). Los umbrales se bajaron a 12° y 0,12 con esa única muestra.
+- **Costo:** con el detector dentro del bucle los FPS bajaron de ~30 a ~13 (≈130 ms por detección en esa laptop). `AsyncPhoneDetector` lo mueve a un hilo aparte; en el entorno de
+  desarrollo la misma prueba dio 115 FPS sin detector, 46 con el detector síncrono (1 de cada 3 frames) y 105 con el asíncrono. En tu laptop está sin medir.

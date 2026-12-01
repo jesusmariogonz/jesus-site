@@ -5,6 +5,7 @@ La precisión con webcam NO está medida (se calibra con scripts/probe_camera.py
 """
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Optional, Tuple
@@ -59,4 +60,66 @@ class PhoneDetector:
         return best_phone(self._det.detect_for_video(image, ts).detections)
 
     def close(self) -> None:
+        self._det.close()
+
+
+class AsyncPhoneDetector:
+    """Corre el detector en un hilo aparte para no frenar el bucle de video.
+
+    ``submit`` solo acepta un frame si el hilo está libre (los demás se descartan, sin cola);
+    ``latest`` devuelve el último resultado completado o None si es más viejo que ``max_age_ms``.
+    En una laptop de prueba el detector costaba ~130 ms por llamada (30 → 13 FPS en el bucle síncrono).
+    """
+
+    def __init__(self, detector: Optional[object] = None, max_age_ms: int = 1000, **detector_kwargs) -> None:
+        self._det = detector if detector is not None else PhoneDetector(**detector_kwargs)
+        self.max_age_ms = max_age_ms
+        self._cond = threading.Condition()
+        self._pending: Optional[tuple] = None        # (frame, ts) esperando
+        self._busy = False
+        self._result: Optional[PhoneDetection] = None
+        self._result_ts = -10**9
+        self._stop = False
+        self.error: Optional[str] = None
+        self._thread = threading.Thread(target=self._run, name="phone-detector", daemon=True)
+        self._thread.start()
+
+    def submit(self, frame_bgr: np.ndarray, timestamp_ms: int) -> bool:
+        with self._cond:
+            if self._busy or self._pending is not None or self._stop:
+                return False
+            self._pending = (frame_bgr.copy(), int(timestamp_ms))
+            self._cond.notify()
+            return True
+
+    def latest(self, now_ms: int) -> Optional[PhoneDetection]:
+        with self._cond:
+            if now_ms - self._result_ts > self.max_age_ms:
+                return None
+            return self._result
+
+    def _run(self) -> None:
+        while True:
+            with self._cond:
+                while self._pending is None and not self._stop:
+                    self._cond.wait()
+                if self._stop:
+                    return
+                frame, ts = self._pending
+                self._pending, self._busy = None, True
+            try:
+                res = self._det.detect(frame, ts)
+                err = None
+            except Exception as exc:          # un fallo del detector no debe tumbar el monitoreo
+                res, err = None, str(exc)
+            with self._cond:
+                self._result, self._result_ts, self._busy = res, ts, False
+                if err:
+                    self.error = err
+
+    def close(self) -> None:
+        with self._cond:
+            self._stop = True
+            self._cond.notify_all()
+        self._thread.join(timeout=5)
         self._det.close()

@@ -63,4 +63,5 @@ con métricas sintéticas; `app.py` queda como pegamento delgado.
 **ADR-9 · Detección de celular con dos señales, sin YOLO ni entrenamiento.** *Decisión:* (a) `ObjectDetector` de MediaPipe (EfficientDet-Lite0, COCO "cell phone") y
 (b) heurística de postura: cabeza abajo + ojos abiertos + mirada abajo sostenida (blendshapes del Face Landmarker). *Por qué:* un celular en el regazo no sale en cámara,
 así que solo el objeto no basta; y la postura sola no prueba un celular. Combinar ambas permite pesos distintos (sospecha 15, detectado 35) y etiquetas honestas.
-Mantiene el stack (MediaPipe) y evita YOLO/entrenamiento, que el MVP excluye. *Costo:* ~4 FPS menos con el detector (se corre cada 3 frames y se puede apagar), y **precisión sin medir**.
+Mantiene el stack (MediaPipe) y evita YOLO/entrenamiento, que el MVP excluye. *Actualización tras la primera sonda real:* el detector de objetos dio ~94 % de "celular" en una fase sin celular intencional, así que quedó **desactivado por defecto** y pendiente de diagnóstico;
+la postura (cabeza) resultó la señal más útil y la mirada (blendshape) la más débil. El detector corre en un hilo aparte porque en el bucle principal costaba ~60 % de FPS. **Precisión sin medir.**

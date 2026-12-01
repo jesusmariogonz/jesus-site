@@ -12,7 +12,8 @@ convierte en un **Risk Score 0–100 explicable** y dispara alertas visuales y s
 | Matemática y lógica temporal (EAR, MAR, pose, PERCLOS, riesgo, cooldown, SQLite) | ✅ Tests automáticos con datos sintéticos |
 | Pipeline de MediaPipe con **un** rostro real (foto) | ✅ Detecta, EAR/MAR/pose coherentes en una foto frontal |
 | Dashboard completo en Modo Demo (navegador headless) | ✅ Verificado en el entorno de desarrollo |
-| **Detección de celular** (objeto + mirada abajo) | ⚠️ Lógica y modelos probados con datos sintéticos y una foto sin celular. **Nunca se ha visto un celular real**: umbrales sin calibrar |
+| **Detección de celular por postura** (cabeza abajo + ojos abiertos + mirada abajo) | ⚠️ Umbrales ajustados a una sonda (n=1, 4 s/fase); sin validar |
+| **Detector de celular por objeto** | ❌ **Desactivado por defecto**: en la sonda dio "celular" en el 94 % de las corridas sin celular intencional; sin diagnosticar |
 | Sonda con webcam real (Fedora 39, HP HD Camera, 1 persona) | ✅ EAR 0,30 abierto / 0,04 cerrado; MAR 0,01 / 0,82 al bostezar; yaw ±36–43°, pitch ∓29–31° ([mediciones](docs/mediapipe-notas.md)) |
 | Signos de yaw/pitch | ✅ Verificados con esa cámara (`pitch_sign=-1`) |
 | Dashboard completo con tu webcam (`streamlit run app.py`) | ❓ Pendiente de que lo pruebes |
@@ -43,7 +44,7 @@ Detalle en [`docs/arquitectura.md`](docs/arquitectura.md) · decisiones (ADR) en
 - **Head pose:** yaw/pitch/roll desde la matriz de transformación del Face Landmarker, relativos al baseline. **Distracción** = |yaw| > 25° o |pitch| > 20° durante ≥ 2 s (prolongada ≥ 5 s).
 - **Uso del celular (dos señales, ambas por duración):**
   - *Celular visible:* detector de objetos local (EfficientDet-Lite0 de MediaPipe, clase COCO `cell phone`) cada 3 frames; cuenta si el score ≥ 0,35 durante ≥ 1 s. Solo ve el celular si **aparece en cuadro**.
-  - *Mirada al celular (sospecha):* cabeza inclinada ≥ 15° hacia abajo + ojos abiertos + mirada hacia abajo (blendshapes `eyeLookDown`) sostenido ≥ 2 s. Sirve cuando el celular está en el regazo, fuera de cuadro,
+  - *Mirada al celular (sospecha):* cabeza inclinada ≥ 12° hacia abajo + ojos abiertos + mirada no dirigida hacia arriba (blendshapes `eyeLookDown` ≥ 0,12) sostenido ≥ 2 s. La cabeza es la señal fuerte; la mirada discriminó poco en la sonda. Sirve cuando el celular está en el regazo, fuera de cuadro,
     pero **no distingue** un celular de mirar el tablero, un mapa o la radio; por eso pesa menos y se etiqueta "LOOKING DOWN (phone?)".
 - **Risk score:** suma de puntos por señal (cierre 10/35/50, PERCLOS 15/25, bostezo 10, yaw 20, pitch 10, distracción 20 + 25, celular sospechado 15, celular detectado 35), recortada a 100 y
   **suavizada** (sube en ~1 s, baja en ~3 s). Estados: NORMAL 0–29 · WARNING 30–59 · HIGH 60–79 · CRITICAL 80–100. Cada resultado trae el desglose por señal.
@@ -93,7 +94,8 @@ streamlit run app.py
 cabeza arriba/abajo) e imprime EAR/MAR/yaw/pitch/roll. Sirve para comprobar que tu cámara y rostro dan valores razonables y el **signo** de los ejes:
 ```bash
 python scripts/probe_camera.py            # --camera 1 si tu cámara no es la 0
-python scripts/probe_camera.py --phases phone   # solo las fases de celular (calibrar la detección de celular)
+python scripts/probe_camera.py --phases phone --phase-seconds 6   # solo las fases de celular
+# opcional: --debug-frames dbg   guarda UN frame anotado por fase en ./dbg (contiene tu imagen; queda en tu disco)
 ```
 
 ## Uso del dashboard
@@ -104,7 +106,7 @@ python scripts/probe_camera.py --phases phone   # solo las fases de celular (cal
 - **Estado del sistema:** Camera (Connected/Disconnected), Face (Detected/Not detected), FPS reales de procesamiento, Processing: Local.
 - **Timeline de riesgo** (Plotly) con bandas por estado, **eventos actuales**, **historial** leído de SQLite y banner **⚠️ DROWSINESS DETECTED / ⚠️ DRIVER DISTRACTION DETECTED** en CRITICAL.
 - **Alarma sonora** en CRITICAL con cooldown de 5 s (`alarm_cooldown_seconds`). Botón "Probar sonido" en el panel lateral.
-- **Detectar celular:** casilla en el panel lateral (activa por defecto; necesita `efficientdet_lite0.tflite`; si falta, se avisa y se sigue sin él). Dibuja un recuadro rojo sobre el celular detectado y muestra el banner **📱 PHONE USE DETECTED**.
+- **Detectar celular (objeto):** casilla en el panel lateral, **desactivada por defecto** hasta calibrarla (necesita `efficientdet_lite0.tflite`; corre en un hilo aparte para no bajar los FPS). Dibuja un recuadro rojo sobre el celular detectado y muestra el banner **📱 PHONE USE DETECTED**.
 - **Modo Demo (sin cámara):** elige "Demo" en el panel lateral y un escenario sintético (NORMAL / DISTRACTION / DROWSINESS / CRITICAL / PHONE).
 
 ### Guion de demostración con cámara
@@ -119,7 +121,7 @@ Si tus valores reales no encajan con los umbrales por defecto, **eso es esperabl
 
 ## Pruebas y simulación
 ```bash
-python -m pytest                     # 140 tests
+python -m pytest                     # 146 tests
 python -m demo.simulation            # Risk Engine sin cámara con señales sintéticas
 ```
 Los tests de visión usan **landmarks sintéticos construidos a mano** (ojo abierto vs. cerrado, etc.): prueban la matemática y la lógica
@@ -136,12 +138,12 @@ temporal, no validan el sistema con personas. Un test adicional usa una foto rea
 - Prototipo de demostración; no certificado; no es el único mecanismo de seguridad.
 - Umbrales y pesos experimentales; **sin medición de precisión**. La calidad depende de iluminación, cámara, posición, lentes y oclusiones.
 - Sin rostro en cuadro, el sistema **no declara riesgo** (los episodios se cierran): un conductor fuera de cuadro no se considera "dormido". Excepción: si el rostro se pierde con la cabeza ya girada/baja, se mantiene esa postura 2 s (con la cabeza abajo la sonda perdió el rostro en 26 % de los frames).
-- **Celular:** el detector de objetos puede fallar (ángulo, reflejos, celular en la mano cerrada o tapado) o dar falsos positivos con objetos parecidos; sin medir. La sospecha por mirada también se activa al mirar el tablero o un mapa.
+- **Celular:** el detector de objetos dio muchísimos falsos positivos en la única sonda hecha (ver estado) y un celular **quieto a la vista** (mesa, soporte) lo dispararía de forma permanente; hay que resolver ambos antes de activarlo por defecto. Puede además fallar con ángulos, reflejos o el celular tapado. La sospecha por mirada también se activa al mirar el tablero o un mapa.
 - Durante un bostezo el EAR baja (los ojos se entrecierran), así que un bostezo largo puede sumar también como cierre ocular.
 - Con la cabeza muy girada el EAR sube por perspectiva: detectar ojos cerrados es menos fiable.
 - Un solo rostro; sin calibración persistente entre sesiones; cámara a 640×480.
 - El signo de yaw/pitch en vivo y los valores reales de EAR/MAR dependen de tu cámara y no están verificados (ver tabla de estado).
-- Procesamiento en el hilo del script de Streamlit: si la máquina es lenta, bajarán los FPS (se muestran los reales). El detector de celular los reduce (en el entorno de desarrollo, ~19 → ~15 FPS); se puede apagar en el panel lateral.
+- Procesamiento en el hilo del script de Streamlit: si la máquina es lenta, bajarán los FPS (se muestran los reales). El detector de celular corre en un hilo aparte; en una prueba de laboratorio costó ~8 % de FPS (contra ~60 % si corre dentro del bucle).
 
 ## Estructura
 ```
