@@ -56,11 +56,12 @@ class PhoneSettings:
     suspected_min_s: float = 2.0
     suspected_release_s: float = 0.4
     # Señal 2 (objeto): detector "cell phone" (EfficientDet-Lite0 de MediaPipe, local).
-    # DESACTIVADO por defecto: en la sonda dio "celular" en el 94 % de las corridas SIN celular intencional
-    # (score 0,58 contra 0,63 con celular en cuadro). Sin diagnosticar; se activa a mano en el panel lateral.
+    # DESACTIVADO por defecto hasta probarlo en el dashboard en vivo. La 1.ª sonda dio "celular" en el 94 % de una fase
+    # "sin celular" (causa sin confirmar: ¿había uno a la vista?); la 2.ª, con la escena despejada, dio 0 % de falsos positivos.
     detector_enabled: bool = False
     detect_every_n_frames: int = 3      # solo la sonda síncrona; la app usa AsyncPhoneDetector
-    phone_min_score: float = 0.35
+    # Segunda sonda: en 3 fases sin celular visible NO hubo ninguna detección >= 0,2; con el celular en la mano el mínimo fue 0,31.
+    phone_min_score: float = 0.30
     detected_min_s: float = 1.0
     detected_release_s: float = 0.8
 

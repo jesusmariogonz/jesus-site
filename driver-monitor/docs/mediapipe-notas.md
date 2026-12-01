@@ -112,3 +112,21 @@ Lectura (honesta, n=1):
 - **Postura:** la cabeza discrimina (−15,8° leyendo contra −6,6° mirando el escritorio); la mirada casi no (0,15 contra 0,11). Los umbrales se bajaron a 12° y 0,12 con esa única muestra.
 - **Costo:** con el detector dentro del bucle los FPS bajaron de ~30 a ~13 (≈130 ms por detección en esa laptop). `AsyncPhoneDetector` lo mueve a un hilo aparte; en el entorno de
   desarrollo la misma prueba dio 115 FPS sin detector, 46 con el detector síncrono (1 de cada 3 frames) y 105 con el asíncrono. En tu laptop está sin medir.
+
+### 2.ª sonda de celular (misma persona/cámara, 6 s por fase, escena despejada, ~13–14 FPS con el detector síncrono)
+| Fase | pitch mediana (mín) | gaze↓ mediana | Detector ≥0,35 | score mediano | caja (centro, alto, jitter) |
+|---|---|---|---|---|---|
+| Mirar el celular abajo (fuera de cuadro) | **−21,0° (−24,5°)** | 0,30 | 0 % | 0,00 | — |
+| Celular en la mano, en cuadro | −5,3° | 0,14 | **96 %** | 0,51 (mín 0,31) | (0,47, 0,74), alto 0,51, 47,7 px |
+| Celular junto a la cara | −4,8° (roll +11°) | 0,45 | 11 % | 0,23 (máx 0,41) | (0,57, 0,54), alto 0,27, 56,2 px |
+| Celular quieto sobre la mesa | +1,3° | 0,44 | 0 % | 0,00 | — |
+| Sin celular a la vista, mirando abajo | −3,0° (−13,8°) | **0,56** | 0 % | 0,00 | — |
+
+Lectura (n=1):
+- **Postura:** solo la fase de lectura baja la cabeza de forma sostenida más allá de 12°. **La mirada (blendshape) no discrimina**: fue mayor mirando el teclado (0,56) que leyendo (0,30).
+- **Detector:** 0 detecciones ≥ 0,2 en las tres fases sin celular a la vista; 96 % con el celular en la mano; solo 11 % junto a la cara (oclusión por mano/cabeza).
+  `phone_min_score` bajó de 0,35 a 0,30 porque el mínimo con celular fue 0,31 y no hubo ruido ≥ 0,2 en fases limpias.
+- **Sin explicar:** el 94 % de la 1.ª sonda (¿celular a la vista?) y por qué un celular "quieto sobre la mesa" dio 0 % (¿fuera de cuadro, o plano se ve como otra cosa?). Un celular quieto realmente detectado
+  seguiría disparando "PHONE DETECTED" de forma permanente: sigue sin filtro.
+- **Caja del celular en mano:** alto ≈ 0,5 del frame (celular muy cerca de la cámara) y jitter ≈ 48 px; sin datos de objeto fijo para fijar un filtro de "quietud".
+- El EAR en la fase de lectura bajó a 0,25 de mediana (mirar abajo entrecierra los ojos), cerca del umbral de cierre calibrado (0,225): lectura prolongada podría sumar también como cierre ocular.

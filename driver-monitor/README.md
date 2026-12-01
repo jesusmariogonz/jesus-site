@@ -13,7 +13,7 @@ convierte en un **Risk Score 0–100 explicable** y dispara alertas visuales y s
 | Pipeline de MediaPipe con **un** rostro real (foto) | ✅ Detecta, EAR/MAR/pose coherentes en una foto frontal |
 | Dashboard completo en Modo Demo (navegador headless) | ✅ Verificado en el entorno de desarrollo |
 | **Detección de celular por postura** (cabeza abajo + ojos abiertos + mirada abajo) | ⚠️ Umbrales ajustados a una sonda (n=1, 4 s/fase); sin validar |
-| **Detector de celular por objeto** | ❌ **Desactivado por defecto**: en la sonda dio "celular" en el 94 % de las corridas sin celular intencional; sin diagnosticar |
+| **Detector de celular por objeto** | ⚠️ **Desactivado por defecto.** 2.ª sonda (escena despejada): 0 % falsos positivos en 3 fases, 96 % con el celular en la mano, 11 % junto a la cara. La 1.ª sonda dio 94 % "sin celular" (causa sin confirmar). Falta probarlo en el dashboard en vivo |
 | Sonda con webcam real (Fedora 39, HP HD Camera, 1 persona) | ✅ EAR 0,30 abierto / 0,04 cerrado; MAR 0,01 / 0,82 al bostezar; yaw ±36–43°, pitch ∓29–31° ([mediciones](docs/mediapipe-notas.md)) |
 | Signos de yaw/pitch | ✅ Verificados con esa cámara (`pitch_sign=-1`) |
 | Dashboard completo con tu webcam (`streamlit run app.py`) | ❓ Pendiente de que lo pruebes |
@@ -43,8 +43,8 @@ Detalle en [`docs/arquitectura.md`](docs/arquitectura.md) · decisiones (ADR) en
 - **MAR (Mouth Aspect Ratio):** apertura vertical media de labios internos / ancho de boca. **Bostezo** = apertura ≥ 1,5 s (hablar o un frame no cuentan).
 - **Head pose:** yaw/pitch/roll desde la matriz de transformación del Face Landmarker, relativos al baseline. **Distracción** = |yaw| > 25° o |pitch| > 20° durante ≥ 2 s (prolongada ≥ 5 s).
 - **Uso del celular (dos señales, ambas por duración):**
-  - *Celular visible:* detector de objetos local (EfficientDet-Lite0 de MediaPipe, clase COCO `cell phone`) cada 3 frames; cuenta si el score ≥ 0,35 durante ≥ 1 s. Solo ve el celular si **aparece en cuadro**.
-  - *Mirada al celular (sospecha):* cabeza inclinada ≥ 12° hacia abajo + ojos abiertos + mirada no dirigida hacia arriba (blendshapes `eyeLookDown` ≥ 0,12) sostenido ≥ 2 s. La cabeza es la señal fuerte; la mirada discriminó poco en la sonda. Sirve cuando el celular está en el regazo, fuera de cuadro,
+  - *Celular visible:* detector de objetos local (EfficientDet-Lite0 de MediaPipe, clase COCO `cell phone`) cada 3 frames; cuenta si el score ≥ 0,30 durante ≥ 1 s. Solo ve el celular si **aparece en cuadro**.
+  - *Mirada al celular (sospecha):* cabeza inclinada ≥ 12° hacia abajo + ojos abiertos + mirada no dirigida hacia arriba (blendshapes `eyeLookDown` ≥ 0,12) sostenido ≥ 2 s. La cabeza es la señal fuerte; la mirada **no** discriminó (más alta mirando el teclado que leyendo el celular) y solo actúa como filtro débil. Sirve cuando el celular está en el regazo, fuera de cuadro,
     pero **no distingue** un celular de mirar el tablero, un mapa o la radio; por eso pesa menos y se etiqueta "LOOKING DOWN (phone?)".
 - **Risk score:** suma de puntos por señal (cierre 10/35/50, PERCLOS 15/25, bostezo 10, yaw 20, pitch 10, distracción 20 + 25, celular sospechado 15, celular detectado 35), recortada a 100 y
   **suavizada** (sube en ~1 s, baja en ~3 s). Estados: NORMAL 0–29 · WARNING 30–59 · HIGH 60–79 · CRITICAL 80–100. Cada resultado trae el desglose por señal.
