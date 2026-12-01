@@ -86,3 +86,13 @@ Conclusiones aplicadas al código:
 - Durante un bostezo el EAR baja de 0,21: un bostezo largo puede contar como cierre ocular (suma al riesgo de somnolencia además del propio bostezo).
 - El pitch durante el bostezo llegó a −18°, cerca del umbral de 20°.
 - Sin medir: poca luz, lentes, otras personas, FPS con el dashboard completo, macOS y Windows.
+
+## Detector de celular (verificado en el entorno de desarrollo, sin celular real)
+- Modelo: `efficientdet_lite0.tflite` (EfficientDet-Lite0, float16, COCO). URL
+  `https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/latest/efficientdet_lite0.tflite`;
+  **7 254 339 bytes**, SHA-256 `4b59100025bea1235a84c1038879a6cccc9f6c49f5e41144e91e74d99e780993` (medidos el 2026-12-01; `latest` puede cambiar).
+- API: `vision.ObjectDetector` en modo VIDEO con `category_allowlist=["cell phone"]`. Cada detección trae `categories[0].category_name/score` y `bounding_box` (píxeles).
+- En la foto de prueba (sin celular) detectó `person` 0,97 y `tie` 0,54, y con la lista permitida devolvió 0 celulares: el modelo carga y corre, pero **no se ha visto detectar un celular**.
+- Blendshapes: con `output_face_blendshapes=True` el Face Landmarker devuelve 52 `Category`; se usan `eyeLookDownLeft/Right` (en la foto frontal ≈ 0,07).
+- Umbrales (`PhoneSettings`) sin calibrar. Correr `python scripts/probe_camera.py --phases phone` imprime EAR/pitch/mirada y el score del detector en 4 fases
+  (mirar celular abajo, celular en cuadro, celular junto a la cara, mirar abajo sin celular).

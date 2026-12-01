@@ -22,6 +22,7 @@ funciones/clases puras que reciben números y un timestamp, por eso se puede pro
 | Landmarks | `vision/face_landmarks.py` | Face Landmarker en modo VIDEO → `FaceObservation`; overlay con ojos, boca, óvalo y flecha de orientación |
 | Sesión | `dashboard/session.py` | Calibración (5 s), FPS, alarma, historial en memoria, eventos → SQLite, captura opcional. Sin Streamlit |
 | Sonido real | `alerts/players.py` | Reproductores por plataforma (sin pygame) |
+| Celular | `vision/phone_use.py`, `vision/phone_detector.py` | Lógica temporal pura (sospecha por mirada/cabeza + objeto detectado) y envoltorio del ObjectDetector de MediaPipe |
 | UI | `app.py`, `dashboard/components.py` | Streamlit; componentes puros (`*_html`, `timeline_figure`) probables sin UI |
 | Demo | `demo/signals.py`, `demo/simulation.py` | Señales sintéticas y simulación sin cámara |
 

@@ -45,6 +45,23 @@ class HeadSettings:
 
 
 @dataclass(frozen=True)
+class PhoneSettings:
+    """Uso del celular. TODOS los valores están SIN VERIFICAR con un celular real:
+    se calibran con ``scripts/probe_camera.py --phases phone``."""
+    # Señal 1 (sospecha): cabeza abajo + ojos abiertos + mirada hacia abajo, sostenido.
+    head_down_pitch_deg: float = 15.0   # pitch relativo <= -15° (con pitch_sign, - = abajo)
+    gaze_down_min: float = 0.30         # promedio de los blendshapes eyeLookDownLeft/Right (0..1)
+    suspected_min_s: float = 2.0
+    suspected_release_s: float = 0.4
+    # Señal 2 (objeto): detector "cell phone" (EfficientDet-Lite0 de MediaPipe, local).
+    detector_enabled: bool = True
+    detect_every_n_frames: int = 3      # el detector es más caro que el Face Landmarker
+    phone_min_score: float = 0.35
+    detected_min_s: float = 1.0
+    detected_release_s: float = 0.8
+
+
+@dataclass(frozen=True)
 class PerclosSettings:
     window_s: float = 60.0             # ventana temporal de PERCLOS
     elevated: float = 0.15             # fracción >= esto -> "elevated"
@@ -66,6 +83,8 @@ class RiskWeights:
     head_pitch: float = 10.0
     distraction_prolonged: float = 20.0
     distraction_long: float = 25.0     # se suma a distraction_prolonged
+    phone_suspected: float = 15.0      # mirada sostenida hacia abajo con ojos abiertos
+    phone_detected: float = 35.0       # celular visible y sostenido (se suma a lo anterior)
 
 
 @dataclass(frozen=True)
@@ -114,6 +133,7 @@ class Settings:
     mouth: MouthSettings = field(default_factory=MouthSettings)
     head: HeadSettings = field(default_factory=HeadSettings)
     perclos: PerclosSettings = field(default_factory=PerclosSettings)
+    phone: PhoneSettings = field(default_factory=PhoneSettings)
     risk: RiskSettings = field(default_factory=RiskSettings)
     alerts: AlertSettings = field(default_factory=AlertSettings)
     storage: StorageSettings = field(default_factory=StorageSettings)

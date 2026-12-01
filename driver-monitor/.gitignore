@@ -7,3 +7,4 @@ __pycache__/
 snapshots/
 # Modelo de MediaPipe: se descarga con scripts/download_model.py
 models/*.task
+models/*.tflite

@@ -59,3 +59,8 @@ score que se puede desglosar es depurable y honesto. *Costo:* los pesos son opin
 
 **ADR-8 · Lógica de sesión fuera de Streamlit.** *Decisión:* `dashboard/session.py` no importa Streamlit ni OpenCV de captura. *Por qué:* calibración, alarma, historial y registro de eventos se prueban
 con métricas sintéticas; `app.py` queda como pegamento delgado.
+
+**ADR-9 · Detección de celular con dos señales, sin YOLO ni entrenamiento.** *Decisión:* (a) `ObjectDetector` de MediaPipe (EfficientDet-Lite0, COCO "cell phone") y
+(b) heurística de postura: cabeza abajo + ojos abiertos + mirada abajo sostenida (blendshapes del Face Landmarker). *Por qué:* un celular en el regazo no sale en cámara,
+así que solo el objeto no basta; y la postura sola no prueba un celular. Combinar ambas permite pesos distintos (sospecha 15, detectado 35) y etiquetas honestas.
+Mantiene el stack (MediaPipe) y evita YOLO/entrenamiento, que el MVP excluye. *Costo:* ~4 FPS menos con el detector (se corre cada 3 frames y se puede apagar), y **precisión sin medir**.

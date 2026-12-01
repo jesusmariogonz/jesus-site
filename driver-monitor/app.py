@@ -20,7 +20,8 @@ from dashboard.session import MonitorSession
 from demo.signals import Scenario, generate_signals
 from risk.monitor import FrameMetrics
 from storage.database import EventDatabase
-from vision.face_landmarks import FaceAnalyzer, ModelNotFoundError, draw_overlay
+from vision.face_landmarks import FaceAnalyzer, ModelNotFoundError, draw_overlay, draw_phone_box
+from vision.phone_detector import PhoneDetector, PhoneModelNotFoundError
 
 ROOT = Path(__file__).resolve().parent
 S = dataclasses.replace(DEFAULT_SETTINGS, storage=dataclasses.replace(
@@ -44,7 +45,8 @@ def get_player():
 
 ss = st.session_state
 for key, default in {"running": False, "session": None, "camera": None, "analyzer": None, "error": None,
-                      "t0": 0.0, "demo_iter": None, "frame_failures": 0}.items():
+                      "t0": 0.0, "demo_iter": None, "frame_failures": 0, "detector": None, "last_phone": None,
+                      "notice": None}.items():
     ss.setdefault(key, default)
 
 
@@ -54,11 +56,13 @@ def release_resources() -> None:
         ss.camera.release()
     if ss.analyzer is not None:
         ss.analyzer.close()
-    ss.camera = ss.analyzer = ss.demo_iter = None
+    if ss.detector is not None:
+        ss.detector.close()
+    ss.camera = ss.analyzer = ss.demo_iter = ss.detector = ss.last_phone = None
 
 
 def on_start() -> None:
-    ss.error = None
+    ss.error = ss.notice = None
     player, _ = get_player()
     session = MonitorSession(S, get_db(), player, sound_enabled=ss.get("sound_on", True),
                              save_snapshots=ss.get("snapshots_on", False))
@@ -67,6 +71,11 @@ def on_start() -> None:
             ss.analyzer = FaceAnalyzer(head=S.head)
             ss.camera = Camera(dataclasses.replace(S.camera, index=int(ss.cam_index)))
             ss.camera.open()
+            if ss.get("phone_on", True):
+                try:
+                    ss.detector = PhoneDetector()
+                except PhoneModelNotFoundError as exc:      # no es fatal: se sigue sin detector de objetos
+                    ss.notice = f"Detector de celular desactivado: {exc}"
         else:
             ss.demo_iter = iter(generate_signals(Scenario(ss.scenario), 60.0, S.ui.demo_fps, seed=int(time.time()) % 1000))
     except (CameraError, ModelNotFoundError) as exc:
@@ -112,6 +121,9 @@ with st.sidebar:
         st.selectbox("Escenario sintético", [s.value for s in Scenario], index=3, key="scenario",
                      disabled=ss.running)
     st.checkbox("Alarma sonora", value=True, key="sound_on")
+    st.checkbox("Detectar celular (modelo de objetos)", value=S.phone.detector_enabled, key="phone_on",
+                disabled=ss.running, help="Detector local EfficientDet-Lite0. Ve un celular solo si aparece en cuadro; "
+                "además se vigila la mirada sostenida hacia abajo.")
     _, player_desc = get_player()
     st.caption(f"Reproductor: {player_desc}")
     if st.button("Probar sonido"):
@@ -138,6 +150,8 @@ b3.button("CALIBRATE", on_click=on_calibrate, disabled=not (ss.running and ss.mo
 b4.button("RESET SESSION", on_click=on_reset, width="stretch")
 if ss.error:
     st.error(ss.error)
+if ss.notice:
+    st.warning(ss.notice)
 
 col_video, col_info = st.columns([3, 2])
 with col_video:
@@ -183,7 +197,7 @@ def render_state(session, res, camera_label: str, face_label: str, fps: float, m
         put(status_ph, "status", ui.status_html(camera_label, face_label, fps, "calibrando…", mode_label))
         return
     state, cat = res.risk.state.value, res.risk.category
-    put(banner_ph, "banner", ui.alert_banner_html(state, cat))
+    put(banner_ph, "banner", ui.alert_banner_html(state, cat, "phone_detected" in res.risk.contributions))
     put(risk_ph, "risk", ui.risk_card_html(res.risk.score, state, cat))
     m = res.metrics
     face = m.face_detected
@@ -217,8 +231,12 @@ def run_loop() -> None:
             ss.frame_failures = 0
             obs = ss.analyzer.analyze(frame, int(t * 1000))
             face = obs is not None
-            metrics = (FrameMetrics(t, obs.ear, obs.mar, obs.pose.yaw, obs.pose.pitch, obs.pose.roll, True)
-                       if face else FrameMetrics(t, 0.0, 0.0, 0.0, 0.0, 0.0, False))
+            if ss.detector is not None and n % S.phone.detect_every_n_frames == 0:
+                ss.last_phone = ss.detector.detect(frame, int(t * 1000))     # el resultado se mantiene entre corridas
+            phone_score = ss.last_phone.score if ss.last_phone else 0.0
+            metrics = (FrameMetrics(t, obs.ear, obs.mar, obs.pose.yaw, obs.pose.pitch, obs.pose.roll, True,
+                                    obs.gaze_down, phone_score)
+                       if face else FrameMetrics(t, 0.0, 0.0, 0.0, 0.0, 0.0, False, 0.0, phone_score))
         else:
             m = next(ss.demo_iter, None)
             if m is None:
@@ -232,7 +250,7 @@ def run_loop() -> None:
         if is_cam:
             color = ui.color_for(res.risk.state.value) if res else "#1f9d55"
             bgr = tuple(int(color[i:i + 2], 16) for i in (5, 3, 1))
-            shown = draw_overlay(frame, obs, bgr)
+            shown = draw_phone_box(draw_overlay(frame, obs, bgr), ss.last_phone)
         else:
             shown = ui.blank_frame(lines=("DEMO MODE - señales sintéticas", f"Escenario: {ss.scenario}",
                                           f"t = {metrics.t:5.1f} s", "(sin cámara, sin video)"))

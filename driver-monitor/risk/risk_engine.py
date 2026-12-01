@@ -47,6 +47,8 @@ class RiskInputs:
     pitch_exceeded: bool = False
     distraction_qualified: bool = False  # >= distraction_min_s
     distraction_long: bool = False       # >= distraction_long_s
+    phone_suspected: bool = False        # mirada sostenida hacia abajo con ojos abiertos
+    phone_detected: bool = False         # celular visible y sostenido
 
 
 @dataclass(frozen=True)
@@ -91,6 +93,10 @@ class RiskEngine:
             c["distraction_prolonged"] = w.distraction_prolonged
         if x.distraction_long:
             c["distraction_long"] = w.distraction_long
+        if x.phone_suspected:
+            c["phone_suspected"] = w.phone_suspected
+        if x.phone_detected:
+            c["phone_detected"] = w.phone_detected
         return c
 
     def update(self, t: float, x: RiskInputs) -> RiskResult:

@@ -15,6 +15,7 @@ from risk.temporal_features import DurationTracker, PerclosWindow
 from vision.eye_metrics import EyeClosureTracker, EyeLevel, EyeState, closed_threshold
 from vision.head_pose import DistractionState, DistractionTracker, HeadPose, relative_pose
 from vision.mouth_metrics import MouthState, YawnTracker
+from vision.phone_use import PhoneState, PhoneUseTracker, is_looking_down
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,8 @@ class FrameMetrics:
     pitch: float
     roll: float = 0.0
     face_detected: bool = True
+    gaze_down: float = 0.0       # 0..1 (blendshapes eyeLookDown), 0 si no se mide
+    phone_score: float = 0.0     # score del detector de celular (0 si no hay detección / está apagado)
 
 
 @dataclass(frozen=True)
@@ -72,6 +75,7 @@ class FrameResult:
     perclos: float
     perclos_status: str
     events: List[Event] = field(default_factory=list)   # eventos que TERMINARON en este frame
+    phone: Optional[PhoneState] = None
 
 
 class DriverMonitor:
@@ -81,6 +85,7 @@ class DriverMonitor:
         self.eye = EyeClosureTracker(settings.eye)
         self.mouth = YawnTracker(settings.mouth)
         self.head = DistractionTracker(settings.head)
+        self.phone = PhoneUseTracker(settings.phone)
         self.perclos = PerclosWindow(settings.perclos.window_s, settings.perclos.max_gap_s,
                                      settings.perclos.elevated, settings.perclos.critical)
         self.engine = RiskEngine(settings.risk)
@@ -88,13 +93,15 @@ class DriverMonitor:
         self._pending: dict = {}      # tipo -> snapshot de Event al confirmarse
         self._last_rel = HeadPose(0.0, 0.0, 0.0)   # última postura relativa con rostro
         self._last_distracted = False
+        self._last_looking_down = False
         self._last_face_t = float("-inf")
 
     def reset(self) -> None:
-        for o in (self.eye, self.mouth, self.head, self.perclos, self.engine, self._critical):
+        for o in (self.eye, self.mouth, self.head, self.phone, self.perclos, self.engine, self._critical):
             o.reset()
         self._pending.clear()
         self._last_rel, self._last_distracted, self._last_face_t = HeadPose(0.0, 0.0, 0.0), False, float("-inf")
+        self._last_looking_down = False
 
     def set_baseline(self, baseline: Baseline) -> None:
         self.baseline = baseline
@@ -117,8 +124,14 @@ class DriverMonitor:
         else:
             rel = HeadPose(0, 0, 0)
         dist = self.head.update(m.t, rel)
+        held = (not face) and rel is self._last_rel and self._last_distracted
         if face:
             self._last_distracted = dist.distracted
+            looking_down = is_looking_down(rel.pitch, m.gaze_down, eye.closed, s.phone)
+            self._last_looking_down = looking_down
+        else:                         # con rostro perdido, la sospecha se retiene igual que la distracción
+            looking_down = held and self._last_looking_down
+        phone = self.phone.update(m.t, looking_down, m.phone_score)
         if face:
             self.perclos.add(m.t, eye.closed)
         pv = self.perclos.perclos(m.t)
@@ -128,7 +141,8 @@ class DriverMonitor:
         risk = self.engine.update(m.t, RiskInputs(
             eye_level=eye.level, perclos_status=pstatus, yawning=mouth.yawning,
             yaw_exceeded=dist.yaw_exceeded, pitch_exceeded=dist.pitch_exceeded,
-            distraction_qualified=dist.qualified, distraction_long=dist.long))
+            distraction_qualified=dist.qualified, distraction_long=dist.long,
+            phone_suspected=phone.suspected_qualified, phone_detected=phone.detected_qualified))
 
         # --- eventos: se confirman al cumplir su duración mínima y se emiten al terminar ---
         events: List[Event] = []
@@ -137,9 +151,11 @@ class DriverMonitor:
                     eye.ended_duration if eye.ended_prolonged else None, m, pv, risk)
         self._track(events, "YAWN", mouth.yawn_started, mouth.yawn_ended_duration, m, pv, risk)
         self._track(events, "HEAD_DISTRACTION", dist.started, dist.ended_duration, m, pv, risk)
+        self._track(events, "PHONE_SUSPECTED", phone.suspected_started, phone.suspected_ended, m, pv, risk)
+        self._track(events, "PHONE_DETECTED", phone.detected_started, phone.detected_ended, m, pv, risk)
         self._track(events, "CRITICAL_RISK", crit.just_qualified,
                     crit.ended_duration, m, pv, risk)
-        return FrameResult(m.t, m, risk, eye, mouth, dist, pv, pstatus, events)
+        return FrameResult(m.t, m, risk, eye, mouth, dist, pv, pstatus, events, phone)
 
     def _track(self, out: List[Event], etype: str, start_now: bool, ended: Optional[float],
                m: FrameMetrics, pv: float, risk: RiskResult) -> None:

@@ -40,8 +40,11 @@ def risk_card_html(score: float, state: str, category: Optional[str] = None) -> 
             f"<div class='dm-state'>{state}</div>{sub}</div>")
 
 
-def alert_banner_html(state: str, category: Optional[str]) -> str:
-    """Alerta visual: solo en HIGH/CRITICAL. El texto exacto de CRITICAL sigue la especificación."""
+def alert_banner_html(state: str, category: Optional[str], phone_detected: bool = False) -> str:
+    """Alerta visual: solo en HIGH/CRITICAL. El texto exacto de CRITICAL sigue la especificación;
+    si hay un celular detectado se muestra aparte (la señal de objeto es la más concreta)."""
+    if phone_detected and state in ("HIGH", "CRITICAL"):
+        return f"<div class='dm-banner blink' style='--c:{color_for(state)}'>📱 PHONE USE DETECTED</div>"
     if state == "CRITICAL":
         text = ("⚠️ DRIVER DISTRACTION DETECTED" if category == "DISTRACTION" else "⚠️ DROWSINESS DETECTED")
         return f"<div class='dm-banner blink' style='--c:{color_for(state)}'>{text}</div>"
@@ -78,6 +81,11 @@ def current_events(res: Optional[FrameResult]) -> List[str]:
         out.append("YAWNING")
     if res.distraction.qualified:
         out.append("HEAD DISTRACTION")
+    if res.phone is not None:
+        if res.phone.detected_qualified:
+            out.append("PHONE DETECTED")
+        if res.phone.suspected_qualified:
+            out.append("LOOKING DOWN (phone?)")
     return out
 
 
