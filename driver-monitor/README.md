@@ -1,74 +1,139 @@
 # AI Driver Monitoring — MVP
 
-> **Estado: Entrega 1 de 2 (núcleo sin cámara).** Funciona y está probado: métricas, análisis temporal, Risk Engine,
-> alarma con cooldown, SQLite y modo demo por simulación. **Falta (Entrega 2):** captura de webcam, Face Landmarker en vivo,
-> dashboard Streamlit, calibración interactiva, sonido real, instalación paso a paso para macOS/Windows.
-> Hoy **no** hay `app.py` ni `streamlit run`.
-
 > ⚠️ **Prototipo de investigación/demostración. No es un sistema certificado de seguridad automotriz y no debe usarse como
 > único mecanismo para prevenir accidentes.** Los umbrales son experimentales y no se han validado con personas.
 
+Estima en vivo, con la webcam de una laptop y **100 % en local**, señales de somnolencia y distracción de un conductor, las
+convierte en un **Risk Score 0–100 explicable** y dispara alertas visuales y sonoras.
+
+## Estado de la verificación (léelo antes de confiar en nada)
+| Qué | Estado |
+|---|---|
+| Matemática y lógica temporal (EAR, MAR, pose, PERCLOS, riesgo, cooldown, SQLite) | ✅ Tests automáticos con datos sintéticos |
+| Pipeline de MediaPipe con **un** rostro real (foto) | ✅ Detecta, EAR/MAR/pose coherentes en una foto frontal |
+| Dashboard completo en Modo Demo (navegador headless) | ✅ Verificado en el entorno de desarrollo |
+| Cámara real en Fedora 39 | ⚠️ `/dev/video0` abre y entrega frames (probado); el bucle completo con tu cara **aún no** |
+| Signo de yaw/pitch, valores al cerrar ojos/bostezar, FPS, iluminación | ❓ Requiere webcam: usa `scripts/probe_camera.py` |
+| macOS y Windows | ❓ Sin probar |
+
+No hay cifras de precisión: **no se ha medido**. Cualquier "funciona" aquí significa "el código hace lo diseñado", no "detecta bien a personas reales".
+
 ## Problema
-La fatiga y la distracción del conductor son factores de riesgo en carretera. Este proyecto explora cómo estimarlas con una
-webcam común, en una laptop, **sin enviar nada a la nube**, y sobre todo cómo convertir señales ruidosas de visión por
-computadora en un riesgo **explicable** mediante análisis temporal.
+La fatiga y la distracción del conductor son factores de riesgo en carretera. El proyecto explora cómo convertir señales ruidosas de
+visión por computadora en un riesgo **explicable** mediante análisis temporal, sin enviar nada a la nube.
 
 ## Arquitectura
 ```
 Camera → Computer Vision → Feature Extraction → Temporal Analysis → Risk Engine → Alerting → Local Analytics
- (E2)      (E2: landmarks)    EAR · MAR · pose     duración · PERCLOS    score 0-100     alarma+cooldown   SQLite
+OpenCV   MediaPipe         EAR · MAR · pose     duración · PERCLOS   score 0-100    visual+sonora   SQLite
 ```
-Detalle en [`docs/arquitectura.md`](docs/arquitectura.md); decisiones en [`PROJECT.md`](PROJECT.md).
+Detalle en [`docs/arquitectura.md`](docs/arquitectura.md) · decisiones (ADR) en [`PROJECT.md`](PROJECT.md).
+
+**Tecnologías:** Python, OpenCV, MediaPipe Face Landmarker (Tasks API), NumPy, Pandas, Streamlit, Plotly, SQLite.
 
 ## Cómo funciona cada métrica
-- **EAR (Eye Aspect Ratio):** `(|p2−p6| + |p3−p5|) / (2·|p1−p4|)` sobre 6 landmarks por ojo; cae hacia 0 al cerrar.
-  Nunca se usa `EAR < umbral = dormido`: el cierre se clasifica por **duración**:
-  `< 0,5 s` parpadeo · `0,5–1 s` warning · `1–2 s` cierre prolongado · `≥ 2 s` crítico (configurable).
-- **PERCLOS:** fracción del tiempo con ojos cerrados en una ventana deslizante (60 s por defecto), ponderada por tiempo;
-  los huecos sin rostro no cuentan. Estados: normal / elevated (≥15 %) / critical (≥30 %).
-- **MAR (Mouth Aspect Ratio):** apertura vertical media de los labios internos / ancho de boca. Un **bostezo** exige
-  apertura sostenida ≥ 1,5 s; un frame abierto o hablar no cuentan.
-- **Head pose:** yaw/pitch/roll desde la matriz de transformación del Face Landmarker (descomposición Y-X-Z). Se miden
-  relativos al baseline. Distracción = |yaw| > 25° o |pitch| > 20° durante ≥ 2 s (prolongada ≥ 5 s). El signo de los ejes no
-  está verificado sin cámara; la detección usa valor absoluto.
-- **Risk score (0–100):** suma de puntos por señal (cierre 10/35/50, PERCLOS 15/25, bostezo 10, yaw 20, pitch 10,
-  distracción prolongada 20 + larga 25), recortada a 100 y **suavizada** con un EMA por tiempo (sube en ~1 s, baja en ~3 s).
-  Estados: NORMAL 0–29 · WARNING 30–59 · HIGH 60–79 · CRITICAL 80–100. Cada resultado trae `contributions` con el desglose.
-  Todos los pesos y umbrales están en `config/settings.py` y son un punto de partida, no valores calibrados.
+- **EAR (Eye Aspect Ratio):** `(|p2−p6| + |p3−p5|) / (2·|p1−p4|)` con 6 landmarks por ojo; cae hacia 0 al cerrar. No se usa
+  `EAR < umbral = dormido`: el cierre se clasifica por **duración**: `< 0,5 s` parpadeo · `0,5–1 s` warning · `1–2 s` prolongado · `≥ 2 s` crítico.
+- **PERCLOS:** fracción de tiempo con ojos cerrados en una ventana de 60 s, ponderada por tiempo (huecos sin rostro no cuentan).
+  Estados: normal / elevated (≥ 15 %) / critical (≥ 30 %). Cuenta en el riesgo solo tras ≥ 10 s de datos.
+- **MAR (Mouth Aspect Ratio):** apertura vertical media de labios internos / ancho de boca. **Bostezo** = apertura ≥ 1,5 s (hablar o un frame no cuentan).
+- **Head pose:** yaw/pitch/roll desde la matriz de transformación del Face Landmarker, relativos al baseline. **Distracción** = |yaw| > 25° o |pitch| > 20° durante ≥ 2 s (prolongada ≥ 5 s).
+- **Risk score:** suma de puntos por señal (cierre 10/35/50, PERCLOS 15/25, bostezo 10, yaw 20, pitch 10, distracción 20 + 25), recortada a 100 y
+  **suavizada** (sube en ~1 s, baja en ~3 s). Estados: NORMAL 0–29 · WARNING 30–59 · HIGH 60–79 · CRITICAL 80–100. Cada resultado trae el desglose por señal.
+  Todo en [`config/settings.py`](config/settings.py); los pesos son un punto de partida, no valores calibrados.
+
+## Instalación
+Requiere **Python 3.11+** y una webcam. Todo dentro de un entorno virtual.
+
+### Fedora / Linux (verificado en Fedora 39, Python 3.12)
+```bash
+git clone https://github.com/jesusmariogonz/jesus-site.git   # (temporal: el proyecto se extraerá a su propio repo)
+cd jesus-site/driver-monitor
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+python scripts/download_model.py
+```
+Si falla la carga de MediaPipe con `libEGL.so.1`: `sudo dnf install mesa-libEGL mesa-libGLES` (Debian/Ubuntu: `sudo apt install libegl1 libgles2`).
+Si la cámara da "permission denied": `sudo usermod -aG video $USER` y vuelve a iniciar sesión.
+
+### macOS (sin probar)
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install --upgrade pip && pip install -r requirements.txt
+python scripts/download_model.py
+```
+Concede permiso de cámara a tu terminal en *Ajustes del Sistema → Privacidad y seguridad → Cámara*. **Mac con Intel:** no existe wheel de
+`mediapipe` 1.2.3; instala `pip install "mediapipe<=0.10.21"` en lugar de la línea de requirements (también sin probar).
+
+### Windows (sin probar)
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python scripts\download_model.py
+```
+
+## Ejecutar
+```bash
+streamlit run app.py
+```
+(La primera vez Streamlit puede pedir un correo: pulsa Enter para omitirlo. Las estadísticas de uso están desactivadas en `.streamlit/config.toml`.)
+
+**Recomendado antes de la primera vez: la sonda de consola** (sin ventanas, no guarda nada). Te guía por 7 fases (frente, ojos cerrados, bostezo, giros,
+cabeza arriba/abajo) e imprime EAR/MAR/yaw/pitch/roll. Sirve para comprobar que tu cámara y rostro dan valores razonables y el **signo** de los ejes:
+```bash
+python scripts/probe_camera.py            # --camera 1 si tu cámara no es la 0
+```
+
+## Uso del dashboard
+- **START CAMERA / STOP CAMERA:** la cámara solo se enciende al pulsar START. En el panel lateral eliges el índice de cámara.
+- **CALIBRATE:** con la cámara en marcha, mira a la cámara con cara normal durante 5 s ("Look at the camera normally for 5 seconds").
+  Fija tu EAR con ojos abiertos (el umbral de cierre pasa a 75 % de ese valor) y tu postura neutra de cabeza. Se rechaza si hay pocos frames con rostro o el EAR sale demasiado bajo.
+- **RESET SESSION:** limpia timeline y eventos en memoria; conserva la calibración y **no** borra SQLite.
+- **Estado del sistema:** Camera (Connected/Disconnected), Face (Detected/Not detected), FPS reales de procesamiento, Processing: Local.
+- **Timeline de riesgo** (Plotly) con bandas por estado, **eventos actuales**, **historial** leído de SQLite y banner **⚠️ DROWSINESS DETECTED / ⚠️ DRIVER DISTRACTION DETECTED** en CRITICAL.
+- **Alarma sonora** en CRITICAL con cooldown de 5 s (`alarm_cooldown_seconds`). Botón "Probar sonido" en el panel lateral.
+- **Modo Demo (sin cámara):** elige "Demo" en el panel lateral y un escenario sintético (NORMAL / DISTRACTION / DROWSINESS / CRITICAL).
+
+### Guion de demostración con cámara
+1. **Conducción normal:** mira al frente; el riesgo debe quedarse en NORMAL (parpadear no debe subirlo).
+2. **Mirar a otro lado:** gira la cabeza > ~25° y mantenla > 2 s → HEAD DISTRACTION; ≥ 5 s sube a HIGH.
+3. **Cerrar ojos:** ciérralos ≥ 1 s → cierre prolongado; ≥ 2 s → crítico, el riesgo sube con rampa de ~2 s.
+4. **Bostezar:** boca muy abierta ≥ 1,5 s → YAWNING.
+5. **Fatiga combinada:** ojos cerrados + bostezo + cabeza caída → CRITICAL, banner y alarma.
+
+Si tus valores reales no encajan con los umbrales por defecto, **eso es esperable**: corre la sonda, y ajusta `config/settings.py`.
+
+## Pruebas y simulación
+```bash
+python -m pytest                     # 120 tests
+python -m demo.simulation            # Risk Engine sin cámara con señales sintéticas
+```
+Los tests de visión usan **landmarks sintéticos construidos a mano** (ojo abierto vs. cerrado, etc.): prueban la matemática y la lógica
+temporal, no validan el sistema con personas. Un test adicional usa una foto real de dominio público (de matplotlib) con tolerancias amplias.
 
 ## Privacidad por diseño
-- El procesamiento es local; el proyecto no envía video ni métricas a ningún servidor (el único acceso a red es
-  `scripts/download_model.py`, que baja el modelo `.task`).
-- No hay reconocimiento de identidad: solo geometría del rostro.
-- No se guarda video. SQLite (`driver_monitor.db`) guarda únicamente eventos y números (timestamp, tipo, riesgo, EAR, PERCLOS, MAR, ángulos, duración).
-- La captura de imagen en evento crítico existe solo como opción y está **desactivada por defecto**.
-- El usuario decide cuándo se enciende la cámara (botón START en la Entrega 2).
+- Video procesado localmente; **no se envía video ni métricas a ningún servidor**. El único acceso a red del proyecto es `scripts/download_model.py` (baja el modelo `.task`).
+- **No hay reconocimiento de identidad**: solo geometría del rostro.
+- **No se guarda video por defecto.** SQLite (`driver_monitor.db`) guarda únicamente eventos y números: timestamp, tipo, riesgo, EAR, PERCLOS, MAR, ángulos y duración.
+- La captura de imagen en evento crítico existe como opción (`snapshots/`), **desactivada por defecto** y marcada en el panel lateral.
+- Tú decides cuándo se enciende la cámara. `*.db` y `snapshots/` están en `.gitignore`.
 
 ## Limitaciones
 - Prototipo de demostración; no certificado; no es el único mecanismo de seguridad.
-- Umbrales y pesos experimentales: **no hay cifras de precisión**, no se ha medido con personas.
-- Todo lo de visión se probó con **landmarks sintéticos construidos a mano** (ojo abierto vs. cerrado, etc.). Eso prueba la
-  matemática y la lógica temporal, **no** valida el sistema con rostros reales.
-- Pendiente de verificar con webcam: calidad real de EAR/MAR con MediaPipe, signo de yaw/pitch, FPS, iluminación, lentes, oclusiones.
-- Sin rostro, el sistema no declara riesgo (los episodios se cierran): un conductor fuera de cuadro no se considera "dormido".
+- Umbrales y pesos experimentales; **sin medición de precisión**. La calidad depende de iluminación, cámara, posición, lentes y oclusiones.
+- Sin rostro en cuadro, el sistema **no declara riesgo** (los episodios se cierran): un conductor fuera de cuadro no se considera "dormido".
+- Un solo rostro; sin calibración persistente entre sesiones; cámara a 640×480.
+- El signo de yaw/pitch en vivo y los valores reales de EAR/MAR dependen de tu cámara y no están verificados (ver tabla de estado).
+- Procesamiento en el hilo del script de Streamlit: si la máquina es lenta, bajarán los FPS (se muestran los reales).
 
-## Instalación y pruebas (Entrega 1)
-Requiere Python 3.11+. Probado únicamente en Linux con Python 3.13. En Linux puede hacer falta `libegl1` para cargar el modelo (ver `docs/mediapipe-notas.md`).
-macOS Intel no tiene wheel de `mediapipe` 1.2.3 (ver notas).
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python -m pytest                   # 76 tests
-python -m demo.simulation          # simulación sin cámara (NORMAL / DISTRACTION / DROWSINESS / CRITICAL)
-python scripts/download_model.py   # opcional en E1: baja el modelo .task a models/
+## Estructura
 ```
-La simulación usa **señales sintéticas** y solo demuestra que el Risk Engine reacciona como se diseñó.
-
-## Pendiente — Entrega 2
-Cámara en vivo (OpenCV) · Face Landmarker en vivo con landmarks superpuestos · `streamlit run app.py` con START/STOP CAMERA,
-CALIBRATE (5 s), RESET SESSION · FPS real · timeline Plotly · historial SQLite · alerta visual y sonora · Demo Mode en la UI ·
-instalación exacta para macOS y Windows.
+app.py · config/ · camera/ · vision/ · risk/ · alerts/ · storage/ · dashboard/ · demo/ · scripts/ · tests/ · docs/
+```
 
 ## Licencia
 MIT — ver [`LICENSE`](LICENSE).

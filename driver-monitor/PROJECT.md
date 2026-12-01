@@ -1,26 +1,25 @@
-# PROJECT — AI Driver Monitoring (borrador, Entrega 1)
+# PROJECT — AI Driver Monitoring
 
-> Borrador. Secciones marcadas **[Entrega 2]** no existen todavía.
+> Estado: código completo de las Entregas 1 y 2; la validación con webcam real la hace el autor (ver README, tabla de verificación).
 
 ## Problem
 Detectar de forma local y explicable señales de fatiga y distracción de un conductor usando una webcam.
 
 ## Solution
 Pipeline de señales: landmarks faciales → EAR/MAR/pose → análisis temporal (duración mínima, PERCLOS) → score de riesgo 0–100
-con estados → alerta con cooldown → eventos en SQLite. Entregado hasta el análisis de riesgo, la alarma y el almacenamiento; la
-entrada real de cámara y el dashboard son **[Entrega 2]**.
+con estados → alerta con cooldown → eventos en SQLite. Incluye cámara en vivo, dashboard Streamlit, calibración de 5 s y modo demo.
 
 ## Architecture
 Ver [`docs/arquitectura.md`](docs/arquitectura.md). Núcleo puro y testeable; solo la cámara y MediaPipe tocan el exterior.
 
 ## Technology
-Python, MediaPipe Face Landmarker (Tasks API), OpenCV, NumPy, SQLite, pytest. **[Entrega 2]:** Streamlit, Plotly, Pandas, sonido (pygame).
+Python, MediaPipe Face Landmarker (Tasks API), OpenCV, NumPy, SQLite, pytest. Streamlit, Plotly, Pandas. Sonido con comandos del sistema (sin pygame).
 
 ## Metrics
 EAR, PERCLOS, MAR, yaw/pitch/roll y Risk Score. Fórmulas y umbrales en el README y en `config/settings.py`. Sin cifras de precisión.
 
 ## Demo
-Entrega 1: `python -m demo.simulation` (señales sintéticas). **[Entrega 2]:** Demo Mode en el dashboard y guion con webcam
+`python -m demo.simulation` (consola) y Demo Mode en el dashboard (señales sintéticas); guion con webcam en el README
 (conducción normal, mirar a otro lado, cerrar ojos, bostezar, fatiga combinada).
 
 ## Limitations
@@ -40,11 +39,11 @@ y permite procesamiento 100 % local. *Alternativas descartadas:* dlib (68 puntos
 (fuera de alcance del MVP). *Costo:* dependencia de un modelo `.task` externo y de wheels específicos por plataforma
 (p. ej. sin wheel 1.2.3 para macOS Intel). *No verificado aún:* rendimiento y calidad real con webcam.
 
-**ADR-2 · OpenCV.** *Decisión:* captura de cámara y dibujo de overlays **[Entrega 2]**. *Por qué:* estándar, ya llega como dependencia de MediaPipe
+**ADR-2 · OpenCV.** *Decisión:* captura de cámara y dibujo de overlays. *Por qué:* estándar, ya llega como dependencia de MediaPipe
 (`opencv-contrib-python`), sin añadir otra librería de visión.
 
-**ADR-3 · Streamlit.** *Decisión:* dashboard **[Entrega 2]**. *Por qué:* UI demostrable en Python puro sin backend ni front separados (el MVP excluye React/APIs).
-*Riesgo a validar:* mantener video en vivo sin bloquear la UI.
+**ADR-3 · Streamlit.** *Decisión:* dashboard. *Por qué:* UI demostrable en Python puro sin backend ni front separados (el MVP excluye React/APIs).
+*Cómo se resolvió el video en vivo:* un bucle dentro del script con placeholders; cualquier botón interrumpe y reentra, y la cámara vive en `session_state`. *Riesgo a validar:* FPS reales en laptops lentas.
 
 **ADR-4 · SQLite.** *Decisión:* un archivo local con eventos y métricas numéricas. *Por qué:* cero infraestructura, en la biblioteca estándar,
 inspeccionable por cualquiera y coherente con "todo local". No guarda video.
@@ -54,3 +53,9 @@ procesar en el borde elimina la exposición y reduce latencia. *Costo:* sin anal
 
 **ADR-6 · Risk Engine por reglas, no ML.** *Decisión:* suma ponderada explicable + suavizado temporal. *Por qué:* no hay datos etiquetados, y un
 score que se puede desglosar es depurable y honesto. *Costo:* los pesos son opiniones de diseño hasta que se calibren con datos.
+
+**ADR-7 · Sonido sin pygame.** *Decisión:* reproducir un WAV generado con `pw-play`/`paplay`/`aplay` (Linux), `afplay` (macOS) o `winsound` (Windows).
+*Por qué:* cero dependencias nativas extra, y pygame/SDL en Linux con PipeWire es una fuente típica de problemas de instalación. *Costo:* sin control de volumen ni mezcla; solo Linux está verificado.
+
+**ADR-8 · Lógica de sesión fuera de Streamlit.** *Decisión:* `dashboard/session.py` no importa Streamlit ni OpenCV de captura. *Por qué:* calibración, alarma, historial y registro de eventos se prueban
+con métricas sintéticas; `app.py` queda como pegamento delgado.

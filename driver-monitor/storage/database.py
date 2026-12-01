@@ -32,9 +32,11 @@ COLUMNS = ["id", "timestamp", "event_type", "risk_score", "ear", "perclos", "mar
 
 
 class EventDatabase:
-    def __init__(self, path: str = "driver_monitor.db") -> None:
+    def __init__(self, path: str = "driver_monitor.db", check_same_thread: bool = True) -> None:
+        # Streamlit ejecuta cada rerun en un hilo distinto: la app usa check_same_thread=False
+        # (un solo escritor a la vez, ya que los reruns de una sesión no se solapan).
         self.path = path
-        self._conn = sqlite3.connect(path)
+        self._conn = sqlite3.connect(path, check_same_thread=check_same_thread)
         self._conn.row_factory = sqlite3.Row
         self._conn.executescript(SCHEMA)
         self._conn.commit()
@@ -54,11 +56,12 @@ class EventDatabase:
         self._conn.commit()
         return int(cur.lastrowid)
 
-    def log_monitor_event(self, e) -> int:
+    def log_monitor_event(self, e, snapshot_path: Optional[str] = None) -> int:
         """Guarda un ``risk.monitor.Event``."""
         return self.log_event(e.event_type, risk_score=e.risk_score, ear=e.ear, perclos=e.perclos,
                               mar=e.mar, head_yaw=e.head_yaw, head_pitch=e.head_pitch,
-                              head_roll=e.head_roll, duration=e.duration)
+                              head_roll=e.head_roll, duration=e.duration,
+                              snapshot_path=snapshot_path)
 
     def recent_events(self, limit: int = 50) -> List[Dict]:
         rows = self._conn.execute("SELECT * FROM events ORDER BY id DESC LIMIT ?", (limit,)).fetchall()

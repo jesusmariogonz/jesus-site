@@ -34,6 +34,10 @@ class HeadSettings:
     distraction_min_s: float = 2.0     # duración mínima para evento de distracción
     distraction_long_s: float = 5.0    # distracción prolongada
     release_s: float = 0.3
+    # Signos para que "+" signifique derecha / arriba al mirar el video espejado.
+    # SIN VERIFICAR: se ajustan con scripts/probe_camera.py usando una cámara real.
+    yaw_sign: float = 1.0
+    pitch_sign: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -84,6 +88,23 @@ class StorageSettings:
 
 
 @dataclass(frozen=True)
+class CameraSettings:
+    index: int = 0
+    width: int = 640
+    height: int = 480
+    warmup_frames: int = 5             # frames que se descartan al abrir (auto-exposición)
+
+
+@dataclass(frozen=True)
+class UiSettings:
+    calibration_seconds: float = 5.0
+    calibration_min_samples: int = 20  # muestras con rostro mínimas para aceptar la calibración
+    timeline_window_s: float = 120.0   # segundos visibles en el timeline de riesgo
+    history_rows: int = 50             # filas del historial SQLite en el dashboard
+    demo_fps: float = 15.0
+
+
+@dataclass(frozen=True)
 class Settings:
     eye: EyeSettings = field(default_factory=EyeSettings)
     mouth: MouthSettings = field(default_factory=MouthSettings)
@@ -92,6 +113,8 @@ class Settings:
     risk: RiskSettings = field(default_factory=RiskSettings)
     alerts: AlertSettings = field(default_factory=AlertSettings)
     storage: StorageSettings = field(default_factory=StorageSettings)
+    camera: CameraSettings = field(default_factory=CameraSettings)
+    ui: UiSettings = field(default_factory=UiSettings)
 
 
 DEFAULT_SETTINGS = Settings()

@@ -1,0 +1,5 @@
+[browser]
+gatherUsageStats = false   # privacidad: Streamlit no envía estadísticas de uso
+
+[server]
+headless = false

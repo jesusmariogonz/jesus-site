@@ -51,3 +51,16 @@ pero **no se probó** allí.
 - Windows amd64 (py3.11): sí. macOS Apple Silicon (arm64): sí.
 - **macOS Intel (x86_64): NO hay wheel de 1.2.3**; las últimas versiones disponibles ahí son ≤ 0.10.21.
   Hay que decidir en la Entrega 2 si se documenta fijar `mediapipe<=0.10.21` para esos equipos.
+
+## Verificación con un rostro real (Entrega 2, entorno de desarrollo)
+Con `grace_hopper.jpg` (retrato de dominio público incluido en matplotlib; no se guarda en el repo):
+- `detect_for_video` detectó 1 rostro con 478 landmarks.
+- `facial_transformation_matrixes` es una **lista de `np.ndarray` (4, 4) float32**; la rotación venía casi sin escala
+  (columnas ≈ 1) y con traslación en la última columna. `rotation_to_euler` normaliza la escala de todos modos.
+- Foto frontal con boca cerrada y ojos abiertos: EAR 0,293 · MAR 0,005 · yaw +0,5° · pitch +6,0° · roll +3,1°.
+  Es **una sola foto**: confirma que el pipeline funciona y que los índices de landmarks son correctos, no que los umbrales sean buenos.
+- `detect_for_video` exige timestamps estrictamente crecientes; `FaceAnalyzer` los fuerza (+1 ms si se repite).
+
+## Aún NO verificado (requiere webcam)
+Signo de yaw/pitch en vivo (por eso existen `HeadSettings.yaw_sign/pitch_sign`), valores de EAR/MAR al cerrar ojos o
+bostezar, FPS reales, comportamiento con lentes/poca luz, y todo en macOS/Windows.
