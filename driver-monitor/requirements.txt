@@ -1,0 +1,10 @@
+# --- Verificadas en Entrega 1 (instaladas y ejecutadas en Linux, Python 3.13) ---
+mediapipe==1.2.3        # trae opencv-contrib-python 5.1.0.95 y numpy 2.5.5 como dependencias
+numpy==2.5.5
+pytest==9.2.0
+
+# --- Entrega 2 (cámara + dashboard). Resueltas con `pip install --dry-run`, NO ejecutadas aún ---
+# streamlit>=1.67
+# plotly>=7.2
+# pandas>=3.1
+# pygame>=2.6      # sonido de la alarma

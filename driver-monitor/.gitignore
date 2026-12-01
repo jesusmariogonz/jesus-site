@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Privacidad: base de datos local y capturas nunca se versionan
+*.db
+snapshots/
+# Modelo de MediaPipe: se descarga con scripts/download_model.py
+models/*.task
