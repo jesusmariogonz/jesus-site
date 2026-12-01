@@ -241,8 +241,8 @@ export default function Exp005PaperPortfolio({ data }) {
         <Link href="https://github.com/jesusmariogonz/pulso-research-lab/blob/main/experiments/EXP-005-reverse-winners/PAPER_PORTFOLIO.md">
           PAPER_PORTFOLIO.md
         </Link>{" "}
-        para qué es el bucket ya validado y qué es nuevo aquí. Se actualiza semanalmente (no
-        diario, por el ritmo de refresco de datos del laboratorio de investigación).
+        para qué es el bucket ya validado y qué es nuevo aquí. Se actualiza cada día de mercado
+        después del cierre (puede tardar unas horas en publicarse).
       </p>
 
       <nav className="trading-tabs trading-tabs-principal">
