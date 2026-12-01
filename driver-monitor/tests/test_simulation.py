@@ -95,3 +95,43 @@ def test_events_can_be_stored_in_sqlite(tmp_path):
 
 
 STATE_RANK = {s: i for i, s in enumerate([RiskState.NORMAL, RiskState.WARNING, RiskState.HIGH, RiskState.CRITICAL])}
+
+
+# ---- rostro perdido con la cabeza abajo (hallazgo de la sonda con cámara real) ----
+def _feed(mon, t0, secs, face, pitch=0.0, fps=15):
+    out = None
+    for i in range(int(secs * fps)):
+        out = mon.update(FrameMetrics(t0 + i / fps, 0.3, 0.2, 0.0, pitch, 0.0, face))
+    return out, t0 + secs
+
+
+def test_face_lost_while_head_down_keeps_distraction_for_hold_period():
+    mon = DriverMonitor()
+    r, t = _feed(mon, 0.0, 3.0, True, pitch=-30.0)            # cabeza abajo ≥ 2 s -> distracción confirmada
+    assert r.distraction.qualified
+    r, t = _feed(mon, t, 1.5, False)                           # se pierde el rostro (dentro del hold de 2 s)
+    assert r.distraction.qualified and not r.metrics.face_detected
+    assert not r.eye.closed
+    r, t = _feed(mon, t, 2.0, False)                           # pasado el hold: la distracción termina
+    assert not r.distraction.distracted
+
+
+def test_face_lost_without_prior_deviation_is_not_distraction():
+    mon = DriverMonitor()
+    _feed(mon, 0.0, 3.0, True, pitch=0.0)
+    r, _ = _feed(mon, 3.0, 1.5, False)
+    assert not r.distraction.distracted
+
+
+def test_hold_is_configurable_and_reset_clears_it():
+    import dataclasses
+    s = dataclasses.replace(DEFAULT_SETTINGS, head=dataclasses.replace(DEFAULT_SETTINGS.head, face_lost_hold_s=0.0))
+    mon = DriverMonitor(s)
+    _feed(mon, 0.0, 3.0, True, pitch=-30.0)
+    r, t = _feed(mon, 3.0, 0.5, False)
+    assert not r.distraction.distracted                        # hold desactivado
+    mon2 = DriverMonitor()
+    _feed(mon2, 0.0, 3.0, True, pitch=-30.0)
+    mon2.reset()
+    r, _ = _feed(mon2, 3.0, 0.5, False)
+    assert not r.distraction.distracted

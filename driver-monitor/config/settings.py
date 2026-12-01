@@ -35,9 +35,13 @@ class HeadSettings:
     distraction_long_s: float = 5.0    # distracción prolongada
     release_s: float = 0.3
     # Signos para que "+" signifique derecha / arriba al mirar el video espejado.
-    # SIN VERIFICAR: se ajustan con scripts/probe_camera.py usando una cámara real.
+    # Verificados con scripts/probe_camera.py (una HP HD Camera, un usuario): la matriz cruda da
+    # yaw + = derecha y pitch + = ABAJO, por eso pitch_sign = -1.
     yaw_sign: float = 1.0
-    pitch_sign: float = 1.0
+    pitch_sign: float = -1.0
+    # Con la cabeza muy girada/baja MediaPipe pierde el rostro (26 % de frames con la cabeza abajo en la sonda).
+    # Si ocurre mientras ya había desviación, se mantiene esa postura este tiempo en vez de dar por terminada la distracción.
+    face_lost_hold_s: float = 2.0
 
 
 @dataclass(frozen=True)

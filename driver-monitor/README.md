@@ -12,8 +12,10 @@ convierte en un **Risk Score 0–100 explicable** y dispara alertas visuales y s
 | Matemática y lógica temporal (EAR, MAR, pose, PERCLOS, riesgo, cooldown, SQLite) | ✅ Tests automáticos con datos sintéticos |
 | Pipeline de MediaPipe con **un** rostro real (foto) | ✅ Detecta, EAR/MAR/pose coherentes en una foto frontal |
 | Dashboard completo en Modo Demo (navegador headless) | ✅ Verificado en el entorno de desarrollo |
-| Cámara real en Fedora 39 | ⚠️ `/dev/video0` abre y entrega frames (probado); el bucle completo con tu cara **aún no** |
-| Signo de yaw/pitch, valores al cerrar ojos/bostezar, FPS, iluminación | ❓ Requiere webcam: usa `scripts/probe_camera.py` |
+| Sonda con webcam real (Fedora 39, HP HD Camera, 1 persona) | ✅ EAR 0,30 abierto / 0,04 cerrado; MAR 0,01 / 0,82 al bostezar; yaw ±36–43°, pitch ∓29–31° ([mediciones](docs/mediapipe-notas.md)) |
+| Signos de yaw/pitch | ✅ Verificados con esa cámara (`pitch_sign=-1`) |
+| Dashboard completo con tu webcam (`streamlit run app.py`) | ❓ Pendiente de que lo pruebes |
+| Otras personas, poca luz, lentes, FPS del dashboard | ❓ Sin medir |
 | macOS y Windows | ❓ Sin probar |
 
 No hay cifras de precisión: **no se ha medido**. Cualquier "funciona" aquí significa "el código hace lo diseñado", no "detecta bien a personas reales".
@@ -109,7 +111,7 @@ Si tus valores reales no encajan con los umbrales por defecto, **eso es esperabl
 
 ## Pruebas y simulación
 ```bash
-python -m pytest                     # 120 tests
+python -m pytest                     # 123 tests
 python -m demo.simulation            # Risk Engine sin cámara con señales sintéticas
 ```
 Los tests de visión usan **landmarks sintéticos construidos a mano** (ojo abierto vs. cerrado, etc.): prueban la matemática y la lógica
@@ -125,7 +127,9 @@ temporal, no validan el sistema con personas. Un test adicional usa una foto rea
 ## Limitaciones
 - Prototipo de demostración; no certificado; no es el único mecanismo de seguridad.
 - Umbrales y pesos experimentales; **sin medición de precisión**. La calidad depende de iluminación, cámara, posición, lentes y oclusiones.
-- Sin rostro en cuadro, el sistema **no declara riesgo** (los episodios se cierran): un conductor fuera de cuadro no se considera "dormido".
+- Sin rostro en cuadro, el sistema **no declara riesgo** (los episodios se cierran): un conductor fuera de cuadro no se considera "dormido". Excepción: si el rostro se pierde con la cabeza ya girada/baja, se mantiene esa postura 2 s (con la cabeza abajo la sonda perdió el rostro en 26 % de los frames).
+- Durante un bostezo el EAR baja (los ojos se entrecierran), así que un bostezo largo puede sumar también como cierre ocular.
+- Con la cabeza muy girada el EAR sube por perspectiva: detectar ojos cerrados es menos fiable.
 - Un solo rostro; sin calibración persistente entre sesiones; cámara a 640×480.
 - El signo de yaw/pitch en vivo y los valores reales de EAR/MAR dependen de tu cámara y no están verificados (ver tabla de estado).
 - Procesamiento en el hilo del script de Streamlit: si la máquina es lenta, bajarán los FPS (se muestran los reales).

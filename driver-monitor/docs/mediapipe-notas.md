@@ -61,6 +61,28 @@ Con `grace_hopper.jpg` (retrato de dominio público incluido en matplotlib; no s
   Es **una sola foto**: confirma que el pipeline funciona y que los índices de landmarks son correctos, no que los umbrales sean buenos.
 - `detect_for_video` exige timestamps estrictamente crecientes; `FaceAnalyzer` los fuerza (+1 ms si se repite).
 
-## Aún NO verificado (requiere webcam)
-Signo de yaw/pitch en vivo (por eso existen `HeadSettings.yaw_sign/pitch_sign`), valores de EAR/MAR al cerrar ojos o
-bostezar, FPS reales, comportamiento con lentes/poca luz, y todo en macOS/Windows.
+## Mediciones con webcam real (`scripts/probe_camera.py`)
+**Una sola persona, una HP HD Camera (640×480, ~30 FPS), Fedora 39, 4 s por fase.** Es una muestra mínima: sirve para orientar umbrales y signos,
+no para afirmar que el sistema generaliza. Medianas (rango entre paréntesis):
+
+| Fase | EAR | MAR | yaw | pitch | notas |
+|---|---|---|---|---|---|
+| Frente | 0,30 (mín 0,07 = parpadeo) | 0,01 | +2,9 | −1,4 | roll −3,6 de offset propio de la postura |
+| Ojos cerrados | **0,04** (0,02–0,05) | 0,01 | +4,3 | −2,9 | separación muy clara frente a 0,30 |
+| Bostezo | 0,16 (0,02–0,25) | **0,82** (0,01–0,88) | −0,7 | −13 (−18…+15) | los ojos se entrecierran: EAR cae bajo 0,21 durante el bostezo |
+| Giro a mi derecha | 0,41 (se infla por perspectiva) | 0,02 | **+42,9** | +4,5 | |
+| Giro a mi izquierda | 0,52 (se infla) | 0,02 | **−35,9** | −1,5 | |
+| Cabeza arriba | 0,29 | 0,01 | +3,2 | **−31** | |
+| Cabeza abajo | 0,11 | 0,01 | +2,7 | **+28,9** | **26 % de frames sin rostro (31/120)** |
+
+Conclusiones aplicadas al código:
+- **Signos:** yaw crudo + = derecha (correcto, `yaw_sign=1`); pitch crudo + = **abajo**, así que `pitch_sign=-1` para que + = arriba.
+- **Umbrales EAR/MAR:** 0,21 de cierre (0,225 calibrado) y 0,6 de apertura de boca separan bien en esta muestra.
+- **Rostro perdido con la cabeza abajo:** se añadió `face_lost_hold_s` (2 s): si se pierde el rostro mientras ya había desviación de cabeza, se mantiene esa postura
+  para no perder justo el cabeceo. Pasado ese tiempo la distracción termina.
+- **Con yaw grande el EAR sube** (0,4–0,5): el cierre de ojos es menos fiable con la cabeza girada. No genera falsos cierres, pero sí puede ocultar uno.
+
+## Observaciones que NO se han resuelto
+- Durante un bostezo el EAR baja de 0,21: un bostezo largo puede contar como cierre ocular (suma al riesgo de somnolencia además del propio bostezo).
+- El pitch durante el bostezo llegó a −18°, cerca del umbral de 20°.
+- Sin medir: poca luz, lentes, otras personas, FPS con el dashboard completo, macOS y Windows.

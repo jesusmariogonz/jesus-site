@@ -86,11 +86,15 @@ class DriverMonitor:
         self.engine = RiskEngine(settings.risk)
         self._critical = DurationTracker(0.0)
         self._pending: dict = {}      # tipo -> snapshot de Event al confirmarse
+        self._last_rel = HeadPose(0.0, 0.0, 0.0)   # última postura relativa con rostro
+        self._last_distracted = False
+        self._last_face_t = float("-inf")
 
     def reset(self) -> None:
         for o in (self.eye, self.mouth, self.head, self.perclos, self.engine, self._critical):
             o.reset()
         self._pending.clear()
+        self._last_rel, self._last_distracted, self._last_face_t = HeadPose(0.0, 0.0, 0.0), False, float("-inf")
 
     def set_baseline(self, baseline: Baseline) -> None:
         self.baseline = baseline
@@ -105,8 +109,16 @@ class DriverMonitor:
         # Sin rostro: los episodios terminan y PERCLOS no recibe muestra (hueco = sin dato).
         eye = self.eye.update(m.t, m.ear if face else 1.0, thr)
         mouth = self.mouth.update(m.t, m.mar if face else 0.0)
-        rel = relative_pose(HeadPose(m.yaw, m.pitch, m.roll), self.baseline.head) if face else HeadPose(0, 0, 0)
+        if face:
+            rel = relative_pose(HeadPose(m.yaw, m.pitch, m.roll), self.baseline.head)
+            self._last_rel, self._last_face_t = rel, m.t
+        elif self._last_distracted and m.t - self._last_face_t <= s.head.face_lost_hold_s:
+            rel = self._last_rel          # rostro perdido con la cabeza ya desviada: se mantiene la postura
+        else:
+            rel = HeadPose(0, 0, 0)
         dist = self.head.update(m.t, rel)
+        if face:
+            self._last_distracted = dist.distracted
         if face:
             self.perclos.add(m.t, eye.closed)
         pv = self.perclos.perclos(m.t)

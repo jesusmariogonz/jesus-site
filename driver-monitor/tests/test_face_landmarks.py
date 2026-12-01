@@ -41,7 +41,10 @@ def test_pose_from_matrix_and_signs_applied():
     size = (640, 480)
     lm = norm(face_landmarks(0.6, 0.0), size)
     obs = observation_from_landmarks(lm, size, matrix(20, -10, 5))
-    assert (obs.pose.yaw, obs.pose.pitch, obs.pose.roll) == pytest.approx((20, -10, 5), abs=1e-6) and obs.pose_available
+    # por defecto: yaw_sign=+1, pitch_sign=-1 (verificado con una webcam real: pitch crudo + = abajo)
+    assert (obs.pose.yaw, obs.pose.pitch, obs.pose.roll) == pytest.approx((20, 10, 5), abs=1e-6) and obs.pose_available
+    raw = observation_from_landmarks(lm, size, matrix(20, -10, 5), HeadSettings(yaw_sign=1, pitch_sign=1))
+    assert (raw.pose.yaw, raw.pose.pitch, raw.pose.roll) == pytest.approx((20, -10, 5), abs=1e-6)
     flipped = observation_from_landmarks(lm, size, matrix(20, -10, 5), HeadSettings(yaw_sign=-1, pitch_sign=-1))
     assert (flipped.pose.yaw, flipped.pose.pitch, flipped.pose.roll) == pytest.approx((-20, 10, 5), abs=1e-6)
 
