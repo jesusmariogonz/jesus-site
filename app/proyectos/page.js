@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ProjectsMap from "@/components/ProjectsMap";
 import ProjectShowcase from "@/components/ProjectShowcase";
+import { PROYECTOS_PROXIMOS } from "@/lib/proyectos";
 
 export const metadata = {
   title: "Proyectos",
@@ -25,6 +26,13 @@ export default function Proyectos() {
         </header>
 
         <ProjectShowcase />
+
+        <h2 style={{ marginTop: 8 }}>Próximamente</h2>
+        <p className="pmap-intro">
+          Lo siguiente en el taller: otro proyecto independiente y reproducible.
+          Todavía no está construido; aquí queda anunciado.
+        </p>
+        <ProjectShowcase proyectos={PROYECTOS_PROXIMOS} />
 
         <h2 style={{ marginTop: 8 }}>¿Dónde?</h2>
         <ProjectsMap />

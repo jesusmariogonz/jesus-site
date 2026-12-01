@@ -23,6 +23,7 @@ const PALETA = {
 const ETIQUETA_TIPO = {
   experiencia: "Experiencia profesional anonimizada",
   independiente: "Proyecto independiente reproducible",
+  proximamente: "Próximamente",
 };
 
 export default function ProjectShowcase({ proyectos = PROYECTOS }) {
@@ -129,7 +130,11 @@ export default function ProjectShowcase({ proyectos = PROYECTOS }) {
                       )}
                     </dl>
 
-                    {p.detalleUrl ? (
+                    {p.tipo === "proximamente" ? (
+                      <p className="pshow-proximamente">
+                        En preparación: todavía no hay código ni resultados publicados.
+                      </p>
+                    ) : p.detalleUrl ? (
                       <Link href={p.detalleUrl} className="pshow-cta">
                         Ver expediente completo →
                       </Link>
