@@ -26,8 +26,8 @@ Wall Street cierra noviembre con un rebote de más de 5% en sus principales índ
 | Fecha | Evento | País | Importancia | Qué puede afectar |
 |---|---|---|---|---|
 | Lunes 30 de noviembre | Inicio de AWS re:Invent 2026 (hasta el viernes 4 de diciembre) | Estados Unidos | Media | Conferencia anual de Amazon Web Services; cualquier anuncio relevante de infraestructura o precios de IA puede mover a nombres de cloud y semiconductores |
-| Martes 1 de diciembre | ISM Manufacturero (noviembre) | Estados Unidos | Alta | Referencia sobre el estado del sector manufacturero de cara al cierre del año; se publica a las 10:00am ET |
-| Martes 1 de diciembre | JOLTS (vacantes de empleo, octubre) | Estados Unidos | Media | Contexto adicional sobre la holgura del mercado laboral antes del reporte de empleo del viernes |
+| Martes 1 de diciembre | [ISM Manufacturero (noviembre)](/blog/ism-manufacturero-jolts-noviembre-2026-economia-eu-resiliente) | Estados Unidos | Alta | Referencia sobre el estado del sector manufacturero de cara al cierre del año; se publica a las 10:00am ET |
+| Martes 1 de diciembre | [JOLTS (vacantes de empleo, octubre)](/blog/ism-manufacturero-jolts-noviembre-2026-economia-eu-resiliente) | Estados Unidos | Media | Contexto adicional sobre la holgura del mercado laboral antes del reporte de empleo del viernes |
 | Miércoles 2 de diciembre | ISM de Servicios (noviembre) | Estados Unidos | Alta | El sector servicios representa la mayor parte de la economía estadounidense; se publica a las 10:00am ET |
 | Viernes 4 de diciembre | Nómina no agrícola / reporte de empleo (noviembre) | Estados Unidos | Alta | Último dato de empleo relevante antes de la decisión de la Fed del 9 de diciembre; se publica a las 8:30am ET |
 
@@ -37,8 +37,8 @@ No logramos confirmar con una fuente primaria la fecha exacta del reporte ADP de
 
 | Empresa | Ticker | Fecha | Momento | Sector | Por qué importa |
 |---|---|---|---|---|---|
-| Okta | OKTA | Lunes 1 de diciembre | No confirmado | Ciberseguridad / gestión de identidad | Referencia sobre gasto empresarial en seguridad de identidad, justo en la semana en que esta serie documentó una brecha de gobernanza de identidad para agentes de IA |
-| CrowdStrike | CRWD | Martes 1 de diciembre | Después del cierre (5:00pm) | Ciberseguridad | Uno de los nombres más seguidos del sector; referencia sobre el gasto corporativo en seguridad de cara a 2027 |
+| [Okta](/blog/okta-crowdstrike-resultados-zscaler-adquisicion-ciberseguridad) | OKTA | Lunes 1 de diciembre | No confirmado | Ciberseguridad / gestión de identidad | Referencia sobre gasto empresarial en seguridad de identidad, justo en la semana en que esta serie documentó una brecha de gobernanza de identidad para agentes de IA |
+| [CrowdStrike](/blog/okta-crowdstrike-resultados-zscaler-adquisicion-ciberseguridad) | CRWD | Martes 1 de diciembre | Después del cierre (5:00pm) | Ciberseguridad | Uno de los nombres más seguidos del sector; referencia sobre el gasto corporativo en seguridad de cara a 2027 |
 | Salesforce | CRM | Miércoles 2 de diciembre | Después del cierre (5:00pm) | Software empresarial / CRM | Reporte clave sobre la adopción real de agentes de IA (Agentforce) en software corporativo |
 | Snowflake | SNOW | Miércoles 2 de diciembre | No confirmado | Datos / cloud | Referencia sobre el gasto empresarial en infraestructura de datos, relevante después de la comparación que esta serie hizo esta semana entre Databricks y Snowflake |
 
