@@ -130,3 +130,8 @@ Lectura (n=1):
   seguiría disparando "PHONE DETECTED" de forma permanente: sigue sin filtro.
 - **Caja del celular en mano:** alto ≈ 0,5 del frame (celular muy cerca de la cámara) y jitter ≈ 48 px; sin datos de objeto fijo para fijar un filtro de "quietud".
 - El EAR en la fase de lectura bajó a 0,25 de mediana (mirar abajo entrecierra los ojos), cerca del umbral de cierre calibrado (0,225): lectura prolongada podría sumar también como cierre ocular.
+
+### FPS del dashboard en la laptop del autor (leído del video de la demostración)
+El panel System Status marcó **5 FPS** de forma constante durante la grabación (detector de celular activo, grabación de pantalla a 1920×1080 con el grabador de GNOME corriendo).
+En la sonda de consola, sin dashboard ni grabación, la misma laptop dio ~13 FPS con el detector dentro del bucle y ~30 sin detector. No se separó cuánto del descenso se debe al detector,
+a la grabación de pantalla o a Streamlit (que codifica y envía cada cuadro al navegador). Con 5 FPS la lógica por duración sigue funcionando, pero un parpadeo de ~150 ms puede no verse.

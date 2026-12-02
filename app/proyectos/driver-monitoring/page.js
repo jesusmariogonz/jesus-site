@@ -122,7 +122,7 @@ export default function DriverMonitoring() {
               </video>
             </div>
             <p className="dm-video-nota">
-              Grabación de pantalla del dashboard corriendo en mi laptop con su webcam.
+              Grabación de pantalla del dashboard corriendo en mi laptop con su webcam, de unos 80 s. Se recortó el arranque inicial (la terminal) y el video no tiene audio.
             </p>
           </>
         ) : (
@@ -309,9 +309,52 @@ python -m demo.simulation          # motor de riesgo sin cámara, con señales s
             unos 30 a unos 13 en la laptop de prueba, por lo que se movió a un hilo aparte. En una
             prueba de laboratorio en otro equipo, esa misma prueba dio 115 cuadros por segundo sin
             detector, 46 con el detector dentro del bucle y 105 con el hilo aparte; <strong>en la
-            laptop del autor no se midió</strong>.
+            laptop del autor, durante la grabación de la demostración, el panel marcó 5</strong> cuadros
+            por segundo, con el detector de celular activo y la grabación de pantalla a 1080p corriendo
+            al mismo tiempo; no se separó cuánto se debe a cada cosa. Con 5 cuadros por segundo la
+            lógica por duración sigue funcionando (mide segundos, no cuadros), pero un parpadeo de
+            150 ms puede pasar entre dos cuadros sin verse.
           </p>
 
+          <h3 id="dashboard">El dashboard en uso</h3>
+          <p>
+            Dos capturas de la misma demostración. La sesión se hizo <strong>sin calibrar</strong>
+            (el panel lo indica: "sin calibrar, valores por defecto").
+          </p>
+        </div>
+
+        <figure className="dm-figura">
+          <img
+            src={`${VIDEO_URL}/dashboard-celular.jpg`}
+            alt="Captura del dashboard con el rostro del autor, el celular junto a la oreja marcado con un recuadro rojo, el aviso PHONE USE DETECTED, riesgo 51 de 100 en WARNING y la tabla de métricas"
+            width="1600"
+            height="852"
+            loading="lazy"
+          />
+          <figcaption>
+            Celular junto a la oreja: el detector lo marca con el recuadro rojo, el panel muestra
+            "PHONE USE DETECTED" y el riesgo está en 51 (WARNING). Las pastillas de eventos activos
+            indican también PERCLOS crítico.
+          </figcaption>
+        </figure>
+
+        <figure className="dm-figura">
+          <img
+            src={`${VIDEO_URL}/dashboard-historial.jpg`}
+            alt="Captura del Risk Timeline, con una curva de riesgo que sube hasta la banda crítica y baja, y la tabla de historial de eventos guardados en SQLite"
+            width="1600"
+            height="824"
+            loading="lazy"
+          />
+          <figcaption>
+            Timeline de riesgo de la sesión (la curva llegó a la banda crítica y volvió a bajar de
+            forma gradual) e historial de eventos guardados en SQLite: cierres oculares
+            prolongados, celular detectado y un evento de riesgo crítico, cada uno con sus métricas
+            y su duración.
+          </figcaption>
+        </figure>
+
+        <div className="prose">
           <h2 id="arquitectura">06 · Arquitectura de solución</h2>
           <pre><code>{`Cámara (OpenCV)
   → Modelo de rostro (MediaPipe)        landmarks + matriz de pose
@@ -348,7 +391,7 @@ python -m demo.simulation          # motor de riesgo sin cámara, con señales s
             sistema no declara riesgo: un conductor fuera de cuadro no se considera dormido (salvo la
             retención de 2 s con la cabeza desviada). El detector de celular puede fallar con ángulos y
             oclusiones, y la sospecha por postura se activa igual al mirar el tablero o un mapa.
-            Solo se ha verificado en Linux; macOS y Windows no se han probado.
+            En la grabación de la demostración el panel marcó 5 cuadros por segundo (con el detector de celular activo y la grabación de pantalla en marcha). Solo se ha verificado en Linux; macOS y Windows no se han probado.
           </p>
           <p>
             Siguientes pasos razonables, no implementados: medir con más personas y condiciones y

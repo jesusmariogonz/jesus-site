@@ -1245,6 +1245,22 @@ html.dark .editors-pick-badge {
   font-size: 0.85rem;
   color: var(--ink-soft);
 }
+.dm-figura {
+  margin: 20px 0;
+}
+.dm-figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.dm-figura figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
 .dm-video-pendiente {
   margin: 20px 0 8px;
   padding: 28px 18px;

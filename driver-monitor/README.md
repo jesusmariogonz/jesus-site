@@ -17,7 +17,8 @@ convierte en un **Risk Score 0–100 explicable** y dispara alertas visuales y s
 | Sonda con webcam real (Fedora 39, HP HD Camera, 1 persona) | ✅ EAR 0,30 abierto / 0,04 cerrado; MAR 0,01 / 0,82 al bostezar; yaw ±36–43°, pitch ∓29–31° ([mediciones](docs/mediapipe-notas.md)) |
 | Signos de yaw/pitch | ✅ Verificados con esa cámara (`pitch_sign=-1`) |
 | Dashboard completo con tu webcam (`streamlit run app.py`) | ❓ Pendiente de que lo pruebes |
-| Otras personas, poca luz, lentes, FPS del dashboard | ❓ Sin medir |
+| FPS del dashboard en la laptop del autor | ⚠️ **5 FPS** durante la grabación de la demostración, con el detector de celular activo y la grabación de pantalla a 1080p en marcha; no se separó el efecto de cada uno |
+| Otras personas, poca luz, lentes | ❓ Sin medir |
 | macOS y Windows | ❓ Sin probar |
 
 No hay cifras de precisión: **no se ha medido**. Cualquier "funciona" aquí significa "el código hace lo diseñado", no "detecta bien a personas reales".
