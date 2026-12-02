@@ -70,9 +70,17 @@ def test_blank_frame_shape_and_text():
 def test_phone_banner_and_current_events():
     assert "PHONE USE DETECTED" in ui.alert_banner_html("CRITICAL", "DISTRACTION", phone_detected=True)
     assert "PHONE USE DETECTED" in ui.alert_banner_html("HIGH", "DISTRACTION", phone_detected=True)
+    assert "PHONE USE DETECTED" in ui.alert_banner_html("WARNING", "DISTRACTION", phone_detected=True)   # desde WARNING
     assert ui.alert_banner_html("NORMAL", None, phone_detected=True) == ""
     assert "PHONE" not in ui.alert_banner_html("CRITICAL", "DISTRACTION")
     r = simulate(Scenario.PHONE)
     peak = max(r.frames, key=lambda f: f.risk.score)
     ev = ui.current_events(peak)
     assert "PHONE DETECTED" in ev and "LOOKING DOWN (phone?)" in ev
+
+
+def test_status_html_phone_detector_row_only_when_given():
+    base = ui.status_html("Connected", "Detected", 18.0, "calibrado", "Cámara en vivo")
+    assert "Detector celular" not in base
+    on = ui.status_html("Connected", "Detected", 18.0, "calibrado", "Cámara en vivo", "ON · score 0.42")
+    assert "Detector celular" in on and "ON · score 0.42" in on

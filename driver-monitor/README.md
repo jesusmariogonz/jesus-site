@@ -106,7 +106,7 @@ python scripts/probe_camera.py --phases phone --phase-seconds 6   # solo las fas
 - **Estado del sistema:** Camera (Connected/Disconnected), Face (Detected/Not detected), FPS reales de procesamiento, Processing: Local.
 - **Timeline de riesgo** (Plotly) con bandas por estado, **eventos actuales**, **historial** leído de SQLite y banner **⚠️ DROWSINESS DETECTED / ⚠️ DRIVER DISTRACTION DETECTED** en CRITICAL.
 - **Alarma sonora** en CRITICAL con cooldown de 5 s (`alarm_cooldown_seconds`). Botón "Probar sonido" en el panel lateral.
-- **Detectar celular (objeto):** casilla en el panel lateral, **desactivada por defecto** hasta calibrarla (necesita `efficientdet_lite0.tflite`; corre en un hilo aparte para no bajar los FPS). Dibuja un recuadro rojo sobre el celular detectado y muestra el banner **📱 PHONE USE DETECTED**.
+- **Detectar celular (objeto):** casilla en el panel lateral, **desactivada por defecto** hasta calibrarla (necesita `efficientdet_lite0.tflite`; corre en un hilo aparte para no bajar los FPS). Dibuja un recuadro rojo sobre el celular detectado y muestra el banner **📱 PHONE USE DETECTED** (desde WARNING). La fila **Detector celular** de System Status dice si está OFF (casilla sin marcar), ON con el score en vivo, o ERROR.
 - **Modo Demo (sin cámara):** elige "Demo" en el panel lateral y un escenario sintético (NORMAL / DISTRACTION / DROWSINESS / CRITICAL / PHONE).
 
 ### Guion de demostración con cámara

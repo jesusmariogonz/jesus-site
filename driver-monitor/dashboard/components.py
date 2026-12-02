@@ -41,9 +41,9 @@ def risk_card_html(score: float, state: str, category: Optional[str] = None) -> 
 
 
 def alert_banner_html(state: str, category: Optional[str], phone_detected: bool = False) -> str:
-    """Alerta visual: solo en HIGH/CRITICAL. El texto exacto de CRITICAL sigue la especificación;
-    si hay un celular detectado se muestra aparte (la señal de objeto es la más concreta)."""
-    if phone_detected and state in ("HIGH", "CRITICAL"):
+    """Alerta visual: en HIGH/CRITICAL (el texto exacto de CRITICAL sigue la especificación). Un celular
+    detectado se avisa desde WARNING, porque es una señal concreta y no una estimación."""
+    if phone_detected and state in ("WARNING", "HIGH", "CRITICAL"):      # algo concreto: se avisa desde WARNING
         return f"<div class='dm-banner blink' style='--c:{color_for(state)}'>📱 PHONE USE DETECTED</div>"
     if state == "CRITICAL":
         text = ("⚠️ DRIVER DISTRACTION DETECTED" if category == "DISTRACTION" else "⚠️ DROWSINESS DETECTED")
@@ -95,9 +95,12 @@ def events_html(events: Sequence[str]) -> str:
     return "".join(f"<span class='dm-pill ev'>{e}</span>" for e in events)
 
 
-def status_html(camera: str, face: str, fps: float, calibration: str, mode: str) -> str:
+def status_html(camera: str, face: str, fps: float, calibration: str, mode: str,
+                phone_detector: Optional[str] = None) -> str:
     rows = [("Modo", mode), ("Camera", camera), ("Face", face), ("FPS", f"{fps:.0f}"),
             ("Processing", "Local"), ("Calibración", calibration)]
+    if phone_detector is not None:        # estado del detector de objetos (apagado / activo con score / error)
+        rows.append(("Detector celular", phone_detector))
     return "<table class='dm-table'>" + "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows) + "</table>"
 
 

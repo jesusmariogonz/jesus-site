@@ -191,10 +191,11 @@ def put(ph, key: str, html: str) -> None:
         ph.markdown(html, unsafe_allow_html=True)
 
 
-def render_state(session, res, camera_label: str, face_label: str, fps: float, mode_label: str) -> None:
+def render_state(session, res, camera_label: str, face_label: str, fps: float, mode_label: str,
+                 phone_label=None) -> None:
     cal = "calibrado" if session.monitor.baseline.ear_open else "sin calibrar (valores por defecto)"
     if res is None:
-        put(status_ph, "status", ui.status_html(camera_label, face_label, fps, "calibrando…", mode_label))
+        put(status_ph, "status", ui.status_html(camera_label, face_label, fps, "calibrando…", mode_label, phone_label))
         return
     state, cat = res.risk.state.value, res.risk.category
     put(banner_ph, "banner", ui.alert_banner_html(state, cat, "phone_detected" in res.risk.contributions))
@@ -205,7 +206,7 @@ def render_state(session, res, camera_label: str, face_label: str, fps: float, m
         m.ear if face else None, res.perclos, res.perclos_status, m.mar if face else None,
         m.yaw if face else None, m.pitch if face else None, S.perclos.window_s))
     put(events_ph, "events", ui.events_html(ui.current_events(res)))
-    put(status_ph, "status", ui.status_html(camera_label, face_label, fps, cal, mode_label))
+    put(status_ph, "status", ui.status_html(camera_label, face_label, fps, cal, mode_label, phone_label))
 
 
 def run_loop() -> None:
@@ -261,9 +262,17 @@ def run_loop() -> None:
             cal_ph.progress(upd.calibration.progress, text=upd.calibration.message)
         elif session.last_calibration_message:
             (cal_ph.success if session.last_calibration_ok else cal_ph.warning)(session.last_calibration_message)
+        if not is_cam:
+            phone_label = None
+        elif ss.detector is None:
+            phone_label = "OFF (marca la casilla ANTES de START)"
+        elif ss.detector.error:
+            phone_label = f"ERROR: {ss.detector.error}"
+        else:
+            phone_label = f"ON · score {ss.last_phone.score:.2f}" if ss.last_phone else "ON · sin celular a la vista"
         render_state(session, res, "Connected" if is_cam else "Demo (sin cámara)",
                      "Detected" if face else "Not detected", upd.fps,
-                     "Cámara en vivo" if is_cam else f"Demo · {ss.scenario}")
+                     "Cámara en vivo" if is_cam else f"Demo · {ss.scenario}", phone_label)
         now = time.monotonic()
         if now - last_chart > 1.0:
             timeline_ph.plotly_chart(ui.timeline_figure(session.history, S.risk, S.ui.timeline_window_s),
