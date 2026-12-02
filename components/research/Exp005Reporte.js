@@ -86,10 +86,11 @@ export default async function Exp005Reporte() {
           r.features_discriminantes.map((f) => [f.feature, f.direccion, pct(f.diferencia_medianas * 100, 1), f.correlacion_punto_biserial.toFixed(3)])
         } />
         <p>
-          En conjunto describen acciones con volatilidad realizada alta, poco drawdown reciente,
-          cerca de su máximo de 20 días y beta alto frente a SPY — "momentum con volatilidad", no
-          exactamente el momentum de un solo factor ya documentado, pero tampoco una señal
-          completamente nueva. La grilla cerrada resultante fue 3⁴ = <strong>{r.grid.n_variantes_total} variantes</strong> (no
+          En conjunto describen acciones con volatilidad realizada alta, una caída marcada desde
+          su máximo de 60 días, lejos de su máximo de 20 días y beta alto frente a SPY — es decir,
+          rebote de acciones muy golpeadas y de beta alto, no momentum de acciones que ya venían
+          subiendo (corregido el 2-dic-2026: antes se describía al revés por una lectura invertida
+          del signo; los umbrales y resultados no cambian). La grilla cerrada resultante fue 3⁴ = <strong>{r.grid.n_variantes_total} variantes</strong> (no
           243: solo 4 de 5 features posibles discriminaron).
         </p>
       </Sec>
