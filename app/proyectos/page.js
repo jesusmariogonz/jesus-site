@@ -15,11 +15,11 @@ export default function Proyectos() {
     <section className="section">
       <div className="container">
         <header>
-          <span className="sql-meta">proyectos · 11 · 7 países</span>
+          <span className="sql-meta">proyectos · 12 · 7 países</span>
           <h1>Proyectos en el mundo</h1>
           <p className="pmap-intro">
             Ocho casos de experiencia profesional anonimizada, en México,
-            Latinoamérica y Europa, y tres proyectos independientes y
+            Latinoamérica y Europa, y cuatro proyectos independientes y
             reproducibles donde sí puedo mostrar el detalle técnico completo
             sin restricciones de confidencialidad.
           </p>
@@ -27,12 +27,16 @@ export default function Proyectos() {
 
         <ProjectShowcase />
 
-        <h2 style={{ marginTop: 8 }}>Próximamente</h2>
-        <p className="pmap-intro">
-          Lo siguiente en el taller: otro proyecto independiente y reproducible.
-          Todavía no está construido; aquí queda anunciado.
-        </p>
-        <ProjectShowcase proyectos={PROYECTOS_PROXIMOS} />
+        {PROYECTOS_PROXIMOS.length > 0 && (
+          <>
+          <h2 style={{ marginTop: 8 }}>Próximamente</h2>
+          <p className="pmap-intro">
+            Lo siguiente en el taller: otro proyecto independiente y reproducible.
+            Todavía no está construido; aquí queda anunciado.
+          </p>
+          <ProjectShowcase proyectos={PROYECTOS_PROXIMOS} />
+          </>
+        )}
 
         <h2 style={{ marginTop: 8 }}>¿Dónde?</h2>
         <ProjectsMap />

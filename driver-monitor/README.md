@@ -145,6 +145,9 @@ temporal, no validan el sistema con personas. Un test adicional usa una foto rea
 - El signo de yaw/pitch en vivo y los valores reales de EAR/MAR dependen de tu cámara y no están verificados (ver tabla de estado).
 - Procesamiento en el hilo del script de Streamlit: si la máquina es lenta, bajarán los FPS (se muestran los reales). El detector de celular corre en un hilo aparte; en una prueba de laboratorio costó ~8 % de FPS (contra ~60 % si corre dentro del bucle).
 
+## Documentar la demostración
+Guía para grabar la pantalla en Fedora, el guion sugerido, cómo comprimir el video y cómo publicarlo: [`docs/grabacion-demo.md`](docs/grabacion-demo.md).
+
 ## Estructura
 ```
 app.py · config/ · camera/ · vision/ · risk/ · alerts/ · storage/ · dashboard/ · demo/ · scripts/ · tests/ · docs/

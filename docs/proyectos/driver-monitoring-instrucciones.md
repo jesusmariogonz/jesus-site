@@ -1,8 +1,8 @@
 # AI Driver Monitoring — instrucciones del proyecto (guardadas, aún sin ejecutar)
 
-> **Estado:** próximamente. Estas son las instrucciones originales del autor, guardadas tal cual el 2026-12-01 para ejecutarlas más adelante en una sesión aparte. **Todavía no se ha construido nada.** En el sitio aparece como tarjeta "Próximamente" en `/proyectos` (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`).
->
-> Cuando se ejecute: el proyecto vive en su propio repositorio (`driver-monitor/`), no dentro de `jesus-site`; al publicarse, reemplazar la tarjeta "Próximamente" por una entrada normal de `PROYECTOS` con su página de expediente en `/proyectos/driver-monitoring`.
+> **Estado:** construido (2026-12-01 al 02). Estas son las instrucciones originales del autor, conservadas tal cual como referencia. El proyecto vive en `driver-monitor/` de este repo
+> (se extraerá a su propio repositorio más adelante) y su expediente está en `/proyectos/driver-monitoring` (`app/proyectos/driver-monitoring/page.js`), con una entrada normal en `PROYECTOS` de `lib/proyectos.js`.
+> Notas: el reparto final se hizo en dos entregas; el sonido no usa pygame; se añadió detección de celular, que no estaba en estas instrucciones.
 
 ---
 
