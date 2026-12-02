@@ -1,0 +1,10 @@
+# Verificadas: instaladas y ejecutadas en Linux (Python 3.13 en el entorno de desarrollo; Fedora 39 / Python 3.12.7
+# confirmó mediapipe, numpy, opencv y pytest). streamlit/plotly/pandas se ejecutaron en el entorno de desarrollo.
+mediapipe==1.2.3        # trae opencv-contrib-python 5.1.0.95 como dependencia (no instalar opencv-python aparte)
+numpy==2.5.5
+streamlit==1.67.0
+plotly==7.2.0
+pandas==3.1.2
+pytest==9.2.0
+# Sonido: sin dependencias extra (pw-play/paplay/aplay en Linux, afplay en macOS, winsound en Windows).
+# macOS Intel: no existe wheel de mediapipe 1.2.3 (ver docs/mediapipe-notas.md).

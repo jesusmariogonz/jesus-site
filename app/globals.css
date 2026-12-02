@@ -1228,6 +1228,48 @@ html.dark .editors-pick-badge {
   }
 }
 
+.dm-video {
+  margin: 20px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+.dm-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dm-video-nota {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.dm-figura {
+  margin: 20px 0;
+}
+.dm-figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.dm-figura figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.dm-video-pendiente {
+  margin: 20px 0 8px;
+  padding: 28px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
 /* Chips de etiquetas debajo del título de la nota */
 .post-tags {
   display: flex;
