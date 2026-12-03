@@ -3,7 +3,6 @@ titulo: 'El Banco Mundial calcula que 17.3 millones de personas dejaron la pobre
 fecha: 2026-11-15
 categoria: business
 mundo: mexico-y-latam
-destacada: true
 tags:
   - pobreza
   - Banco Mundial
