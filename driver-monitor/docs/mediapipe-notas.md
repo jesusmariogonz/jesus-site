@@ -124,7 +124,7 @@ Lectura (honesta, n=1):
 
 Lectura (n=1):
 - **Postura:** solo la fase de lectura baja la cabeza de forma sostenida más allá de 12°. **La mirada (blendshape) no discrimina**: fue mayor mirando el teclado (0,56) que leyendo (0,30).
-- **Detector:** 0 detecciones ≥ 0,2 en las tres fases sin celular a la vista; 96 % con el celular en la mano; solo 11 % junto a la cara (oclusión por mano/cabeza).
+- **Detector:** 0 detecciones ≥ 0,2 en las dos fases sin celular a la vista y en la del celular quieto sobre la mesa (sin confirmar que estuviera dentro de cuadro); 96 % con el celular en la mano; solo 11 % junto a la cara (oclusión por mano/cabeza).
   `phone_min_score` bajó de 0,35 a 0,30 porque el mínimo con celular fue 0,31 y no hubo ruido ≥ 0,2 en fases limpias.
 - **Sin explicar:** el 94 % de la 1.ª sonda (¿celular a la vista?) y por qué un celular "quieto sobre la mesa" dio 0 % (¿fuera de cuadro, o plano se ve como otra cosa?). Un celular quieto realmente detectado
   seguiría disparando "PHONE DETECTED" de forma permanente: sigue sin filtro.
