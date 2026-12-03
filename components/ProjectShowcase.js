@@ -82,6 +82,7 @@ export default function ProjectShowcase({ proyectos = PROYECTOS }) {
                     transition={{ duration: 0.28, ease: "easeInOut" }}
                     className="pshow-expand"
                   >
+                    {p.subtitulo && <p className="pshow-sub">{p.subtitulo}</p>}
                     <p className="pshow-desc">{p.descripcion}</p>
                     {p.chips.length > 3 && (
                       <div className="pshow-chips">

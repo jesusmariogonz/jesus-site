@@ -12,7 +12,7 @@ tags:
   - Streamlit
   - Python
   - Proyecto propio
-resumen: 'Construí un prototipo que usa la webcam de una laptop para estimar fatiga y distracción de un conductor y las resume en un puntaje de riesgo de 0 a 100 que se explica señal por señal. Todo corre en local, no guarda video y no identifica a nadie. Medí con una persona y una cámara: cuento qué funcionó y qué no.'
+resumen: 'Construí RoadSense AI, un prototipo que usa la webcam de una laptop para estimar fatiga y distracción de un conductor y las resume en un puntaje de riesgo de 0 a 100 que se explica señal por señal. Todo corre en local, no guarda video y no identifica a nadie. Medí con una persona y una cámara: cuento qué funcionó y qué no.'
 tesis: 'Un monitor de somnolencia se puede construir para que corra en local, explique cada puntaje y decida por duración y no por cuadros sueltos; lo difícil no es detectar un ojo cerrado sino saber cuándo creerle a la señal. Con una persona y una cámara, las mediciones obligaron a corregir dos decisiones de diseño; sin más personas y condiciones no se puede afirmar que el sistema generalice.'
 datosClave:
   - valor: '0,30 → 0,04'
@@ -27,7 +27,7 @@ datosClave:
     etiqueta: 'De los cuadros sin rostro detectado con la cabeza hacia abajo (31 de 120)'
     periodo: '4 s'
     fuente: 'Sonda propia, 1 persona y 1 cámara'
-gancho: 'El modelo perdió mi rostro en 26% de los cuadros justo cuando incliné la cabeza hacia abajo: la señal más importante de somnolencia. Así cambió el diseño de un monitor de conductor que corre 100% en una laptop.'
+gancho: 'El modelo perdió mi rostro en 26% de los cuadros justo cuando incliné la cabeza hacia abajo: la señal más importante de somnolencia. Así cambió el diseño de RoadSense AI, un monitor de conductor que corre 100% en una laptop.'
 imagen: /blog/portadas/webcam-detectar-somnolencia-sin-nube-prototipo.jpg
 postura:
   pregunta: '¿Tiene sentido aceptar una cámara que vigile tu rostro dentro del auto si el procesamiento es local y no se guarda video?'
@@ -35,7 +35,7 @@ postura:
   enContra: 'Una cámara apuntando al conductor normaliza la vigilancia: lo que hoy es local puede dejar de serlo con una actualización o una exigencia de un empleador o una aseguradora, y un sistema con falsos positivos enseña a ignorar las alertas.'
 ---
 
-La pregunta es sencilla de formular y incómoda de responder: ¿puede una cámara común, en una laptop, estimar si alguien se está durmiendo o distrayendo, **sin enviar su rostro a ningún servidor**? Para averiguarlo construí un prototipo y lo medí conmigo como único sujeto de prueba. Esta nota cuenta cómo funciona, qué midió y, sobre todo, dónde se equivocó.
+La pregunta es sencilla de formular y incómoda de responder: ¿puede una cámara común, en una laptop, estimar si alguien se está durmiendo o distrayendo, **sin enviar su rostro a ningún servidor**? Para averiguarlo construí un prototipo, RoadSense AI, y lo medí conmigo como único sujeto de prueba. Esta nota cuenta cómo funciona, qué midió y, sobre todo, dónde se equivocó.
 
 Un aviso antes de seguir: es un **prototipo de demostración**, no un sistema certificado de seguridad automotriz, y no debe usarse como único mecanismo para prevenir accidentes.
 
@@ -74,6 +74,6 @@ Mi lectura es que lo difícil de este tipo de sistema no es detectar un ojo cerr
 
 ## Dónde verlo
 
-El expediente completo, con el video de la demostración, el código, las pruebas y todas las mediciones, está en la [página del proyecto](/proyectos/driver-monitoring). El código fuente está en el [repositorio del sitio](https://github.com/jesusmariogonz/jesus-site/tree/main/driver-monitor).
+El expediente completo, con el video de la demostración, el código, las pruebas y todas las mediciones, está en la [página de RoadSense AI](/proyectos/driver-monitoring). El código fuente está en el [repositorio del sitio](https://github.com/jesusmariogonz/jesus-site/tree/main/driver-monitor).
 
 *Fuentes: mediciones propias con la sonda de consola del proyecto (una persona, una webcam de laptop, Fedora 39), documentadas en [las notas de MediaPipe del repositorio](https://github.com/jesusmariogonz/jesus-site/blob/main/driver-monitor/docs/mediapipe-notas.md).*

@@ -1,4 +1,8 @@
-# AI Driver Monitoring — MVP
+# RoadSense AI — MVP
+
+> **Detección de somnolencia al volante en tiempo real, directamente en el dispositivo.**
+>
+> (Antes llamado *AI Driver Monitoring*; la carpeta, la ruta `/proyectos/driver-monitoring` y los nombres de archivo conservan ese nombre para no romper enlaces.)
 
 > ⚠️ **Prototipo de investigación/demostración. No es un sistema certificado de seguridad automotriz y no debe usarse como
 > único mecanismo para prevenir accidentes.** Los umbrales son experimentales y no se han validado con personas.

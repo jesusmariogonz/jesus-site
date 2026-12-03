@@ -1,4 +1,6 @@
-# PROJECT — AI Driver Monitoring
+# PROJECT — RoadSense AI
+
+> Detección de somnolencia al volante en tiempo real, directamente en el dispositivo. (Antes: AI Driver Monitoring.)
 
 > Estado: código completo de las Entregas 1 y 2; la validación con webcam real la hace el autor (ver README, tabla de verificación).
 
