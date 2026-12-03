@@ -183,6 +183,7 @@ export async function GET(request) {
           titulo: ultima.titulo,
           resumen: ultima.resumen,
           gancho: ultima.gancho,
+          descripcionSocial: ultima.descripcionSocial,
           url,
           imagenUrl: imagenSocial,
           esTarjetaSocial: true,
@@ -205,7 +206,7 @@ export async function GET(request) {
   if (canales.includes("instagram")) {
     if (await puedeEnviar("instagram")) {
       try {
-        const igResult = await postToInstagram({ url, imagenUrl: imagenSocial });
+        const igResult = await postToInstagram({ url, imagenUrl: imagenSocial, descripcionSocial: ultima.descripcionSocial });
         if (igResult === undefined) {
           igDebug = "sin_credenciales_o_imagen_configurada";
         } else {
@@ -229,6 +230,7 @@ export async function GET(request) {
           titulo: ultima.titulo,
           resumen: ultima.resumen,
           gancho: ultima.gancho,
+          descripcionSocial: ultima.descripcionSocial,
           url,
           imagenUrl: imagenSocial,
           esTarjetaSocial: true,

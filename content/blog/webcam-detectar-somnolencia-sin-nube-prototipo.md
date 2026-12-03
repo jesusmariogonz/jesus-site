@@ -28,6 +28,23 @@ datosClave:
     periodo: '4 s'
     fuente: 'Sonda propia, 1 persona y 1 cámara'
 gancho: 'El modelo perdió mi rostro en 26% de los cuadros justo cuando incliné la cabeza hacia abajo: la señal más importante de somnolencia. Así cambió el diseño de RoadSense AI, un monitor de conductor que corre 100% en una laptop.'
+descripcionSocial: |
+  Construí un prototipo de IA que estima fatiga y distracción al volante usando únicamente la webcam de una laptop. Todo corre 100% en local: sin nube y sin enviar video a servicios externos.
+
+  Lo probé conmigo mismo y estos fueron algunos hallazgos:
+
+  • Ojos abiertos vs. cerrados: 0,30 → 0,04
+  • Con la cabeza hacia abajo, el detector perdió mi rostro en 26% de los cuadros
+  • Un bostezo prolongado puede interpretarse también como un cierre de ojos
+
+  Lo interesante no fue solamente hacerlo funcionar, sino medir dónde falla.
+
+  Este es un prototipo, no un sistema certificado. Una persona y una cámara no son suficientes para hablar de precisión generalizable; justamente por eso documenté también sus limitaciones.
+
+  Proyecto, código y metodología:
+  jgonzalez.app/proyectos/driver-monitoring
+
+  #InteligenciaArtificial #VisionPorComputadora #ComputerVision #MediaPipe #Python #EdgeAI #PrivacyByDesign
 imagen: /blog/portadas/webcam-detectar-somnolencia-sin-nube-prototipo.jpg
 postura:
   pregunta: '¿Tiene sentido aceptar una cámara que vigile tu rostro dentro del auto si el procesamiento es local y no se guarda video?'
