@@ -11,7 +11,7 @@ tags:
   - Nómina no agrícola
   - Salesforce
   - Snowflake
-resumen: 'Wall Street abre el jueves con futuros prácticamente planos, mientras el petróleo cae más de 2% por un fuerte aumento inesperado de inventarios en EE.UU. y el oro sube cerca de 3%. El mercado espera hoy el ISM de Servicios de noviembre y, mañana, la nómina no agrícola, en la última semana de datos antes de la decisión de la Fed del 9 de diciembre.'
+resumen: 'Wall Street cerró el jueves prácticamente plana, con el S&P 500 en un nuevo máximo marginal, mientras el ISM de Servicios de noviembre sorprendió al alza (55.8% vs. consenso de alrededor de 54.5%). El petróleo cayó 3% por un cuarto aumento semanal consecutivo de inventarios, y el oro subió más de 2% impulsado en parte por una caída de 11% en Bitcoin que empujó flujos hacia refugios tradicionales.'
 imagen: /blog/portadas/mercados-hoy-fija.jpg
 socialImagen: /blog/social/pulso-mercado-daily-2026-12-03.jpg
 ---
@@ -20,57 +20,55 @@ socialImagen: /blog/social/pulso-mercado-daily-2026-12-03.jpg
 
 | Activo | Nivel | Cambio |
 |---|---|---|
-| S&P 500 | 7,401.26 | -0.04% (cierre del miércoles) |
-| Nasdaq Composite | 24,689.01 | -0.45% (cierre del miércoles) |
-| Russell 2000 | 2,781.26 | +0.55% (cierre del miércoles) |
-| Dow Jones | 51,257.32 | +0.63% (cierre del miércoles) |
-| VIX | 18.36 | -4.67% |
-| S&P/BMV IPC | 72,103.05 | +0.58% (cierre del miércoles) |
-| USD/MXN | 19.53 | -0.76% (el peso se apreció) |
-| US 10Y | 5.08% | +2.2 puntos base |
-| WTI | $84.99 | -2.3% (esta mañana, tras el cierre de $86.99 del miércoles) |
+| S&P 500 | 7,405.98 | +0.06% |
+| Nasdaq Composite | 24,773.02 | +0.34% |
+| Russell 2000 | 2,778.71 | -0.09% |
+| Dow Jones | 51,156.87 | -0.20% |
+| VIX | 18.40 | +0.11% |
+| S&P/BMV IPC | 71,686.50 | -0.54% |
+| USD/MXN | 19.69 | +0.19% (el peso se depreció) |
+| US 10Y | 5.08% | prácticamente sin cambio |
+| WTI | $84.36 | -3.02% |
 
 ## Market Regime
 
-Los futuros de EE.UU. abren la sesión del jueves prácticamente planos —el contrato del S&P 500 cotiza apenas por debajo de su cierre previo y el del Nasdaq ligeramente por encima—, en contraste con el movimiento mucho más marcado en materias primas: el petróleo cae más de 2% por un aumento de inventarios muy por encima de lo esperado, y el oro sube cerca de 3% en lo que parece un reacomodo defensivo. El mercado llega a esta sesión con dos datos clave por delante en 48 horas —el ISM de Servicios de hoy y la nómina no agrícola de mañana— antes del periodo de silencio previo a la decisión de la Fed del 9 de diciembre.
+Wall Street cerró el jueves una sesión casi plana en los índices principales, con el S&P 500 marcando un nuevo máximo marginal pero sin una dirección clara entre sectores —el Nasdaq Composite avanzó 0.34% mientras el Dow retrocedió 0.20%—. El dato macro del día trajo una sorpresa positiva: el ISM de Servicios de noviembre subió a 55.8%, muy por encima del consenso de alrededor de 54.5%, revirtiendo la lectura débil de octubre. Esa fortaleza en servicios contrastó con un movimiento mucho más marcado en materias primas y cripto: el petróleo cayó 3% por un cuarto aumento semanal consecutivo de inventarios, mientras el oro subió más de 2% en parte por una caída de 11% en Bitcoin que empujó capital hacia refugios tradicionales. La sesión deja a Wall Street con el ISM de Servicios ya resuelto a favor de la resiliencia económica, a la espera de la nómina no agrícola de mañana como el último dato relevante antes del periodo de silencio previo a la decisión de la Fed del 9 de diciembre.
 
-Scorecard: Trend → · Breadth → · Momentum → · Volatility ↓ · Rates → · USD ↑
+Scorecard: Trend → · Breadth → · Momentum → · Volatility → · Rates → · USD →
 
 ## Qué importó hoy
 
-**El petróleo cae más de 2% por un aumento de inventarios muy superior a lo esperado.** Los inventarios de crudo de EE.UU. subieron 3.29 millones de barriles en la semana que cerró el 27 de noviembre, frente a una caída de alrededor de 400,000 barriles que el mercado anticipaba. El WTI pasó de $86.99 el miércoles a cerca de $84.99 esta mañana, revirtiendo parte del repunte de las últimas sesiones que había estado ligado a la tensión entre Arabia Saudita e Irán. Horizonte: Swing.
+**El ISM de Servicios de noviembre sorprendió al alza, revirtiendo la debilidad de octubre.** El índice subió a 55.8%, frente a 54.5% en octubre y por encima del consenso de alrededor de 54.5%-54.6% que el mercado anticipaba. Es el mes 29 consecutivo de expansión del sector, con el subíndice de nuevas órdenes marcando su nivel más fuerte desde diciembre de 2021, aunque el empleo en el sector servicios se mantuvo en terreno de contracción. Horizonte: Position.
 
-**El oro sube cerca de 3% esta mañana, en un movimiento que no coincide con un catalizador único identificado con confianza.** El metal pasó de un cierre de $3,679.50 el miércoles a cotizar cerca de $3,792 esta mañana. El índice del dólar, según cobertura de mercado consultada para esta nota, se encuentra en máximos de aproximadamente 21 meses, lo cual normalmente presiona al oro a la baja —la combinación de un dólar fuerte y un oro que sube con fuerza el mismo día es, por ahora, una divergencia que esta nota no puede explicar con una sola causa confirmada—. Horizonte: Swing.
+**El petróleo cayó 3% por un cuarto aumento semanal consecutivo de inventarios en EE.UU.** La Administración de Información de Energía reportó que los inventarios comerciales de crudo subieron 3.3 millones de barriles en la semana que cerró el 27 de noviembre, frente a una ligera caída que el mercado esperaba; los inventarios de gasolina y destilados también aumentaron. El WTI cerró en $84.36, revirtiendo buena parte del repunte de días previos que había estado ligado a la tensión entre Arabia Saudita e Irán, aunque ese riesgo geopolítico sigue actuando como piso frente a una caída mayor. Horizonte: Swing.
 
-**Salesforce y Snowflake siguen digiriendo reacciones opuestas a sus resultados del miércoles.** Salesforce superó el consenso de ingresos y utilidad del trimestre pero cayó con fuerza por una guía de cuarto trimestre débil; Snowflake, con un leve tropiezo en utilidad ajustada, subió por una guía anual elevada. El detalle completo de ambos reportes, con las cifras exactas, quedó documentado en la nota de seguimiento publicada esta semana. Horizonte: Position.
+**El oro subió más de 2% impulsado, en parte, por una fuerte caída de Bitcoin.** El metal cerró cerca de $3,766 por onza después de que Bitcoin cayera alrededor de 11% en la sesión por lo que la cobertura disponible describió como "amenazas de ciberseguridad", sin mayor detalle verificable sobre su naturaleza específica. El flujo hacia el oro como refugio tradicional, en un día donde el dato macro (ISM de Servicios) fue positivo para la economía, sugiere que el movimiento respondió más a una salida de capital de activos de riesgo específicos que a una señal amplia de aversión al riesgo. Horizonte: Swing.
 
-**El ISM de Servicios de noviembre se publica hoy a las 10:00am ET, el dato macro más relevante del día.** El reporte de octubre había marcado 54.5, por debajo del consenso de 54.8 de ese momento, con el subíndice de empleo cayendo a 51.4. Esta nota no cuenta con un consenso numérico confirmado para la lectura de noviembre al momento de su publicación; el resultado real se cubrirá en la edición de mañana de esta serie. Horizonte: Position.
-
-**La nómina no agrícola de noviembre se publica mañana viernes a las 8:30am ET, con un consenso de alrededor de 90,000 empleos nuevos**, muy por debajo de los 165,000 de octubre, y una tasa de desempleo que se espera estable en 4.1%, según una previsión de TD Economics. De los últimos doce reportes mensuales, seis superaron el consenso y seis quedaron por debajo, lo que sugiere que el mercado llega a este dato con más incertidumbre de la habitual. Horizonte: Position.
+**Salesforce y Snowflake siguen digiriendo reacciones opuestas a sus resultados del miércoles, aunque esta nota no pudo confirmar el cierre oficial de hoy para ninguna de las dos.** Lo que sí está confirmado es que Salesforce llegó a caer cerca de 10% en las primeras horas de la sesión del jueves por una guía de cuarto trimestre débil, con varias casas de análisis recortando su precio objetivo; Snowflake, en contraste, subía alrededor de 7% por una guía de ingresos mejor a la esperada. El detalle completo de ambos reportes del miércoles quedó documentado en la nota de seguimiento publicada esta semana. Horizonte: Position.
 
 ## Macro
 
-El dato central de hoy es el ISM de Servicios de noviembre (10:00am ET), después de que el reporte de octubre quedara por debajo de consenso. Mañana viernes se publica la nómina no agrícola de noviembre, con un consenso de aproximadamente 90,000 empleos nuevos y desempleo estable en 4.1%, en la última pieza de datos relevante antes de la decisión de la Fed del 9 de diciembre. No se identificó, con una fuente confiable para esta edición, una publicación específica de INEGI o Banxico programada para hoy.
+El ISM de Servicios de noviembre sorprendió al alza (55.8% vs. consenso de alrededor de 54.5%), revirtiendo la lectura débil de octubre y reforzando la narrativa de una economía estadounidense más resiliente de lo que se temía hace una semana. Mañana viernes se publica la nómina no agrícola de noviembre a las 8:30am ET, el último dato relevante antes del periodo de silencio previo a la decisión de la Fed del 9 de diciembre; esta nota no logró confirmar con una fuente primaria un consenso numérico específico para ese reporte y prefiere no citar una cifra sin ese respaldo. No se identificó, con una fuente confiable, ninguna publicación de INEGI o Banxico programada para hoy en México.
 
 ## Tasas y bonos
 
-El rendimiento del Treasury a 10 años cerró el miércoles en 5.08%, sosteniéndose por encima de 5% de cara a los datos de empleo de esta semana. El mercado de futuros sigue descontando mayoritariamente un alza de 25 puntos base en la decisión de la Fed del 9 de diciembre, aunque un dato de empleo mañana que sorprenda a la baja —como ya ocurrió con el ADP del miércoles— podría empezar a mover esa expectativa.
+El rendimiento del Treasury a 10 años se mantuvo prácticamente sin cambio en 5.08%, sosteniéndose por encima de 5% incluso con la sorpresa positiva del ISM de Servicios. El mercado de futuros sigue descontando mayoritariamente un alza de 25 puntos base en la decisión de la Fed del 9 de diciembre; el dato de empleo de mañana es, a partir de aquí, la pieza de información más relevante que podría mover esa expectativa antes del periodo de silencio.
 
 ## FX y commodities
 
-El peso mexicano cerró el miércoles en 19.53 por dólar, apreciándose 0.76%. El petróleo WTI cae esta mañana más de 2% a cerca de $84.99 por un aumento de inventarios muy superior a lo esperado. El oro sube cerca de 3% a aproximadamente $3,792 por onza, en una divergencia frente a un dólar que cotiza en máximos de varios meses que esta nota no puede explicar con una sola causa confirmada. No se identificó un movimiento relevante en cobre con una fuente confiable para esta edición.
+El peso mexicano cerró en 19.69 por dólar, depreciándose 0.19% en la sesión. El petróleo WTI cayó 3.02% a $84.36 por un cuarto aumento semanal consecutivo de inventarios en EE.UU. El oro subió más de 2% a cerca de $3,766 por onza, impulsado en parte por una caída de 11% en Bitcoin que empujó flujos hacia refugios tradicionales. No se identificó un movimiento relevante en cobre con una fuente confiable para esta edición.
 
 ## Sectores
 
-Energía es el sector a vigilar hoy por la caída del petróleo tras el dato de inventarios. El sector de software empresarial sigue digiriendo las reacciones opuestas de Salesforce y Snowflake a sus resultados del miércoles. El resto de la sesión se define principalmente por el ISM de Servicios de las 10:00am ET.
+Energía fue el sector más débil de la sesión por la caída del petróleo tras el cuarto aumento semanal consecutivo de inventarios. El sector de software empresarial sigue dividido entre la reacción negativa a la guía de Salesforce y la reacción positiva a la de Snowflake. El ISM de Servicios, con su sorpresa al alza, favoreció en general a sectores ligados al consumo y los servicios domésticos frente a los más sensibles a materias primas.
 
 ## Swing
 
-La divergencia entre un petróleo que cae con fuerza y un oro que sube con fuerza el mismo día, y si alguna de las dos se revierte o se confirma en las próximas sesiones, es la variable más inmediata a vigilar. Horizonte: días.
+Si la caída del petróleo de hoy se profundiza en las próximas sesiones o encuentra piso en el riesgo geopolítico de Oriente Medio, y si el salto del oro resulta un movimiento puntual ligado a la caída de Bitcoin o el inicio de un flujo más sostenido hacia refugios, son las dos variables más inmediatas a vigilar. Horizonte: días.
 
 ## Position
 
-El ISM de Servicios de hoy y la nómina no agrícola de mañana son los dos catalizadores que van a definir el tono de mercado antes del periodo de silencio previo a la decisión de la Fed del 9 de diciembre. Horizonte: una a dos semanas.
+La nómina no agrícola de mañana es, después de la sorpresa positiva del ISM de Servicios de hoy, el catalizador que definirá si el mercado entra al periodo de silencio previo a la Fed con una narrativa de economía resiliente reforzada o cuestionada. Horizonte: una a dos semanas.
 
 ## Long Term
 
@@ -84,29 +82,31 @@ Sin evidencia nueva relevante para el horizonte de meses-años en esta edición.
 
 ## Riesgos
 
-El principal riesgo inmediato es que el ISM de Servicios de hoy repita la sorpresa a la baja del reporte de octubre, lo que reforzaría la narrativa de una desaceleración más amplia de la economía estadounidense de cara al dato de empleo de mañana. Un segundo riesgo es que la divergencia de hoy entre petróleo y oro refleje algún factor geopolítico o de flujo que esta nota no logró identificar, y que se aclare de forma abrupta durante la sesión. Un tercer riesgo es que un dato de empleo mañana muy por debajo del consenso de 90,000 obligue al mercado a recalibrar, con poco margen de reacción antes de la decisión de la Fed del 9 de diciembre.
+El principal riesgo inmediato es que la nómina no agrícola de mañana sorprenda a la baja justo cuando el ISM de Servicios de hoy reforzó la narrativa de resiliencia económica, generando una señal mixta difícil de interpretar para el mercado antes del periodo de silencio de la Fed. Un segundo riesgo es que la caída de Bitcoin de hoy, cuya causa ("amenazas de ciberseguridad") esta nota no pudo verificar con detalle, resulte un evento más serio de lo que sugiere la cobertura disponible y contagie a otros activos de riesgo. Un tercer riesgo es que el cuarto aumento consecutivo de inventarios de petróleo marque el inicio de una tendencia de sobreoferta más persistente, en vez de un ajuste puntual.
 
 ## Qué vigilar mañana
 
-- Resultado real del ISM de Servicios de noviembre, publicado hoy a las 10:00am ET
 - Nómina no agrícola de noviembre, que se publica mañana viernes a las 8:30am ET
-- Si la caída del petróleo y el alza del oro de esta mañana se sostienen o se revierten durante la sesión
-- Reacción del mercado a los resultados de Salesforce y Snowflake en la sesión de hoy
-- Evolución del índice del dólar, en máximos de varios meses
+- Cierre oficial de la sesión de hoy para Salesforce y Snowflake, no confirmado al momento de esta nota
+- Si la caída de Bitcoin de hoy se profundiza o se revierte, y qué tan sólida resulta la explicación de "amenazas de ciberseguridad"
+- Si la caída del petróleo encuentra piso o se profundiza en las próximas sesiones
+- Reacción del mercado al ISM de Servicios, de cara al posicionamiento previo al periodo de silencio de la Fed
 
 ## Pendientes de esta edición
 
-- Futuros de apertura: los contratos de S&P 500, Nasdaq y Dow cotizan prácticamente planos esta mañana según datos de mercado, pero no se encontró una fuente de noticias (Reuters/CNBC/Bloomberg) que narrara el premarket de hoy con un catalizador específico más allá de lo ya cubierto en esta nota.
-- Consenso numérico exacto para el ISM de Servicios de noviembre: no se confirmó con una fuente limpia al momento de esta nota; se usó como referencia el dato de octubre (54.5, consenso 54.8 en ese momento).
-- Causa específica de la divergencia de esta mañana entre la caída del petróleo y el alza del oro: no se identificó con una fuente confiable un catalizador único que explique ambos movimientos el mismo día.
-- Calendario económico de México (INEGI/Banxico) para hoy: no se confirmó ninguna publicación específica con una fuente oficial.
+- Cierre oficial de la sesión de hoy (4:00pm ET) para Salesforce (CRM) y Snowflake (SNOW): esta nota solo pudo confirmar movimientos de las primeras horas de la sesión (CRM cerca de -10%, SNOW cerca de +7%), no el cierre final del jueves.
+- Causa específica detrás de la caída de 11% de Bitcoin hoy: la cobertura disponible la atribuye a "amenazas de ciberseguridad" sin mayor detalle verificable sobre su naturaleza.
+- Consenso numérico exacto de analistas para la nómina no agrícola de noviembre que se publica mañana: no se confirmó con una fuente primaria confiable al momento de esta nota.
 
 ## Fuentes
 
-- Niveles de cierre confirmados del 2 de diciembre de 2026 de S&P 500, Nasdaq Composite, Dow Jones, Russell 2000, VIX, S&P/BMV IPC, USD/MXN, US 10Y y WTI — Yahoo Finance
-- Cotizaciones en vivo de futuros (ES=F, NQ=F, YM=F), WTI, oro y VIX de esta mañana — Yahoo Finance
-- Inventarios de crudo de EE.UU. y precio del WTI — Investing.com
-- Previsión de la nómina no agrícola de noviembre (consenso ~90,000 empleos, desempleo 4.1%) — TD Economics
-- Dato del ISM de Servicios de octubre de 2026 (54.5, consenso 54.8) — ISM / cobertura de mercado
+- Niveles de cierre confirmados del 3 de diciembre de 2026 de S&P 500, Nasdaq Composite, Dow Jones, Russell 2000, VIX, S&P/BMV IPC, USD/MXN, US 10Y, WTI y oro — Yahoo Finance
+- [Services PMI® at 55.8%; November 2026 ISM® Services PMI® Report](https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html) — PR Newswire / ISM
+- [ISM Services PMI: Continued Expansion in November](https://www.advisorperspectives.com/dshort/updates/2026/12/03/ism-services-pmi-november-2026) — Advisor Perspectives
+- [WTI declines to near $86.50 on larger-than-expected US inventory build](https://www.fxstreet.com/news/wti-declines-to-near-8650-on-larger-than-expected-us-inventory-build-202612030148) — FXStreet
+- [Oil Prices Slip Over 2% as U.S. Crude Inventories Rise for Fourth Week](https://finscans.com/news/2026/12/03/oil-prices-slip-over-2-as-us-crude-inventories-rise-for) — FinScans
+- [Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats](https://www.kitco.com/news/article/2026-12-03/gold-pushes-above-3750-bitcoin-drops-11-cybersecurity-threats) — Kitco
+- [Earnings call transcript: Salesforce beats Q3 estimates, shares tumble after hours](https://www.investing.com/news/transcripts/earnings-call-transcript-salesforce-beats-q3-2026-estimates-shares-tumble-after-hours-93CH-5062889) — Investing.com
+- [Snowflake Gains on Outlook for Sales, Greater AI Product Use](https://www.bloomberg.com/news/articles/2026-12-02/snowflake-gains-on-outlook-for-sales-greater-ai-product-use) — Bloomberg
 - [Salesforce superó expectativas y aun así se desplomó 10%](/blog/salesforce-snowflake-resultados-q3-fiscal-2027-agentforce-ia) — jgonzalez.app
 - [Pulso de Mercado — Daily · 02/12/2026](/blog/pulso-mercado-daily-2026-12-02) — jgonzalez.app
