@@ -39,8 +39,8 @@ No logramos confirmar con una fuente primaria la fecha exacta del reporte ADP de
 |---|---|---|---|---|---|
 | [Okta](/blog/okta-crowdstrike-resultados-zscaler-adquisicion-ciberseguridad) | OKTA | Lunes 1 de diciembre | No confirmado | Ciberseguridad / gestión de identidad | Referencia sobre gasto empresarial en seguridad de identidad, justo en la semana en que esta serie documentó una brecha de gobernanza de identidad para agentes de IA |
 | [CrowdStrike](/blog/okta-crowdstrike-resultados-zscaler-adquisicion-ciberseguridad) | CRWD | Martes 1 de diciembre | Después del cierre (5:00pm) | Ciberseguridad | Uno de los nombres más seguidos del sector; referencia sobre el gasto corporativo en seguridad de cara a 2027 |
-| Salesforce | CRM | Miércoles 2 de diciembre | Después del cierre (5:00pm) | Software empresarial / CRM | Reporte clave sobre la adopción real de agentes de IA (Agentforce) en software corporativo |
-| Snowflake | SNOW | Miércoles 2 de diciembre | No confirmado | Datos / cloud | Referencia sobre el gasto empresarial en infraestructura de datos, relevante después de la comparación que esta serie hizo esta semana entre Databricks y Snowflake |
+| [Salesforce](/blog/salesforce-snowflake-resultados-q3-fiscal-2027-agentforce-ia) | CRM | Miércoles 2 de diciembre | Después del cierre (5:00pm) | Software empresarial / CRM | Reporte clave sobre la adopción real de agentes de IA (Agentforce) en software corporativo |
+| [Snowflake](/blog/salesforce-snowflake-resultados-q3-fiscal-2027-agentforce-ia) | SNOW | Miércoles 2 de diciembre | No confirmado | Datos / cloud | Referencia sobre el gasto empresarial en infraestructura de datos, relevante después de la comparación que esta serie hizo esta semana entre Databricks y Snowflake |
 
 No logramos confirmar con una fuente primaria independiente la fecha de reporte de Broadcom, que según su propio comunicado de relaciones con inversionistas sería el miércoles 9 de diciembre —fuera de la semana que cubre esta edición, pero a solo unos días de distancia—.
 
