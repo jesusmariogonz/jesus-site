@@ -1,4 +1,8 @@
-# AI Driver Monitoring — MVP
+# RoadSense AI — MVP
+
+> **Detección de somnolencia al volante en tiempo real, directamente en el dispositivo.**
+>
+> (Antes llamado *AI Driver Monitoring*; la carpeta, la ruta `/proyectos/driver-monitoring` y los nombres de archivo conservan ese nombre para no romper enlaces.)
 
 > ⚠️ **Prototipo de investigación/demostración. No es un sistema certificado de seguridad automotriz y no debe usarse como
 > único mecanismo para prevenir accidentes.** Los umbrales son experimentales y no se han validado con personas.
@@ -13,7 +17,7 @@ convierte en un **Risk Score 0–100 explicable** y dispara alertas visuales y s
 | Pipeline de MediaPipe con **un** rostro real (foto) | ✅ Detecta, EAR/MAR/pose coherentes en una foto frontal |
 | Dashboard completo en Modo Demo (navegador headless) | ✅ Verificado en el entorno de desarrollo |
 | **Detección de celular por postura** (cabeza abajo + ojos abiertos + mirada abajo) | ⚠️ Umbrales ajustados a una sonda (n=1, 4 s/fase); sin validar |
-| **Detector de celular por objeto** | ⚠️ **Desactivado por defecto.** 2.ª sonda (escena despejada): 0 % falsos positivos en 3 fases, 96 % con el celular en la mano, 11 % junto a la cara. La 1.ª sonda dio 94 % "sin celular" (causa sin confirmar). Falta probarlo en el dashboard en vivo |
+| **Detector de celular por objeto** | ⚠️ **Desactivado por defecto.** 2.ª sonda (escena despejada): 0 % de detecciones en las 2 fases sin celular a la vista (y 0 % con el celular quieto sobre la mesa, sin confirmar que estuviera en cuadro), 96 % con el celular en la mano, 11 % junto a la cara. La 1.ª sonda dio 94 % "sin celular" (causa sin confirmar). Falta probarlo en el dashboard en vivo |
 | Sonda con webcam real (Fedora 39, HP HD Camera, 1 persona) | ✅ EAR 0,30 abierto / 0,04 cerrado; MAR 0,01 / 0,82 al bostezar; yaw ±36–43°, pitch ∓29–31° ([mediciones](docs/mediapipe-notas.md)) |
 | Signos de yaw/pitch | ✅ Verificados con esa cámara (`pitch_sign=-1`) |
 | Dashboard completo con tu webcam (`streamlit run app.py`) | ❓ Pendiente de que lo pruebes |

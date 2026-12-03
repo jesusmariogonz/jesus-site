@@ -7,14 +7,14 @@ const REPO_URL = "https://github.com/jesusmariogonz/jesus-site/tree/main/driver-
 const VIDEO_URL = "/proyectos/driver-monitoring";
 
 export const metadata = {
-  title: "AI Driver Monitoring — expediente de proyecto independiente",
+  title: "RoadSense AI — expediente de proyecto independiente",
   description:
-    "Expediente de un proyecto independiente y reproducible: un prototipo local que usa la webcam de una laptop para estimar fatiga y distracción de un conductor, con análisis temporal, un puntaje de riesgo explicable, pruebas automáticas y mediciones reales con una persona y una cámara.",
+    "Expediente de RoadSense AI, un proyecto independiente y reproducible: detección de somnolencia al volante en tiempo real, directamente en el dispositivo. Un prototipo local que usa la webcam de una laptop para estimar fatiga y distracción de un conductor, con análisis temporal, un puntaje de riesgo explicable, pruebas automáticas y mediciones reales con una persona y una cámara.",
   alternates: { canonical: "/proyectos/driver-monitoring" },
   openGraph: {
     type: "article",
     url: absUrl("/proyectos/driver-monitoring"),
-    title: "AI Driver Monitoring — expediente de proyecto independiente",
+    title: "RoadSense AI — expediente de proyecto independiente",
   },
 };
 
@@ -41,14 +41,14 @@ export default function DriverMonitoring() {
         <span className="lib-hero-eyebrow" style={{ marginTop: 20 }}>
           Proyecto independiente · reproducible
         </span>
-        <h1 style={{ margin: "14px 0 10px" }}>AI Driver Monitoring</h1>
+        <h1 style={{ margin: "14px 0 10px" }}>RoadSense AI</h1>
         <p className="pmap-intro" style={{ marginBottom: 8 }}>
-          Un prototipo que corre completo en una laptop: usa la webcam para estimar, en vivo, señales
-          de fatiga y distracción de un conductor, y las resume en un puntaje de riesgo de 0 a 100 que
-          se puede explicar señal por señal.
+          Detección de somnolencia al volante en tiempo real, directamente en el dispositivo.
         </p>
         <p style={{ color: "var(--ink-soft)", maxWidth: "70ch", lineHeight: 1.6 }}>
-          El objetivo no era construir un producto ni un sistema de seguridad vehicular, sino mostrar
+          RoadSense AI es un prototipo que corre completo en una laptop: usa la webcam para estimar,
+          en vivo, señales de fatiga y distracción de un conductor, y las resume en un puntaje de
+          riesgo de 0 a 100 que se puede explicar señal por señal. El objetivo no era construir un producto ni un sistema de seguridad vehicular, sino mostrar
           de punta a punta cómo se diseña un sistema de monitoreo: visión por computadora, análisis
           temporal, un motor de riesgo explicable, alertas, almacenamiento local y pruebas. Todo el
           video se procesa en la propia máquina y no se envía a ningún servidor.
@@ -114,7 +114,7 @@ export default function DriverMonitoring() {
                 preload="metadata"
                 playsInline
                 poster={video.poster ? `${VIDEO_URL}/poster.jpg` : undefined}
-                aria-label="Grabación de pantalla del dashboard de AI Driver Monitoring funcionando con la webcam"
+                aria-label="Grabación de pantalla del dashboard de RoadSense AI funcionando con la webcam"
               >
                 {video.webm && <source src={`${VIDEO_URL}/demo.webm`} type="video/webm" />}
                 {video.mp4 && <source src={`${VIDEO_URL}/demo.mp4`} type="video/mp4" />}
@@ -122,7 +122,7 @@ export default function DriverMonitoring() {
               </video>
             </div>
             <p className="dm-video-nota">
-              Grabación de pantalla del dashboard corriendo en mi laptop con su webcam, de unos 80 s. Se recortó el arranque inicial (la terminal) y el video no tiene audio.
+              Grabación de pantalla del dashboard corriendo en mi laptop con su webcam, de unos 80 s. Se recortó el arranque inicial (la terminal) y el video no tiene audio. En la grabación el dashboard todavía muestra el nombre anterior del proyecto, «AI Driver Monitoring».
             </p>
           </>
         ) : (

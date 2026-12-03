@@ -1,4 +1,4 @@
-"""AI Driver Monitoring — dashboard Streamlit.  Ejecutar:  streamlit run app.py
+"""RoadSense AI (antes AI Driver Monitoring) — dashboard Streamlit.  Ejecutar:  streamlit run app.py
 
 Todo corre localmente. La cámara solo se enciende al pulsar START; no se guarda video.
 """
@@ -29,7 +29,7 @@ S = dataclasses.replace(DEFAULT_SETTINGS, storage=dataclasses.replace(
     snapshots_dir=str(ROOT / DEFAULT_SETTINGS.storage.snapshots_dir)))
 MODE_CAMERA, MODE_DEMO = "Cámara en vivo", "Demo (sin cámara)"
 
-st.set_page_config(page_title="AI Driver Monitoring", page_icon="🚗", layout="wide")
+st.set_page_config(page_title="RoadSense AI", page_icon="🚗", layout="wide")
 st.markdown(ui.CSS, unsafe_allow_html=True)
 
 
@@ -138,7 +138,8 @@ with st.sidebar:
             st.rerun()
 
 # ------------------------------------------------------------------ layout
-st.title("AI DRIVER MONITORING")
+st.title("RoadSense AI")
+st.caption("Detección de somnolencia al volante en tiempo real, directamente en el dispositivo.")
 st.caption("Prototipo de investigación/demostración — no es un sistema certificado de seguridad automotriz.")
 b1, b2, b3, b4 = st.columns(4)
 start_label = "START CAMERA" if ss.mode == MODE_CAMERA else "START DEMO"

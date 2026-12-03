@@ -78,7 +78,7 @@ cd ~/jesus-site
 mkdir -p public/proyectos/driver-monitoring
 cp ~/demo/demo.webm ~/demo/poster.jpg public/proyectos/driver-monitoring/
 git add public/proyectos/driver-monitoring/demo.webm public/proyectos/driver-monitoring/poster.jpg
-git commit -m "Video de demostración de AI Driver Monitoring"
+git commit -m "Video de demostración de RoadSense AI"
 git -c http.version=HTTP/1.1 push origin driver-monitor-entrega-1
 ```
 Mientras los archivos no existan, la página muestra "La grabación de pantalla de la demostración se publicará aquí" en lugar de un reproductor roto.

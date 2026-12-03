@@ -18,7 +18,7 @@ def app(tmp_path, monkeypatch):
 
 def test_idle_render_has_title_buttons_and_no_exception(app):
     assert not app.exception
-    assert app.title[0].value == "AI DRIVER MONITORING"
+    assert app.title[0].value == "RoadSense AI"
     labels = {b.label for b in app.button}
     assert {"START CAMERA", "STOP CAMERA", "CALIBRATE", "RESET SESSION"} <= labels
     stop = next(b for b in app.button if b.label == "STOP CAMERA")

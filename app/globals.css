@@ -3214,6 +3214,12 @@ html:not(.dark) .pglobe-land {
   border-radius: 9999px;
   color: #fff !important;
 }
+.pshow-sub,
+.pmap-sub {
+  margin: 0 0 8px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
 .pshow-region {
   position: absolute;
   bottom: 12px;

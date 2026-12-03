@@ -1,5 +1,7 @@
 # AI Driver Monitoring — instrucciones del proyecto (guardadas, aún sin ejecutar)
 
+> **Nombre actual: RoadSense AI** (este documento conserva el título original, "AI Driver Monitoring").
+>
 > **Estado:** construido (2026-12-01 al 02). Estas son las instrucciones originales del autor, conservadas tal cual como referencia. El proyecto vive en `driver-monitor/` de este repo
 > (se extraerá a su propio repositorio más adelante) y su expediente está en `/proyectos/driver-monitoring` (`app/proyectos/driver-monitoring/page.js`), con una entrada normal en `PROYECTOS` de `lib/proyectos.js`.
 > Notas: el reparto final se hizo en dos entregas; el sonido no usa pygame; se añadió detección de celular, que no estaba en estas instrucciones.

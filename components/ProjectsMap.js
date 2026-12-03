@@ -48,6 +48,7 @@ export default function ProjectsMap() {
           <>
             <span className="sql-meta">-- {proyecto.region}</span>
             <h3>{proyecto.nombre}</h3>
+            {proyecto.subtitulo && <p className="pmap-sub">{proyecto.subtitulo}</p>}
             <p>{proyecto.descripcion}</p>
             <div className="pmap-detalle-chips">
               {proyecto.chips.map((c) => (

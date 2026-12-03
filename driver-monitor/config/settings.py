@@ -60,7 +60,7 @@ class PhoneSettings:
     # "sin celular" (causa sin confirmar: ¿había uno a la vista?); la 2.ª, con la escena despejada, dio 0 % de falsos positivos.
     detector_enabled: bool = False
     detect_every_n_frames: int = 3      # solo la sonda síncrona; la app usa AsyncPhoneDetector
-    # Segunda sonda: en 3 fases sin celular visible NO hubo ninguna detección >= 0,2; con el celular en la mano el mínimo fue 0,31.
+    # Segunda sonda: en las 2 fases sin celular a la vista (y en la del celular quieto en la mesa, sin confirmar que estuviera en cuadro) NO hubo ninguna detección >= 0,2; con el celular en la mano el mínimo fue 0,31.
     phone_min_score: float = 0.30
     detected_min_s: float = 1.0
     detected_release_s: float = 0.8
