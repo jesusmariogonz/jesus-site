@@ -15,7 +15,7 @@
     "pnl": -17.7,
     "pnl_pct": -5.61,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-02T21:40:59.765111+00:00"
+    "actualizado": "2026-12-03T14:38:41.307241+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -33,7 +33,7 @@
     "pnl": -3.92,
     "pnl_pct": -0.97,
     "reason": "stop_hit",
-    "actualizado": "2026-12-02T21:40:59.765114+00:00"
+    "actualizado": "2026-12-03T14:38:41.307246+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -46,12 +46,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 138.77,
+    "current_price": 137.52,
     "stop_price": 134.89,
-    "pnl": 2.42,
-    "pnl_pct": 0.88,
+    "pnl": -0.08,
+    "pnl_pct": -0.03,
     "reason": null,
-    "actualizado": "2026-12-02T21:40:59.765106+00:00"
+    "actualizado": "2026-12-03T14:38:41.307234+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -64,12 +64,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 95.42,
+    "current_price": 95.07,
     "stop_price": 92.69,
-    "pnl": 0.78,
-    "pnl_pct": 0.27,
+    "pnl": -0.27,
+    "pnl_pct": -0.09,
     "reason": null,
-    "actualizado": "2026-12-02T21:40:59.765084+00:00"
+    "actualizado": "2026-12-03T14:38:41.307208+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -87,7 +87,7 @@
     "pnl": -6.52,
     "pnl_pct": -1.8,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-02T21:40:59.765116+00:00"
+    "actualizado": "2026-12-03T14:38:41.307251+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -105,7 +105,7 @@
     "pnl": 2.16,
     "pnl_pct": 1.14,
     "reason": "orden_en_cola_llenada",
-    "actualizado": "2026-12-02T21:40:59.765129+00:00"
+    "actualizado": "2026-12-03T14:38:41.307271+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -123,7 +123,7 @@
     "pnl": -6.97,
     "pnl_pct": -4.84,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-02T21:40:59.765125+00:00"
+    "actualizado": "2026-12-03T14:38:41.307265+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -136,12 +136,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 28.61,
+    "current_price": 28.35,
     "stop_price": 28.03,
-    "pnl": -2.24,
-    "pnl_pct": -1.11,
+    "pnl": -4.06,
+    "pnl_pct": -2.0,
     "reason": null,
-    "actualizado": "2026-12-02T21:40:59.765119+00:00"
+    "actualizado": "2026-12-03T14:38:41.307255+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -154,12 +154,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 57.21,
+    "current_price": 56.305,
     "stop_price": 56.29607146126883,
-    "pnl": 0.95,
-    "pnl_pct": 0.33,
+    "pnl": -3.57,
+    "pnl_pct": -1.25,
     "reason": null,
-    "actualizado": "2026-12-02T21:40:59.765123+00:00"
+    "actualizado": "2026-12-03T14:38:41.307262+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -172,12 +172,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 91.67,
+    "current_price": 90.855,
     "stop_price": 89.34428187779018,
-    "pnl": 7.11,
-    "pnl_pct": 2.65,
+    "pnl": 4.67,
+    "pnl_pct": 1.74,
     "reason": null,
-    "actualizado": "2026-12-02T21:40:59.765121+00:00"
+    "actualizado": "2026-12-03T14:38:41.307259+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -195,7 +195,7 @@
     "pnl": -2.47,
     "pnl_pct": -1.35,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-02T21:40:59.765127+00:00"
+    "actualizado": "2026-12-03T14:38:41.307268+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -208,12 +208,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 81.1,
+    "current_price": 78.31,
     "stop_price": 73.56660842895508,
-    "pnl": 3.33,
-    "pnl_pct": 4.28,
+    "pnl": 0.54,
+    "pnl_pct": 0.69,
     "reason": null,
-    "actualizado": "2026-12-02T21:40:59.765132+00:00"
+    "actualizado": "2026-12-03T14:38:41.307275+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -231,7 +231,7 @@
     "pnl": -11.84,
     "pnl_pct": -12.95,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-02T21:40:59.765137+00:00"
+    "actualizado": "2026-12-03T14:38:41.307286+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -249,7 +249,7 @@
     "pnl": -4.67,
     "pnl_pct": -5.55,
     "reason": "stop_hit",
-    "actualizado": "2026-12-02T21:40:59.765136+00:00"
+    "actualizado": "2026-12-03T14:38:41.307283+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -262,11 +262,11 @@
     "initial_stop_price": 54.34,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 61.92,
+    "current_price": 61.88,
     "stop_price": 57.37089320591518,
-    "pnl": 0.75,
-    "pnl_pct": 0.41,
+    "pnl": 0.63,
+    "pnl_pct": 0.34,
     "reason": null,
-    "actualizado": "2026-12-02T21:40:59.765134+00:00"
+    "actualizado": "2026-12-03T14:38:41.307279+00:00"
   }
 ]

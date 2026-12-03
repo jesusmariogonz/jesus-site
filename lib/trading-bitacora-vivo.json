@@ -814,5 +814,53 @@
     "win_rate_pct": 0.0,
     "suspended": false,
     "actualizado": "2026-12-02T21:40:59.766071+00:00"
+  },
+  {
+    "fecha": "2026-12-03",
+    "bucket": "largo_plazo",
+    "bucket_label": "Largo Plazo",
+    "capital_inicial": 466.83,
+    "equity": 462.05,
+    "ganancia_perdida": -4.78,
+    "retorno_pct": -1.02,
+    "drawdown_pct": 1.17,
+    "abiertas": 2,
+    "cerradas": 3,
+    "ganadoras": 0,
+    "win_rate_pct": 0.0,
+    "suspended": false,
+    "actualizado": "2026-12-03T14:38:41.594795+00:00"
+  },
+  {
+    "fecha": "2026-12-03",
+    "bucket": "mediano_plazo",
+    "bucket_label": "Mediano Plazo",
+    "capital_inicial": 689.2,
+    "equity": 656.39,
+    "ganancia_perdida": -32.81,
+    "retorno_pct": -4.76,
+    "drawdown_pct": 8.04,
+    "abiertas": 3,
+    "cerradas": 3,
+    "ganadoras": 1,
+    "win_rate_pct": 33.3,
+    "suspended": false,
+    "actualizado": "2026-12-03T14:38:41.594882+00:00"
+  },
+  {
+    "fecha": "2026-12-03",
+    "bucket": "riesgo_alto",
+    "bucket_label": "Riesgo Alto",
+    "capital_inicial": 467.84,
+    "equity": 451.33,
+    "ganancia_perdida": -16.51,
+    "retorno_pct": -3.53,
+    "drawdown_pct": 3.73,
+    "abiertas": 2,
+    "cerradas": 2,
+    "ganadoras": 0,
+    "win_rate_pct": 0.0,
+    "suspended": false,
+    "actualizado": "2026-12-03T14:38:41.594893+00:00"
   }
 ]
