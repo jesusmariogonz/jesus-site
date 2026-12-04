@@ -171,8 +171,8 @@ function OperacionesTab({ data }) {
           <p className="pulsodash-vacio" style={{ marginBottom: 12 }}>
             Las {data.posiciones_abiertas.length} compras se hicieron al cierre del {data.historial_diario.at(-1).fecha},
             por eso todas muestran +0.00%: el precio de compra es ese mismo cierre. El retorno empieza a moverse
-            con el cierre de la siguiente sesión, y cada posición se vende a las 30 sesiones de mercado de su compra,
-            así que todavía no hay ventas.
+            con el cierre de la siguiente sesión. Ya no hay salida por antigüedad: una posición se vende solo si en el
+            recálculo del viernes ya no califica, y la venta se ejecuta a la apertura de la siguiente sesión.
           </p>
         )}
       <div className="prose" style={{ overflowX: "auto" }}>
@@ -194,7 +194,13 @@ function OperacionesTab({ data }) {
               <tr key={`${f.ticker}-${f.entry_fecha}-${i}`}>
                 <td>
                   <span style={{ color: f.estado === "ABIERTA" ? "#eab308" : "var(--ink-soft)" }}>
-                    {f.estado === "ABIERTA" ? "🟡 ABIERTA" : "⚪ CERRADA"}
+                    {f.estado === "ABIERTA"
+                      ? f.salida_programada
+                        ? "🟠 SALIDA PROGRAMADA"
+                        : "🟡 ABIERTA"
+                      : f.exit_tipo === "rebalanceo_viernes"
+                        ? "⚪ CERRADA (rebalanceo)"
+                        : "⚪ CERRADA"}
                   </span>
                 </td>
                 <td>{f.ticker}</td>
@@ -242,7 +248,13 @@ export default function Exp005PaperPortfolio({ data }) {
           PAPER_PORTFOLIO.md
         </Link>{" "}
         para qué es el bucket ya validado y qué es nuevo aquí. Se actualiza cada día de mercado
-        después del cierre (puede tardar unas horas en publicarse).
+        después del cierre (puede tardar unas horas en publicarse).{" "}
+        <strong>Regla de salida (desde el {data.fecha_cambio_de_regla || "2026-12-04"}):</strong> sin stop y sin
+        venta por antigüedad. Cada viernes se recalcula la selección; lo que ya no califica se programa para
+        venderse a la apertura de la siguiente sesión, y lo que sigue calificando se mantiene.
+        {data.proximo_rebalanceo ? ` Próximo recálculo: ${data.proximo_rebalanceo}.` : ""}
+        {data.ultimo_rebalanceo ? ` Último: ${data.ultimo_rebalanceo}.` : ""} No es una garantía de capital: las
+        pérdidas pueden ser grandes y no hay límite de pérdida por posición.
       </p>
 
       <nav className="trading-tabs trading-tabs-principal">
