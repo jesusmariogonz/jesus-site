@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T19:22Z",
+  "generado": "2026-12-04T22:33Z",
   "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin rigor científico",
   "costo_por_lado_pct": 0.1,
   "nominal_usd": 1000.0,
@@ -7,7 +7,7 @@
     "entrada_fecha": "2026-12-04",
     "salida_fecha": "2026-12-10",
     "ultima_fecha_con_datos": "2026-12-04",
-    "ultima_barra_parcial": true,
+    "ultima_barra_parcial": false,
     "seleccion": [
       {
         "simbolo": "DAN",
@@ -15,16 +15,16 @@
         "dias": [
           {
             "fecha": "2026-12-04",
-            "cierre": 20.71,
-            "retorno_corto_bruto_pct": 1.33,
-            "parcial": true
+            "cierre": 20.51,
+            "retorno_corto_bruto_pct": 2.29,
+            "parcial": false
           }
         ],
-        "retorno_bruto_pct": 1.33,
-        "retorno_neto_pct": 1.13,
+        "retorno_bruto_pct": 2.29,
+        "retorno_neto_pct": 2.09,
         "mayor_alza_contra_pct": 0.79,
-        "mayor_baja_pct": -2.0,
-        "ultimo_precio": 20.71
+        "mayor_baja_pct": -3.14,
+        "ultimo_precio": 20.51
       },
       {
         "simbolo": "BHF",
@@ -32,16 +32,16 @@
         "dias": [
           {
             "fecha": "2026-12-04",
-            "cierre": 44.74,
-            "retorno_corto_bruto_pct": 0.23,
-            "parcial": true
+            "cierre": 43.78,
+            "retorno_corto_bruto_pct": 2.36,
+            "parcial": false
           }
         ],
-        "retorno_bruto_pct": 0.23,
-        "retorno_neto_pct": 0.03,
-        "mayor_alza_contra_pct": 0.8,
+        "retorno_bruto_pct": 2.36,
+        "retorno_neto_pct": 2.16,
+        "mayor_alza_contra_pct": 1.04,
         "mayor_baja_pct": -4.1,
-        "ultimo_precio": 44.74
+        "ultimo_precio": 43.78
       },
       {
         "simbolo": "WAFD",
@@ -49,16 +49,16 @@
         "dias": [
           {
             "fecha": "2026-12-04",
-            "cierre": 25.29,
-            "retorno_corto_bruto_pct": 1.94,
-            "parcial": true
+            "cierre": 25.46,
+            "retorno_corto_bruto_pct": 1.28,
+            "parcial": false
           }
         ],
-        "retorno_bruto_pct": 1.94,
-        "retorno_neto_pct": 1.74,
+        "retorno_bruto_pct": 1.28,
+        "retorno_neto_pct": 1.08,
         "mayor_alza_contra_pct": 0.3,
         "mayor_baja_pct": -2.29,
-        "ultimo_precio": 25.29
+        "ultimo_precio": 25.46
       }
     ],
     "control": {
@@ -66,7 +66,7 @@
       "dias": [
         {
           "fecha": "2026-12-04",
-          "retorno_corto_bruto_pct": 0.8,
+          "retorno_corto_bruto_pct": 0.84,
           "n": 39
         }
       ]
@@ -76,8 +76,8 @@
       "dias": [
         {
           "fecha": "2026-12-04",
-          "retorno_largo_pct": -0.64,
-          "parcial": true
+          "retorno_largo_pct": -0.82,
+          "parcial": false
         }
       ]
     }
@@ -94,8 +94,23 @@
       },
       {
         "ts": "2026-12-04T19:00Z",
-        "cierre": 49318.0,
-        "retorno_corto_bruto_pct": -0.64
+        "cierre": 48652.0,
+        "retorno_corto_bruto_pct": 0.72
+      },
+      {
+        "ts": "2026-12-04T20:00Z",
+        "cierre": 48693.0,
+        "retorno_corto_bruto_pct": 0.63
+      },
+      {
+        "ts": "2026-12-04T21:00Z",
+        "cierre": 47972.0,
+        "retorno_corto_bruto_pct": 2.1
+      },
+      {
+        "ts": "2026-12-04T22:00Z",
+        "cierre": 48131.0,
+        "retorno_corto_bruto_pct": 1.78
       }
     ],
     "marcas_diarias": [
@@ -106,18 +121,18 @@
       }
     ],
     "ultimo": {
-      "ts": "2026-12-04T19:00Z",
-      "cierre": 49318.0,
-      "retorno_corto_bruto_pct": -0.64
+      "ts": "2026-12-04T22:00Z",
+      "cierre": 48131.0,
+      "retorno_corto_bruto_pct": 1.78
     },
-    "retorno_bruto_pct": -0.64,
-    "retorno_neto_pct": -0.84,
+    "retorno_bruto_pct": 1.78,
+    "retorno_neto_pct": 1.58,
     "mayor_alza_contra_pct": 1.25,
-    "mayor_baja_pct": -0.37,
+    "mayor_baja_pct": -3.23,
     "ventana_cerrada": false,
     "referencia_retrospectiva": {
       "entrada_precio": 51812.0,
-      "retorno_corto_bruto_pct": 4.81,
+      "retorno_corto_bruto_pct": 7.1,
       "nota": "Entrada hipotética 'en la mañana' fijada DESPUÉS de que Bitcoin ya había caído: informativa, no cuenta como prueba."
     }
   }
