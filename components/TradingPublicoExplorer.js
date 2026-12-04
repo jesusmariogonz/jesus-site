@@ -10,6 +10,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import cortosSeg from "@/lib/research/exp-cortos-seguimiento.json";
 import ResumenSemanalCard from "@/components/ResumenSemanalCard";
 
 function LinkSimbolo({ symbol }) {
@@ -1291,6 +1292,9 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
   const activoBenchmark = motor === "benchmark";
   const activoExp005 = motor === "exp005";
   const resExp = dataExp005 ? resumenExp005(dataExp005) : null;
+  // Promedio simple del retorno neto de las 3 acciones cortas (experimento exploratorio).
+  const selCortos = cortosSeg?.acciones?.seleccion || [];
+  const cortosAcc = selCortos.length ? selCortos.reduce((a, x) => a + x.retorno_neto_pct, 0) / selCortos.length : 0;
 
   return (
     <div>
@@ -1336,6 +1340,19 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
             <span className="motor-boton-flecha">{activoExp005 ? "▲ Ocultar" : "▼ Ver dashboard"}</span>
           </button>
         )}
+        <Link href="/pulso-mercado/research/exploratorio-cortos-5-dias" className="motor-boton" style={{ textDecoration: "none" }}>
+          <span className="motor-boton-titulo">Experimento de cortos</span>
+          <span className="motor-boton-sub">Posiciones cortas simuladas a 5 días: DAN, BHF, WAFD y Bitcoin</span>
+          {cortosSeg?.acciones?.seleccion?.length > 0 && (
+            <span className="motor-boton-cifras">
+              <span className={`motor-boton-ret ${tonoDe(cortosAcc)}`}>Acciones {pct(cortosAcc)}</span>
+              {cortosSeg.bitcoin?.retorno_neto_pct != null && (
+                <span className={`motor-boton-ret ${tonoDe(cortosSeg.bitcoin.retorno_neto_pct)}`}>Bitcoin {pct(cortosSeg.bitcoin.retorno_neto_pct)}</span>
+              )}
+            </span>
+          )}
+          <span className="motor-boton-flecha">Ver reporte →</span>
+        </Link>
         {benchmark && (
           <button
             type="button"
