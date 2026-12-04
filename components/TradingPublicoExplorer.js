@@ -965,6 +965,301 @@ function PanelMotor({ data, nota, resumenSemanal }) {
   );
 }
 
+/* ---------- EXP-005 como motor de Trading ----------
+   Mismo panel (Dashboard / Portafolios / Operaciones), mismas tarjetas, gráfica y tablas que
+   los otros motores. EXP-005 es una cartera simulada ponderada por dólares: no maneja acciones,
+   stops, comisión ni slippage, así que esas columnas NO se muestran (no se inventan valores).
+   Fuente: paper_portfolio.json de pulso-research-lab (lib/strategies/paper-portfolio.js). */
+
+function diasEntre(desdeIso, hastaIso) {
+  const [y1, m1, d1] = desdeIso.split("-").map(Number);
+  const [y2, m2, d2] = hastaIso.split("-").map(Number);
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+}
+
+function r2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+function resumenExp005(d) {
+  const hist = d.historial_diario;
+  const ultimo = hist[hist.length - 1];
+  const previo = hist.length > 1 ? hist[hist.length - 2] : null;
+  const invertido = d.equity_actual - d.efectivo;
+  return {
+    equity: d.equity_actual,
+    capitalInicial: d.capital_inicial,
+    retornoPct: d.retorno_acumulado_pct,
+    retornoDiarioPct: previo && previo.equity > 0 ? r2((ultimo.equity / previo.equity - 1) * 100) : null,
+    invertido: r2(invertido),
+    efectivo: d.efectivo,
+    exposicionPct: d.equity_actual > 0 ? r2((invertido / d.equity_actual) * 100) : 0,
+    drawdownActualPct: Math.abs(d.drawdown_pct || 0),
+    drawdownMaximoPct: Math.max(0, ...hist.map((h) => Math.abs(h.drawdown_pct || 0))),
+    ultimaFecha: ultimo.fecha,
+  };
+}
+
+function Exp005Dashboard({ d }) {
+  const r = resumenExp005(d);
+  const hist = d.historial_diario.map((h) => ({ date: h.fecha, equity: h.equity }));
+  const rebs = [...(d.rebalanceos || [])].reverse();
+  return (
+    <div>
+      <div className="trading-cockpit">
+        <div className="trading-cockpit-principal">
+          <span className="trading-cockpit-etiqueta">Equity actual · EXP-005</span>
+          <span className="trading-cockpit-valor">${r.equity}</span>
+          <span className="trading-cockpit-sub">de ${r.capitalInicial} iniciales</span>
+        </div>
+        <div className="trading-cockpit-secundarios">
+          <StatCard etiqueta="Retorno acumulado" valor={pct(r.retornoPct)} tono={tonoDe(r.retornoPct)} />
+          <StatCard etiqueta="Posiciones abiertas" valor={d.n_posiciones_abiertas} />
+          <StatCard etiqueta="Operaciones cerradas" valor={d.n_posiciones_cerradas} />
+        </div>
+      </div>
+
+      <div className="trading-stat-grid" style={{ marginTop: 20 }}>
+        <StatCard etiqueta="Rendimiento diario" valor={pct(r.retornoDiarioPct)} tono={tonoDe(r.retornoDiarioPct)} sub={`al cierre del ${r.ultimaFecha}`} />
+        <StatCard etiqueta="Capital invertido" valor={`$${r.invertido}`} sub={`exposición ${r.exposicionPct}%`} />
+        <StatCard etiqueta="Efectivo disponible" valor={`$${r.efectivo}`} />
+        <StatCard etiqueta="Drawdown actual" valor={pct(r.drawdownActualPct, { signo: false })} />
+        <StatCard etiqueta="Drawdown máximo" valor={pct(r.drawdownMaximoPct, { signo: false })} />
+        <StatCard
+          etiqueta="Win rate"
+          valor={d.win_rate_pct != null ? `${d.win_rate_pct}%` : "—"}
+          sub={d.win_rate_pct != null ? undefined : "sin operaciones cerradas todavía"}
+        />
+        <StatCard etiqueta="P&L realizado" valor={dinero(d.pnl_realizado_total)} tono={tonoDe(d.pnl_realizado_total)} sub="solo operaciones ya cerradas" />
+        <StatCard etiqueta="P&L no realizado" valor={dinero(d.pnl_no_realizado_total)} tono={tonoDe(d.pnl_no_realizado_total)} sub="posiciones abiertas, puede revertirse" />
+      </div>
+
+      <div className="pulsodash-panel" style={{ marginTop: 24, marginBottom: 24 }}>
+        <div className="pulsodash-panel-head">
+          <span className="pulsodash-panel-title">Curva de equity · EXP-005</span>
+          <span className="pulsodash-panel-sub">Última actualización: {formatFecha(d.ultima_actualizacion)}</span>
+        </div>
+        <div style={{ marginTop: 12 }}>
+          <EquityChart history={hist} startingCapital={r.capitalInicial} />
+        </div>
+      </div>
+
+      <div className="pulsodash-panel" style={{ marginBottom: 24 }}>
+        <div className="pulsodash-panel-head">
+          <span className="pulsodash-panel-title">Estado del motor</span>
+        </div>
+        <div className="prose" style={{ overflowX: "auto", marginTop: 12 }}>
+          <table>
+            <tbody>
+              <tr><td>Estado del motor</td><td>Simulación (cartera virtual; no coloca órdenes, sin broker conectado)</td></tr>
+              <tr><td>Última evaluación</td><td>{formatFecha(d.ultima_actualizacion)} (cierre del {r.ultimaFecha})</td></tr>
+              <tr><td>Último rebalanceo</td><td>{d.ultimo_rebalanceo || "—"}</td></tr>
+              <tr><td>Próximo rebalanceo</td><td>{d.proximo_rebalanceo || "—"} (viernes, al cierre)</td></tr>
+              <tr><td>Regla de salida</td><td>Solo el recálculo del viernes: lo que ya no califica se vende a la apertura de la siguiente sesión. Sin stop y sin salida por antigüedad.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="pulsodash-vacio" style={{ marginTop: 12 }}>
+          Sin trailing stop ni límite de pérdida por posición: una acción puede perder mucho entre dos
+          viernes. Cartera virtual sin comisiones ni slippage. Selección de acciones: el bucket de
+          EXP-005 (veredicto de investigación original: INCONCLUSIVE).
+        </p>
+      </div>
+
+      <div className="pulsodash-panel">
+        <div className="pulsodash-panel-head">
+          <span className="pulsodash-panel-title">Registro de recálculos</span>
+        </div>
+        {rebs.length === 0 ? (
+          <p className="pulsodash-vacio" style={{ marginTop: 12 }}>
+            Todavía no hay ningún recálculo registrado. El primero es el viernes {d.proximo_rebalanceo || "—"}.
+          </p>
+        ) : (
+          <div className="prose" style={{ overflowX: "auto", marginTop: 12 }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Calificaban</th>
+                  <th>Se mantienen</th>
+                  <th>Salida programada</th>
+                  <th>Símbolos programados</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rebs.map((x) => (
+                  <tr key={x.fecha}>
+                    <td>{x.fecha}</td>
+                    <td>{x.n_califican_hoy}</td>
+                    <td>{x.mantenidas.length}</td>
+                    <td>{x.salidas_programadas.length}</td>
+                    <td>{x.salidas_programadas.join(", ") || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Exp005Portafolio({ d }) {
+  const r = resumenExp005(d);
+  const posiciones = [...d.posiciones_abiertas]
+    .map((p) => {
+      const valor = p.dolares_invertidos * (p.ultimo_precio_conocido / p.entry_price);
+      return { ...p, valor, pesoPct: r.equity > 0 ? (valor / r.equity) * 100 : 0, dias: diasEntre(p.entry_fecha, r.ultimaFecha) };
+    })
+    .sort((a, b) => b.valor - a.valor);
+  return (
+    <div>
+      <div className="trading-stat-grid">
+        <StatCard etiqueta="Posiciones abiertas" valor={posiciones.length} />
+        <StatCard etiqueta="Exposición total" valor={`${r.exposicionPct}%`} />
+        <StatCard etiqueta="Efectivo disponible" valor={`$${r.efectivo}`} />
+        <StatCard etiqueta="Salidas programadas" valor={posiciones.filter((p) => p.salida_programada).length} sub="se ejecutan a la próxima apertura" />
+      </div>
+      <div className="pulsodash-panel" style={{ marginTop: 24 }}>
+        <div className="pulsodash-panel-head">
+          <span className="pulsodash-panel-title">Posiciones abiertas</span>
+          <span className="pulsodash-panel-sub">Precios al cierre del {r.ultimaFecha}</span>
+        </div>
+        {posiciones.length === 0 ? (
+          <p className="pulsodash-vacio" style={{ marginTop: 12 }}>Ninguna posición abierta ahora mismo.</p>
+        ) : (
+          <div className="prose" style={{ overflowX: "auto", marginTop: 12 }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Símbolo</th>
+                  <th>Entrada</th>
+                  <th>Días en cartera</th>
+                  <th>Precio entrada</th>
+                  <th>Precio actual</th>
+                  <th>Valor</th>
+                  <th>Peso</th>
+                  <th>Rendimiento</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {posiciones.map((p, i) => (
+                  <tr key={`${p.ticker}-${p.entry_fecha}-${i}`}>
+                    <td>{p.ticker}</td>
+                    <td>{p.entry_fecha}</td>
+                    <td>{p.dias}</td>
+                    <td>${p.entry_price}</td>
+                    <td>${p.ultimo_precio_conocido}</td>
+                    <td>${r2(p.valor)}</td>
+                    <td>{r2(p.pesoPct)}%</td>
+                    <td style={{ color: toneColor(tonoDe(p.retorno_no_realizado_pct)) }}>{pct(p.retorno_no_realizado_pct)}</td>
+                    <td>{p.salida_programada ? `Salida programada (decidida ${p.salida_decidida_fecha})` : "Mantener"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Exp005Operaciones({ d }) {
+  const [filtro, setFiltro] = useState("todas");
+  const filas = [
+    ...d.posiciones_abiertas.map((p) => ({ ...p, estado: "abierta", orden: p.entry_fecha })),
+    ...d.posiciones_cerradas.map((p) => ({ ...p, estado: "cerrada", orden: p.exit_fecha })),
+  ]
+    .filter((f) => filtro === "todas" || f.estado === filtro)
+    .sort((a, b) => (a.orden < b.orden ? 1 : -1));
+  if (!d.posiciones_abiertas.length && !d.posiciones_cerradas.length) {
+    return <p className="pulsodash-vacio">Todavía no hay movimientos registrados.</p>;
+  }
+  const n = (e) => (e === "todas" ? d.posiciones_abiertas.length + d.posiciones_cerradas.length : e === "abierta" ? d.posiciones_abiertas.length : d.posiciones_cerradas.length);
+  return (
+    <div>
+      <div className="trading-tabs" style={{ marginBottom: 16, flexWrap: "wrap" }}>
+        {["todas", "abierta", "cerrada"].map((e) => (
+          <button key={e} type="button" className={`trading-tab${filtro === e ? " activo" : ""}`} onClick={() => setFiltro(e)}>
+            {e === "todas" ? "Todas" : e === "abierta" ? "Abiertas" : "Cerradas"} ({n(e)})
+          </button>
+        ))}
+      </div>
+      <div className="pulsodash-panel">
+        <div className="prose" style={{ overflowX: "auto" }}>
+          <table>
+            <thead>
+              <tr>
+                <th>Estado</th>
+                <th>Símbolo</th>
+                <th>Compra</th>
+                <th>Precio compra</th>
+                <th>Venta</th>
+                <th>Precio venta</th>
+                <th>Tipo de salida</th>
+                <th>Dif. vs referencia</th>
+                <th>$ invertido</th>
+                <th>P&amp;L</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filas.map((f, i) => {
+                const cerrada = f.estado === "cerrada";
+                const tipo = cerrada
+                  ? f.exit_tipo === "rebalanceo_viernes"
+                    ? `Rebalanceo (${f.exit_motivo === "ya_no_califica" ? "ya no califica" : f.exit_motivo || "—"})`
+                    : "Horizonte de 30 sesiones (regla anterior)"
+                  : f.salida_programada
+                    ? "Programada para la próxima apertura"
+                    : "—";
+                return (
+                  <tr key={`${f.ticker}-${f.entry_fecha}-${i}`}>
+                    <td>{cerrada ? "⚪ Cerrada" : f.salida_programada ? "🟠 Salida programada" : "🟡 Abierta"}</td>
+                    <td>{f.ticker}</td>
+                    <td>{f.entry_fecha}</td>
+                    <td>${f.entry_price}</td>
+                    <td>{cerrada ? f.exit_fecha : "—"}</td>
+                    <td>{cerrada ? `$${f.exit_price}` : "—"}</td>
+                    <td>{tipo}</td>
+                    <td>{cerrada && f.diferencia_vs_referencia_pct != null ? pct(f.diferencia_vs_referencia_pct) : "—"}</td>
+                    <td>${f.dolares_invertidos}</td>
+                    <td style={{ color: toneColor(tonoDe(cerrada ? f.pnl_pct : f.retorno_no_realizado_pct)) }}>
+                      {cerrada ? `${dinero(f.pnl)} (${pct(f.pnl_pct)})` : `${pct(f.retorno_no_realizado_pct)} no realizado`}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PanelExp005({ d }) {
+  const [tab, setTab] = useState("dashboard");
+  return (
+    <div className="motor-panel">
+      <p className="motor-nota">
+        Cartera virtual con el bucket de selección de EXP-005 (Reverse Winners). Sin stop y sin salida por
+        antigüedad: cada viernes se recalcula la selección y solo se vende lo que ya no califica, a la apertura
+        de la siguiente sesión. Es una simulación: no coloca órdenes ni está conectada a ningún broker.
+        Desde el {d.fecha_inicio}; el historial es corto.
+      </p>
+      <TabsNav tab={tab} setTab={setTab} />
+      <div style={{ marginTop: 24 }}>
+        {tab === "dashboard" && <Exp005Dashboard d={d} />}
+        {tab === "portafolios" && <Exp005Portafolio d={d} />}
+        {tab === "operaciones" && <Exp005Operaciones d={d} />}
+      </div>
+    </div>
+  );
+}
+
 const MOTORES = [
   {
     id: "paper",
@@ -983,7 +1278,7 @@ const MOTORES = [
   },
 ];
 
-export default function TradingPublicoExplorer({ data, dataIbkr, resumenSemanal }) {
+export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, resumenSemanal }) {
   const [motor, setMotor] = useState("paper");
   const datos = { paper: data, ibkr: dataIbkr };
   // Solo existe en el snapshot del motor paper (ADR 0039) — el motor IBKR
@@ -994,6 +1289,8 @@ export default function TradingPublicoExplorer({ data, dataIbkr, resumenSemanal 
   // detallado que a los motores reales sin mezclarlo con ellos.
   const benchmark = data?.benchmarkDiversificado || null;
   const activoBenchmark = motor === "benchmark";
+  const activoExp005 = motor === "exp005";
+  const resExp = dataExp005 ? resumenExp005(dataExp005) : null;
 
   return (
     <div>
@@ -1022,6 +1319,23 @@ export default function TradingPublicoExplorer({ data, dataIbkr, resumenSemanal 
             </button>
           );
         })}
+        {dataExp005 && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activoExp005}
+            className={`motor-boton${activoExp005 ? " activo" : ""}`}
+            onClick={() => setMotor(activoExp005 ? null : "exp005")}
+          >
+            <span className="motor-boton-titulo">EXP-005</span>
+            <span className="motor-boton-sub">Cartera simulada, recálculo y salida cada viernes</span>
+            <span className="motor-boton-cifras">
+              <strong>${resExp.equity}</strong>
+              <span className={`motor-boton-ret ${tonoDe(resExp.retornoPct)}`}>{pct(resExp.retornoPct)}</span>
+            </span>
+            <span className="motor-boton-flecha">{activoExp005 ? "▲ Ocultar" : "▼ Ver dashboard"}</span>
+          </button>
+        )}
         {benchmark && (
           <button
             type="button"
@@ -1040,9 +1354,10 @@ export default function TradingPublicoExplorer({ data, dataIbkr, resumenSemanal 
           </button>
         )}
       </div>
-      {motor && motor !== "benchmark" && datos[motor] && (
+      {motor && motor !== "benchmark" && motor !== "exp005" && datos[motor] && (
         <PanelMotor key={motor} data={datos[motor]} nota={MOTORES.find((m) => m.id === motor).nota} resumenSemanal={resumenSemanal} />
       )}
+      {activoExp005 && dataExp005 && <PanelExp005 key="exp005" d={dataExp005} />}
       {activoBenchmark && benchmark && (
         <div className="motor-panel">
           <p className="motor-nota">
