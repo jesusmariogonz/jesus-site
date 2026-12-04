@@ -169,9 +169,23 @@ function MotorSemanal({ motor }) {
           <p>
             <strong>Semana:</strong>{" "}
             <span style={{ color: color(motor.pnl_semana_usd) }}>{usd(motor.pnl_semana_usd)}</span>.{" "}
-            {motor.n_posiciones_abiertas} posiciones abiertas, efectivo ${motor.efectivo.toFixed(2)}. Se compró al cierre
-            del día de la primera señal y no hay ventas hasta {motor.primeras_ventas_estimadas}, así que el P&amp;L
-            de las compras recientes todavía es $0.00.
+            {motor.n_posiciones_abiertas} posiciones abiertas, efectivo ${motor.efectivo.toFixed(2)}.{" "}
+            {motor.primeras_ventas_estimadas ? (
+              <>Se compró al cierre del día de la señal y no hay ventas hasta {motor.primeras_ventas_estimadas}.</>
+            ) : (
+              <>
+                Sin stop y sin venta por antigüedad: solo se vende lo que ya no califica en el recálculo del viernes, a la
+                apertura de la siguiente sesión.
+                {motor.ultimo_rebalanceo ? ` Último recálculo: ${motor.ultimo_rebalanceo}.` : ""}
+                {motor.salidas_programadas?.length > 0
+                  ? ` Quedaron ${motor.salidas_programadas.length} posiciones programadas para vender (${motor.salidas_programadas.join(", ")}).`
+                  : ""}
+                {motor.salidas_ejecutadas_semana?.length > 0
+                  ? ` Se vendieron esta semana: ${motor.salidas_ejecutadas_semana.join(", ")}.`
+                  : ""}
+                {motor.proximo_rebalanceo ? ` Próximo recálculo: ${motor.proximo_rebalanceo}.` : ""}
+              </>
+            )}
           </p>
           <TablaDias dias={motor.dias} />
           {motor.dias.some((d) => d.compradas > 0) && (
