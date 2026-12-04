@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T22:33Z",
+  "generado": "2026-12-04T23:37Z",
   "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin rigor científico",
   "costo_por_lado_pct": 0.1,
   "nominal_usd": 1000.0,
@@ -109,8 +109,13 @@
       },
       {
         "ts": "2026-12-04T22:00Z",
-        "cierre": 48131.0,
-        "retorno_corto_bruto_pct": 1.78
+        "cierre": 45961.0,
+        "retorno_corto_bruto_pct": 6.21
+      },
+      {
+        "ts": "2026-12-04T23:00Z",
+        "cierre": 45010.0,
+        "retorno_corto_bruto_pct": 8.15
       }
     ],
     "marcas_diarias": [
@@ -121,18 +126,18 @@
       }
     ],
     "ultimo": {
-      "ts": "2026-12-04T22:00Z",
-      "cierre": 48131.0,
-      "retorno_corto_bruto_pct": 1.78
+      "ts": "2026-12-04T23:00Z",
+      "cierre": 45010.0,
+      "retorno_corto_bruto_pct": 8.15
     },
-    "retorno_bruto_pct": 1.78,
-    "retorno_neto_pct": 1.58,
+    "retorno_bruto_pct": 8.15,
+    "retorno_neto_pct": 7.95,
     "mayor_alza_contra_pct": 1.25,
-    "mayor_baja_pct": -3.23,
+    "mayor_baja_pct": -14.65,
     "ventana_cerrada": false,
     "referencia_retrospectiva": {
       "entrada_precio": 51812.0,
-      "retorno_corto_bruto_pct": 7.1,
+      "retorno_corto_bruto_pct": 13.13,
       "nota": "Entrada hipotética 'en la mañana' fijada DESPUÉS de que Bitcoin ya había caído: informativa, no cuenta como prueba."
     }
   }
