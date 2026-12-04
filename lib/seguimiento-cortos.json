@@ -1,0 +1,124 @@
+{
+  "generado": "2026-12-04T19:04Z",
+  "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin rigor científico",
+  "costo_por_lado_pct": 0.1,
+  "nominal_usd": 1000.0,
+  "acciones": {
+    "entrada_fecha": "2026-12-04",
+    "salida_fecha": "2026-12-10",
+    "ultima_fecha_con_datos": "2026-12-04",
+    "ultima_barra_parcial": true,
+    "seleccion": [
+      {
+        "simbolo": "DAN",
+        "entrada": 20.99,
+        "dias": [
+          {
+            "fecha": "2026-12-04",
+            "cierre": 20.67,
+            "retorno_corto_bruto_pct": 1.52,
+            "parcial": true
+          }
+        ],
+        "retorno_bruto_pct": 1.52,
+        "retorno_neto_pct": 1.32,
+        "mayor_alza_contra_pct": 0.79,
+        "mayor_baja_pct": -2.0,
+        "ultimo_precio": 20.67
+      },
+      {
+        "simbolo": "BHF",
+        "entrada": 44.84,
+        "dias": [
+          {
+            "fecha": "2026-12-04",
+            "cierre": 44.12,
+            "retorno_corto_bruto_pct": 1.59,
+            "parcial": true
+          }
+        ],
+        "retorno_bruto_pct": 1.59,
+        "retorno_neto_pct": 1.39,
+        "mayor_alza_contra_pct": 0.8,
+        "mayor_baja_pct": -4.1,
+        "ultimo_precio": 44.12
+      },
+      {
+        "simbolo": "WAFD",
+        "entrada": 25.79,
+        "dias": [
+          {
+            "fecha": "2026-12-04",
+            "cierre": 25.27,
+            "retorno_corto_bruto_pct": 2.02,
+            "parcial": true
+          }
+        ],
+        "retorno_bruto_pct": 2.02,
+        "retorno_neto_pct": 1.82,
+        "mayor_alza_contra_pct": 0.3,
+        "mayor_baja_pct": -2.29,
+        "ultimo_precio": 25.27
+      }
+    ],
+    "control": {
+      "n": 39,
+      "dias": [
+        {
+          "fecha": "2026-12-04",
+          "retorno_corto_bruto_pct": 0.77,
+          "n": 39
+        }
+      ]
+    },
+    "spy_largo": {
+      "entrada": 734.11,
+      "dias": [
+        {
+          "fecha": "2026-12-04",
+          "retorno_largo_pct": -0.73,
+          "parcial": true
+        }
+      ]
+    }
+  },
+  "bitcoin": {
+    "entrada_precio": 49003.0,
+    "entrada_ts": "2026-12-04T18:00Z",
+    "salida_ts": "2026-12-09T18:00Z",
+    "horas": [
+      {
+        "ts": "2026-12-04T18:00Z",
+        "cierre": 48869.0,
+        "retorno_corto_bruto_pct": 0.27
+      },
+      {
+        "ts": "2026-12-04T19:00Z",
+        "cierre": 49217.0,
+        "retorno_corto_bruto_pct": -0.44
+      }
+    ],
+    "marcas_diarias": [
+      {
+        "ts": "2026-12-04T18:00Z",
+        "cierre": 48869.0,
+        "retorno_corto_bruto_pct": 0.27
+      }
+    ],
+    "ultimo": {
+      "ts": "2026-12-04T19:00Z",
+      "cierre": 49217.0,
+      "retorno_corto_bruto_pct": -0.44
+    },
+    "retorno_bruto_pct": -0.44,
+    "retorno_neto_pct": -0.64,
+    "mayor_alza_contra_pct": 0.44,
+    "mayor_baja_pct": -0.37,
+    "ventana_cerrada": false,
+    "referencia_retrospectiva": {
+      "entrada_precio": 51812.0,
+      "retorno_corto_bruto_pct": 5.01,
+      "nota": "Entrada hipotética 'en la mañana' fijada DESPUÉS de que Bitcoin ya había caído: informativa, no cuenta como prueba."
+    }
+  }
+}
