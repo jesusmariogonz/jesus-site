@@ -1147,7 +1147,7 @@ function Exp005Portafolio({ d }) {
               <tbody>
                 {posiciones.map((p, i) => (
                   <tr key={`${p.ticker}-${p.entry_fecha}-${i}`}>
-                    <td>{p.ticker}</td>
+                    <td><LinkSimbolo symbol={p.ticker} /></td>
                     <td>{p.entry_fecha}</td>
                     <td>{p.dias}</td>
                     <td>${p.entry_price}</td>
@@ -1218,7 +1218,7 @@ function Exp005Operaciones({ d }) {
                 return (
                   <tr key={`${f.ticker}-${f.entry_fecha}-${i}`}>
                     <td>{cerrada ? "⚪ Cerrada" : f.salida_programada ? "🟠 Salida programada" : "🟡 Abierta"}</td>
-                    <td>{f.ticker}</td>
+                    <td><LinkSimbolo symbol={f.ticker} /></td>
                     <td>{f.entry_fecha}</td>
                     <td>${f.entry_price}</td>
                     <td>{cerrada ? f.exit_fecha : "—"}</td>
@@ -1366,6 +1366,15 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
             una sola vez en esta canasta fija y nunca tocada después — para responder "¿valió la
             pena operar activamente, o hubiera dado igual comprar y mantener?". Solo existe en el
             motor paper; el motor IBKR todavía no lo trackea.
+          </p>
+          <p className="motor-nota">
+            Componentes de la canasta:{" "}
+            {[["SPY", 40], ["AGG", 30], ["GLD", 20], ["VNQ", 10]].map(([sym, w], i) => (
+              <span key={sym}>
+                {i > 0 ? " · " : ""}
+                <LinkSimbolo symbol={sym} /> {w}%
+              </span>
+            ))}
           </p>
           <BucketDetalleCard bucket={benchmark} />
         </div>
