@@ -3,7 +3,11 @@ import Link from "next/link";
 /* Reporte semanal completo de trading (una página por viernes). Las cifras
    las genera `src/reports/resumen_semanal.py` (repo del motor); la narrativa
    y las notas por activo las agrega la rutina del viernes con fuentes. Aquí
-   solo se presenta lo que trae el JSON — nada se calcula ni se inventa. */
+   solo se presenta lo que trae el JSON — nada se inventa. Excepción declarada: los dos
+   bloques de abajo (posiciones de EXP-005 y cortos exploratorios) leen directamente
+   lib/exp005-snapshot.json y lib/research/exp-cortos-seguimiento.json, con el estado
+   que tengan al desplegar; en EXP-005 el P&L en dólares de cada posición se calcula como
+   dólares invertidos × (último precio / precio de entrada − 1). */
 
 const color = (n) => (n > 0 ? "#16a34a" : n < 0 ? "#dc2626" : undefined);
 const signo = (n) => (n > 0 ? "+" : "");
@@ -265,7 +269,131 @@ function Candidatos({ candidatos }) {
   );
 }
 
-export default function ResumenSemanalCompleto({ resumen }) {
+
+function fechaHoraUtc(iso) {
+  return iso ? iso.replace("T", " ").slice(0, 16) + " UTC" : "—";
+}
+
+/* EXP-005: ganancia o pérdida por posición desde su entrada, a partir del snapshot
+   del paper portfolio (lib/exp005-snapshot.json). */
+function PosicionesExp005({ snap }) {
+  if (!snap?.posiciones_abiertas?.length) return null;
+  const filas = snap.posiciones_abiertas
+    .map((p) => {
+      const valor = (p.dolares_invertidos * p.ultimo_precio_conocido) / p.entry_price;
+      return { ...p, valor, pnl: valor - p.dolares_invertidos };
+    })
+    .sort((a, b) => b.pnl - a.pnl);
+  const mejores = filas.slice(0, 5);
+  const peores = filas.slice(-5).reverse();
+  const sumaFilas = filas.reduce((t, f) => t + f.pnl, 0);
+  const ultimo = snap.historial_diario?.at(-1)?.fecha;
+  const linea = (f) => (
+    <>
+      <strong>{f.ticker}</strong>{" "}
+      <span style={{ color: color(f.pnl) }}>({usd(f.pnl)}, {pct(f.retorno_no_realizado_pct)})</span>
+    </>
+  );
+  return (
+    <div className="activo-bloque">
+      <h2>EXP-005: ganancias y pérdidas por posición</h2>
+      <p>
+        Cartera virtual de {filas.length} posiciones abiertas, sin ventas todavía. Resultado de cada una desde su
+        entrada, con el último precio conocido{ultimo ? ` (${fechaDiaMes(ultimo)})` : ""}. El total de la cartera es{" "}
+        <span style={{ color: color(snap.pnl_no_realizado_total) }}>{usd(snap.pnl_no_realizado_total)}</span>
+        {" "}({pct(snap.retorno_acumulado_pct)} desde el inicio).
+      </p>
+      <p>
+        <strong>Mejores:</strong>{" "}
+        {mejores.map((f, i) => <span key={f.ticker}>{i > 0 ? "; " : ""}{linea(f)}</span>)}.
+      </p>
+      <p>
+        <strong>Peores:</strong>{" "}
+        {peores.map((f, i) => <span key={f.ticker}>{i > 0 ? "; " : ""}{linea(f)}</span>)}.
+      </p>
+      <details style={{ marginTop: 8 }}>
+        <summary>Ver las {filas.length} posiciones</summary>
+        <Tabla>
+          <thead>
+            <tr><th>Símbolo</th><th>Entrada</th><th>Precio entrada</th><th>Último</th><th>Invertido</th><th>Valor</th><th>P&amp;L</th><th>%</th><th>Venta programada</th></tr>
+          </thead>
+          <tbody>
+            {filas.map((f) => (
+              <tr key={f.ticker}>
+                <td><strong>{f.ticker}</strong></td>
+                <td>{fechaDiaMes(f.entry_fecha)}</td>
+                <td>${f.entry_price.toFixed(2)}</td>
+                <td>${f.ultimo_precio_conocido.toFixed(2)}</td>
+                <td>${f.dolares_invertidos.toFixed(2)}</td>
+                <td>${f.valor.toFixed(2)}</td>
+                <Celda n={f.pnl} formato={usd} />
+                <Celda n={f.retorno_no_realizado_pct} formato={pct} />
+                <td>{f.salida_programada ? "Sí" : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Tabla>
+      </details>
+      <p className="pulsodash-vacio">
+        El P&amp;L en dólares de cada fila se calcula como lo invertido × (último precio / precio de entrada − 1); la suma
+        de las filas ({usd(sumaFilas)}) puede diferir un centavo del total por el redondeo de los precios. Es una cartera
+        virtual: no hay broker, comisiones ni deslizamiento.
+      </p>
+    </div>
+  );
+}
+
+/* Cortos: seguimiento exploratorio en papel (lib/research/exp-cortos-seguimiento.json,
+   que actualiza el repo pulso-research-lab). No es un motor de trading. */
+function CortosExploratorios({ c }) {
+  const pos = c?.cartera?.posiciones;
+  if (!pos?.length) return null;
+  const cartera = c.cartera;
+  return (
+    <div className="activo-bloque">
+      <h2>Cortos exploratorios (simulación en papel)</h2>
+      <div className="trading-disclaimer">{c.etiqueta}</div>
+      <p>
+        Un corto gana cuando el precio baja. {pos.length} posiciones simuladas de {usd(cartera.nominal_por_posicion_usd).replace("+", "")} cada una
+        ({usd(cartera.nominal_total_usd).replace("+", "")} en total): {pos.filter((p) => p.tipo !== "bitcoin").length} acciones con entrada el{" "}
+        {c.acciones?.entrada_fecha ? fechaDiaMes(c.acciones.entrada_fecha) : "—"} y salida prevista el{" "}
+        {c.acciones?.salida_fecha ? fechaDiaMes(c.acciones.salida_fecha) : "—"}
+        {pos.some((p) => p.tipo === "bitcoin") ? ", y Bitcoin" : ""}. Resultado hasta ahora:{" "}
+        <span style={{ color: color(cartera.pnl_con_stop_usd) }}>{usd(cartera.pnl_con_stop_usd)}</span>
+        {" "}({pct(cartera.pnl_con_stop_pct)}) con stop; {cartera.stops_activados} stops activados.
+      </p>
+      <Tabla>
+        <thead>
+          <tr><th>Símbolo</th><th>Tipo</th><th>Entrada</th><th>Último</th><th>Neto sin stop</th><th>P&amp;L con stop</th><th>Stop (distancia)</th></tr>
+        </thead>
+        <tbody>
+          {pos.map((p) => (
+            <tr key={p.simbolo}>
+              <td><strong>{p.simbolo}</strong></td>
+              <td>{p.tipo === "bitcoin" ? "Bitcoin" : "Acción"}</td>
+              <td>${p.entrada.toLocaleString("en-US")}</td>
+              <td>${p.ultimo.toLocaleString("en-US")}</td>
+              <Celda n={p.sin_stop_neto_pct} formato={pct} />
+              <Celda n={p.pnl_con_stop_usd} formato={usd} />
+              <td>
+                {p.stop?.estado === "abierta"
+                  ? `Abierta (${p.stop.distancia_al_stop_pct}%)`
+                  : p.stop?.estado || "—"}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Tabla>
+      <p className="pulsodash-vacio">
+        Costo simulado de {c.costo_por_lado_pct}% por lado. {cartera.nota_stop}{" "}
+        Estado al {fechaHoraUtc(c.generado)}; se actualiza a diario mientras dura la ventana.{" "}
+        <Link href="/pulso-mercado/research/exploratorio-cortos-5-dias">Ver el experimento completo →</Link>
+      </p>
+    </div>
+  );
+}
+
+export default function ResumenSemanalCompleto({ resumen, exp005, cortos }) {
   const { mercado, motores, candidatos, notas_activos: notas } = resumen;
   const simbolos = [...new Set(motores.flatMap((m) => (m.activos_semana || []).map((a) => a.symbol)))].filter(
     (s) => notas[s]
@@ -300,6 +428,9 @@ export default function ResumenSemanalCompleto({ resumen }) {
       </div>
 
       {motores.map((m) => <MotorSemanal key={m.id} motor={m} />)}
+
+      <PosicionesExp005 snap={exp005} />
+      <CortosExploratorios c={cortos} />
 
       <div className="activo-bloque">
         <h2>Qué explica cada activo, y qué no pude confirmar</h2>

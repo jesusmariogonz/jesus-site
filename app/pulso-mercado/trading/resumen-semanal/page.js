@@ -1,13 +1,15 @@
 import Link from "next/link";
 import ResumenSemanalCompleto from "@/components/ResumenSemanalCompleto";
 import { getUltimaSemana } from "@/lib/trading/resumen-semanal";
+import { getExp005PaperPortfolio } from "@/lib/strategies/paper-portfolio";
+import cortos from "@/lib/research/exp-cortos-seguimiento.json";
 import { TRADING_DISCLAIMER } from "@/lib/trading/public-snapshot";
 import { absUrl } from "@/lib/site";
 
 export const metadata = {
   title: "Resumen semanal de trading — Pulso de Mercado",
   description:
-    "Qué pasó en el mercado y cómo le fue a cada motor de trading algorítmico la última semana: ganancias y pérdidas por activo comprado, con fuentes, y candidatos para la semana siguiente.",
+    "Qué pasó en el mercado y cómo le fue a cada motor de trading algorítmico la última semana: ganancias y pérdidas por activo comprado (incluidas las posiciones de EXP-005), el seguimiento exploratorio de cortos, con fuentes, y candidatos para la semana siguiente.",
   alternates: { canonical: "/pulso-mercado/trading/resumen-semanal" },
   openGraph: {
     type: "website",
@@ -25,8 +27,9 @@ function rangoLargo(semana) {
   return `${f(semana.inicio)} al ${f(semana.fin)} de ${y}`;
 }
 
-export default function ResumenSemanalPage() {
+export default async function ResumenSemanalPage() {
   const ultima = getUltimaSemana();
+  const exp005 = await getExp005PaperPortfolio();
   return (
     <section className="section">
       <div className="container horizonte-page activo-page">
@@ -42,7 +45,7 @@ export default function ResumenSemanalPage() {
               resumen de la semana anterior.
             </p>
             <div className="trading-disclaimer">{TRADING_DISCLAIMER}</div>
-            <ResumenSemanalCompleto resumen={ultima.resumen} />
+            <ResumenSemanalCompleto resumen={ultima.resumen} exp005={exp005} cortos={cortos} />
           </>
         ) : (
           <>
