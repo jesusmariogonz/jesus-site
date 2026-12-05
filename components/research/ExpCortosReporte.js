@@ -52,13 +52,14 @@ export default function ExpCortosReporte() {
   const hist = (b.horas || []).map((h) => ({ date: ts(h.ts), equity: Math.round(1000 * (1 + h.retorno_corto_bruto_pct / 100) * 100) / 100 }));
   const accionesCerradas = a.ultima_fecha_con_datos >= a.salida_fecha && !a.ultima_barra_parcial;
   const retro = b.referencia_retrospectiva;
+  const k = c.cartera;
 
   return (
     <article className="exp-reporte">
       <nav className="exp-toc" aria-label="Contenido del reporte">
         <strong>Contenido</strong>
         {[
-          ["ficha", "Ficha técnica"], ["lectura", "1 · Cómo leer este reporte"], ["diseno", "2 · Diseño fijado de antemano"],
+          ["ficha", "Ficha técnica"], ["cartera", "Cartera combinada y trailing stop"], ["lectura", "1 · Cómo leer este reporte"], ["diseno", "2 · Diseño fijado de antemano"],
           ["acciones", "3 · Los cortos de 3 acciones"], ["bitcoin", "4 · El corto de Bitcoin"],
           ["conclusion", "5 · Qué se puede y qué no se puede concluir"], ["limitaciones", "6 · Limitaciones declaradas"], ["repro", "7 · Reproducibilidad"],
         ].map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
@@ -84,6 +85,46 @@ export default function ExpCortosReporte() {
         </p>
       </section>
 
+      {k && (
+        <section id="cartera" className="exp-sec">
+          <h2>Cartera combinada y trailing stop</h2>
+          <div className="highlights-grid">
+            <Dato valor={`${k.pnl_con_stop_usd > 0 ? "+" : ""}${usd(k.pnl_con_stop_usd)}`} etiqueta={`P&L total no realizado, con stop y costos (${pct(k.pnl_con_stop_pct)} sobre ${usd(k.nominal_total_usd, 0)})`} tono={k.pnl_con_stop_usd} />
+            <Dato valor={`${k.pnl_sin_stop_usd > 0 ? "+" : ""}${usd(k.pnl_sin_stop_usd)}`} etiqueta="mismo P&L si no hubiera stops (regla original)" tono={k.pnl_sin_stop_usd} />
+            <Dato valor={`${k.stops_activados} de ${k.posiciones.length}`} etiqueta="stops activados" />
+          </div>
+          <Tabla
+            densa
+            cab={["Posición", "Entrada", "Último", "Stop (nivel)", "Distancia al stop", "Estado", "P&L neto (USD)", "P&L neto (%)"]}
+            filas={[
+              ...k.posiciones.map((p) => [
+                <strong key="s">{p.simbolo === "BTC" ? "Bitcoin" : p.simbolo}</strong>,
+                usd(p.entrada, p.tipo === "bitcoin" ? 0 : 2),
+                usd(p.ultimo, p.tipo === "bitcoin" ? 0 : 2),
+                usd(p.stop.nivel_actual, p.tipo === "bitcoin" ? 0 : 2),
+                p.stop.estado === "activado" ? "—" : pct(p.stop.distancia_al_stop_pct),
+                p.stop.estado === "activado" ? `Stop activado (${p.stop.salida_en})` : "Abierta",
+                <span key="u" style={{ color: col(p.pnl_con_stop_usd) }}>{usd(p.pnl_con_stop_usd)}</span>,
+                <span key="p" style={{ color: col(p.stop.retorno_neto_pct) }}>{pct(p.stop.retorno_neto_pct)}</span>,
+              ]),
+              [<strong key="t">Total</strong>, "", "", "", "", "", <strong key="tu" style={{ color: col(k.pnl_con_stop_usd) }}>{usd(k.pnl_con_stop_usd)}</strong>, <strong key="tp" style={{ color: col(k.pnl_con_stop_pct) }}>{pct(k.pnl_con_stop_pct)}</strong>],
+            ]}
+          />
+          <p className="activo-descripcion" style={{ marginTop: 12 }}>
+            Cada posición es un corto de {usd(k.nominal_por_posicion_usd, 0)}. <strong>Cómo funciona el trailing stop de cortos:</strong> el
+            stop queda {k.stop_pct.accion}% por encima del precio más bajo (cierre) alcanzado desde la entrada en las acciones, y {k.stop_pct.bitcoin}% en
+            Bitcoin, que se mueve mucho más. Solo baja cuando el precio baja; nunca sube. Si el precio sube hasta tocarlo, el corto se cierra
+            ahí (o a la apertura, si abre con un gap por encima) y la ganancia o pérdida queda realizada. Un stop no garantiza el precio de salida: con gaps
+            o saltos de precio la pérdida puede ser mayor.
+          </p>
+          <div className="motor-aviso" style={{ marginTop: 12 }}>
+            <strong>Aclaración:</strong> el stop se agregó el 2026-12-04, después de la entrada y con Bitcoin ya a la baja; el pre-registro decía “sin stops”.
+            Los porcentajes (6% y 10%) son una elección mía, no calibrada, y se evalúan sobre barras posteriores a la entrada. Por eso se muestra
+            también el resultado sin stops. Los P&amp;L de posiciones abiertas son no realizados.
+          </div>
+        </section>
+      )}
+
       <Sec id="lectura" n="1" titulo="Cómo leer este reporte">
         <p>
           Es un seguimiento <strong>exploratorio, sin rigor científico</strong>: todo es simulación en papel, sin dinero real
@@ -107,7 +148,7 @@ export default function ExpCortosReporte() {
             no se evaluaron: no hay datos.
           </li>
           <li>
-            <strong>Operación simulada:</strong> corto de {usd(c.nominal_usd, 0)} por posición, sin apalancamiento, sin stops, con {c.costo_por_lado_pct}% de costo por lado.
+            <strong>Operación simulada:</strong> corto de {usd(c.nominal_usd, 0)} por posición, sin apalancamiento, sin stops en el diseño original (el trailing stop de la sección de cartera se agregó después), con {c.costo_por_lado_pct}% de costo por lado.
             Retorno de un corto = (precio de entrada − precio de salida) / precio de entrada.
           </li>
           <li>

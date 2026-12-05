@@ -1292,9 +1292,6 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
   const activoBenchmark = motor === "benchmark";
   const activoExp005 = motor === "exp005";
   const resExp = dataExp005 ? resumenExp005(dataExp005) : null;
-  // Promedio simple del retorno neto de las 3 acciones cortas (experimento exploratorio).
-  const selCortos = cortosSeg?.acciones?.seleccion || [];
-  const cortosAcc = selCortos.length ? selCortos.reduce((a, x) => a + x.retorno_neto_pct, 0) / selCortos.length : 0;
 
   return (
     <div>
@@ -1342,16 +1339,15 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
         )}
         <Link href="/pulso-mercado/research/exploratorio-cortos-5-dias" className="motor-boton" style={{ textDecoration: "none" }}>
           <span className="motor-boton-titulo">Experimento de cortos</span>
-          <span className="motor-boton-sub">Posiciones cortas simuladas a 5 días: DAN, BHF, WAFD y Bitcoin</span>
-          {cortosSeg?.acciones?.seleccion?.length > 0 && (
+          <span className="motor-boton-sub">Cartera simulada de cortos: DAN, BHF, WAFD y Bitcoin, con trailing stop</span>
+          {cortosSeg?.cartera && (
             <span className="motor-boton-cifras">
-              <span className={`motor-boton-ret ${tonoDe(cortosAcc)}`}>Acciones {pct(cortosAcc)}</span>
-              {cortosSeg.bitcoin?.retorno_neto_pct != null && (
-                <span className={`motor-boton-ret ${tonoDe(cortosSeg.bitcoin.retorno_neto_pct)}`}>Bitcoin {pct(cortosSeg.bitcoin.retorno_neto_pct)}</span>
-              )}
+              <strong>{cortosSeg.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortosSeg.cartera.pnl_con_stop_usd).toFixed(2)}</strong>
+              <span className={`motor-boton-ret ${tonoDe(cortosSeg.cartera.pnl_con_stop_pct)}`}>{pct(cortosSeg.cartera.pnl_con_stop_pct)}</span>
             </span>
           )}
-          <span className="motor-boton-flecha">Ver reporte →</span>
+          <span className="motor-boton-sub">P&amp;L no realizado total · {cortosSeg?.cartera?.posiciones?.length || 0} posiciones · {cortosSeg?.cartera?.stops_activados || 0} stops activados</span>
+          <span className="motor-boton-flecha">Ver cada posición →</span>
         </Link>
         {benchmark && (
           <button
