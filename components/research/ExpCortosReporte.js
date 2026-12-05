@@ -33,7 +33,7 @@ function Sec({ id, n, titulo, children }) {
 function Dato({ valor, etiqueta, tono }) {
   return (
     <div className="highlight-item">
-      <span className="highlight-valor" style={{ color: col(tono) }}>{valor}</span>
+      <span className="highlight-valor" style={{ color: col(tono), fontSize: "clamp(1.1rem, 5vw, 1.6rem)", overflowWrap: "anywhere" }}>{valor}</span>
       <span className="highlight-etiqueta">{etiqueta}</span>
     </div>
   );
@@ -111,7 +111,7 @@ export default function ExpCortosReporte() {
             ]}
           />
           <p className="activo-descripcion" style={{ marginTop: 12 }}>
-            Cada posición es un corto de {usd(k.nominal_por_posicion_usd, 0)}. <strong>Cómo funciona el trailing stop de cortos:</strong> la distancia se <strong>recalibra cada día</strong>: es {k.k_atr} veces
+            Cada posición es un corto de {usd(k.nominal_por_posicion_usd, 0)}. El % del total no es la suma de los % de cada fila: es el P&L en dólares dividido entre el capital total ({usd(k.nominal_total_usd, 0)}), o sea el promedio de las {k.posiciones.length} posiciones. <strong>Cómo funciona el trailing stop de cortos:</strong> la distancia se <strong>recalibra cada día</strong>: es {k.k_atr} veces
             la volatilidad típica reciente de la posición (ATR de {k.atr_n} días, en % del precio), recalculada con cada cierre diario. El stop queda esa
             distancia por encima del precio más bajo (cierre) alcanzado desde la entrada. Solo baja cuando el precio baja; nunca sube, aunque la volatilidad aumente.
             Si el precio sube hasta tocarlo, el corto se cierra ahí (o a la apertura, si abre con un gap por encima) y la ganancia o pérdida queda realizada.
