@@ -95,7 +95,7 @@ export default function ExpCortosReporte() {
           </div>
           <Tabla
             densa
-            cab={["Posición", "Entrada", "Último", "Stop (nivel)", "Distancia al stop", "Estado", "P&L neto (USD)", "P&L neto (%)"]}
+            cab={["Posición", "Entrada", "Último", "Stop (nivel)", "Distancia al stop (hoy)", "Estado", "P&L neto (USD)", "P&L neto (%)"]}
             filas={[
               ...k.posiciones.map((p) => [
                 <strong key="s">{p.simbolo === "BTC" ? "Bitcoin" : p.simbolo}</strong>,
@@ -111,15 +111,15 @@ export default function ExpCortosReporte() {
             ]}
           />
           <p className="activo-descripcion" style={{ marginTop: 12 }}>
-            Cada posición es un corto de {usd(k.nominal_por_posicion_usd, 0)}. <strong>Cómo funciona el trailing stop de cortos:</strong> el
-            stop queda {k.stop_pct.accion}% por encima del precio más bajo (cierre) alcanzado desde la entrada en las acciones, y {k.stop_pct.bitcoin}% en
-            Bitcoin, que se mueve mucho más. Solo baja cuando el precio baja; nunca sube. Si el precio sube hasta tocarlo, el corto se cierra
-            ahí (o a la apertura, si abre con un gap por encima) y la ganancia o pérdida queda realizada. Un stop no garantiza el precio de salida: con gaps
-            o saltos de precio la pérdida puede ser mayor.
+            Cada posición es un corto de {usd(k.nominal_por_posicion_usd, 0)}. <strong>Cómo funciona el trailing stop de cortos:</strong> la distancia se <strong>recalibra cada día</strong>: es {k.k_atr} veces
+            la volatilidad típica reciente de la posición (ATR de {k.atr_n} días, en % del precio), recalculada con cada cierre diario. El stop queda esa
+            distancia por encima del precio más bajo (cierre) alcanzado desde la entrada. Solo baja cuando el precio baja; nunca sube, aunque la volatilidad aumente.
+            Si el precio sube hasta tocarlo, el corto se cierra ahí (o a la apertura, si abre con un gap por encima) y la ganancia o pérdida queda realizada.
+            Un stop no garantiza el precio de salida: con gaps o saltos de precio la pérdida puede ser mayor.
           </p>
           <div className="motor-aviso" style={{ marginTop: 12 }}>
             <strong>Aclaración:</strong> el stop se agregó el 2026-12-04, después de la entrada y con Bitcoin ya a la baja; el pre-registro decía “sin stops”.
-            Los porcentajes (6% y 10%) son una elección mía, no calibrada, y se evalúan sobre barras posteriores a la entrada. Por eso se muestra
+            El multiplicador ({k.k_atr}× ATR) es una elección mía, no optimizada, y se evalúa sobre barras posteriores a la entrada. Por eso se muestra
             también el resultado sin stops. Los P&amp;L de posiciones abiertas son no realizados.
           </div>
         </section>
