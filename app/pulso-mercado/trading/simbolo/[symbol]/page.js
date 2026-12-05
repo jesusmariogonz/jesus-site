@@ -168,8 +168,9 @@ export default async function SimboloPage({ params }) {
             <h2>En EXP-005</h2>
             <p className="pulsodash-vacio">
               Cartera virtual (simulación): sin stop y sin salida por antigüedad; cada viernes se recalcula la
-              selección y solo se vende lo que ya no califica, a la apertura de la siguiente sesión. Cifras en USD,
-              sin comisiones ni slippage.
+              selección y solo se vende lo que ya no califica, ese mismo viernes al precio de cierre. Cifras en USD,
+              brutas: los costos (0.05% de comisión + 0.05% de slippage por lado) se muestran aparte en el
+              resumen semanal.
             </p>
             <div className="highlights-grid">
               <div className="highlight-item">

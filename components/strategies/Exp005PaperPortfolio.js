@@ -172,7 +172,7 @@ function OperacionesTab({ data }) {
             Las {data.posiciones_abiertas.length} compras se hicieron al cierre del {data.historial_diario.at(-1).fecha},
             por eso todas muestran +0.00%: el precio de compra es ese mismo cierre. El retorno empieza a moverse
             con el cierre de la siguiente sesión. Ya no hay salida por antigüedad: una posición se vende solo si en el
-            recálculo del viernes ya no califica, y la venta se ejecuta a la apertura de la siguiente sesión.
+            recálculo del viernes ya no califica, y la venta se ejecuta ese mismo viernes al precio de cierre.
           </p>
         )}
       <div className="prose" style={{ overflowX: "auto" }}>
@@ -250,8 +250,10 @@ export default function Exp005PaperPortfolio({ data }) {
         para qué es el bucket ya validado y qué es nuevo aquí. Se actualiza cada día de mercado
         después del cierre (puede tardar unas horas en publicarse).{" "}
         <strong>Regla de salida (desde el {data.fecha_cambio_de_regla || "2026-12-04"}):</strong> sin stop y sin
-        venta por antigüedad. Cada viernes se recalcula la selección; lo que ya no califica se programa para
-        venderse a la apertura de la siguiente sesión, y lo que sigue calificando se mantiene.
+        venta por antigüedad. Cada viernes se recalcula la selección; lo que ya no califica se vende ese mismo
+        viernes al precio de cierre (desde el {data.fecha_cambio_ejecucion_salidas || "2026-12-05"}; antes se
+        programaba para la apertura del lunes), y lo que sigue calificando se mantiene. Las cifras de esta
+        página son brutas; los costos (0.05% de comisión + 0.05% de slippage por lado) se contabilizan aparte.
         {data.proximo_rebalanceo ? ` Próximo recálculo: ${data.proximo_rebalanceo}.` : ""}
         {data.ultimo_rebalanceo ? ` Último: ${data.ultimo_rebalanceo}.` : ""} No es una garantía de capital: las
         pérdidas pueden ser grandes y no hay límite de pérdida por posición.

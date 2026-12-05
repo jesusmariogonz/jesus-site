@@ -163,8 +163,20 @@ function DetalleDiario({ dias }) {
   );
 }
 
-function MotorSemanal({ motor }) {
+function enSemana(fecha, semana) {
+  return fecha >= semana.inicio && fecha <= semana.fin;
+}
+
+function MotorSemanal({ motor, snap, semana }) {
   const esRW = motor.id === "reverse_winners";
+  const alCierre = snap?.ejecucion_salidas === "cierre_mismo_dia";
+  const todas = snap ? [...(snap.posiciones_abiertas || []), ...(snap.posiciones_cerradas || [])] : [];
+  const vendidasSemana = (snap?.posiciones_cerradas || []).filter((p) => enSemana(p.exit_fecha, semana));
+  const costoCompraSemana = todas
+    .filter((p) => enSemana(p.entry_fecha, semana))
+    .reduce((t, p) => t + (p.costo_compra_usd || 0), 0);
+  const costoVentaSemana = vendidasSemana.reduce((t, p) => t + (p.costo_venta_usd || 0), 0);
+  const costosSemana = costoCompraSemana + costoVentaSemana;
   return (
     <div className="activo-bloque">
       <h2>{motor.nombre}</h2>
@@ -176,6 +188,16 @@ function MotorSemanal({ motor }) {
             {motor.n_posiciones_abiertas} posiciones abiertas, efectivo ${motor.efectivo.toFixed(2)}.{" "}
             {motor.primeras_ventas_estimadas ? (
               <>Se compró al cierre del día de la señal y no hay ventas hasta {motor.primeras_ventas_estimadas}.</>
+            ) : alCierre ? (
+              <>
+                Sin stop y sin venta por antigüedad: solo se vende lo que ya no califica en el recálculo del viernes, ese
+                mismo viernes al precio de cierre.
+                {motor.ultimo_rebalanceo ? ` Último recálculo: ${motor.ultimo_rebalanceo}.` : ""}
+                {vendidasSemana.length > 0
+                  ? ` Se vendieron ${vendidasSemana.length} posiciones esta semana (${vendidasSemana.map((p) => p.ticker).join(", ")}).`
+                  : " No se vendió ninguna posición esta semana."}
+                {motor.proximo_rebalanceo ? ` Próximo recálculo: ${motor.proximo_rebalanceo}.` : ""}
+              </>
             ) : (
               <>
                 Sin stop y sin venta por antigüedad: solo se vende lo que ya no califica en el recálculo del viernes, a la
@@ -191,6 +213,18 @@ function MotorSemanal({ motor }) {
               </>
             )}
           </p>
+          {snap?.costos && (
+            <p>
+              <strong>Costos de la semana:</strong> ${costosSemana.toFixed(2)} (compras{" "}
+              ${costoCompraSemana.toFixed(2)} + ventas ${costoVentaSemana.toFixed(2)}, a {snap.costos.total_pct_por_lado}% por
+              lado). <strong>Resultado de la semana, neto de costos:</strong>{" "}
+              <span style={{ color: color(motor.pnl_semana_usd - costosSemana) }}>
+                {usd(motor.pnl_semana_usd - costosSemana)}
+              </span>{" "}
+              (bruto {usd(motor.pnl_semana_usd)}). Acumulado desde el inicio: costos ${snap.costos.realizados_usd.toFixed(2)},
+              equity neto ${snap.costos.equity_neto_actual.toFixed(2)} ({pct(snap.costos.retorno_neto_pct)}).
+            </p>
+          )}
           <TablaDias dias={motor.dias} />
           {motor.dias.some((d) => d.compradas > 0) && (
             <details style={{ marginTop: 8 }}>
@@ -274,6 +308,56 @@ function fechaHoraUtc(iso) {
   return iso ? iso.replace("T", " ").slice(0, 16) + " UTC" : "—";
 }
 
+/* Ventas del recálculo del viernes (EXP-005): posiciones vendidas en la semana, con su
+   resultado bruto y neto de costos (0.05% comisión + 0.05% slippage por lado). */
+function VentasDelRecalculo({ snap, semana }) {
+  if (snap?.ejecucion_salidas !== "cierre_mismo_dia") return null;
+  const filas = (snap.posiciones_cerradas || [])
+    .filter((p) => enSemana(p.exit_fecha, semana))
+    .sort((a, b) => b.pnl - a.pnl);
+  if (!filas.length) return null;
+  const bruto = filas.reduce((t, p) => t + p.pnl, 0);
+  const costos = filas.reduce((t, p) => t + p.costo_compra_usd + p.costo_venta_usd, 0);
+  const migradas = filas.some((p) => p.migrada_de_apertura_siguiente);
+  return (
+    <div className="activo-bloque">
+      <h2>EXP-005: ventas del recálculo del viernes</h2>
+      <p>
+        Posiciones que ya no calificaban en el recálculo y se vendieron al cierre del viernes: {filas.length}. Resultado
+        realizado: <span style={{ color: color(bruto) }}>{usd(bruto)}</span> bruto, costos de ${costos.toFixed(2)}{" "}
+        (compra y venta), <span style={{ color: color(bruto - costos) }}>{usd(bruto - costos)}</span> neto.
+      </p>
+      <Tabla>
+        <thead>
+          <tr><th>Símbolo</th><th>Entrada</th><th>Precio entrada</th><th>Precio venta</th><th>P&amp;L bruto</th><th>Costos</th><th>P&amp;L neto</th><th>%</th></tr>
+        </thead>
+        <tbody>
+          {filas.map((p) => (
+            <tr key={`${p.ticker}-${p.entry_fecha}`}>
+              <td><strong>{p.ticker}</strong></td>
+              <td>{fechaDiaMes(p.entry_fecha)}</td>
+              <td>${p.entry_price.toFixed(2)}</td>
+              <td>${p.exit_price.toFixed(2)}</td>
+              <Celda n={p.pnl} formato={usd} />
+              <td>${(p.costo_compra_usd + p.costo_venta_usd).toFixed(2)}</td>
+              <Celda n={p.pnl_neto} formato={usd} />
+              <Celda n={p.pnl_pct} formato={pct} />
+            </tr>
+          ))}
+        </tbody>
+      </Tabla>
+      <p className="pulsodash-vacio">
+        Supuesto de ejecución: la venta se simula al precio de cierre del viernes, el mismo con el que se calcula la
+        señal. En la práctica ese precio no sería alcanzable exactamente (habría que decidir un poco antes del cierre y
+        mandar una orden al cierre), así que el resultado es, en el margen, optimista frente a vender a la apertura del
+        lunes.{migradas ? " Las ventas del 4 de diciembre se convirtieron del modelo anterior (venta programada a la apertura del lunes) al precio de cierre de ese viernes." : ""}{" "}
+        Costos: 0.05% de comisión + 0.05% de slippage por lado, el modelo del motor de paper trading del sitio; las
+        comisiones reales de un bróker tienen mínimos por orden que pesarían mucho más en posiciones de unos $17.
+      </p>
+    </div>
+  );
+}
+
 /* EXP-005: ganancia o pérdida por posición desde su entrada, a partir del snapshot
    del paper portfolio (lib/exp005-snapshot.json). */
 function PosicionesExp005({ snap }) {
@@ -315,7 +399,7 @@ function PosicionesExp005({ snap }) {
         <summary>Ver las {filas.length} posiciones</summary>
         <Tabla>
           <thead>
-            <tr><th>Símbolo</th><th>Entrada</th><th>Precio entrada</th><th>Último</th><th>Invertido</th><th>Valor</th><th>P&amp;L</th><th>%</th><th>Venta programada</th></tr>
+            <tr><th>Símbolo</th><th>Entrada</th><th>Precio entrada</th><th>Último</th><th>Invertido</th><th>Valor</th><th>P&amp;L bruto</th><th>%</th><th>Costos</th><th>P&amp;L neto si se vendiera hoy</th></tr>
           </thead>
           <tbody>
             {filas.map((f) => (
@@ -328,16 +412,18 @@ function PosicionesExp005({ snap }) {
                 <td>${f.valor.toFixed(2)}</td>
                 <Celda n={f.pnl} formato={usd} />
                 <Celda n={f.retorno_no_realizado_pct} formato={pct} />
-                <td>{f.salida_programada ? "Sí" : "—"}</td>
+                <td>${((f.costo_compra_usd || 0) + (f.costo_venta_estimado_usd || 0)).toFixed(2)}</td>
+                <Celda n={f.pnl_neto_si_vendiera_hoy_usd} formato={usd} />
               </tr>
             ))}
           </tbody>
         </Tabla>
       </details>
       <p className="pulsodash-vacio">
-        El P&amp;L en dólares de cada fila se calcula como lo invertido × (último precio / precio de entrada − 1); la suma
-        de las filas ({usd(sumaFilas)}) puede diferir un centavo del total por el redondeo de los precios. Es una cartera
-        virtual: no hay broker, comisiones ni deslizamiento.
+        El P&amp;L bruto en dólares de cada fila se calcula como lo invertido × (último precio / precio de entrada − 1); la
+        suma de las filas ({usd(sumaFilas)}) puede diferir un centavo del total por el redondeo de los precios. El neto
+        descuenta la compra ya pagada y una venta hipotética hoy (0.05% de comisión + 0.05% de slippage por lado). Es una
+        cartera virtual: no hay broker.
       </p>
     </div>
   );
@@ -427,8 +513,9 @@ export default function ResumenSemanalCompleto({ resumen, exp005, cortos }) {
         </p>
       </div>
 
-      {motores.map((m) => <MotorSemanal key={m.id} motor={m} />)}
+      {motores.map((m) => <MotorSemanal key={m.id} motor={m} snap={exp005} semana={resumen.semana} />)}
 
+      <VentasDelRecalculo snap={exp005} semana={resumen.semana} />
       <PosicionesExp005 snap={exp005} />
       <CortosExploratorios c={cortos} />
 

@@ -969,7 +969,7 @@ function PanelMotor({ data, nota, resumenSemanal }) {
 /* ---------- EXP-005 como motor de Trading ----------
    Mismo panel (Dashboard / Portafolios / Operaciones), mismas tarjetas, gráfica y tablas que
    los otros motores. EXP-005 es una cartera simulada ponderada por dólares: no maneja acciones,
-   stops, comisión ni slippage, así que esas columnas NO se muestran (no se inventan valores).
+   stops; los costos (0.05% + 0.05% por lado) se contabilizan aparte del equity bruto. Esas columnas NO se muestran en las tablas (no se inventan valores).
    Fuente: paper_portfolio.json de pulso-research-lab (lib/strategies/paper-portfolio.js). */
 
 function diasEntre(desdeIso, hastaIso) {
@@ -1056,13 +1056,13 @@ function Exp005Dashboard({ d }) {
               <tr><td>Última evaluación</td><td>{formatFecha(d.ultima_actualizacion)} (cierre del {r.ultimaFecha})</td></tr>
               <tr><td>Último rebalanceo</td><td>{d.ultimo_rebalanceo || "—"}</td></tr>
               <tr><td>Próximo rebalanceo</td><td>{d.proximo_rebalanceo || "—"} (viernes, al cierre)</td></tr>
-              <tr><td>Regla de salida</td><td>Solo el recálculo del viernes: lo que ya no califica se vende a la apertura de la siguiente sesión. Sin stop y sin salida por antigüedad.</td></tr>
+              <tr><td>Regla de salida</td><td>Solo el recálculo del viernes: lo que ya no califica se vende ese mismo viernes al precio de cierre. Sin stop y sin salida por antigüedad.</td></tr>
             </tbody>
           </table>
         </div>
         <p className="pulsodash-vacio" style={{ marginTop: 12 }}>
           Sin trailing stop ni límite de pérdida por posición: una acción puede perder mucho entre dos
-          viernes. Cartera virtual sin comisiones ni slippage. Selección de acciones: el bucket de
+          viernes. Cartera virtual: el equity y el P&L mostrados son brutos; los costos (0.05% de comisión + 0.05% de slippage por lado) se contabilizan aparte. Selección de acciones: el bucket de
           EXP-005 (veredicto de investigación original: INCONCLUSIVE).
         </p>
       </div>
@@ -1247,8 +1247,8 @@ function PanelExp005({ d }) {
     <div className="motor-panel">
       <p className="motor-nota">
         Cartera virtual con el bucket de selección de EXP-005 (Reverse Winners). Sin stop y sin salida por
-        antigüedad: cada viernes se recalcula la selección y solo se vende lo que ya no califica, a la apertura
-        de la siguiente sesión. Es una simulación: no coloca órdenes ni está conectada a ningún broker.
+        antigüedad: cada viernes se recalcula la selección y solo se vende lo que ya no califica, ese mismo
+        viernes al precio de cierre. Es una simulación: no coloca órdenes ni está conectada a ningún broker.
         Desde el {d.fecha_inicio}; el historial es corto.
       </p>
       <TabsNav tab={tab} setTab={setTab} />
