@@ -1,7 +1,7 @@
 {
   "cartera": {
     "nominal_por_posicion_usd": 1000.0,
-    "nominal_total_usd": 4000.0,
+    "nominal_total_usd": 3000.0,
     "posiciones": [
       {
         "simbolo": "DAN",
@@ -62,39 +62,19 @@
         },
         "pnl_sin_stop_usd": 10.8,
         "pnl_con_stop_usd": 10.8
-      },
-      {
-        "simbolo": "BTC",
-        "tipo": "bitcoin",
-        "entrada": 49003.0,
-        "ultimo": 43626.0,
-        "sin_stop_neto_pct": 10.77,
-        "stop": {
-          "k_atr": 2.5,
-          "distancia_pct": 21.47,
-          "estado": "abierta",
-          "nivel_actual": 50110.85,
-          "salida_en": null,
-          "salida_precio": null,
-          "distancia_al_stop_pct": 14.86,
-          "retorno_bruto_pct": 10.97,
-          "retorno_neto_pct": 10.77
-        },
-        "pnl_sin_stop_usd": 107.7,
-        "pnl_con_stop_usd": 107.7
       }
     ],
-    "pnl_sin_stop_usd": 161.0,
-    "pnl_con_stop_usd": 161.0,
+    "pnl_sin_stop_usd": 53.3,
+    "pnl_con_stop_usd": 53.3,
     "stops_activados": 0,
     "k_atr": 2.5,
     "atr_n": 14,
     "recalibracion": "diaria",
     "nota_stop": "Trailing stop agregado después de la entrada (no está en el pre-registro, que decía 'sin stops'). Neto de costos 0.1% por lado; el P&L de posiciones abiertas es no realizado.",
-    "pnl_sin_stop_pct": 4.03,
-    "pnl_con_stop_pct": 4.03
+    "pnl_sin_stop_pct": 1.78,
+    "pnl_con_stop_pct": 1.78
   },
-  "generado": "2026-12-05T22:32Z",
+  "generado": "2026-12-06T13:52Z",
   "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin rigor científico",
   "costo_por_lado_pct": 0.1,
   "nominal_usd": 1000.0,
@@ -208,196 +188,6 @@
           "parcial": false
         }
       ]
-    }
-  },
-  "bitcoin": {
-    "entrada_precio": 49003.0,
-    "entrada_ts": "2026-12-04T18:00Z",
-    "salida_ts": "2026-12-09T18:00Z",
-    "horas": [
-      {
-        "ts": "2026-12-04T18:00Z",
-        "cierre": 48869.0,
-        "retorno_corto_bruto_pct": 0.27
-      },
-      {
-        "ts": "2026-12-04T19:00Z",
-        "cierre": 48652.0,
-        "retorno_corto_bruto_pct": 0.72
-      },
-      {
-        "ts": "2026-12-04T20:00Z",
-        "cierre": 48693.0,
-        "retorno_corto_bruto_pct": 0.63
-      },
-      {
-        "ts": "2026-12-04T21:00Z",
-        "cierre": 47972.0,
-        "retorno_corto_bruto_pct": 2.1
-      },
-      {
-        "ts": "2026-12-04T22:00Z",
-        "cierre": 45961.0,
-        "retorno_corto_bruto_pct": 6.21
-      },
-      {
-        "ts": "2026-12-04T23:00Z",
-        "cierre": 45417.0,
-        "retorno_corto_bruto_pct": 7.32
-      },
-      {
-        "ts": "2026-12-05T00:00Z",
-        "cierre": 43922.0,
-        "retorno_corto_bruto_pct": 10.37
-      },
-      {
-        "ts": "2026-12-05T01:00Z",
-        "cierre": 43274.0,
-        "retorno_corto_bruto_pct": 11.69
-      },
-      {
-        "ts": "2026-12-05T02:00Z",
-        "cierre": 43934.0,
-        "retorno_corto_bruto_pct": 10.34
-      },
-      {
-        "ts": "2026-12-05T03:00Z",
-        "cierre": 44064.0,
-        "retorno_corto_bruto_pct": 10.08
-      },
-      {
-        "ts": "2026-12-05T04:00Z",
-        "cierre": 44494.0,
-        "retorno_corto_bruto_pct": 9.2
-      },
-      {
-        "ts": "2026-12-05T05:00Z",
-        "cierre": 44212.0,
-        "retorno_corto_bruto_pct": 9.78
-      },
-      {
-        "ts": "2026-12-05T06:00Z",
-        "cierre": 44879.0,
-        "retorno_corto_bruto_pct": 8.42
-      },
-      {
-        "ts": "2026-12-05T07:00Z",
-        "cierre": 44766.0,
-        "retorno_corto_bruto_pct": 8.65
-      },
-      {
-        "ts": "2026-12-05T08:00Z",
-        "cierre": 45124.0,
-        "retorno_corto_bruto_pct": 7.92
-      },
-      {
-        "ts": "2026-12-05T09:00Z",
-        "cierre": 44298.0,
-        "retorno_corto_bruto_pct": 9.6
-      },
-      {
-        "ts": "2026-12-05T10:00Z",
-        "cierre": 44051.0,
-        "retorno_corto_bruto_pct": 10.11
-      },
-      {
-        "ts": "2026-12-05T11:00Z",
-        "cierre": 43423.0,
-        "retorno_corto_bruto_pct": 11.39
-      },
-      {
-        "ts": "2026-12-05T12:00Z",
-        "cierre": 41254.0,
-        "retorno_corto_bruto_pct": 15.81
-      },
-      {
-        "ts": "2026-12-05T13:00Z",
-        "cierre": 42219.0,
-        "retorno_corto_bruto_pct": 13.84
-      },
-      {
-        "ts": "2026-12-05T14:00Z",
-        "cierre": 42883.0,
-        "retorno_corto_bruto_pct": 12.49
-      },
-      {
-        "ts": "2026-12-05T15:00Z",
-        "cierre": 42217.0,
-        "retorno_corto_bruto_pct": 13.85
-      },
-      {
-        "ts": "2026-12-05T16:00Z",
-        "cierre": 43300.0,
-        "retorno_corto_bruto_pct": 11.64
-      },
-      {
-        "ts": "2026-12-05T17:00Z",
-        "cierre": 44341.0,
-        "retorno_corto_bruto_pct": 9.51
-      },
-      {
-        "ts": "2026-12-05T18:00Z",
-        "cierre": 43520.0,
-        "retorno_corto_bruto_pct": 11.19
-      },
-      {
-        "ts": "2026-12-05T19:00Z",
-        "cierre": 43148.0,
-        "retorno_corto_bruto_pct": 11.95
-      },
-      {
-        "ts": "2026-12-05T20:00Z",
-        "cierre": 43165.0,
-        "retorno_corto_bruto_pct": 11.91
-      },
-      {
-        "ts": "2026-12-05T21:00Z",
-        "cierre": 43603.0,
-        "retorno_corto_bruto_pct": 11.02
-      },
-      {
-        "ts": "2026-12-05T22:00Z",
-        "cierre": 43626.0,
-        "retorno_corto_bruto_pct": 10.97
-      }
-    ],
-    "marcas_diarias": [
-      {
-        "ts": "2026-12-04T18:00Z",
-        "cierre": 48869.0,
-        "retorno_corto_bruto_pct": 0.27
-      },
-      {
-        "ts": "2026-12-05T18:00Z",
-        "cierre": 43520.0,
-        "retorno_corto_bruto_pct": 11.19
-      }
-    ],
-    "ultimo": {
-      "ts": "2026-12-05T22:00Z",
-      "cierre": 43626.0,
-      "retorno_corto_bruto_pct": 10.97
-    },
-    "retorno_bruto_pct": 10.97,
-    "retorno_neto_pct": 10.77,
-    "mayor_alza_contra_pct": 1.25,
-    "mayor_baja_pct": -16.58,
-    "ventana_cerrada": false,
-    "referencia_retrospectiva": {
-      "entrada_precio": 51812.0,
-      "retorno_corto_bruto_pct": 15.8,
-      "nota": "Entrada hipotética 'en la mañana' fijada DESPUÉS de que Bitcoin ya había caído: informativa, no cuenta como prueba."
-    },
-    "stop": {
-      "k_atr": 2.5,
-      "distancia_pct": 21.47,
-      "estado": "abierta",
-      "nivel_actual": 50110.85,
-      "salida_en": null,
-      "salida_precio": null,
-      "distancia_al_stop_pct": 14.86,
-      "retorno_bruto_pct": 10.97,
-      "retorno_neto_pct": 10.77
     }
   }
 }

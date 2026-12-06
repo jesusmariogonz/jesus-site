@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { EquityChart } from "@/components/TradingPublicoExplorer";
 import c from "@/lib/research/exp-cortos-seguimiento.json";
 
-/* Reporte del experimento EXPLORATORIO de cortos simulados (3 acciones y Bitcoin).
+/* Reporte del experimento EXPLORATORIO de cortos simulados (3 acciones).
    Toda cifra sale de exp-cortos-seguimiento.json, que genera
    pulso-research-lab/scripts/seguimiento_cortos.py (se actualiza a diario mientras dura la
-   ventana). Es un seguimiento en papel, sin rigor científico: no hay dinero ni broker. */
+   ventana). Es un seguimiento en papel, sin rigor científico: no hay dinero ni broker.
+   La pata de Bitcoin se retiró el 2026-12-06 a pedido del usuario — ver sección 10 de
+   experiments/EXPLORATORIO-cortos-5-dias/README.md en pulso-research-lab para su último
+   estado registrado antes de quitarla. */
 
 const REPO_PRL = "https://github.com/jesusmariogonz/pulso-research-lab";
 const EXP_DIR = `${REPO_PRL}/tree/main/experiments/EXPLORATORIO-cortos-5-dias`;
@@ -41,7 +43,6 @@ function Dato({ valor, etiqueta, tono }) {
 
 export default function ExpCortosReporte() {
   const a = c.acciones;
-  const b = c.bitcoin;
   const fechas = [...new Set(a.seleccion.flatMap((s) => s.dias.map((d) => d.fecha)))].sort();
   const ctrl = new Map(a.control.dias.map((d) => [d.fecha, d.retorno_corto_bruto_pct]));
   const spy = new Map((a.spy_largo?.dias || []).map((d) => [d.fecha, d.retorno_largo_pct]));
@@ -49,9 +50,7 @@ export default function ExpCortosReporte() {
   const promNeto = prom == null ? null : prom - 2 * c.costo_por_lado_pct;
   const ctrlUlt = a.control.dias.at(-1)?.retorno_corto_bruto_pct ?? null;
   const spyUlt = spy.get(fechas.at(-1)) ?? null;
-  const hist = (b.horas || []).map((h) => ({ date: ts(h.ts), equity: Math.round(1000 * (1 + h.retorno_corto_bruto_pct / 100) * 100) / 100 }));
   const accionesCerradas = a.ultima_fecha_con_datos >= a.salida_fecha && !a.ultima_barra_parcial;
-  const retro = b.referencia_retrospectiva;
   const k = c.cartera;
 
   return (
@@ -60,8 +59,8 @@ export default function ExpCortosReporte() {
         <strong>Contenido</strong>
         {[
           ["ficha", "Ficha técnica"], ["cartera", "Cartera combinada y trailing stop"], ["lectura", "1 · Cómo leer este reporte"], ["diseno", "2 · Diseño fijado de antemano"],
-          ["acciones", "3 · Los cortos de 3 acciones"], ["bitcoin", "4 · El corto de Bitcoin"],
-          ["conclusion", "5 · Qué se puede y qué no se puede concluir"], ["limitaciones", "6 · Limitaciones declaradas"], ["repro", "7 · Reproducibilidad"],
+          ["acciones", "3 · Los cortos de 3 acciones"],
+          ["conclusion", "4 · Qué se puede y qué no se puede concluir"], ["limitaciones", "5 · Limitaciones declaradas"], ["repro", "6 · Reproducibilidad"],
         ].map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
       </nav>
 
@@ -69,19 +68,20 @@ export default function ExpCortosReporte() {
         <h2>Ficha técnica</h2>
         <Tabla cab={["Campo", "Valor"]} filas={[
           ["Identificador / estado", <><strong>Exploratorio</strong> · <span className="exp-badge">EXPERIMENTAL</span> · simulación en papel</>],
-          ["Pregunta", "¿Las acciones que cumplen señales técnicas bajistas y no están en EXP-005 caen en 5 sesiones? ¿Y Bitcoin en 5 días? ¿Valdría la pena abrir cortos?"],
-          ["Universo", "Acciones: S&P 1500 con datos completos al cierre del 2026-12-03 (1,476 acciones). Bitcoin: BTC-USD."],
+          ["Pregunta", "¿Las acciones que cumplen señales técnicas bajistas y no están en EXP-005 caen en 5 sesiones? ¿Valdría la pena abrir cortos?"],
+          ["Universo", "S&P 1500 con datos completos al cierre del 2026-12-03 (1,476 acciones)."],
           ["Acciones", <>Entrada: apertura del {a.entrada_fecha} · salida: cierre del {a.salida_fecha} (5 sesiones)</>],
-          ["Bitcoin", <>Entrada: {usd(b.entrada_precio, 0)} ({ts(b.entrada_ts)}) · salida: {ts(b.salida_ts)} (120 horas)</>],
-          ["Pre-registro", <>fijado el 2026-12-04 antes de la apertura (acciones, commit <code>8b39430</code>) y a las 13:58 ET (Bitcoin, commit <code>59573ed</code>), antes de conocer los precios evaluados</>],
+          ["Pre-registro", <>fijado el 2026-12-04 antes de la apertura, commit <code>8b39430</code>, antes de conocer los precios evaluados</>],
           ["Datos", "Yahoo Finance (precios sin ajustar). El seguimiento se recalcula a diario mientras dura la ventana."],
           ["Código", "script sencillo (scripts/seguimiento_cortos.py) sin el ciclo de contratos y pruebas de los experimentos formales ni revisión independiente"],
         ]} />
         <p className="activo-descripcion" style={{ marginTop: 12 }}>
-          {accionesCerradas && b.ventana_cerrada
-            ? "Las dos ventanas ya cerraron: las cifras de abajo son finales."
-            : "Resultado en curso: las cifras cambian cada día hasta que cierren las ventanas."}{" "}
-          Datos generados el {ts(c.generado)}.
+          {accionesCerradas
+            ? "La ventana ya cerró: las cifras de abajo son finales."
+            : "Resultado en curso: las cifras cambian cada día hasta que cierre la ventana."}{" "}
+          Datos generados el {ts(c.generado)}. (Este exploratorio incluía una pata de Bitcoin,
+          retirada el 2026-12-06 a pedido del usuario — ver el{" "}
+          <Link href={`${EXP_DIR}/README.md`}>registro completo</Link>.)
         </p>
       </section>
 
@@ -98,10 +98,10 @@ export default function ExpCortosReporte() {
             cab={["Posición", "Entrada", "Último", "Stop (nivel)", "Distancia al stop (hoy)", "Estado", "P&L neto (USD)", "P&L neto (%)"]}
             filas={[
               ...k.posiciones.map((p) => [
-                <strong key="s">{p.simbolo === "BTC" ? "Bitcoin" : p.simbolo}</strong>,
-                usd(p.entrada, p.tipo === "bitcoin" ? 0 : 2),
-                usd(p.ultimo, p.tipo === "bitcoin" ? 0 : 2),
-                usd(p.stop.nivel_actual, p.tipo === "bitcoin" ? 0 : 2),
+                <strong key="s">{p.simbolo}</strong>,
+                usd(p.entrada),
+                usd(p.ultimo),
+                usd(p.stop.nivel_actual),
                 p.stop.estado === "activado" ? "—" : pct(p.stop.distancia_al_stop_pct),
                 p.stop.estado === "activado" ? `Stop activado (${p.stop.salida_en})` : "Abierta",
                 <span key="u" style={{ color: col(p.pnl_con_stop_usd) }}>{usd(p.pnl_con_stop_usd)}</span>,
@@ -154,10 +154,6 @@ export default function ExpCortosReporte() {
           <li>
             <strong>Comparaciones:</strong> grupo de control (las otras {a.control.n} acciones de la lista fija, en corto, igual ponderadas) y el SPY comprado.
           </li>
-          <li>
-            <strong>Bitcoin:</strong> entrada al precio del momento del registro, no “en la mañana”: Bitcoin ya había caído cerca de 7% ese día, así que entrar
-            en la mañana habría empezado con una ganancia conocida de antemano.
-          </li>
         </ul>
       </Sec>
 
@@ -199,53 +195,29 @@ export default function ExpCortosReporte() {
         </p>
       </Sec>
 
-      <Sec id="bitcoin" n="4" titulo="El corto de Bitcoin">
-        <div className="highlights-grid">
-          <Dato valor={usd(b.ultimo?.cierre, 0)} etiqueta={`precio actual (${ts(b.ultimo?.ts)})`} />
-          <Dato valor={pct(b.retorno_bruto_pct)} etiqueta="retorno del corto, antes de costos" tono={b.retorno_bruto_pct} />
-          <Dato valor={pct(b.retorno_neto_pct)} etiqueta="retorno del corto, con costos" tono={b.retorno_neto_pct} />
-          <Dato valor={pct(b.mayor_alza_contra_pct)} etiqueta="mayor alza en contra desde la entrada" />
-          <Dato valor={pct(b.mayor_baja_pct)} etiqueta="mayor baja desde la entrada" />
-        </div>
-        <h3 style={{ marginTop: 20 }}>Valor de la posición corta (inicia en $1,000)</h3>
-        <EquityChart history={hist} startingCapital={1000} height={160} />
-        {b.marcas_diarias?.length > 0 && (
-          <Tabla
-            cab={["Marca diaria", "Precio", "Retorno del corto (antes de costos)"]}
-            filas={b.marcas_diarias.map((m) => [ts(m.ts), usd(m.cierre, 0), <span key={m.ts} style={{ color: col(m.retorno_corto_bruto_pct) }}>{pct(m.retorno_corto_bruto_pct)}</span>])}
-          />
-        )}
-        <div className="motor-aviso" style={{ marginTop: 16 }}>
-          <strong>Referencia retrospectiva — no cuenta como prueba.</strong> Si se hubiera entrado “en la mañana”
-          ({usd(retro.entrada_precio, 0)}, apertura de EE. UU.), el corto iría{" "}
-          <strong style={{ color: col(retro.retorno_corto_bruto_pct) }}>{pct(retro.retorno_corto_bruto_pct)}</strong>. Pero esa caída ya había ocurrido cuando se fijó el
-          experimento, así que no mide si se podía anticipar.
-        </div>
-      </Sec>
-
-      <Sec id="conclusion" n="5" titulo="Qué se puede y qué no se puede concluir">
+      <Sec id="conclusion" n="4" titulo="Qué se puede y qué no se puede concluir">
         <ul>
           <li>Con 3 acciones y una ventana de 5 sesiones no hay significancia estadística posible: ni un buen resultado justifica abrir cortos, ni uno malo los descarta.</li>
           <li>
             Contexto previo (simulaciones históricas del mismo filtro bajista sobre el S&amp;P 1500): las acciones que cumplían estos criterios no cayeron más que el
             resto del universo a 30 sesiones; esa prueba tiene sesgo de supervivencia, que favorece los rebotes.
           </li>
-          <li>Un corto tiene pérdida potencial sin techo; en cripto, además, puede haber liquidación forzada y costos de financiamiento diarios.</li>
+          <li>Un corto tiene pérdida potencial sin techo.</li>
         </ul>
       </Sec>
 
-      <Sec id="limitaciones" n="6" titulo="Limitaciones declaradas">
+      <Sec id="limitaciones" n="5" titulo="Limitaciones declaradas">
         <ul>
-          <li>Muestra mínima: 3 acciones, una ventana de 5 sesiones y un solo activo de cripto.</li>
-          <li>Simulación en papel: sin costo de préstamo, dividendos, disponibilidad real de acciones para prestar ni liquidación forzada.</li>
+          <li>Muestra mínima: 3 acciones, una sola ventana de 5 sesiones.</li>
+          <li>Simulación en papel: sin costo de préstamo, dividendos ni disponibilidad real de acciones para prestar.</li>
           <li>Solo señales técnicas: las fundamentales y de comportamiento de mercado no se evaluaron por falta de datos.</li>
           <li>Precios de Yahoo Finance sin ajustar; las barras del día en curso son parciales hasta el cierre.</li>
-          <li>La entrada de las acciones es la apertura oficial del 2026-12-04; la de Bitcoin, el precio del momento del registro.</li>
+          <li>La entrada es la apertura oficial del 2026-12-04.</li>
           <li>El experimento no tiene revisión independiente: es un seguimiento exploratorio hecho a petición, no un experimento pre-registrado con el estándar del Research Lab.</li>
         </ul>
       </Sec>
 
-      <Sec id="repro" n="7" titulo="Reproducibilidad">
+      <Sec id="repro" n="6" titulo="Reproducibilidad">
         <p>
           Reglas fijadas de antemano, lista fija de las 42 candidatas y el script de seguimiento en{" "}
           <Link href={EXP_DIR}>{EXP_DIR.replace("https://github.com/", "")}</Link> del repositorio{" "}
