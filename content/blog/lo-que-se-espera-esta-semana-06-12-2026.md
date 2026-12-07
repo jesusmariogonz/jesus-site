@@ -2,6 +2,7 @@
 titulo: 'Lo que se espera esta semana 06/12/2026'
 fecha: 2026-12-06
 categoria: fintech
+tipoNota: calendario
 tags:
   - Economía
   - Fed

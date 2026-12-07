@@ -14,6 +14,10 @@ tags:
   - Peso Mexicano
   - Inflación
 resumen: 'La nómina no agrícola de noviembre en Estados Unidos quedó prácticamente congelada, con apenas -6,000 empleos y revisiones a la baja de casi 80,000 en los dos meses anteriores, justo cuando el ISM de Servicios sorprendió al alza con su lectura más fuerte en cuatro años. En México, las remesas de octubre crecieron a su ritmo más alto en dos años, mientras el peso cerró una racha de ocho sesiones consecutivas a la baja.'
+postura:
+  pregunta: '¿La nómina no agrícola de noviembre, con revisiones a la baja de casi 80,000 empleos, debería pesar más que el ISM de Servicios en su nivel más fuerte en cuatro años a la hora de que la Fed decida su próxima alza de tasas, o son dos lecturas igualmente válidas de una misma economía que todavía no define su rumbo?'
+  aFavor: 'El empleo es un indicador rezagado que refleja decisiones de contratación ya tomadas, mientras que los índices ISM capturan expectativas y actividad en tiempo real; si la Fed prioriza el ISM de Servicios sobre una nómina débil, está leyendo hacia dónde va la economía, no solo dónde estuvo el mes pasado.'
+  enContra: 'Las revisiones sistemáticas a la baja en dos meses consecutivos son la señal más concreta y menos sujeta a interpretación que ha producido esta temporada de datos; ignorar ese deterioro real del mercado laboral por una lectura de actividad que todavía no se traduce en contrataciones es exactamente el tipo de error que puede llevar a un banco central a subir tasas justo cuando el empleo ya se está debilitando.'
 imagen: /blog/portadas/lo-mas-importante-de-esta-semana-04-12-2026.jpg
 socialImagen: /blog/social/lo-mas-importante-de-esta-semana-04-12-2026.jpg
 ---
