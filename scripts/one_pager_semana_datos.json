@@ -1,63 +1,63 @@
 {
-  "semana_texto": "SEMANA DEL 23 AL 29 DE NOVIEMBRE DE 2026",
+  "semana_texto": "SEMANA DEL 30 DE NOVIEMBRE AL 6 DE DICIEMBRE DE 2026",
   "edicion_texto": "EDICIÓN SEMANAL · TOP 13",
-  "intro": "Una semana en la que México trazó la misma línea de soberanía dos veces en 48 horas —primero frente a la DEA, después frente a su propio gobernador de Querétaro—, Nvidia reinstaló a Jensen Huang sin esperar a que terminara la investigación que lo sacó, y la OPS confirmó que México perdió el estatus de país libre de sarampión que sostuvo desde 2016. Abajo, las 13 notas más relevantes de la semana.",
+  "intro": "Una semana que empezó con la muerte de Warren Buffett y terminó con decenas de miles de personas marchando por la autonomía del INE en 57 ciudades, incluida Monterrey. En medio: 13 detenidos en el Edomex por la Operación Enjambre, un funcionario de Conagua que se separó de su cargo por un Porsche sin declarar, y una semana entera de números contradictorios sobre qué tan firme está, en realidad, la demanda de IA. Abajo, las 13 notas más relevantes de la semana.",
   "flash": [
-    {"kicker": "GEOPOLÍTICA", "fecha": "26 NOV", "titulo": "La DEA abrió una línea de WhatsApp para denunciar al Cártel de Sinaloa \"desde dentro\". Sheinbaum respondió con una pregunta incómoda",
-     "desc": "Terry Cole anunció canales cifrados para denunciar funcionarios ligados al narco. Sheinbaum calificó la medida como \"evidente injerencia\" y preguntó si Washington aceptaría un canal igual para denunciar corrupción allá."},
-    {"kicker": "GEOPOLÍTICA", "fecha": "29 NOV", "titulo": "México perdió el estatus de país libre de sarampión que había sostenido desde 2016",
-     "desc": "La OPS confirmó que el virus circuló sin interrupción por más de 12 meses. El brote, que acumula más de 20,000 casos, empezó con un niño no vacunado de una comunidad menonita en Chihuahua que viajó a Texas."},
-    {"kicker": "FINTECH", "fecha": "26 NOV", "titulo": "Stripe busca una valuación de más de $200,000 millones sin salir a bolsa",
-     "desc": "Es la cuarta oferta de recompra de acciones en menos de dos años, cada una con una cifra más alta que la anterior — y ninguna una oferta pública inicial."}
+    {"kicker": "GEOPOLÍTICA", "fecha": "4 DIC", "titulo": "El funcionario de Conagua con un Porsche que no declaró se separó del cargo",
+     "desc": "La ASF detectó $85.7 millones de pesos en irregularidades en obras de un programa de agua en Coahuila y Durango. Se separó del cargo el mismo día que se destapó el reportaje."},
+    {"kicker": "IA", "fecha": "4 DIC", "titulo": "Los despidos que citan IA subieron 16 veces en un mes",
+     "desc": "De 1,265 en octubre a casi 21,000 en noviembre, según Challenger, Gray & Christmas. El salto es real, pero la categoría misma depende de qué decide decir cada empresa, no de una medición independiente."},
+    {"kicker": "GEOPOLÍTICA", "fecha": "5 DIC", "titulo": "El arancel de 50% al acero mexicano sigue sin acuerdo, pese a meses de promesas",
+     "desc": "México ha dicho desde octubre que una reducción está \"cerca\". La industria acerera opera a solo 55% de su capacidad mientras la negociación se estira sin fecha concreta."}
   ],
   "main": {
-    "kicker": "LO MÁS RELEVANTE DE LA SEMANA · SEGURIDAD", "fecha": "28 NOV",
-    "titulo": "\"El R2\" ingresó al Altiplano casi un año después del asesinato de Carlos Manzo. Su hermano, \"El R1\", es señalado como el autor intelectual",
-    "dek": "Rafael Álvarez Ayala, presunto líder de \"Los Rs\" —el brazo armado del CJNG en Michoacán y Jalisco—, ingresó al penal de máxima seguridad del Altiplano 20 días después de ser detenido en un enfrentamiento armado en Zapopan. Su nombre conecta con uno de los crímenes que más indignación generó en México este año.",
-    "cuerpo": "La Fiscalía de Michoacán señala a su hermano, Ramón Ángel Álvarez Ayala, \"El R1\", como el autor intelectual del asesinato del alcalde de Uruapan, Carlos Manzo, ocurrido el 1 de noviembre de 2025 en plena celebración del Día de Muertos. La investigación acumula ya 34 personas detenidas, incluido un presunto informante que compartía la agenda privada del alcalde directamente con el CJNG.\n\nLa captura de El R2, ocurrida el 8 de noviembre en un enfrentamiento armado donde cayeron otras 19 personas, confirma que la presión sobre la estructura de Los Rs no se detuvo con el paso de los meses. Pero mientras El R1 —el hermano señalado como quien ordenó el crimen, no quien lo ejecutó— siga libre, la pregunta que más le importa al caso que generó la mayor indignación pública del año sigue sin resolverse.",
-    "foto": "public/blog/portadas/r2-altiplano-cjng-carlos-manzo-hermano-r1.jpg"
+    "kicker": "LO MÁS RELEVANTE DE LA SEMANA · BUSINESS", "fecha": "3 DIC",
+    "titulo": "Murió Warren Buffett a los 96 años: la vida, las inversiones, la filantropía y el legado del inversionista que convirtió una textilera en una empresa de 1.2 billones de dólares",
+    "dek": "Buffett murió el 1 de diciembre de 2026, según el anuncio de Berkshire Hathaway recogido por CNBC y Yahoo Finance; no se informó el lugar ni la causa. Dirigió la compañía durante seis décadas, con un rendimiento anual compuesto de casi 20%.",
+    "cuerpo": "Berkshire Hathaway cerró el martes con un valor de 1.2 billones de dólares, el resultado de medio siglo convirtiendo una textilera en quiebra de Nueva Inglaterra en uno de los conglomerados más grandes del mundo. Buffett dejó, además del historial de inversión, una promesa de regalar 99% de su fortuna y una sucesión ya en marcha: Greg Abel como director general y Howard Buffett como presidente del consejo.\n\nEs la noticia que más medios distintos cubrieron esta semana, y la que mejor resume un patrón que esta serie también documentó en otros frentes: el peso de una sola figura o una sola decisión sobre instituciones que, en teoría, están diseñadas para funcionar sin depender de ella.",
+    "foto": "public/blog/portadas/murio-warren-buffett-96-anos-vida-inversiones-filantropia-legado.jpg"
   },
   "secundaria_larga": {
-    "kicker": "GEOPOLÍTICA · 2ª MÁS RELEVANTE", "fecha": "25 NOV",
-    "titulo": "Inés Gómez Mont fue deportada a España, no a México, después de cinco años prófuga",
-    "desc": "Gómez Mont, prófuga desde 2021 por lavado de dinero y delincuencia organizada, fue detenida en Miami el 30 de octubre y deportada por Estados Unidos a España —no entregada a México, que tiene al menos tres órdenes de aprehensión vigentes en su contra—. Sheinbaum confirmó que México ya solicitó su extradición a España y anunció una nota diplomática a Washington después de que Interpol retirara, sin explicación pública, la ficha roja contra ella hace aproximadamente un mes. La secuencia de fechas es lo que más llama la atención: una persona buscada internacionalmente pierde su alerta de Interpol justo antes de ser detenida en el país donde finalmente estaba, y termina en un tercer país sin que el gobierno que la busca desde 2021 logre su entrega.",
+    "kicker": "GEOPOLÍTICA · 2ª MÁS RELEVANTE", "fecha": "6 DIC",
+    "titulo": "Entre 16 mil y 100 mil personas marcharon por la autonomía del INE. La cifra que de verdad importa es otra: 334 votos en abril",
+    "desc": "Decenas de miles marcharon este domingo en 57 ciudades, incluida Monterrey, exigiendo un INE \"ciudadano y autónomo\" de cara a la elección de 2027. Las cifras de asistencia —de 16 mil según autoridades a 100 mil según organizadores, solo en la capital— están en disputa, como en cada marcha de este tipo. La que no está en disputa es la de abril: 334 diputados de Morena y sus aliados votaron para nombrar a tres nuevos consejeros del INE, dos de ellos con vínculos documentados al oficialismo. La marcha no cambia esa votación; eleva el costo político de que se repita el mismo patrón quienes elijan a la presidencia definitiva del instituto en enero.",
     "foto": null
   },
   "secundaria_corta": {
-    "kicker": "IA · 3ª MÁS RELEVANTE", "fecha": "27 NOV",
-    "titulo": "79% de las empresas ya tiene agentes de IA en producción. Solo 2% les ha dado controles de identidad diseñados para ellos",
-    "desc": "SailPoint llama a esto una \"brecha de seguridad de agentes\" de 40 a 1, y advierte que las identidades de máquina ya superan 45 a 1 a las identidades humanas dentro de una organización típica. La firma predice un \"Authorized Outage\": un agente mal configurado causando una disrupción de cadena de suministro valuada en miles de millones.",
-    "foto": "public/blog/portadas/sailpoint-brecha-seguridad-identidad-agentes-ia-40-a-1.jpg"
+    "kicker": "GEOPOLÍTICA · 3ª MÁS RELEVANTE", "fecha": "3 DIC",
+    "titulo": "13 detenidos, 4 alcaldes entre ellos: lo que la Operación Enjambre dice sobre la infiltración criminal en gobiernos municipales",
+    "desc": "La SSPC y la Fiscalía del Edomex detuvieron a 13 servidores públicos por extorsión y secuestro, incluida la alcaldesa de Valle de Bravo. El operativo acumula ya más de cien detenciones desde 2024, la mayoría mandos policiacos, no alcaldes.",
+    "foto": "public/blog/portadas/operacion-enjambre-13-detenidos-edomex-cuatro-alcaldes-extorsion.jpg"
   },
   "datos": [
-    {"valor": "40 a 1", "etiqueta": "Brecha entre empresas con agentes de IA en producción (79%) y las que tienen controles de identidad para ellos (2%)"},
-    {"valor": "20 días", "etiqueta": "Entre la captura de \"El R2\" y su ingreso al penal del Altiplano"},
-    {"valor": "+12 meses", "etiqueta": "Transmisión endémica continua de sarampión que le costó a México su certificación ante la OPS"},
-    {"valor": "$159,000M → $200,000M+", "etiqueta": "Salto en la valuación que busca Stripe en su cuarta oferta de recompra en dos años"}
+    {"valor": "334 votos", "etiqueta": "De diputados de Morena y aliados para nombrar a tres consejeros del INE en abril, el dato detrás de la marcha del domingo"},
+    {"valor": "20,992", "etiqueta": "Despidos que citaron IA como causa en noviembre, frente a 1,265 en octubre — un salto de 16 veces en un mes"},
+    {"valor": "$85.7 millones", "etiqueta": "Irregularidades detectadas por la ASF en el caso del funcionario de Conagua con el Porsche no declarado"},
+    {"valor": "75x", "etiqueta": "Múltiplo de valuación sobre ingresos de Sierra, la startup de agentes de IA de Bret Taylor"}
   ],
   "media": [
-    {"kicker": "BUSINESS", "fecha": "23 NOV", "titulo": "Nvidia reinstaló a Jensen Huang diez días después de su renuncia, sin esperar a que termine la investigación",
-     "desc": "El consejo votó por unanimidad su regreso tras recibir información de altos niveles del gobierno de EU, con la acción cayendo cerca de 33% y con Trump y Elon Musk empujando el regreso. Huang declarará ante el Congreso el 1 y el 3 de diciembre.",
-     "foto": "public/blog/portadas/nvidia-reinstala-jensen-huang-diez-dias-investigacion-abierta-presion.jpg"},
-    {"kicker": "GEOPOLÍTICA", "fecha": "24 NOV", "titulo": "México frenó la extradición de \"El Chapo Isidro\" después de haber entregado a 92 capos a Estados Unidos en un año",
-     "desc": "La fiscal Ernestina Godoy confirmó que será juzgado primero en México. El giro ocurre mientras México documenta que Washington no le ha entregado ninguno de los 269 requeridos que ha solicitado desde 2018.",
+    {"kicker": "FINTECH", "fecha": "4 DIC", "titulo": "Sierra vale $30,000 millones con $400 millones de ingresos",
+     "desc": "La startup de agentes de IA de Bret Taylor duplicó su valuación en seis meses. El múltiplo implícito, 75 veces ingresos, es la clase de número que en cualquier otra industria generaría una alarma inmediata.",
+     "foto": "public/blog/portadas/sierra-30000-millones-75x-arr-valuacion-ia-aplicada.jpg"},
+    {"kicker": "FINTECH", "fecha": "3 DIC", "titulo": "Salesforce superó expectativas y aun así se desplomó 10%",
+     "desc": "Superó el consenso de ingresos y utilidad del trimestre, pero cayó con fuerza por una guía débil. Snowflake, con un leve tropiezo en utilidad, subió por una guía elevada — el mercado premiando la guía futura sobre el resultado ya confirmado.",
      "foto": null},
-    {"kicker": "GEOPOLÍTICA", "fecha": "27 NOV", "titulo": "Sheinbaum dice que Querétaro \"ya tiene claro\" los límites de EU en su academia policial",
-     "desc": "Casi dos meses después de la polémica inicial, es la segunda vez en la misma semana que el gobierno federal traza esa línea de soberanía: el jueves fue frente a la DEA, el viernes frente a uno de sus propios gobernadores.",
-     "foto": "public/blog/portadas/academia-policial-queretaro-limites-kuri-sheinbaum-segunda-vez.jpg"}
+    {"kicker": "LEADERSHIP", "fecha": "3 DIC", "titulo": "Nadie sabe quién responde cuando falla el agente de IA",
+     "desc": "Una encuesta de Gartner encontró que 95% de las organizaciones tuvo un incidente ligado a agentes de IA en el último año, y 57% sabe que su gobernanza es débil para prevenirlo. El problema no es técnico: es que nadie fue designado como responsable antes del despliegue.",
+     "foto": "public/blog/portadas/nadie-sabe-quien-responde-cuando-falla-agente-ia.jpg"}
   ],
   "abajo": [
-    {"kicker": "BUSINESS-ANALYTICS", "fecha": "27 NOV", "titulo": "Solo 4.4% del almacenamiento empresarial está realmente en uso",
-     "desc": "Un análisis de 16 petabytes de almacenamiento real encontró que 88.3% de los archivos no se ha tocado en más de un año. Es, casi en su totalidad, el mismo dato no estructurado que las empresas dicen necesitar para su propia IA.",
-     "foto": "public/blog/portadas/4-4-por-ciento-almacenamiento-empresarial-activo-dato-oscuro-ia.jpg"},
-    {"kicker": "FINTECH", "fecha": "26 NOV", "titulo": "Deere rompió una racha de seis trimestres consecutivos superando expectativas",
-     "desc": "Utilidad por acción de $3.89, por debajo del consenso, pero ingresos arriba y la acción subió 4.62% de todos modos — el mercado premió la guía hacia 2027 sobre el resultado ya confirmado del trimestre.",
+    {"kicker": "OPINIÓN", "fecha": "3 DIC", "titulo": "Gestionar un equipo de agentes de IA ya es tan importante como gestionar personas",
+     "desc": "Un reporte de Zendesk encontró que 81% de los líderes ya considera a sus agentes de IA parte de su fuerza laboral. El trabajo que definía al mando medio —coordinar— no desaparece: adquiere un nuevo tipo de subordinado.",
+     "foto": "public/blog/portadas/fin-middle-manager-gestionar-agentes-ia-no-personas.jpg"},
+    {"kicker": "CLOUD", "fecha": "3 DIC", "titulo": "La NSA y ocho gigantes tecnológicos advierten que descubrimientos de la IA amenazan parte del cifrado actual",
+     "desc": "OpenAI, Anthropic y Google respaldaron la guía para acelerar la migración a criptografía poscuántica. Nadie ha dicho públicamente qué se descubrió ni qué algoritmos están en juego.",
      "foto": null},
-    {"kicker": "FINTECH", "fecha": "25 NOV", "titulo": "Dell disparó sus ingresos 103% por servidores de IA. Analog Devices superó expectativas y aun así se desplomó 19%",
-     "desc": "Seis empresas reportaron el mismo martes, con una dispersión inusual entre sus números y cómo reaccionó el mercado — la semana que mejor resume el patrón de que la guía pesa más que el resultado ya confirmado.",
-     "foto": "public/blog/portadas/resultados-trimestrales-dell-best-buy-hp-workday-adi-medtronic-24-noviembre.jpg"},
-    {"kicker": "FINTECH", "fecha": "24 NOV", "titulo": "Nvidia es cliente, inversionista y acreedor de las mismas empresas que le compran chips",
-     "desc": "Un análisis documenta cómo Nvidia, Microsoft, Google, Amazon, OpenAI, Anthropic, Oracle y CoreWeave están conectados por participaciones, contratos y garantías que se mueven entre ellos mismos. El riesgo no es que la demanda sea falsa, es que nadie sabe quién absorbe la pérdida si una pieza falla.",
+    {"kicker": "IA", "fecha": "3 DIC", "titulo": "¿Puede una webcam detectar la somnolencia sin mandar tu cara a la nube?",
+     "desc": "Un prototipo que corre en local, no guarda video y no identifica a nadie, con un puntaje de riesgo que se explica señal por señal. Qué funcionó y qué no, probado con una persona y una cámara.",
+     "foto": "public/blog/portadas/webcam-detectar-somnolencia-sin-nube-prototipo.jpg"},
+    {"kicker": "BUSINESS", "fecha": "5 DIC", "titulo": "BP vende su negocio de combustibles en México a HR Sol tras casi una década",
+     "desc": "El trato incluye estaciones propias, arrendadas y venta mayorista. No se reveló el precio ni cuántas estaciones forman parte — PETROIntelligence contaba 222 en octubre, la mitad del máximo histórico de BP en el país.",
      "foto": null}
   ]
 }
