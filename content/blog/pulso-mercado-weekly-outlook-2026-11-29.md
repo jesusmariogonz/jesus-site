@@ -29,7 +29,7 @@ Wall Street cierra noviembre con un rebote de más de 5% en sus principales índ
 | Martes 1 de diciembre | [ISM Manufacturero (noviembre)](/blog/ism-manufacturero-jolts-noviembre-2026-economia-eu-resiliente) | Estados Unidos | Alta | Referencia sobre el estado del sector manufacturero de cara al cierre del año; se publica a las 10:00am ET |
 | Martes 1 de diciembre | [JOLTS (vacantes de empleo, octubre)](/blog/ism-manufacturero-jolts-noviembre-2026-economia-eu-resiliente) | Estados Unidos | Media | Contexto adicional sobre la holgura del mercado laboral antes del reporte de empleo del viernes |
 | Miércoles 2 de diciembre | [ISM de Servicios (noviembre)](/blog/ism-servicios-noviembre-2026-sorpresa-alza-55-8) | Estados Unidos | Alta | El sector servicios representa la mayor parte de la economía estadounidense; se publica a las 10:00am ET |
-| Viernes 4 de diciembre | Nómina no agrícola / reporte de empleo (noviembre) | Estados Unidos | Alta | Último dato de empleo relevante antes de la decisión de la Fed del 9 de diciembre; se publica a las 8:30am ET |
+| Viernes 4 de diciembre | [Nómina no agrícola / reporte de empleo (noviembre)](/blog/nomina-no-agricola-noviembre-2026-revisiones-78000-empleos) | Estados Unidos | Alta | Último dato de empleo relevante antes de la decisión de la Fed del 9 de diciembre; se publica a las 8:30am ET |
 
 No logramos confirmar con una fuente primaria la fecha exacta del reporte ADP de empleo privado de esta semana, ni un calendario de oradores de la Fed —es probable que la mayoría de los funcionarios entre en el periodo de silencio previo a la decisión del 9 de diciembre—. Tampoco encontramos confirmado un calendario de datos económicos de México (INEGI/Banxico) específico para esta semana.
 
