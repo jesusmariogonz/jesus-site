@@ -31,7 +31,6 @@ datosClave:
     etiqueta: 'Dólares que, según CNBC, había donado desde que prometió en 2006 regalar 99% de su fortuna; su patrimonio personal se estimaba en unos $160,000 millones, sin fuente ni fecha en esa nota'
     periodo: '2006–2026'
     fuente: 'CNBC'
-destacada: true
 imagen: /blog/portadas/murio-warren-buffett-96-anos-vida-inversiones-filantropia-legado.jpg
 socialImagen: /blog/social/murio-warren-buffett-96-anos-vida-inversiones-filantropia-legado.jpg
 gancho: 'Murió Warren Buffett a los 96 años. Dirigió Berkshire Hathaway seis décadas, rindió casi 20% anual y prometió regalar 99% de su fortuna. Esto es lo que hizo, lo que deja y lo que todavía no se sabe.'
