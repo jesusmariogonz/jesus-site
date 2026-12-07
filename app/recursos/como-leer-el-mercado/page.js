@@ -33,9 +33,10 @@ export default function ColeccionComoLeerElMercado() {
           <p className="lib-hero-desc">
             Una formación progresiva para comprender los mercados financieros,
             construir sistemas de inversión y evaluar decisiones con datos,
-            riesgo y evidencia. Cuatro libros, cada uno con una metodología
-            didáctica de 13 semanas (91 días): lección diaria, ejercicios con
-            respuesta, práctica documentada contra datos reales de{" "}
+            riesgo y evidencia. Tres libros con una metodología didáctica de
+            13 semanas (91 días) y un cuaderno de práctica con IA: lección
+            diaria, ejercicios con respuesta, práctica documentada contra datos
+            reales de{" "}
             <Link href="/pulso-mercado">Pulso de Mercado</Link> y un proyecto
             que crece de libro en libro — tu propio sistema de inversión,
             documentado y probado. Paper trading siempre: dinero ficticio,
@@ -92,7 +93,8 @@ export default function ColeccionComoLeerElMercado() {
             </li>
             <li>
               <strong>Viernes:</strong> repaso mezclado (en el Libro 2,
-              laboratorio en hoja de cálculo).
+              laboratorio en hoja de cálculo; en el Libro 3, laboratorio en
+              Python).
             </li>
             <li>
               <strong>Sábado:</strong> técnica Feynman — explicar la idea con
@@ -118,7 +120,11 @@ export default function ColeccionComoLeerElMercado() {
             estados financieros y gráficas con criterio, escribir reglas con
             números, y tener un Plan base con registro de práctica. Al
             terminar el Libro 2: un sistema probado con backtest honesto y
-            simulación. Lo que el curso NO promete: rendimientos, ni volverte
+            simulación. Al terminar el Libro 3: un reporte con reglas de
+            decisión previas, donde se distingue lo calculado de lo supuesto, y
+            las condiciones para pasar a capital real. El Libro 4 es el cuaderno
+            con 324 ejercicios y flujos de trabajo con IA para practicar todo lo
+            anterior. Lo que el curso NO promete: rendimientos, ni volverte
             experto en 90 días — "todavía no" es un resultado válido de cada
             puerta, y nada de esto es asesoría financiera personalizada.
           </p>

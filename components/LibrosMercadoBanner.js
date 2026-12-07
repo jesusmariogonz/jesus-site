@@ -41,8 +41,8 @@ export default function LibrosMercadoBanner() {
 
       <ul className="lmb-lista">
         <li>
-          <strong>13 semanas por libro:</strong> lección diaria, ejercicios con respuesta y diario de
-          práctica.
+          <strong>13 semanas en cada libro de 90 días:</strong> lección diaria, ejercicios con respuesta y
+          diario de práctica.
         </li>
         <li>
           <strong>Libro 1 · Fundamentos:</strong> parte de cero, de precios e inflación a valuación,
@@ -50,6 +50,14 @@ export default function LibrosMercadoBanner() {
         </li>
         <li>
           <strong>Libro 2 · Sistemas:</strong> backtesting honesto y laboratorios en hoja de cálculo.
+        </li>
+        <li>
+          <strong>Libro 3 · Cuantitativo:</strong> estadística, riesgo, opciones y validación contra el
+          azar, con laboratorios en Python.
+        </li>
+        <li>
+          <strong>Libro 4 · Practica con IA:</strong> 324 ejercicios con código y ocho flujos de trabajo
+          con IA.
         </li>
         <li>
           <strong>Paper trading:</strong> dinero ficticio, nunca una recomendación de compra o venta.
