@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:19:42.333915+00:00",
+  "generated_at": "2026-12-07T21:41:14.369091+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -13,9 +13,9 @@
           "stop_price": 93.40071541922433,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 96.695,
-          "unrealized_pnl": 4.6,
-          "unrealized_pnl_pct": 1.61
+          "current_price": 96.25,
+          "unrealized_pnl": 3.27,
+          "unrealized_pnl_pct": 1.15
         },
         {
           "symbol": "IJR",
@@ -25,9 +25,9 @@
           "stop_price": 134.89,
           "shares": 2,
           "asset_type": "Equity ETF",
-          "current_price": 137.27,
-          "unrealized_pnl": -0.58,
-          "unrealized_pnl_pct": -0.21
+          "current_price": 136.52,
+          "unrealized_pnl": -2.08,
+          "unrealized_pnl_pct": -0.76
         }
       ],
       "closed_positions": [
@@ -1090,14 +1090,14 @@
         },
         {
           "date": "2026-12-07",
-          "equity": 466.43,
+          "equity": 463.59,
           "cash": -98.2,
           "blend_value": 0.0,
-          "unrealized_pnl": 4.03,
+          "unrealized_pnl": 1.19,
           "open_count": 2,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -0.09,
+          "cumulative_return_pct": -0.69,
           "closed_today_detail": [],
           "ordenes_fallidas_hoy": [],
           "discarded_candidates_today": [
@@ -1157,9 +1157,9 @@
               "costo_estimado": 0.0
             }
           ],
-          "daily_loss_pct": 0.54,
-          "drawdown_pct": 0.98,
-          "daily_loss_breaker_tripped": false,
+          "daily_loss_pct": 1.14,
+          "drawdown_pct": 1.58,
+          "daily_loss_breaker_tripped": true,
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
@@ -1178,9 +1178,9 @@
           "stop_price": 28.03,
           "shares": 7,
           "asset_type": "Stock",
-          "current_price": 28.815,
-          "unrealized_pnl": -0.8,
-          "unrealized_pnl_pct": -0.4
+          "current_price": 28.92,
+          "unrealized_pnl": -0.07,
+          "unrealized_pnl_pct": -0.03
         },
         {
           "symbol": "XLP",
@@ -1190,9 +1190,9 @@
           "stop_price": 89.91160011291504,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 92.54,
-          "unrealized_pnl": 9.72,
-          "unrealized_pnl_pct": 3.63
+          "current_price": 92.45,
+          "unrealized_pnl": 9.45,
+          "unrealized_pnl_pct": 3.53
         },
         {
           "symbol": "XLF",
@@ -1202,9 +1202,9 @@
           "stop_price": 56.29607146126883,
           "shares": 5,
           "asset_type": "Equity ETF",
-          "current_price": 56.435,
-          "unrealized_pnl": -2.92,
-          "unrealized_pnl_pct": -1.03
+          "current_price": 56.25,
+          "unrealized_pnl": -3.85,
+          "unrealized_pnl_pct": -1.35
         }
       ],
       "closed_positions": [
@@ -2097,19 +2097,36 @@
         },
         {
           "date": "2026-12-07",
-          "equity": 665.35,
+          "equity": 664.89,
           "cash": -96.15,
           "blend_value": 0.0,
-          "unrealized_pnl": 5.99,
+          "unrealized_pnl": 5.53,
           "open_count": 3,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -3.46,
+          "cumulative_return_pct": -3.53,
           "closed_today_detail": [],
-          "ordenes_fallidas_hoy": [],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": 0.09,
-          "drawdown_pct": 6.78,
+          "ordenes_fallidas_hoy": [
+            {
+              "symbol": "XLF",
+              "accion": "SELL",
+              "error": "XLF SELL 5: estado final = 'PreSubmitted'"
+            }
+          ],
+          "discarded_candidates_today": [
+            {
+              "symbol": "EMR",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "XLY",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            }
+          ],
+          "daily_loss_pct": 0.16,
+          "drawdown_pct": 6.84,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
@@ -2129,9 +2146,9 @@
           "stop_price": 81.61965915134975,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 90.63,
-          "unrealized_pnl": 12.86,
-          "unrealized_pnl_pct": 16.54
+          "current_price": 87.96,
+          "unrealized_pnl": 10.19,
+          "unrealized_pnl_pct": 13.1
         },
         {
           "symbol": "BILL",
@@ -2142,9 +2159,9 @@
           "initial_stop_price": 54.34,
           "shares": 3,
           "asset_type": "Stock",
-          "current_price": 61.835,
-          "unrealized_pnl": 0.49,
-          "unrealized_pnl_pct": 0.27
+          "current_price": 61.59,
+          "unrealized_pnl": -0.24,
+          "unrealized_pnl_pct": -0.13
         }
       ],
       "closed_positions": [
@@ -2786,19 +2803,40 @@
         },
         {
           "date": "2026-12-07",
-          "equity": 463.51,
+          "equity": 460.11,
           "cash": 187.38,
           "blend_value": 0.0,
-          "unrealized_pnl": 13.35,
+          "unrealized_pnl": 9.95,
           "open_count": 2,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -0.92,
+          "cumulative_return_pct": -1.65,
           "closed_today_detail": [],
           "ordenes_fallidas_hoy": [],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": -0.41,
-          "drawdown_pct": 1.14,
+          "discarded_candidates_today": [
+            {
+              "symbol": "NET",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "CRWD",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "S",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "OKTA",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            }
+          ],
+          "daily_loss_pct": 0.33,
+          "drawdown_pct": 1.86,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
