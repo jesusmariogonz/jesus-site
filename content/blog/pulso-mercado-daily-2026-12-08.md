@@ -10,7 +10,7 @@ tags:
   - Bitcoin
   - SpaceX
   - Tesla
-resumen: 'Wall Street extendió su racha de pérdidas el lunes, arrastrada por el desplome de 10% en Tesla tras el fin de las conversaciones de fusión con SpaceX. Nvidia todavía no presenta su 10-Q ante la SEC, con la ventana de gracia regulatoria venciendo este miércoles, el mismo día de la decisión de la Fed.'
+resumen: 'Wall Street cerró el martes con ganancias moderadas, con una rotación hacia software empresarial compensando la debilidad persistente en semiconductores, de cara a la decisión de la Fed de mañana. Nvidia todavía no presenta su 10-Q ante la SEC, confirmado directamente en EDGAR, con la ventana de gracia venciendo mañana mismo.'
 imagen: /blog/portadas/mercados-hoy-fija.jpg
 socialImagen: /blog/social/pulso-mercado-daily-2026-12-08.jpg
 ---
@@ -19,35 +19,35 @@ socialImagen: /blog/social/pulso-mercado-daily-2026-12-08.jpg
 
 | Activo | Nivel | Cambio |
 |---|---|---|
-| S&P 500 | 7,222.54 | -1.02% |
-| Nasdaq 100 | 26,454.18 | -1.64% |
-| Russell 2000 | 2,725.26 | -1.72% |
-| Dow Jones | 50,420.61 | -0.67% |
-| VIX | 23.26 | +7.3% |
-| S&P/BMV IPC | 70,972.50 | -0.81% |
-| USD/MXN | ≈19.92 | +0.8% |
-| US 10Y | 5.00% | -1.8 pb |
-| WTI | 81.59 | -1.9% |
+| S&P 500 | 7,257.08 | +0.48% |
+| Nasdaq 100 | 26,691.38 | +0.90% |
+| Russell 2000 | 2,716.48 | -0.32% |
+| Dow Jones | 50,738.80 | +0.63% |
+| VIX | 21.71 | -6.7% |
+| S&P/BMV IPC | 70,847.32 | -0.18% |
+| USD/MXN | ≈19.85 | +0.52% |
+| US 10Y | 5.00% | sin cambio |
+| WTI | 82.21 | +0.76% |
 
-Niveles del cierre del lunes 7 de diciembre, el último día hábil antes de esta edición. El USD/MXN refleja además el movimiento hacia la apertura de hoy.
+Niveles del cierre real de hoy martes 8 de diciembre, frente al cierre del lunes 7 de diciembre.
 
 ## Market Regime
 
-El mercado extendió el lunes su segunda sesión consecutiva de pérdidas, aunque por una razón distinta a la del viernes anterior: el detonante fue el colapso de las conversaciones de fusión entre Tesla y SpaceX, confirmado en un reporte regulatorio que citó desacuerdos de valuación. Tesla se desplomó cerca de 10%, su peor sesión desde julio. A eso se sumó la persistencia de la incertidumbre regulatoria en Nvidia, que al cierre de esta edición todavía no presenta su reporte 10-Q ante la SEC, confirmado directamente en el listado de EDGAR.
+El mercado cerró hoy con ganancias moderadas, revirtiendo parte de la caída del lunes gracias a una rotación hacia software empresarial que compensó la debilidad persistente en semiconductores de cara a la decisión de la Fed de mañana. Oracle encabezó un repunte en software —Salesforce, ServiceNow y otros nombres del sector avanzaron con fuerza— en lo que varias coberturas describen como una rotación de capital saliendo de nombres de chips todavía bajo presión hacia software, más que una respuesta a una noticia específica de alguna de esas empresas. Tesla extendió levemente su caída (-0.9%) tras el desplome de 10% del lunes, sin encontrar un rebote inmediato. Nvidia, por su parte, sigue sin presentar su reporte 10-Q ante la SEC —lo confirmamos directamente en el listado de EDGAR al cierre de esta edición—, con la ventana de gracia regulatoria venciendo mañana mismo, el mismo día de la decisión de la Fed.
 
-Trend → ↓ (segunda sesión consecutiva a la baja) · Breadth → ↓ (Tesla concentró el daño, pero los cuatro índices principales cerraron en rojo) · Momentum → ↓ (extiende la caída del viernes) · Volatility → ↑ (VIX subió a 23.26, su nivel más alto desde la corrección de mediados de noviembre) · Rates → → (Treasury a 10 años prácticamente sin cambio, en 5.00%) · USD → ↑ (el peso mexicano se debilitó hacia la apertura de hoy)
+Trend → ↑ (primera sesión de ganancias tras dos días de pérdidas) · Breadth → ↑ (rotación amplia hacia software, aunque Tesla y semiconductores no participaron) · Momentum → → (recuperación parcial, no una reversión completa de la caída del lunes) · Volatility → ↓ (VIX bajó a 21.71, desde 23.26) · Rates → → (Treasury a 10 años sin cambio, en 5.00%) · USD → ↑ (el peso mexicano cerró más débil, en 19.85 por dólar)
 
 ## Qué importó hoy
 
-**Tesla y SpaceX confirmaron el fin de sus conversaciones de fusión.** Los comités especiales que negociaban una combinación en acciones no lograron acordar un múltiplo de valuación, terminando semanas de reportes que habían impulsado a Tesla más de 15% desde finales de noviembre. La acción cayó cerca de 10% en la sesión. Horizonte: Swing.
+**Una rotación hacia software empresarial impulsó a los índices, con Oracle a la cabeza.** Varias coberturas de mercado describen el avance de hoy en nombres como Oracle, Salesforce y ServiceNow como resultado de capital saliendo de semiconductores —todavía bajo presión desde el reporte sobre ingresos de OpenAI del viernes pasado— hacia software, más que una reacción a noticias específicas de esas empresas. Horizonte: Swing.
 
-**Nvidia sigue sin presentar su 10-Q, con la ventana de gracia venciendo este miércoles.** Confirmamos directamente en el listado de EDGAR de la SEC que la compañía no tiene registrado un 10-Q posterior al del 26 de agosto. La fecha límite original era el 4 de diciembre; bajo la regla 12b-25, la compañía tiene hasta el 9 de diciembre —el mismo día de la decisión de la Fed— para presentarlo sin quedar formalmente en falta. Horizonte: Swing.
+**Nvidia llega a la víspera de la decisión de la Fed sin haber presentado su 10-Q.** Confirmamos directamente en el listado de EDGAR de la SEC que la compañía no tiene registrado un 10-Q posterior al del 26 de agosto. La ventana de gracia bajo la regla 12b-25 vence mañana, 9 de diciembre —el mismo día en que la Fed anuncia su decisión de tasas—, dos catalizadores de alto impacto coincidiendo en la misma sesión. Horizonte: Swing.
 
-**El último tramo del lock-up de SpaceX vence hoy, liberando hasta 798 millones de acciones para la venta.** Según cobertura de mercado basada en reportes de la propia SpaceX, este es el último bloque de restricciones de venta tras su salida a bolsa, lo que añade una variable adicional de oferta en un día en que las dos empresas de Musk ya estaban bajo presión por el fin de la fusión. Horizonte: Swing.
+**Tesla no logró estabilizarse tras el desplome del lunes.** La acción cerró con una caída adicional de 0.9%, sin el rebote que algunos operadores esperaban tras la liquidación del día anterior por el fin de las conversaciones de fusión con SpaceX. Horizonte: Swing.
 
-**Bitcoin muestra señales de estabilización después de tocar un mínimo de varias semanas.** El criptoactivo cotiza cerca de $47,700, recuperándose desde un mínimo de aproximadamente $43,000 el viernes 5 de diciembre, aunque todavía muy por debajo de los cerca de $60,000 con los que abrió el mes. Horizonte: Position.
+**Bitcoin se mantiene cerca de $47,700, sin cambios significativos frente a ayer.** El criptoactivo continúa estabilizado en ese nivel, todavía muy por debajo de los cerca de $60,000 con los que abrió diciembre, tras el episodio de venta por la alerta de criptografía de la NSA la semana pasada. Horizonte: Position.
 
-No encontramos otra noticia Tier 1 o Tier 2 adicional con fuente confiable para la sesión del lunes o la madrugada de hoy.
+No encontramos otra noticia Tier 1 o Tier 2 adicional con fuente confiable para la sesión de hoy.
 
 ## Macro
 
@@ -55,20 +55,21 @@ No hay datos macro Tier 1 nuevos hoy. La semana concentra su atención en la dec
 
 ## Tasas y bonos
 
-El Treasury a 10 años cerró el lunes en 5.00%, prácticamente sin cambio frente al viernes (5.02%), lo que sugiere que el mercado de bonos no está leyendo la caída de Tesla como una señal macro que altere la trayectoria esperada de la Fed.
+El Treasury a 10 años cerró hoy en 5.00%, sin cambio frente al lunes, lo que confirma que el mercado de bonos sigue sin alterar su trayectoria esperada para la decisión de la Fed de mañana pese al ruido en nombres individuales.
 
 ## FX y commodities
 
-El peso mexicano se debilitó hacia la apertura de hoy, cotizando cerca de 19.92 por dólar frente a un cierre del lunes de aproximadamente 19.75, continuando la tendencia de depreciación que esta serie ya documentó la semana pasada. El petróleo WTI cerró el lunes en 81.59 dólares, extendiendo la caída de la semana pasada; no identificamos con una fuente primaria y fechada un catalizador Tier 1 específico para este tramo de la baja.
+El peso mexicano cerró hoy en 19.85 por dólar, más débil que el cierre del lunes, extendiendo la tendencia de depreciación que esta serie ya documentó la semana pasada. El petróleo WTI cerró en 82.21 dólares, con una ligera recuperación frente al lunes; no identificamos con una fuente primaria y fechada un catalizador Tier 1 específico para ese movimiento.
 
 ## Sectores
 
-El daño del lunes se concentró en Tesla (automóviles/energía), con el resto del mercado reaccionando de forma más moderada; semiconductores permanecen bajo presión por la incertidumbre regulatoria en Nvidia, sin una caída adicional pronunciada frente al viernes.
+Software empresarial fue el sector más fuerte de la sesión, liderado por Oracle, mientras semiconductores permanecieron rezagados por la incertidumbre regulatoria en Nvidia y Tesla (automóviles/energía) no logró recuperar el terreno perdido el lunes.
 
 ## Swing
 
-- **Tesla (TSLA) y SpaceX:** la caída de cerca de 10% elimina la prima de fusión que el mercado había incorporado desde finales de noviembre; el vencimiento hoy del último tramo del lock-up de SpaceX añade una variable de oferta adicional sobre ese mismo ecosistema. Catalizador: cualquier declaración adicional de las dos compañías o de Musk. Riesgo: que la presión de venta del lock-up se extienda más allá de SpaceX hacia el sentimiento general sobre Tesla.
-- **Nvidia y semiconductores (NVDA):** la ventana bajo la regla 12b-25 vence el 9 de diciembre, el mismo día de la decisión de la Fed —dos catalizadores de alto impacto el mismo día—. Catalizador: la presentación efectiva del 10-Q antes de esa fecha límite. Riesgo: que el documento, al presentarse, revele información adicional sobre la investigación a Huang que el mercado no tiene descontada.
+- **Tesla (TSLA):** la acción no encontró rebote hoy y extendió su caída (-0.9%) tras el desplome de 10% del lunes; la prima de fusión con SpaceX sigue sin reconstruirse. Catalizador: cualquier declaración adicional de las dos compañías o de Musk. Riesgo: que la ausencia de rebote se interprete como falta de confianza del mercado en los fundamentales de Tesla sin ese catalizador de fusión.
+- **Nvidia y semiconductores (NVDA):** la ventana bajo la regla 12b-25 vence mañana, el mismo día de la decisión de la Fed —dos catalizadores de alto impacto el mismo día—. Catalizador: la presentación efectiva del 10-Q antes de esa fecha límite. Riesgo: que el documento, al presentarse, revele información adicional sobre la investigación a Huang que el mercado no tiene descontada.
+- **Software empresarial (Oracle, Salesforce, ServiceNow):** la rotación de hoy, descrita por la cobertura consultada como un movimiento de capital saliendo de chips hacia software más que una reacción a noticias específicas, todavía no tiene confirmación de que se sostenga más de una sesión. Catalizador: si el repunte continúa mañana pese al ruido de la decisión de la Fed. Riesgo: que resulte un rebote de un solo día sin seguimiento.
 
 ## Position
 
@@ -88,21 +89,21 @@ Sin temas nuevos de largo plazo más allá de los que esta serie ya viene siguie
 
 ## Riesgos
 
-- Que el fin de la fusión Tesla-SpaceX, combinado con el vencimiento del lock-up de SpaceX el mismo día, genere una presión de venta mayor a la que el mercado ya incorporó el lunes.
-- Que Nvidia, al presentar finalmente su 10-Q antes del 9 de diciembre, revele información adicional sobre la investigación a Huang que el mercado no tiene descontada.
-- Que la decisión de la Fed del miércoles, ya descontada en gran medida, sorprenda con un tono más cauteloso del esperado dado el dato de empleo débil de la semana pasada.
+- Que Nvidia, al presentar finalmente su 10-Q antes del límite de mañana, revele información adicional sobre la investigación a Huang que el mercado no tiene descontada.
+- Que la decisión de la Fed de mañana, ya descontada en gran medida, sorprenda con un tono más cauteloso del esperado dado el dato de empleo débil de la semana pasada.
+- Que la rotación hacia software de hoy resulte temporal si los reportes de Broadcom y Adobe de mañana reavivan la narrativa de debilidad en infraestructura de IA.
 
 ## Qué vigilar mañana
 
-- Si Nvidia presenta su 10-Q antes de la ventana límite del 9 de diciembre bajo la regla 12b-25 de la SEC.
-- Cualquier declaración adicional de Tesla, SpaceX o Musk tras el fin de las conversaciones de fusión y el vencimiento del lock-up.
-- La decisión de la Fed el miércoles y la conferencia de prensa posterior de Kevin Warsh.
-- Si Bitcoin sostiene su nivel actual cerca de $47,700 o retoma la caída.
-- Los reportes de Broadcom y Adobe el miércoles, la misma tarde de la decisión de la Fed.
+- Si Nvidia presenta su 10-Q antes de que venza la ventana límite de la regla 12b-25 de la SEC.
+- La decisión de la Fed y la conferencia de prensa posterior de Kevin Warsh.
+- Los reportes de Broadcom y Adobe, la misma tarde de la decisión de la Fed.
+- Si Tesla encuentra piso tras dos sesiones consecutivas de caídas.
+- Si la rotación hacia software empresarial se sostiene o resulta un movimiento de un solo día.
 
 ## Fuentes
 
-- [Toll Brothers Posts Mixed Q4 Results as Buyer Demand Slows](https://www.benzinga.com/markets/earnings/26/12/63939689/toll-brothers-posts-mixed-q4-results-as-buyer-demand-slows) — Benzinga
+- [Stock market today: Dow, S&P 500, Nasdaq rebound as software stocks climb, with Fed in focus](https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html) — Yahoo Finance
 - [Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse](https://electrek.co/2026/12/07/tesla-tsla-stock-crashes-spacex-merger-talks-end/) — Electrek
 - SEC EDGAR, listado de presentaciones 10-Q de NVIDIA Corporation (CIK 0001045810) — U.S. Securities and Exchange Commission
 - Yahoo Finance — niveles de mercado (S&P 500, Nasdaq, Russell 2000, Dow Jones, VIX, IPC, USD/MXN, US 10Y, WTI, Bitcoin)
