@@ -7,81 +7,81 @@
         "simbolo": "DAN",
         "tipo": "accion",
         "entrada": 20.99,
-        "ultimo": 19.67,
-        "sin_stop_neto_pct": 6.09,
+        "ultimo": 19.81,
+        "sin_stop_neto_pct": 5.42,
         "stop": {
           "k_atr": 2.5,
-          "distancia_pct": 14.23,
+          "distancia_pct": 14.05,
           "estado": "abierta",
-          "nivel_actual": 22.47,
+          "nivel_actual": 22.43,
           "salida_en": null,
           "salida_precio": null,
-          "distancia_al_stop_pct": 14.23,
-          "retorno_bruto_pct": 6.29,
-          "retorno_neto_pct": 6.09
+          "distancia_al_stop_pct": 13.25,
+          "retorno_bruto_pct": 5.62,
+          "retorno_neto_pct": 5.42
         },
-        "pnl_sin_stop_usd": 60.9,
-        "pnl_con_stop_usd": 60.9
+        "pnl_sin_stop_usd": 54.2,
+        "pnl_con_stop_usd": 54.2
       },
       {
         "simbolo": "BHF",
         "tipo": "accion",
         "entrada": 44.84,
-        "ultimo": 35.76,
-        "sin_stop_neto_pct": 20.05,
+        "ultimo": 37.11,
+        "sin_stop_neto_pct": 17.04,
         "stop": {
           "k_atr": 2.5,
-          "distancia_pct": 15.38,
+          "distancia_pct": 15.33,
           "estado": "abierta",
-          "nivel_actual": 41.26,
+          "nivel_actual": 41.24,
           "salida_en": null,
           "salida_precio": null,
-          "distancia_al_stop_pct": 15.38,
-          "retorno_bruto_pct": 20.25,
-          "retorno_neto_pct": 20.05
+          "distancia_al_stop_pct": 11.14,
+          "retorno_bruto_pct": 17.24,
+          "retorno_neto_pct": 17.04
         },
-        "pnl_sin_stop_usd": 200.5,
-        "pnl_con_stop_usd": 200.5
+        "pnl_sin_stop_usd": 170.4,
+        "pnl_con_stop_usd": 170.4
       },
       {
         "simbolo": "WAFD",
         "tipo": "accion",
         "entrada": 25.79,
-        "ultimo": 24.85,
-        "sin_stop_neto_pct": 3.44,
+        "ultimo": 24.93,
+        "sin_stop_neto_pct": 3.13,
         "stop": {
           "k_atr": 2.5,
-          "distancia_pct": 7.41,
+          "distancia_pct": 7.18,
           "estado": "abierta",
-          "nivel_actual": 26.69,
+          "nivel_actual": 26.63,
           "salida_en": null,
           "salida_precio": null,
-          "distancia_al_stop_pct": 7.41,
-          "retorno_bruto_pct": 3.64,
-          "retorno_neto_pct": 3.44
+          "distancia_al_stop_pct": 6.83,
+          "retorno_bruto_pct": 3.33,
+          "retorno_neto_pct": 3.13
         },
-        "pnl_sin_stop_usd": 34.4,
-        "pnl_con_stop_usd": 34.4
+        "pnl_sin_stop_usd": 31.3,
+        "pnl_con_stop_usd": 31.3
       }
     ],
-    "pnl_sin_stop_usd": 295.8,
-    "pnl_con_stop_usd": 295.8,
+    "pnl_sin_stop_usd": 255.9,
+    "pnl_con_stop_usd": 255.9,
     "stops_activados": 0,
     "k_atr": 2.5,
     "atr_n": 14,
     "recalibracion": "diaria",
     "nota_stop": "Trailing stop agregado después de la entrada (no está en el pre-registro, que decía 'sin stops'). Neto de costos 0.1% por lado; el P&L de posiciones abiertas es no realizado.",
-    "pnl_sin_stop_pct": 9.86,
-    "pnl_con_stop_pct": 9.86
+    "pnl_sin_stop_pct": 8.53,
+    "pnl_con_stop_pct": 8.53
   },
-  "generado": "2026-12-07T22:43Z",
+  "generado": "2026-12-08T22:43Z",
   "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin rigor científico",
   "costo_por_lado_pct": 0.1,
   "nominal_usd": 1000.0,
   "acciones": {
     "entrada_fecha": "2026-12-04",
     "salida_fecha": "2026-12-10",
-    "ultima_fecha_con_datos": "2026-12-07",
+    "ultima_fecha_con_datos": "2026-12-08",
     "ultima_barra_parcial": false,
     "seleccion": [
       {
@@ -99,24 +99,30 @@
             "cierre": 19.67,
             "retorno_corto_bruto_pct": 6.29,
             "parcial": false
+          },
+          {
+            "fecha": "2026-12-08",
+            "cierre": 19.81,
+            "retorno_corto_bruto_pct": 5.62,
+            "parcial": false
           }
         ],
         "stop": {
           "k_atr": 2.5,
-          "distancia_pct": 14.23,
+          "distancia_pct": 14.05,
           "estado": "abierta",
-          "nivel_actual": 22.47,
+          "nivel_actual": 22.43,
           "salida_en": null,
           "salida_precio": null,
-          "distancia_al_stop_pct": 14.23,
-          "retorno_bruto_pct": 6.29,
-          "retorno_neto_pct": 6.09
+          "distancia_al_stop_pct": 13.25,
+          "retorno_bruto_pct": 5.62,
+          "retorno_neto_pct": 5.42
         },
-        "retorno_bruto_pct": 6.29,
-        "retorno_neto_pct": 6.09,
+        "retorno_bruto_pct": 5.62,
+        "retorno_neto_pct": 5.42,
         "mayor_alza_contra_pct": 0.81,
-        "mayor_baja_pct": -6.38,
-        "ultimo_precio": 19.67
+        "mayor_baja_pct": -7.29,
+        "ultimo_precio": 19.81
       },
       {
         "simbolo": "BHF",
@@ -133,24 +139,30 @@
             "cierre": 35.76,
             "retorno_corto_bruto_pct": 20.25,
             "parcial": false
+          },
+          {
+            "fecha": "2026-12-08",
+            "cierre": 37.11,
+            "retorno_corto_bruto_pct": 17.24,
+            "parcial": false
           }
         ],
         "stop": {
           "k_atr": 2.5,
-          "distancia_pct": 15.38,
+          "distancia_pct": 15.33,
           "estado": "abierta",
-          "nivel_actual": 41.26,
+          "nivel_actual": 41.24,
           "salida_en": null,
           "salida_precio": null,
-          "distancia_al_stop_pct": 15.38,
-          "retorno_bruto_pct": 20.25,
-          "retorno_neto_pct": 20.05
+          "distancia_al_stop_pct": 11.14,
+          "retorno_bruto_pct": 17.24,
+          "retorno_neto_pct": 17.04
         },
-        "retorno_bruto_pct": 20.25,
-        "retorno_neto_pct": 20.05,
+        "retorno_bruto_pct": 17.24,
+        "retorno_neto_pct": 17.04,
         "mayor_alza_contra_pct": 1.04,
         "mayor_baja_pct": -22.96,
-        "ultimo_precio": 35.76
+        "ultimo_precio": 37.11
       },
       {
         "simbolo": "WAFD",
@@ -167,24 +179,30 @@
             "cierre": 24.85,
             "retorno_corto_bruto_pct": 3.64,
             "parcial": false
+          },
+          {
+            "fecha": "2026-12-08",
+            "cierre": 24.93,
+            "retorno_corto_bruto_pct": 3.33,
+            "parcial": false
           }
         ],
         "stop": {
           "k_atr": 2.5,
-          "distancia_pct": 7.41,
+          "distancia_pct": 7.18,
           "estado": "abierta",
-          "nivel_actual": 26.69,
+          "nivel_actual": 26.63,
           "salida_en": null,
           "salida_precio": null,
-          "distancia_al_stop_pct": 7.41,
-          "retorno_bruto_pct": 3.64,
-          "retorno_neto_pct": 3.44
+          "distancia_al_stop_pct": 6.83,
+          "retorno_bruto_pct": 3.33,
+          "retorno_neto_pct": 3.13
         },
-        "retorno_bruto_pct": 3.64,
-        "retorno_neto_pct": 3.44,
+        "retorno_bruto_pct": 3.33,
+        "retorno_neto_pct": 3.13,
         "mayor_alza_contra_pct": 0.31,
-        "mayor_baja_pct": -3.7,
-        "ultimo_precio": 24.85
+        "mayor_baja_pct": -5.24,
+        "ultimo_precio": 24.93
       }
     ],
     "control": {
@@ -198,6 +216,11 @@
         {
           "fecha": "2026-12-07",
           "retorno_corto_bruto_pct": 2.38,
+          "n": 39
+        },
+        {
+          "fecha": "2026-12-08",
+          "retorno_corto_bruto_pct": 2.94,
           "n": 39
         }
       ]
@@ -213,6 +236,11 @@
         {
           "fecha": "2026-12-07",
           "retorno_largo_pct": -1.77,
+          "parcial": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "retorno_largo_pct": -1.33,
           "parcial": false
         }
       ]
