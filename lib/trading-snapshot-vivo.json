@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:19:27.075134+00:00",
+  "generated_at": "2026-12-08T18:55:33.035149+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -1258,18 +1258,6 @@
           "current_price": 92.225,
           "unrealized_pnl": 8.77,
           "unrealized_pnl_pct": 3.28
-        },
-        {
-          "symbol": "XLF",
-          "strategy": "trend_following",
-          "entry_date": "2026-11-08",
-          "entry_price": 57.02,
-          "stop_price": 56.29607146126883,
-          "shares": 5,
-          "asset_type": "Equity ETF",
-          "current_price": 56.06,
-          "unrealized_pnl": -4.8,
-          "unrealized_pnl_pct": -1.68
         }
       ],
       "closed_positions": [
@@ -1314,6 +1302,20 @@
           "pnl_pct": 1.14,
           "reason": "orden_en_cola_llenada",
           "asset_type": "Stock"
+        },
+        {
+          "symbol": "XLF",
+          "strategy": "trend_following",
+          "entry_date": "2026-11-08",
+          "entry_price": 57.02,
+          "stop_price": 56.29607146126883,
+          "shares": 5,
+          "exit_date": "2026-12-08",
+          "exit_price": 56.34,
+          "pnl": -3.4,
+          "pnl_pct": -1.19,
+          "reason": "orden_en_cola_llenada",
+          "asset_type": "Equity ETF"
         }
       ],
       "daily_history": [
