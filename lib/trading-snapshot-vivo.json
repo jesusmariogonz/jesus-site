@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-08T18:55:33.035149+00:00",
+  "generated_at": "2026-12-08T19:06:15.213957+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
-      "starting_capital": 466.83,
+      "starting_capital": 565.03,
       "open_positions": [
         {
           "symbol": "VNQ",
@@ -2229,7 +2229,7 @@
       "suspended": false
     },
     "riesgo_alto": {
-      "starting_capital": 467.84,
+      "starting_capital": 369.64,
       "open_positions": [
         {
           "symbol": "DOCU",

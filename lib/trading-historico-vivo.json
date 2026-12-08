@@ -15,7 +15,7 @@
     "pnl": -17.7,
     "pnl_pct": -5.61,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-08T18:56:03.437730+00:00"
+    "actualizado": "2026-12-08T19:06:18.046148+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -33,7 +33,7 @@
     "pnl": -3.92,
     "pnl_pct": -0.97,
     "reason": "stop_hit",
-    "actualizado": "2026-12-08T18:56:03.437734+00:00"
+    "actualizado": "2026-12-08T19:06:18.046151+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -51,7 +51,7 @@
     "pnl": -3.39,
     "pnl_pct": -1.23,
     "reason": null,
-    "actualizado": "2026-12-08T18:56:03.437725+00:00"
+    "actualizado": "2026-12-08T19:06:18.046144+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -69,7 +69,7 @@
     "pnl": 1.56,
     "pnl_pct": 0.55,
     "reason": null,
-    "actualizado": "2026-12-08T18:56:03.437700+00:00"
+    "actualizado": "2026-12-08T19:06:18.046121+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -87,7 +87,7 @@
     "pnl": -6.52,
     "pnl_pct": -1.8,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-08T18:56:03.437737+00:00"
+    "actualizado": "2026-12-08T19:06:18.046154+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -105,7 +105,7 @@
     "pnl": 2.16,
     "pnl_pct": 1.14,
     "reason": "orden_en_cola_llenada",
-    "actualizado": "2026-12-08T18:56:03.437751+00:00"
+    "actualizado": "2026-12-08T19:06:18.046166+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -123,7 +123,7 @@
     "pnl": -6.97,
     "pnl_pct": -4.84,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-08T18:56:03.437746+00:00"
+    "actualizado": "2026-12-08T19:06:18.046162+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -141,7 +141,7 @@
     "pnl": 0.88,
     "pnl_pct": 0.43,
     "reason": null,
-    "actualizado": "2026-12-08T18:56:03.437741+00:00"
+    "actualizado": "2026-12-08T19:06:18.046157+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -159,7 +159,7 @@
     "pnl": -3.4,
     "pnl_pct": -1.19,
     "reason": "orden_en_cola_llenada",
-    "actualizado": "2026-12-08T18:56:03.437754+00:00"
+    "actualizado": "2026-12-08T19:06:18.046168+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -177,7 +177,7 @@
     "pnl": 8.77,
     "pnl_pct": 3.28,
     "reason": null,
-    "actualizado": "2026-12-08T18:56:03.437743+00:00"
+    "actualizado": "2026-12-08T19:06:18.046160+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -195,7 +195,7 @@
     "pnl": -2.47,
     "pnl_pct": -1.35,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-08T18:56:03.437748+00:00"
+    "actualizado": "2026-12-08T19:06:18.046164+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -213,7 +213,7 @@
     "pnl": 11.19,
     "pnl_pct": 14.39,
     "reason": null,
-    "actualizado": "2026-12-08T18:56:03.437757+00:00"
+    "actualizado": "2026-12-08T19:06:18.046170+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -231,7 +231,7 @@
     "pnl": -11.84,
     "pnl_pct": -12.95,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-08T18:56:03.437765+00:00"
+    "actualizado": "2026-12-08T19:06:18.046177+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -249,7 +249,7 @@
     "pnl": -4.67,
     "pnl_pct": -5.55,
     "reason": "stop_hit",
-    "actualizado": "2026-12-08T18:56:03.437762+00:00"
+    "actualizado": "2026-12-08T19:06:18.046175+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -267,6 +267,6 @@
     "pnl": 0.48,
     "pnl_pct": 0.26,
     "reason": null,
-    "actualizado": "2026-12-08T18:56:03.437760+00:00"
+    "actualizado": "2026-12-08T19:06:18.046173+00:00"
   }
 ]
