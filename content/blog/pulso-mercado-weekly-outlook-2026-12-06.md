@@ -34,7 +34,7 @@ No encontramos confirmado, con una fuente primaria, un dato de PPI o ventas al m
 
 | Empresa | Ticker | Fecha | Momento | Sector | Por qué importa |
 |---|---|---|---|---|---|
-| Toll Brothers | TOL | Lunes 7 de diciembre | Después del cierre | Vivienda / construcción | Referencia sobre la demanda de vivienda de lujo de cara al cierre de año |
+| [Toll Brothers](/blog/toll-brothers-resultados-q4-2026-ingresos-arriba-utilidad-abajo) | TOL | Lunes 7 de diciembre | Después del cierre | Vivienda / construcción | Referencia sobre la demanda de vivienda de lujo de cara al cierre de año |
 | AutoZone | AZO | Martes 8 de diciembre | Antes de la apertura | Retail automotriz | Indicador de gasto del consumidor en mantenimiento de autos |
 | Synopsys | SNPS | Martes 8 de diciembre | Después del cierre | Software de diseño de chips | Referencia sobre inversión en diseño de semiconductores |
 | Lululemon | LULU | Martes 8 de diciembre | Llamada 4:30pm ET | Retail / ropa deportiva | Primer reporte relevante de temporada de fin de año para retail de consumo discrecional |
