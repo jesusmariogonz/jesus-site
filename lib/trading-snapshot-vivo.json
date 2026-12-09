@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:41:06.794791+00:00",
+  "generated_at": "2026-12-09T14:37:59.364345+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -13,9 +13,9 @@
           "stop_price": 93.40071541922433,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 95.93,
-          "unrealized_pnl": 2.31,
-          "unrealized_pnl_pct": 0.81
+          "current_price": 95.39,
+          "unrealized_pnl": 0.69,
+          "unrealized_pnl_pct": 0.24
         },
         {
           "symbol": "IJR",
@@ -25,9 +25,9 @@
           "stop_price": 134.89,
           "shares": 2,
           "asset_type": "Equity ETF",
-          "current_price": 136.5,
-          "unrealized_pnl": -2.12,
-          "unrealized_pnl_pct": -0.77
+          "current_price": 136.595,
+          "unrealized_pnl": -1.93,
+          "unrealized_pnl_pct": -0.7
         }
       ],
       "closed_positions": [
@@ -1233,6 +1233,109 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-09",
+          "equity": 559.36,
+          "cash": 0.0,
+          "blend_value": 0.0,
+          "unrealized_pnl": -1.24,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -1.0,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [
+            {
+              "symbol": "SPY",
+              "strategy": "time_series_momentum",
+              "reason": "simbolo_reservado_blend"
+            },
+            {
+              "symbol": "VTI",
+              "strategy": "time_series_momentum",
+              "reason": "capital_insuficiente",
+              "entry_price": 357.97,
+              "stop_price": 337.42,
+              "risk_per_share": 20.55,
+              "risk_amount": 11.19,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "DIA",
+              "strategy": "time_series_momentum",
+              "reason": "capital_insuficiente",
+              "entry_price": 507.25,
+              "stop_price": 483.23,
+              "risk_per_share": 24.02,
+              "risk_amount": 11.19,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            },
+            {
+              "symbol": "EFA",
+              "strategy": "time_series_momentum",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 101.47,
+              "stop_price": 97.72,
+              "risk_per_share": 3.75,
+              "risk_amount": 11.19,
+              "shares_calculadas": 2,
+              "costo_estimado": 203.14
+            },
+            {
+              "symbol": "EWJ",
+              "strategy": "time_series_momentum",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 89.54,
+              "stop_price": 84.43,
+              "risk_per_share": 5.11,
+              "risk_amount": 11.19,
+              "shares_calculadas": 2,
+              "costo_estimado": 179.26
+            },
+            {
+              "symbol": "SHY",
+              "strategy": "time_series_momentum",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 81.29,
+              "stop_price": 80.9,
+              "risk_per_share": 0.39,
+              "risk_amount": 11.19,
+              "shares_calculadas": 29,
+              "costo_estimado": 2359.62
+            },
+            {
+              "symbol": "DBC",
+              "strategy": "time_series_momentum",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 29.72,
+              "stop_price": 28.55,
+              "risk_per_share": 1.17,
+              "risk_amount": 11.19,
+              "shares_calculadas": 9,
+              "costo_estimado": 267.75
+            },
+            {
+              "symbol": "USO",
+              "strategy": "time_series_momentum",
+              "reason": "capital_insuficiente",
+              "entry_price": 138.71,
+              "stop_price": 126.31,
+              "risk_per_share": 12.4,
+              "risk_amount": 11.19,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            }
+          ],
+          "daily_loss_pct": 0.25,
+          "drawdown_pct": 1.74,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false
@@ -1248,9 +1351,9 @@
           "stop_price": 28.03,
           "shares": 7,
           "asset_type": "Stock",
-          "current_price": 28.73,
-          "unrealized_pnl": -1.4,
-          "unrealized_pnl_pct": -0.69
+          "current_price": 28.5089,
+          "unrealized_pnl": -2.95,
+          "unrealized_pnl_pct": -1.46
         },
         {
           "symbol": "XLP",
@@ -1260,9 +1363,9 @@
           "stop_price": 89.91160011291504,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 91.98,
-          "unrealized_pnl": 8.04,
-          "unrealized_pnl_pct": 3.0
+          "current_price": 91.45,
+          "unrealized_pnl": 6.45,
+          "unrealized_pnl_pct": 2.41
         }
       ],
       "closed_positions": [
@@ -2229,6 +2332,26 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-09",
+          "equity": 659.46,
+          "cash": 185.55,
+          "blend_value": 0.0,
+          "unrealized_pnl": 3.5,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -4.31,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": 0.47,
+          "drawdown_pct": 7.61,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false
@@ -2244,22 +2367,22 @@
           "stop_price": 81.61965915134975,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 88.76,
-          "unrealized_pnl": 10.99,
-          "unrealized_pnl_pct": 14.13
+          "current_price": 87.485,
+          "unrealized_pnl": 9.72,
+          "unrealized_pnl_pct": 12.49
         },
         {
           "symbol": "BILL",
           "strategy": "trend_following",
           "entry_date": "2026-11-20",
           "entry_price": 61.67,
-          "stop_price": 59.88285827636719,
+          "stop_price": 60.280001640319824,
           "initial_stop_price": 54.34,
           "shares": 3,
           "asset_type": "Stock",
-          "current_price": 61.99,
-          "unrealized_pnl": 0.96,
-          "unrealized_pnl_pct": 0.52
+          "current_price": 61.955,
+          "unrealized_pnl": 0.86,
+          "unrealized_pnl_pct": 0.46
         }
       ],
       "closed_positions": [
@@ -2976,6 +3099,26 @@
           ],
           "daily_loss_pct": -0.55,
           "drawdown_pct": 1.82,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-09",
+          "equity": 362.53,
+          "cash": 89.18,
+          "blend_value": 0.0,
+          "unrealized_pnl": 10.57,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -1.92,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": 0.38,
+          "drawdown_pct": 2.19,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
