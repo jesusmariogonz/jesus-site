@@ -1,6 +1,6 @@
 {
   "nombre": "Piloto Mean Reversion RSI(2)",
-  "generado": "2026-12-08T14:50:51.361859+00:00",
+  "generado": "2026-12-09T14:50:46.871670+00:00",
   "capital_inicial": 1000.0,
   "fecha_inicio": "2026-12-06",
   "cash": 1000.0,
@@ -24,6 +24,14 @@
       "drawdown_pct": 0.0,
       "posiciones_abiertas": 0,
       "cerradas_hoy": 0
+    },
+    {
+      "fecha": "2026-12-09",
+      "equity": 1000.0,
+      "retorno_acumulado_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "posiciones_abiertas": 0,
+      "cerradas_hoy": 0
     }
   ],
   "senales_diarias": [
@@ -35,6 +43,12 @@
     },
     {
       "fecha": "2026-12-08",
+      "entradas": [],
+      "salidas": [],
+      "descartadas": []
+    },
+    {
+      "fecha": "2026-12-09",
       "entradas": [],
       "salidas": [],
       "descartadas": []
