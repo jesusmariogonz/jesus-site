@@ -189,6 +189,7 @@ export default async function TradingPublicoPage() {
 
         <nav className="trading-subnav">
           <Link href="/pulso-mercado/trading/piloto-mean-reversion">Piloto Mean Reversion RSI(2) →</Link>
+          <Link href="/pulso-mercado/trading/piloto-mean-reversion-b">Piloto B (variante exploratoria) →</Link>
           <Link href="/pulso-mercado/trading/investigacion">Investigación →</Link>
           <Link href="/pulso-mercado/trading/bitacora">Bitácora de decisiones →</Link>
           <Link href="/pulso-mercado/estrategias">Strategy Lab →</Link>
