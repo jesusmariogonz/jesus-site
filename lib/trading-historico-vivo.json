@@ -15,7 +15,7 @@
     "pnl": -17.7,
     "pnl_pct": -5.61,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-10T14:38:22.587535+00:00"
+    "actualizado": "2026-12-10T17:19:48.256344+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -33,25 +33,25 @@
     "pnl": -3.92,
     "pnl_pct": -0.97,
     "reason": "stop_hit",
-    "actualizado": "2026-12-10T14:38:22.587539+00:00"
+    "actualizado": "2026-12-10T17:19:48.256349+00:00"
   },
   {
     "bucket": "largo_plazo",
     "bucket_label": "Largo Plazo",
     "symbol": "IJR",
     "asset_type": "Equity ETF",
-    "estado": "Abierta",
+    "estado": "Cerrada",
     "entry_date": "2026-11-08",
     "entry_price": 137.56,
     "initial_stop_price": null,
-    "exit_date": null,
-    "exit_price": null,
-    "current_price": 135.91,
+    "exit_date": "2026-12-10",
+    "exit_price": 134.3,
+    "current_price": null,
     "stop_price": 134.89,
-    "pnl": -3.3,
-    "pnl_pct": -1.2,
-    "reason": null,
-    "actualizado": "2026-12-10T14:38:22.587528+00:00"
+    "pnl": -6.52,
+    "pnl_pct": -2.37,
+    "reason": "stop_hit",
+    "actualizado": "2026-12-10T17:19:48.256354+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -64,12 +64,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 95.82,
+    "current_price": 95.185,
     "stop_price": 93.40071541922433,
-    "pnl": 1.98,
-    "pnl_pct": 0.69,
+    "pnl": 0.07,
+    "pnl_pct": 0.03,
     "reason": null,
-    "actualizado": "2026-12-10T14:38:22.587493+00:00"
+    "actualizado": "2026-12-10T17:19:48.256319+00:00"
   },
   {
     "bucket": "largo_plazo",
@@ -87,7 +87,7 @@
     "pnl": -6.52,
     "pnl_pct": -1.8,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-10T14:38:22.587544+00:00"
+    "actualizado": "2026-12-10T17:19:48.256352+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -105,7 +105,7 @@
     "pnl": 2.16,
     "pnl_pct": 1.14,
     "reason": "orden_en_cola_llenada",
-    "actualizado": "2026-12-10T14:38:22.587566+00:00"
+    "actualizado": "2026-12-10T17:19:48.256364+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -123,7 +123,7 @@
     "pnl": -6.97,
     "pnl_pct": -4.84,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-10T14:38:22.587558+00:00"
+    "actualizado": "2026-12-10T17:19:48.256360+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -136,12 +136,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 28.75,
+    "current_price": 28.36,
     "stop_price": 28.03,
-    "pnl": -1.26,
-    "pnl_pct": -0.62,
+    "pnl": -3.99,
+    "pnl_pct": -1.97,
     "reason": null,
-    "actualizado": "2026-12-10T14:38:22.587549+00:00"
+    "actualizado": "2026-12-10T17:19:48.256357+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -159,25 +159,25 @@
     "pnl": -3.4,
     "pnl_pct": -1.19,
     "reason": "orden_en_cola_llenada",
-    "actualizado": "2026-12-10T14:38:22.587568+00:00"
+    "actualizado": "2026-12-10T17:19:48.256367+00:00"
   },
   {
     "bucket": "mediano_plazo",
     "bucket_label": "Mediano Plazo",
     "symbol": "XLP",
     "asset_type": "Equity ETF",
-    "estado": "Abierta",
+    "estado": "Cerrada",
     "entry_date": "2026-11-08",
     "entry_price": 89.3,
     "initial_stop_price": null,
-    "exit_date": null,
-    "exit_price": null,
-    "current_price": 90.85,
+    "exit_date": "2026-12-10",
+    "exit_price": 89.64,
+    "current_price": null,
     "stop_price": 89.91160011291504,
-    "pnl": 4.65,
-    "pnl_pct": 1.74,
-    "reason": null,
-    "actualizado": "2026-12-10T14:38:22.587553+00:00"
+    "pnl": 1.02,
+    "pnl_pct": 0.38,
+    "reason": "stop_hit",
+    "actualizado": "2026-12-10T17:19:48.256369+00:00"
   },
   {
     "bucket": "mediano_plazo",
@@ -195,7 +195,7 @@
     "pnl": -2.47,
     "pnl_pct": -1.35,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-10T14:38:22.587562+00:00"
+    "actualizado": "2026-12-10T17:19:48.256362+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -208,12 +208,12 @@
     "initial_stop_price": null,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 84.29,
+    "current_price": 83.06,
     "stop_price": 81.61965915134975,
-    "pnl": 6.52,
-    "pnl_pct": 8.38,
+    "pnl": 5.29,
+    "pnl_pct": 6.8,
     "reason": null,
-    "actualizado": "2026-12-10T14:38:22.587573+00:00"
+    "actualizado": "2026-12-10T17:19:48.256371+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -231,7 +231,7 @@
     "pnl": -11.84,
     "pnl_pct": -12.95,
     "reason": "cierre_manual_deslaverancaje",
-    "actualizado": "2026-12-10T14:38:22.587584+00:00"
+    "actualizado": "2026-12-10T17:19:48.256380+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -249,7 +249,7 @@
     "pnl": -4.67,
     "pnl_pct": -5.55,
     "reason": "stop_hit",
-    "actualizado": "2026-12-10T14:38:22.587582+00:00"
+    "actualizado": "2026-12-10T17:19:48.256377+00:00"
   },
   {
     "bucket": "riesgo_alto",
@@ -262,11 +262,11 @@
     "initial_stop_price": 54.34,
     "exit_date": null,
     "exit_price": null,
-    "current_price": 61.92,
+    "current_price": 61.75,
     "stop_price": 60.66999816894531,
-    "pnl": 0.75,
-    "pnl_pct": 0.41,
+    "pnl": 0.24,
+    "pnl_pct": 0.13,
     "reason": null,
-    "actualizado": "2026-12-10T14:38:22.587577+00:00"
+    "actualizado": "2026-12-10T17:19:48.256373+00:00"
   }
 ]
