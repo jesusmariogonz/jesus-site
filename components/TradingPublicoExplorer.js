@@ -11,6 +11,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import cortosSeg from "@/lib/research/exp-cortos-seguimiento.json";
+import pilotoB from "@/lib/piloto-mean-reversion-b-snapshot.json";
 import ResumenSemanalCard from "@/components/ResumenSemanalCard";
 
 function LinkSimbolo({ symbol }) {
@@ -1339,7 +1340,7 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
         )}
         <Link href="/pulso-mercado/research/exploratorio-cortos-5-dias" className="motor-boton" style={{ textDecoration: "none" }}>
           <span className="motor-boton-titulo">Experimento de cortos</span>
-          <span className="motor-boton-sub">Cartera simulada de cortos: DAN, BHF, WAFD y Bitcoin, con trailing stop</span>
+          <span className="motor-boton-sub">Cartera simulada de cortos: DAN, BHF y WAFD, con trailing stop</span>
           {cortosSeg?.cartera && (
             <span className="motor-boton-cifras">
               <strong>{cortosSeg.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortosSeg.cartera.pnl_con_stop_usd).toFixed(2)}</strong>
@@ -1349,6 +1350,21 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
           <span className="motor-boton-sub">P&amp;L no realizado total · {cortosSeg?.cartera?.posiciones?.length || 0} posiciones · {cortosSeg?.cartera?.stops_activados || 0} stops activados</span>
           <span className="motor-boton-flecha">Ver cada posición →</span>
         </Link>
+        {pilotoB?.fecha_inicio && (
+          <Link href="/pulso-mercado/trading/piloto-mean-reversion-b" className="motor-boton" style={{ textDecoration: "none" }}>
+            <span className="motor-boton-titulo">Piloto B Mean Reversion</span>
+            <span className="motor-boton-sub">Variante exploratoria en papel ($1,000): RSI(2), entrada con prioridad</span>
+            <span className="motor-boton-cifras">
+              <strong>${Number(pilotoB.equity_actual).toFixed(2)}</strong>
+              <span className={`motor-boton-ret ${tonoDe(pilotoB.retorno_acumulado_pct)}`}>{pct(pilotoB.retorno_acumulado_pct)}</span>
+            </span>
+            <span className="motor-boton-sub">
+              {pilotoB.posiciones_abiertas?.length || 0} abiertas · {pilotoB.posiciones_cerradas?.length || 0} cerradas
+              {pilotoB.reconstruido ? ` · historia reconstruida del ${pilotoB.reconstruido.desde} al ${pilotoB.reconstruido.hasta}` : ""}
+            </span>
+            <span className="motor-boton-flecha">Ver posiciones →</span>
+          </Link>
+        )}
         {benchmark && (
           <button
             type="button"
