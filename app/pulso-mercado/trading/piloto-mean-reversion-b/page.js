@@ -36,6 +36,15 @@ export default function PilotoMeanReversionBPage() {
           decidir si vale la pena investigarla formalmente; un buen o mal resultado aquí no valida ni invalida la estrategia
           original. El texto de abajo describe el piloto A en general; las reglas de esta variante son las de este recuadro.
         </div>
+        {d?.reconstruido && (
+          <div className="motor-aviso">
+            <strong>Historia reconstruida.</strong> {d.reconstruido.nota} Es una simulación hecha hoy con los
+            datos que existían cada día (el piloto solo ve datos hasta esa fecha), no corridas reales, y se
+            incluyó para que la prueba arranque con historia desde el {d.reconstruido.desde}. Las entradas y
+            salidas se llenan al cierre del día de la señal, igual que en el piloto real. Las filas de la
+            historia diaria de ese periodo llevan la marca <code>origen: reconstruido</code> en los datos.
+          </div>
+        )}
         <div className="trading-disclaimer">
           Capital virtual, sin dinero real. No es asesoría de inversión. Resultados con pocas señales no permiten ninguna
           conclusión estadística.
