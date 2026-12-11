@@ -26,7 +26,7 @@ La semana que entra concentra el evento macro más importante de diciembre: la d
 | Fecha | Evento | País | Importancia | Qué puede afectar |
 |---|---|---|---|---|
 | Miércoles 9 de diciembre | [Decisión de política monetaria de la Fed (reunión con Resumen de Proyecciones Económicas)](/blog/fed-sube-tasas-25-puntos-base-diciembre-2026-warsh) | Estados Unidos | Alta | Anuncio a las 2:00pm ET; el mercado descuenta mayoritariamente un alza de 25 puntos base bajo la presidencia de Kevin Warsh, a pesar de la nómina débil de noviembre; se espera conferencia de prensa posterior |
-| Jueves 10 de diciembre | CPI (inflación al consumidor) de noviembre | Estados Unidos | Alta | Se publica a las 8:30am ET, un día antes de la decisión de la Fed; el último dato de inflación relevante antes del anuncio |
+| Jueves 10 de diciembre | [CPI (inflación al consumidor) de noviembre](/blog/cpi-noviembre-2026-en-linea-energia-vivienda-alimentos) | Estados Unidos | Alta | Se publica a las 8:30am ET, un día antes de la decisión de la Fed; el último dato de inflación relevante antes del anuncio |
 
 No encontramos confirmado, con una fuente primaria, un dato de PPI o ventas al menudeo de EE.UU. para esta semana específica, ni una publicación quincenal de inflación del INEGI dentro de este periodo —la siguiente parece caer hasta el 23 de diciembre—. Tampoco encontramos confirmada una fecha de producción industrial de México para esta semana. Banxico no tiene decisión de política monetaria programada en este periodo; la evidencia disponible apunta a que su próxima decisión del año cae el 17 de diciembre, no dentro de esta semana.
 
@@ -40,7 +40,7 @@ No encontramos confirmado, con una fuente primaria, un dato de PPI o ventas al m
 | [Lululemon](/blog/autozone-synopsys-lululemon-resultados-8-diciembre-2026) | LULU | Martes 8 de diciembre | Llamada 4:30pm ET | Retail / ropa deportiva | Primer reporte relevante de temporada de fin de año para retail de consumo discrecional |
 | [Broadcom](/blog/broadcom-adobe-resultados-9-diciembre-2026) | AVGO | Miércoles 9 de diciembre | Después del cierre, llamada 5:00pm ET | Semiconductores | Reporta la misma tarde de la decisión de la Fed; referencia clave sobre demanda de chips de IA, justo después del reporte sobre ingresos estancados de OpenAI que movió el mercado el viernes anterior |
 | [Adobe](/blog/broadcom-adobe-resultados-9-diciembre-2026) | ADBE | Miércoles 9 de diciembre | Después del cierre, llamada 5:00pm ET | Software empresarial | Referencia sobre adopción de herramientas de IA generativa en software creativo |
-| Costco | COST | Jueves 10 de diciembre | Después del cierre, llamada 5:00pm ET | Retail / membresías | Indicador de gasto del consumidor de cara a diciembre, el día después del CPI de noviembre |
+| [Costco](/blog/costco-resultados-q1-fy2027-ventas-12-7-eps-impulsado-impuestos) | COST | Jueves 10 de diciembre | Después del cierre, llamada 5:00pm ET | Retail / membresías | Indicador de gasto del consumidor de cara a diciembre, el día después del CPI de noviembre |
 
 No encontramos confirmado que Oracle reporte esta semana; según su propio comunicado de relaciones con inversionistas, su próximo reporte trimestral cae el lunes 14 de diciembre, fuera de este periodo.
 
