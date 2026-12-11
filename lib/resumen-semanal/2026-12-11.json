@@ -1,0 +1,1430 @@
+{
+  "generado": "2026-12-11T22:47:41+00:00",
+  "semana": {
+    "inicio": "2026-12-07",
+    "fin": "2026-12-11"
+  },
+  "mercado": {
+    "dias": [
+      {
+        "fecha": "2026-12-07",
+        "spy_pct": -0.95,
+        "qqq_pct": -1.57,
+        "ijr_pct": -1.51,
+        "gld_pct": -0.15,
+        "texto": "Caída de SPY −0.95% y QQQ −1.57%, con small caps (IJR −1.51%) también a la baja. Sin causa confirmada en las fuentes consultadas."
+      },
+      {
+        "fecha": "2026-12-08",
+        "spy_pct": 0.45,
+        "qqq_pct": 0.86,
+        "ijr_pct": -0.01,
+        "gld_pct": -0.51,
+        "texto": "Rebote moderado de SPY (+0.45%) y QQQ (+0.86%); small caps planas. Sin causa confirmada en las fuentes consultadas."
+      },
+      {
+        "fecha": "2026-12-09",
+        "spy_pct": 0.05,
+        "qqq_pct": 0.61,
+        "ijr_pct": 0.72,
+        "gld_pct": 2.35,
+        "texto": "Día plano en acciones (SPY +0.05%) tras la decisión de la Fed, descrita por las fuentes como de tono restrictivo; el oro subió (GLD +2.35%), que las fuentes asocian a posicionamiento defensivo e incertidumbre geopolítica (atribución de las fuentes, no verificada)."
+      },
+      {
+        "fecha": "2026-12-10",
+        "spy_pct": -2.93,
+        "qqq_pct": -3.23,
+        "ijr_pct": -3.18,
+        "gld_pct": -4.13,
+        "texto": "Caída fuerte (SPY −2.93%, QQQ −3.23%, IJR −3.18%) y GLD −4.13%. Las fuentes lo atribuyen a la inflación de noviembre (CPI general −0.1% mensual y 3.7% anual, subyacente +0.2% mensual y 2.9% anual, en línea con lo esperado) que reforzó el temor a más alzas de la Fed, y a dudas sobre el financiamiento de la IA tras la pausa de un centro de datos de Nscale. Interpretación mía: dos shocks coincidieron el mismo día; no es posible separar cuánto aportó cada uno."
+      },
+      {
+        "fecha": "2026-12-11",
+        "spy_pct": 0.25,
+        "qqq_pct": 1.26,
+        "ijr_pct": -0.17,
+        "gld_pct": 0.78,
+        "texto": "Rebote parcial (SPY +0.25%, QQQ +1.26%, IJR −0.17%). Las fuentes hablan de repunte de tecnología/IA y de una baja del petróleo; los cierres exactos difieren entre fuentes."
+      }
+    ],
+    "narrativa": [
+      "Semana de pérdidas concentradas en un solo día: el jueves 10 SPY cayó 2.93% y QQQ 3.23%, y el viernes hubo un rebote parcial; según nuestros datos SPY acumuló alrededor de −3.2% en la semana.",
+      "Hecho (según las fuentes): el jueves coincidieron un CPI de noviembre en línea con lo esperado pero con inflación anual de 3.7%, el temor a que la Fed vuelva a subir tasas en enero y dudas sobre el financiamiento de la IA; el VIX subió a ~26 y el oro cayó cerca de 3.4% (GLD −4.13% en nuestros datos).",
+      "Las fuentes no coinciden en los números: el S&P 500 del jueves aparece entre −2.9% y −3.3%, y una fuente reporta la semana como plana (−0.01%) frente a otras con caídas de −2.7% a −3.2%; usamos nuestros propios precios de cierre para las cifras y los textos solo para el contexto.",
+      "Para los motores: la semana fue negativa en los tres (IBKR −2.4%, paper simulado −3.1%, Reverse Winners −3.0%). Interpretación mía: el golpe vino del mercado en general, no de una falla específica de las señales; una semana no basta para evaluar ninguna estrategia."
+    ],
+    "fuentes": [
+      {
+        "titulo": "Stock Market Today, Dec. 10: Stocks Tumble as Hot Inflation Data and AI Spending Doubts Weigh on Markets (Motley Fool)",
+        "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/"
+      },
+      {
+        "titulo": "10 December 2026 Market Close & Major Financial Headlines (Econ Currents)",
+        "url": "https://econcurrents.substack.com/p/10-december-2026-market-close-and"
+      },
+      {
+        "titulo": "Stock Market Recap Dec 10: CPI Falls, S&P 500 Whipsaws to -2.91% Close",
+        "url": "https://financialgurkha.substack.com/p/stock-market-recap-dec-10-cpi-falls"
+      },
+      {
+        "titulo": "Market Digest — Wednesday, December 9, 2026 (Stock Market Watch)",
+        "url": "https://stockmarketwatch.com/digest/2026-12-09"
+      },
+      {
+        "titulo": "AI Rebound and Oil Slide Lift Stocks to Close a Volatile Week (Squawk News)",
+        "url": "https://squawknews.com/news/1051772-ai-rebound-and-oil-slide-lift-stocks-to-close-a-volatile-week-us-market-wrap"
+      },
+      {
+        "titulo": "Weekly Market Recap (Cornerstone Financial)",
+        "url": "https://www.thecornerstonefinancial.com/weekly-market-recap"
+      }
+    ]
+  },
+  "notas_activos": {
+    "PFE": "Farmacéutica en mediano_plazo del motor IBKR (7 acciones, entrada $28.93). Semana −3.6%, −$7.77 (−3.84%) desde la compra; la orden de venta de hoy quedó PreSubmitted fuera de horario y aún no se ejecuta. Sin causa confirmada en las fuentes consultadas para este activo en particular; no se buscaron noticias específicas de la empresa/ETF. Interpretación mía: baja acorde al mercado de la semana.",
+    "IJR": "ETF de small caps. En IBKR (largo_plazo) se cerró el 12-10 a $134.30: −$6.52 (−2.37%) desde la compra, por la señal del motor tras la caída de ese día. En el paper simulado sigue abierto: −3.14% desde la entrada, −4.13% en la semana. El jueves IJR cayó 3.18%; ver contexto de mercado.",
+    "XLF": "ETF del sector financiero. IBKR: cerrada el 12-08 a $56.34 (−$3.40, −1.19%); la venta se ejecutó en la cuenta antes de que el motor la registrara y se concilió sin enviar órdenes. Paper simulado: cerrada el 12-10 a $54.96 (−3.8%). Sin causa específica confirmada en las fuentes.",
+    "XLP": "ETF de consumo básico (mediano_plazo). IBKR: cerrada el 12-10 con +$1.02 (+0.38%) desde la compra, pese a −3.22% en la semana. Paper simulado: cerrada el 12-11 por stop, −2.42% desde la entrada. Sin causa confirmada en las fuentes consultadas para este activo en particular; no se buscaron noticias específicas de la empresa/ETF.",
+    "VNQ": "ETF inmobiliario (largo_plazo). −1.84% en la semana; −$0.90 (−0.32%) desde la compra en IBKR. Sin causa confirmada en las fuentes consultadas para este activo en particular; no se buscaron noticias específicas de la empresa/ETF.",
+    "DOCU": "Software de firma electrónica (riesgo_alto). Sigue ganando desde la entrada (+5.36% IBKR, +7.8% simulado) pero cayó 7.18% en la semana, lo que borró buena parte de la ganancia. Sin causa confirmada en las fuentes consultadas para este activo en particular; no se buscaron noticias específicas de la empresa/ETF.",
+    "S": "Posición del paper simulado (riesgo_alto): +30.55% desde la entrada (+$14.54), la mayor ganancia de la tabla, aunque −2.57% en la semana. No se investigó la causa del alza; sin causa confirmada en las fuentes.",
+    "KO": "Coca-Cola en el paper simulado (mediano_plazo): −1.88% desde la entrada, −1.61% en la semana. Sin causa confirmada en las fuentes consultadas para este activo en particular; no se buscaron noticias específicas de la empresa/ETF.",
+    "BILL": "Software de pagos (riesgo_alto): +0.13% desde la compra en IBKR (+7.04% en el simulado); −0.39% en la semana. Sin causa confirmada en las fuentes consultadas para este activo en particular; no se buscaron noticias específicas de la empresa/ETF.",
+    "DBC": "ETF de materias primas comprado el 12-11 en largo_plazo de IBKR (9 acciones); −0.17% desde la entrada. Señal de la estrategia de momentum de series de tiempo; la semana de petróleo a la baja (según las fuentes del viernes) es contexto, no causa confirmada."
+  },
+  "motores": [
+    {
+      "id": "ibkr_vivo",
+      "nombre": "Motor IBKR (paper de IBKR)",
+      "dias": [
+        {
+          "fecha": "2026-12-07",
+          "equity": 1588.59,
+          "pnl_dia_usd": -7.96,
+          "pnl_dia_pct": -0.5,
+          "activos": [
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 138.61,
+              "precio_fin": 136.52,
+              "cambio_pct": -1.51,
+              "pnl_usd": -4.18
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 61.99,
+              "precio_fin": 61.59,
+              "cambio_pct": -0.65,
+              "pnl_usd": -1.2
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 96.64,
+              "precio_fin": 96.25,
+              "cambio_pct": -0.4,
+              "pnl_usd": -1.17
+            },
+            {
+              "symbol": "XLF",
+              "bucket": "mediano_plazo",
+              "shares": 5,
+              "accion": "mantenida",
+              "precio_referencia": 56.45,
+              "precio_fin": 56.25,
+              "cambio_pct": -0.35,
+              "pnl_usd": -1.0
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 92.62,
+              "precio_fin": 92.45,
+              "cambio_pct": -0.18,
+              "pnl_usd": -0.51
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 88.28,
+              "precio_fin": 87.96,
+              "cambio_pct": -0.36,
+              "pnl_usd": -0.32
+            },
+            {
+              "symbol": "PFE",
+              "bucket": "mediano_plazo",
+              "shares": 7,
+              "accion": "mantenida",
+              "precio_referencia": 28.86,
+              "precio_fin": 28.92,
+              "cambio_pct": 0.21,
+              "pnl_usd": 0.42
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-08",
+          "equity": 1587.3,
+          "pnl_dia_usd": -1.29,
+          "pnl_dia_pct": -0.08,
+          "activos": [
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 92.45,
+              "precio_fin": 91.98,
+              "cambio_pct": -0.51,
+              "pnl_usd": -1.41
+            },
+            {
+              "symbol": "PFE",
+              "bucket": "mediano_plazo",
+              "shares": 7,
+              "accion": "mantenida",
+              "precio_referencia": 28.92,
+              "precio_fin": 28.73,
+              "cambio_pct": -0.66,
+              "pnl_usd": -1.33
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 96.25,
+              "precio_fin": 95.93,
+              "cambio_pct": -0.33,
+              "pnl_usd": -0.96
+            },
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 136.52,
+              "precio_fin": 136.5,
+              "cambio_pct": -0.01,
+              "pnl_usd": -0.04
+            },
+            {
+              "symbol": "XLF",
+              "bucket": "mediano_plazo",
+              "shares": 5,
+              "accion": "vendida",
+              "precio_referencia": 56.25,
+              "precio_fin": 56.34,
+              "cambio_pct": 0.16,
+              "pnl_usd": 0.45
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 87.96,
+              "precio_fin": 88.76,
+              "cambio_pct": 0.91,
+              "pnl_usd": 0.8
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 61.59,
+              "precio_fin": 61.99,
+              "cambio_pct": 0.65,
+              "pnl_usd": 1.2
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-09",
+          "equity": 1581.46,
+          "pnl_dia_usd": -5.84,
+          "pnl_dia_pct": -0.37,
+          "activos": [
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 88.76,
+              "precio_fin": 84.32,
+              "cambio_pct": -5.0,
+              "pnl_usd": -4.44
+            },
+            {
+              "symbol": "PFE",
+              "bucket": "mediano_plazo",
+              "shares": 7,
+              "accion": "mantenida",
+              "precio_referencia": 28.73,
+              "precio_fin": 28.37,
+              "cambio_pct": -1.25,
+              "pnl_usd": -2.52
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 91.98,
+              "precio_fin": 91.39,
+              "cambio_pct": -0.64,
+              "pnl_usd": -1.77
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 61.99,
+              "precio_fin": 61.95,
+              "cambio_pct": -0.06,
+              "pnl_usd": -0.12
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 95.93,
+              "precio_fin": 96.28,
+              "cambio_pct": 0.36,
+              "pnl_usd": 1.05
+            },
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 136.5,
+              "precio_fin": 137.48,
+              "cambio_pct": 0.72,
+              "pnl_usd": 1.96
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-10",
+          "equity": 1560.26,
+          "pnl_dia_usd": -21.2,
+          "pnl_dia_pct": -1.34,
+          "activos": [
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "vendida",
+              "precio_referencia": 137.48,
+              "precio_fin": 134.3,
+              "cambio_pct": -2.31,
+              "pnl_usd": -6.36
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 96.28,
+              "precio_fin": 94.43,
+              "cambio_pct": -1.92,
+              "pnl_usd": -5.55
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 3,
+              "accion": "vendida",
+              "precio_referencia": 91.39,
+              "precio_fin": 89.64,
+              "cambio_pct": -1.91,
+              "pnl_usd": -5.25
+            },
+            {
+              "symbol": "PFE",
+              "bucket": "mediano_plazo",
+              "shares": 7,
+              "accion": "mantenida",
+              "precio_referencia": 28.37,
+              "precio_fin": 28.05,
+              "cambio_pct": -1.13,
+              "pnl_usd": -2.24
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 84.32,
+              "precio_fin": 83.27,
+              "cambio_pct": -1.25,
+              "pnl_usd": -1.05
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 61.95,
+              "precio_fin": 61.7,
+              "cambio_pct": -0.4,
+              "pnl_usd": -0.75
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-11",
+          "equity": 1558.31,
+          "pnl_dia_usd": -1.95,
+          "pnl_dia_pct": -0.12,
+          "activos": [
+            {
+              "symbol": "PFE",
+              "bucket": "mediano_plazo",
+              "shares": 7,
+              "accion": "mantenida",
+              "precio_referencia": 28.05,
+              "precio_fin": 27.82,
+              "cambio_pct": -0.82,
+              "pnl_usd": -1.61
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 83.27,
+              "precio_fin": 81.94,
+              "cambio_pct": -1.6,
+              "pnl_usd": -1.33
+            },
+            {
+              "symbol": "DBC",
+              "bucket": "largo_plazo",
+              "shares": 9,
+              "accion": "comprada",
+              "precio_referencia": 28.78,
+              "precio_fin": 28.73,
+              "cambio_pct": -0.17,
+              "pnl_usd": -0.45
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 61.7,
+              "precio_fin": 61.75,
+              "cambio_pct": 0.08,
+              "pnl_usd": 0.15
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 3,
+              "accion": "mantenida",
+              "precio_referencia": 94.43,
+              "precio_fin": 94.86,
+              "cambio_pct": 0.46,
+              "pnl_usd": 1.29
+            }
+          ]
+        }
+      ],
+      "buckets": [
+        {
+          "bucket": "largo_plazo",
+          "equity": 552.73,
+          "retorno_acumulado_pct": -2.18,
+          "suspendido": false
+        },
+        {
+          "bucket": "mediano_plazo",
+          "equity": 649.21,
+          "retorno_acumulado_pct": -5.8,
+          "suspendido": false
+        },
+        {
+          "bucket": "riesgo_alto",
+          "equity": 356.37,
+          "retorno_acumulado_pct": -3.59,
+          "suspendido": false
+        }
+      ],
+      "pnl_semana_usd": -38.24,
+      "pnl_semana_pct": -2.4,
+      "activos_semana": [
+        {
+          "symbol": "PFE",
+          "bucket": "mediano_plazo",
+          "shares": 7,
+          "fecha_entrada": "2026-11-08",
+          "precio_entrada": 28.93,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 27.82,
+          "pnl_total_usd": -7.77,
+          "pnl_total_pct": -3.84,
+          "pnl_semana_usd": -7.28,
+          "cambio_ultimo_dia_pct": -0.82,
+          "cambio_semana_pct": -3.6
+        },
+        {
+          "symbol": "IJR",
+          "bucket": "largo_plazo",
+          "shares": 2,
+          "fecha_entrada": "2026-11-08",
+          "precio_entrada": 137.56,
+          "estado": "cerrada",
+          "fecha_salida": "2026-12-10",
+          "precio_actual_o_salida": 134.3,
+          "pnl_total_usd": -6.52,
+          "pnl_total_pct": -2.37,
+          "pnl_semana_usd": -8.62,
+          "cambio_ultimo_dia_pct": null,
+          "cambio_semana_pct": -3.11
+        },
+        {
+          "symbol": "XLF",
+          "bucket": "mediano_plazo",
+          "shares": 5,
+          "fecha_entrada": "2026-11-08",
+          "precio_entrada": 57.02,
+          "estado": "cerrada",
+          "fecha_salida": "2026-12-08",
+          "precio_actual_o_salida": 56.34,
+          "pnl_total_usd": -3.4,
+          "pnl_total_pct": -1.19,
+          "pnl_semana_usd": -0.55,
+          "cambio_ultimo_dia_pct": null,
+          "cambio_semana_pct": -0.19
+        },
+        {
+          "symbol": "VNQ",
+          "bucket": "largo_plazo",
+          "shares": 3,
+          "fecha_entrada": "2026-11-08",
+          "precio_entrada": 95.16,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 94.86,
+          "pnl_total_usd": -0.9,
+          "pnl_total_pct": -0.32,
+          "pnl_semana_usd": -5.34,
+          "cambio_ultimo_dia_pct": 0.46,
+          "cambio_semana_pct": -1.84
+        },
+        {
+          "symbol": "DBC",
+          "bucket": "largo_plazo",
+          "shares": 9,
+          "fecha_entrada": "2026-12-11",
+          "precio_entrada": 28.78,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 28.73,
+          "pnl_total_usd": -0.45,
+          "pnl_total_pct": -0.17,
+          "pnl_semana_usd": -0.45,
+          "cambio_ultimo_dia_pct": -0.17,
+          "cambio_semana_pct": -0.17
+        },
+        {
+          "symbol": "BILL",
+          "bucket": "riesgo_alto",
+          "shares": 3,
+          "fecha_entrada": "2026-11-20",
+          "precio_entrada": 61.67,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 61.75,
+          "pnl_total_usd": 0.24,
+          "pnl_total_pct": 0.13,
+          "pnl_semana_usd": -0.72,
+          "cambio_ultimo_dia_pct": 0.08,
+          "cambio_semana_pct": -0.39
+        },
+        {
+          "symbol": "XLP",
+          "bucket": "mediano_plazo",
+          "shares": 3,
+          "fecha_entrada": "2026-11-08",
+          "precio_entrada": 89.3,
+          "estado": "cerrada",
+          "fecha_salida": "2026-12-10",
+          "precio_actual_o_salida": 89.64,
+          "pnl_total_usd": 1.02,
+          "pnl_total_pct": 0.38,
+          "pnl_semana_usd": -8.94,
+          "cambio_ultimo_dia_pct": null,
+          "cambio_semana_pct": -3.22
+        },
+        {
+          "symbol": "DOCU",
+          "bucket": "riesgo_alto",
+          "shares": 1,
+          "fecha_entrada": "2026-11-08",
+          "precio_entrada": 77.77,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 81.94,
+          "pnl_total_usd": 4.17,
+          "pnl_total_pct": 5.36,
+          "pnl_semana_usd": -6.34,
+          "cambio_ultimo_dia_pct": -1.6,
+          "cambio_semana_pct": -7.18
+        }
+      ]
+    },
+    {
+      "id": "paper_simulado",
+      "nombre": "Paper trading simulado",
+      "dias": [
+        {
+          "fecha": "2026-12-07",
+          "equity": 1008.44,
+          "pnl_dia_usd": -3.36,
+          "pnl_dia_pct": -0.33,
+          "activos": [
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 138.61,
+              "precio_fin": 136.52,
+              "cambio_pct": -1.51,
+              "pnl_usd": -2.09
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 96.64,
+              "precio_fin": 96.25,
+              "cambio_pct": -0.4,
+              "pnl_usd": -0.78
+            },
+            {
+              "symbol": "XLF",
+              "bucket": "mediano_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 56.45,
+              "precio_fin": 56.25,
+              "cambio_pct": -0.35,
+              "pnl_usd": -0.4
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 61.99,
+              "precio_fin": 61.59,
+              "cambio_pct": -0.65,
+              "pnl_usd": -0.4
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 88.28,
+              "precio_fin": 87.96,
+              "cambio_pct": -0.36,
+              "pnl_usd": -0.32
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 92.62,
+              "precio_fin": 92.45,
+              "cambio_pct": -0.18,
+              "pnl_usd": -0.17
+            },
+            {
+              "symbol": "KO",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 95.72,
+              "precio_fin": 96.34,
+              "cambio_pct": 0.65,
+              "pnl_usd": 0.62
+            },
+            {
+              "symbol": "S",
+              "bucket": "riesgo_alto",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 31.89,
+              "precio_fin": 32.22,
+              "cambio_pct": 1.03,
+              "pnl_usd": 0.66
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-08",
+          "equity": 1012.86,
+          "pnl_dia_usd": 4.42,
+          "pnl_dia_pct": 0.44,
+          "activos": [
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 96.25,
+              "precio_fin": 95.93,
+              "cambio_pct": -0.33,
+              "pnl_usd": -0.64
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 92.45,
+              "precio_fin": 91.98,
+              "cambio_pct": -0.51,
+              "pnl_usd": -0.47
+            },
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 136.52,
+              "precio_fin": 136.5,
+              "cambio_pct": -0.01,
+              "pnl_usd": -0.02
+            },
+            {
+              "symbol": "XLF",
+              "bucket": "mediano_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 56.25,
+              "precio_fin": 56.37,
+              "cambio_pct": 0.21,
+              "pnl_usd": 0.24
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 61.59,
+              "precio_fin": 61.99,
+              "cambio_pct": 0.65,
+              "pnl_usd": 0.4
+            },
+            {
+              "symbol": "KO",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 96.34,
+              "precio_fin": 97.05,
+              "cambio_pct": 0.74,
+              "pnl_usd": 0.71
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 87.96,
+              "precio_fin": 88.76,
+              "cambio_pct": 0.91,
+              "pnl_usd": 0.8
+            },
+            {
+              "symbol": "S",
+              "bucket": "riesgo_alto",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 32.22,
+              "precio_fin": 33.68,
+              "cambio_pct": 4.53,
+              "pnl_usd": 2.92
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-09",
+          "equity": 1005.14,
+          "pnl_dia_usd": -7.72,
+          "pnl_dia_pct": -0.76,
+          "activos": [
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 88.76,
+              "precio_fin": 84.32,
+              "cambio_pct": -5.0,
+              "pnl_usd": -4.44
+            },
+            {
+              "symbol": "S",
+              "bucket": "riesgo_alto",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 33.68,
+              "precio_fin": 32.11,
+              "cambio_pct": -4.66,
+              "pnl_usd": -3.14
+            },
+            {
+              "symbol": "KO",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 97.05,
+              "precio_fin": 96.08,
+              "cambio_pct": -1.0,
+              "pnl_usd": -0.97
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 91.98,
+              "precio_fin": 91.39,
+              "cambio_pct": -0.64,
+              "pnl_usd": -0.59
+            },
+            {
+              "symbol": "XLF",
+              "bucket": "mediano_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 56.37,
+              "precio_fin": 56.2,
+              "cambio_pct": -0.3,
+              "pnl_usd": -0.34
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 61.99,
+              "precio_fin": 61.95,
+              "cambio_pct": -0.06,
+              "pnl_usd": -0.04
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 95.93,
+              "precio_fin": 96.28,
+              "cambio_pct": 0.36,
+              "pnl_usd": 0.7
+            },
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 136.5,
+              "precio_fin": 137.48,
+              "cambio_pct": 0.72,
+              "pnl_usd": 0.98
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-10",
+          "equity": 990.27,
+          "pnl_dia_usd": -14.87,
+          "pnl_dia_pct": -1.48,
+          "activos": [
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 137.48,
+              "precio_fin": 133.11,
+              "cambio_pct": -3.18,
+              "pnl_usd": -4.37
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 96.28,
+              "precio_fin": 94.43,
+              "cambio_pct": -1.92,
+              "pnl_usd": -3.7
+            },
+            {
+              "symbol": "XLF",
+              "bucket": "mediano_plazo",
+              "shares": 2,
+              "accion": "vendida",
+              "precio_referencia": 56.2,
+              "precio_fin": 54.96,
+              "cambio_pct": -2.21,
+              "pnl_usd": -2.48
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 91.39,
+              "precio_fin": 89.91,
+              "cambio_pct": -1.62,
+              "pnl_usd": -1.48
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 84.32,
+              "precio_fin": 83.27,
+              "cambio_pct": -1.25,
+              "pnl_usd": -1.05
+            },
+            {
+              "symbol": "KO",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 96.08,
+              "precio_fin": 95.18,
+              "cambio_pct": -0.94,
+              "pnl_usd": -0.9
+            },
+            {
+              "symbol": "S",
+              "bucket": "riesgo_alto",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 32.11,
+              "precio_fin": 31.92,
+              "cambio_pct": -0.59,
+              "pnl_usd": -0.38
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 61.95,
+              "precio_fin": 61.7,
+              "cambio_pct": -0.4,
+              "pnl_usd": -0.25
+            }
+          ]
+        },
+        {
+          "fecha": "2026-12-11",
+          "equity": 980.55,
+          "pnl_dia_usd": -9.72,
+          "pnl_dia_pct": -0.98,
+          "activos": [
+            {
+              "symbol": "S",
+              "bucket": "riesgo_alto",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 31.92,
+              "precio_fin": 31.07,
+              "cambio_pct": -2.66,
+              "pnl_usd": -1.7
+            },
+            {
+              "symbol": "DOCU",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 83.27,
+              "precio_fin": 81.94,
+              "cambio_pct": -1.6,
+              "pnl_usd": -1.33
+            },
+            {
+              "symbol": "KO",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 95.18,
+              "precio_fin": 94.18,
+              "cambio_pct": -1.05,
+              "pnl_usd": -1.0
+            },
+            {
+              "symbol": "IJR",
+              "bucket": "largo_plazo",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 133.11,
+              "precio_fin": 132.89,
+              "cambio_pct": -0.17,
+              "pnl_usd": -0.22
+            },
+            {
+              "symbol": "XLP",
+              "bucket": "mediano_plazo",
+              "shares": 1,
+              "accion": "vendida",
+              "precio_referencia": 89.91,
+              "precio_fin": 89.8,
+              "cambio_pct": -0.12,
+              "pnl_usd": -0.11
+            },
+            {
+              "symbol": "BILL",
+              "bucket": "riesgo_alto",
+              "shares": 1,
+              "accion": "mantenida",
+              "precio_referencia": 61.7,
+              "precio_fin": 61.75,
+              "cambio_pct": 0.08,
+              "pnl_usd": 0.05
+            },
+            {
+              "symbol": "VNQ",
+              "bucket": "largo_plazo",
+              "shares": 2,
+              "accion": "mantenida",
+              "precio_referencia": 94.43,
+              "precio_fin": 94.86,
+              "cambio_pct": 0.46,
+              "pnl_usd": 0.86
+            }
+          ]
+        }
+      ],
+      "buckets": [
+        {
+          "bucket": "largo_plazo",
+          "equity": 404.57,
+          "retorno_acumulado_pct": -5.59,
+          "suspendido": true
+        },
+        {
+          "bucket": "mediano_plazo",
+          "equity": 343.61,
+          "retorno_acumulado_pct": -6.5,
+          "suspendido": false
+        },
+        {
+          "bucket": "riesgo_alto",
+          "equity": 232.37,
+          "retorno_acumulado_pct": 9.79,
+          "suspendido": false
+        }
+      ],
+      "pnl_semana_usd": -31.25,
+      "pnl_semana_pct": -3.09,
+      "activos_semana": [
+        {
+          "symbol": "XLF",
+          "bucket": "mediano_plazo",
+          "shares": 2,
+          "fecha_entrada": "2026-11-17",
+          "precio_entrada": 57.13,
+          "estado": "cerrada",
+          "fecha_salida": "2026-12-10",
+          "precio_actual_o_salida": 54.96,
+          "pnl_total_usd": -4.34,
+          "pnl_total_pct": -3.8,
+          "pnl_semana_usd": -2.98,
+          "cambio_ultimo_dia_pct": null,
+          "cambio_semana_pct": -2.64
+        },
+        {
+          "symbol": "IJR",
+          "bucket": "largo_plazo",
+          "shares": 1,
+          "fecha_entrada": "2026-11-18",
+          "precio_entrada": 137.2,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 132.89,
+          "pnl_total_usd": -4.31,
+          "pnl_total_pct": -3.14,
+          "pnl_semana_usd": -5.72,
+          "cambio_ultimo_dia_pct": -0.17,
+          "cambio_semana_pct": -4.13
+        },
+        {
+          "symbol": "XLP",
+          "bucket": "mediano_plazo",
+          "shares": 1,
+          "fecha_entrada": "2026-11-04",
+          "precio_entrada": 92.03,
+          "estado": "cerrada",
+          "fecha_salida": "2026-12-11",
+          "precio_actual_o_salida": 89.8,
+          "pnl_total_usd": -2.23,
+          "pnl_total_pct": -2.42,
+          "pnl_semana_usd": -2.82,
+          "cambio_ultimo_dia_pct": -0.12,
+          "cambio_semana_pct": -3.04
+        },
+        {
+          "symbol": "KO",
+          "bucket": "mediano_plazo",
+          "shares": 1,
+          "fecha_entrada": "2026-11-23",
+          "precio_entrada": 95.98,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 94.18,
+          "pnl_total_usd": -1.8,
+          "pnl_total_pct": -1.88,
+          "pnl_semana_usd": -1.54,
+          "cambio_ultimo_dia_pct": -1.05,
+          "cambio_semana_pct": -1.61
+        },
+        {
+          "symbol": "VNQ",
+          "bucket": "largo_plazo",
+          "shares": 2,
+          "fecha_entrada": "2026-11-30",
+          "precio_entrada": 95.25,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 94.86,
+          "pnl_total_usd": -0.78,
+          "pnl_total_pct": -0.41,
+          "pnl_semana_usd": -3.56,
+          "cambio_ultimo_dia_pct": 0.46,
+          "cambio_semana_pct": -1.84
+        },
+        {
+          "symbol": "BILL",
+          "bucket": "riesgo_alto",
+          "shares": 1,
+          "fecha_entrada": "2026-11-16",
+          "precio_entrada": 57.69,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 61.75,
+          "pnl_total_usd": 4.06,
+          "pnl_total_pct": 7.04,
+          "pnl_semana_usd": -0.24,
+          "cambio_ultimo_dia_pct": 0.08,
+          "cambio_semana_pct": -0.39
+        },
+        {
+          "symbol": "DOCU",
+          "bucket": "riesgo_alto",
+          "shares": 1,
+          "fecha_entrada": "2026-11-17",
+          "precio_entrada": 76.01,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 81.94,
+          "pnl_total_usd": 5.93,
+          "pnl_total_pct": 7.8,
+          "pnl_semana_usd": -6.34,
+          "cambio_ultimo_dia_pct": -1.6,
+          "cambio_semana_pct": -7.18
+        },
+        {
+          "symbol": "S",
+          "bucket": "riesgo_alto",
+          "shares": 2,
+          "fecha_entrada": "2026-11-11",
+          "precio_entrada": 23.8,
+          "estado": "abierta",
+          "fecha_salida": null,
+          "precio_actual_o_salida": 31.07,
+          "pnl_total_usd": 14.54,
+          "pnl_total_pct": 30.55,
+          "pnl_semana_usd": -1.64,
+          "cambio_ultimo_dia_pct": -2.66,
+          "cambio_semana_pct": -2.57
+        }
+      ],
+      "benchmark": {
+        "equity": 1633.45,
+        "retorno_acumulado_pct": -2.96
+      }
+    },
+    {
+      "id": "reverse_winners",
+      "nombre": "Reverse Winners (paper portfolio, EXP-005)",
+      "dias": [
+        {
+          "fecha": "2026-12-07",
+          "equity": 1031.11,
+          "pnl_dia_usd": -19.43,
+          "pnl_dia_pct": -1.85,
+          "compradas": 25,
+          "tickers_comprados": [
+            "ABR",
+            "ACMR",
+            "AGNT",
+            "AMD",
+            "AMKR",
+            "CCOI",
+            "CLSK",
+            "COIN",
+            "DY",
+            "ICHR",
+            "LEU",
+            "LRCX",
+            "MARA",
+            "MXL",
+            "NVDA",
+            "NXT",
+            "ORCL",
+            "PENG",
+            "QDEL",
+            "SMCI",
+            "SNDK",
+            "SNEX",
+            "TTMI",
+            "UCTT",
+            "VICR"
+          ]
+        },
+        {
+          "fecha": "2026-12-08",
+          "equity": 1026.13,
+          "pnl_dia_usd": -4.98,
+          "pnl_dia_pct": -0.48,
+          "compradas": 0,
+          "tickers_comprados": []
+        },
+        {
+          "fecha": "2026-12-09",
+          "equity": 1073.13,
+          "pnl_dia_usd": 47.0,
+          "pnl_dia_pct": 4.58,
+          "compradas": 0,
+          "tickers_comprados": []
+        },
+        {
+          "fecha": "2026-12-10",
+          "equity": 1014.57,
+          "pnl_dia_usd": -58.56,
+          "pnl_dia_pct": -5.46,
+          "compradas": 0,
+          "tickers_comprados": []
+        },
+        {
+          "fecha": "2026-12-11",
+          "equity": 1020.4,
+          "pnl_dia_usd": 5.83,
+          "pnl_dia_pct": 0.57,
+          "compradas": 0,
+          "tickers_comprados": []
+        }
+      ],
+      "pnl_semana_usd": -30.14,
+      "pnl_semana_pct": -3.01,
+      "n_posiciones_abiertas": 46,
+      "efectivo": 412.08,
+      "regla_salida": "rebalanceo_viernes",
+      "ultimo_rebalanceo": "2026-12-11",
+      "proximo_rebalanceo": "2026-12-18",
+      "salidas_programadas": [],
+      "salidas_ejecutadas_semana": [
+        "ALHC",
+        "AMAT",
+        "AMAT",
+        "AVAV",
+        "AVAV",
+        "CDE",
+        "CDE",
+        "DCH",
+        "DOCN",
+        "FN",
+        "FORM",
+        "FORM",
+        "HIMS",
+        "HIMS",
+        "HOOD",
+        "KLIC",
+        "KLIC",
+        "KRMN",
+        "KRMN",
+        "LUMN",
+        "MU",
+        "ONTO",
+        "PDFS",
+        "SEDG",
+        "SEDG",
+        "SMTC",
+        "SMTC",
+        "TER",
+        "VRT",
+        "VSH"
+      ]
+    }
+  ],
+  "candidatos": {
+    "compra": [
+      {
+        "symbol": "SHY",
+        "bucket": "largo_plazo",
+        "estrategia": "time_series_momentum",
+        "fecha_dato": "2026-12-11",
+        "precio_entrada": 81.43,
+        "stop": 81.05,
+        "acciones_sugeridas": 29,
+        "motivo_no_entro": "efectivo_insuficiente"
+      },
+      {
+        "symbol": "USO",
+        "bucket": "largo_plazo",
+        "estrategia": "time_series_momentum",
+        "fecha_dato": "2026-12-11",
+        "precio_entrada": 128.87,
+        "stop": 115.4,
+        "acciones_sugeridas": 0,
+        "motivo_no_entro": "capital_insuficiente"
+      },
+      {
+        "symbol": "MA",
+        "bucket": "mediano_plazo",
+        "estrategia": "trend_following",
+        "fecha_dato": "2026-12-11",
+        "precio_entrada": 661.33,
+        "stop": 629.28,
+        "acciones_sugeridas": 0,
+        "motivo_no_entro": "mercado_cerrado"
+      },
+      {
+        "symbol": "RTX",
+        "bucket": "mediano_plazo",
+        "estrategia": "trend_following",
+        "fecha_dato": "2026-12-11",
+        "precio_entrada": 206.04,
+        "stop": 197.07,
+        "acciones_sugeridas": 1,
+        "motivo_no_entro": "mercado_cerrado"
+      },
+      {
+        "symbol": "SHOP",
+        "bucket": "riesgo_alto",
+        "estrategia": "trend_following",
+        "fecha_dato": "2026-12-11",
+        "precio_entrada": 161.28,
+        "stop": 138.7,
+        "acciones_sugeridas": 0,
+        "motivo_no_entro": "mercado_cerrado"
+      }
+    ],
+    "vigilar_venta": [
+      {
+        "symbol": "VNQ",
+        "bucket": "largo_plazo",
+        "motor": "vivo",
+        "cierre": 94.86,
+        "stop": 93.4,
+        "distancia_al_stop_pct": 1.56,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "PFE",
+        "bucket": "mediano_plazo",
+        "motor": "vivo",
+        "cierre": 27.82,
+        "stop": 28.03,
+        "distancia_al_stop_pct": -0.75,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "DOCU",
+        "bucket": "riesgo_alto",
+        "motor": "vivo",
+        "cierre": 81.94,
+        "stop": 81.62,
+        "distancia_al_stop_pct": 0.39,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "BILL",
+        "bucket": "riesgo_alto",
+        "motor": "vivo",
+        "cierre": 61.75,
+        "stop": 61.01,
+        "distancia_al_stop_pct": 1.21,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "IJR",
+        "bucket": "largo_plazo",
+        "motor": "paper",
+        "cierre": 132.89,
+        "stop": 131.97,
+        "distancia_al_stop_pct": 0.7,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "VNQ",
+        "bucket": "largo_plazo",
+        "motor": "paper",
+        "cierre": 94.86,
+        "stop": 93.19,
+        "distancia_al_stop_pct": 1.79,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "KO",
+        "bucket": "mediano_plazo",
+        "motor": "paper",
+        "cierre": 94.18,
+        "stop": 93.38,
+        "distancia_al_stop_pct": 0.85,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "BILL",
+        "bucket": "riesgo_alto",
+        "motor": "paper",
+        "cierre": 61.75,
+        "stop": 61.03,
+        "distancia_al_stop_pct": 1.19,
+        "senal_de_salida": false
+      },
+      {
+        "symbol": "DOCU",
+        "bucket": "riesgo_alto",
+        "motor": "paper",
+        "cierre": 81.94,
+        "stop": 80.44,
+        "distancia_al_stop_pct": 1.86,
+        "senal_de_salida": false
+      }
+    ]
+  }
+}
