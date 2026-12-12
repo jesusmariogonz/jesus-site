@@ -19,6 +19,8 @@ datosClave:
     etiqueta: 'Caída en contratación técnica trimestral tras adopción de Copilot, en 5,414 empresas'
     periodo: 'estudio MIT, nov 2026'
     fuente: 'MIT'
+imagen: /blog/portadas/el-manager-de-en-medio-que-la-ia-todavia-no-reemplaza.jpg
+socialImagen: /blog/social/el-manager-de-en-medio-que-la-ia-todavia-no-reemplaza.jpg
 gancho: 'Las empresas le dieron IA a cada empleado para que necesitara menos supervisión. Dos años después, siguen teniendo casi los mismos niveles de gerentes que antes. ¿Qué es lo que un manager hace que un modelo todavía no puede absorber?'
 postura:
   pregunta: '¿La persistencia de las capas gerenciales pese a la adopción masiva de IA generativa demuestra que la automatización del trabajo de oficina está sobrevendida, o simplemente que las organizaciones todavía no han tenido tiempo de rediseñarse alrededor de una tecnología que apenas lleva dos años disponible a esta escala?'
