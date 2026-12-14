@@ -1,4 +1,4 @@
-import sys, os, html, importlib, base64
+import re, sys, os, html, importlib, base64
 from charts import *
 BASE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(BASE)
 FONT=os.path.join(ROOT,"node_modules/@fontsource")
@@ -44,6 +44,12 @@ h1 em{font-style:italic;color:#a67c1a}.dark h1 em{color:#e8cd86}
 .astats{display:grid;grid-template-columns:repeat(3,1fr);gap:.18in;margin:.22in 0 .18in}
 .as{border-top:2px solid #c9a24a;padding-top:.08in}.as b{display:block;font-family:'Playfair Display',serif;font-size:22pt;color:#e8cd86}.as span{font-size:8.6pt;color:#ecd9ad}
 .adis{border:1px solid rgba(232,205,134,.4);border-radius:10px;padding:.14in .18in;font-size:8.6pt;line-height:1.5;color:#d9c79b;background:rgba(255,255,255,.04)}
+.toc{columns:2;column-gap:.4in;margin-top:.1in}
+.tsec{break-after:avoid;display:flex;gap:.1in;align-items:baseline;break-inside:avoid;margin:.16in 0 .05in;font-family:'Playfair Display',serif;font-weight:900;color:#7a1230;font-size:12.5pt}
+.tsec b{color:#a67c1a;font-size:15pt;min-width:.35in}
+.trow{display:flex;align-items:baseline;gap:.06in;break-inside:avoid;font-size:9.4pt;line-height:1.35;padding:.025in 0 .025in .45in}
+.tt{flex:none;max-width:2.55in}.td{flex:1;border-bottom:1px dotted #b08d3a;transform:translateY(-3px)}.tp{font-weight:700;color:#7a1230;font-variant-numeric:tabular-nums}
+.bl{list-style:none;margin:.3in 0 0;padding:.16in .22in;background:rgba(30,4,12,.62);border:1px solid rgba(232,205,134,.35);border-radius:10px;font-size:12pt;line-height:1.9;color:#f3e6c9;max-width:4.1in;font-size:10.5pt;line-height:1.7;text-shadow:0 2px 12px rgba(0,0,0,.7)}.bl li::before{content:"◆ ";color:#e8cd86}
 .card h4{font-size:8pt;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#7a1230;margin-bottom:.07in}
 .dark .card h4{color:#e8cd86}
 .note{font-size:7.6pt;opacity:.75;line-height:1.4;margin-top:.05in}
@@ -116,6 +122,18 @@ def render_page(p, n, total, label, T):
     if t=="divider":
         return f'''<section class="page div"><div class="art" style="background-image:url(data:image/png;base64,{b64(os.path.join(ROOT,"art/divider.png"))});background-position:{p.get("pos","center")}"></div>
 <div class="c"><div class="num">{p["num"]}</div><h2>{p["title"]}</h2><p>{p["sub"]}</p><div class="rule"></div></div><div class="foot" style="color:#e8cd86"><span><b>{label}</b></span><span>{n:02d} / {total:02d}</span></div></section>'''
+    if t=="toc":
+        rows=""
+        for e in p["entries"]:
+            if e["sec"]: rows+=f'<div class="tsec"><b>{e["num"]}</b><span>{e["title"]}</span></div>'
+            else: rows+=f'<div class="trow"><span class="tt">{e["title"]}</span><span class="td"></span><span class="tp">{e["page"]:02d}</span></div>'
+        return f'''<section class="page light"><div class="inner"><div class="kicker">{p["kicker"]}</div><h1>{p["title"]}</h1><div class="lede">{p["lede"]}</div><div class="toc">{rows}</div></div>
+<div class="foot"><span><b>{label}</b></span><span>{n:02d} / {total:02d}</span></div></section>'''
+    if t=="back":
+        lk="".join(f"<li>{x}</li>" for x in p["links"])
+        return f'''<section class="page cover"><div class="art" style="background-image:url(data:image/png;base64,{b64(os.path.join(ROOT,"art/cover.png"))})"></div><div class="shade"></div>
+<div class="t" style="top:.8in"><div class="mast">{p["mast"]}</div><div class="big" style="font-size:40pt;line-height:1;max-width:4.6in">{p["title"]}</div><div class="sub">{p["sub"]}</div>
+<ul class="bl">{lk}</ul></div><div class="b"><div class="l" style="max-width:5.6in;letter-spacing:.04em;text-transform:none;font-size:7.8pt;line-height:1.55;opacity:.85">{p["disclaimer"]}</div><div class="seal">{p["seal"]}</div></div></section>'''
     if t=="author":
         st="".join(f'<div class="as"><b>{v}</b><span>{l}</span></div>' for v,l in p["stats"])
         return f'''<section class="page dark"><div class="inner"><div class="kicker">{p["kicker"]}</div>
@@ -153,10 +171,22 @@ def render_page(p, n, total, label, T):
         c+=f'<div class="pred"><div style="flex:1"><div class="tag">{T["pred_tag"]}</div><div class="claim">{pr["claim"]}</div><div class="det">{det}</div></div>{g}</div>'
     return pg(c,theme,n,total,label)
 
+def strip(s): return re.sub(r"<[^>]+>","",s.replace("<br>"," ")).replace("&amp;","&")
 def build(lang):
     mod=importlib.import_module(f"content_{lang}")
     pages=mod.PAGES; T=mod.T; total=len(pages)
+    ids={p["id"]:i+1 for i,p in enumerate(pages) if p.get("id")}
+    for p in pages:
+        if p["t"]=="toc":
+            ents=[dict(sec=True,num="·",title=T["intro"])]
+            for i,q in enumerate(pages):
+                if q["t"]=="divider": ents.append(dict(sec=True,num=q["num"],title=strip(q["title"])))
+                elif q["t"] in("cover","back","toc"): continue
+                else:
+                    ents.append(dict(sec=False,title=q.get("toc") or strip(q["title"]),page=i+1))
+            p["entries"]=ents
     body="".join(render_page(p,i+1,total,T["foot"],T) for i,p in enumerate(pages))
+    body=re.sub(r"\[\[p:(\w+)\]\]",lambda m:str(ids[m.group(1)]),body)
     h=f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{T["doc_title"]}</title><style>{FONTS}{CSS}</style></head><body>{body}</body></html>'
     out=os.path.join(ROOT,f"year-ahead-2027-{lang}.html"); open(out,"w",encoding="utf-8").write(h); print(out,total,"pages"); return out
 
