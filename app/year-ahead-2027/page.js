@@ -4,7 +4,7 @@ import { absUrl } from "@/lib/site";
 export const metadata = {
   title: "Year Ahead 2027 — Predicciones con probabilidades",
   description:
-    "Reporte gratuito de 32 páginas (ES/EN): 10 apuestas para 2027, cuatro escenarios, México, IA, oro y bitcoin, los resultados de mi laboratorio de experimentos y un marcador público de 14 predicciones.",
+    "Reporte gratuito de 34 páginas (ES/EN): 10 apuestas para 2027, cuatro escenarios, México, IA, oro y bitcoin, los resultados de mi laboratorio de experimentos y un marcador público de 14 predicciones.",
   alternates: { canonical: "/year-ahead-2027" },
   openGraph: {
     type: "website",
@@ -48,7 +48,7 @@ export default function YearAhead2027() {
         <p className="ya-lede">
           Predicciones con números, no frases cómodas: un nivel, un rango y una
           probabilidad para cada apuesta, más un marcador público que
-          revisaremos el 31 de diciembre de 2027. Gratis, 32 páginas, en español
+          revisaremos el 31 de diciembre de 2027. Gratis, 34 páginas, en español
           e inglés.
         </p>
 
@@ -56,7 +56,7 @@ export default function YearAhead2027() {
           <div className="ya-card">
             <img src="/year-ahead-2027/portada-es.jpg" alt="Portada Year Ahead 2027 en español" />
             <h2>Español</h2>
-            <p>32 páginas · PDF</p>
+            <p>34 páginas · PDF</p>
             <a className="ya-btn" href="/year-ahead-2027/Year-Ahead-2027-ES.pdf" download>
               Descargar PDF
             </a>
@@ -64,7 +64,7 @@ export default function YearAhead2027() {
           <div className="ya-card">
             <img src="/year-ahead-2027/portada-en.jpg" alt="Year Ahead 2027 cover in English" />
             <h2>English</h2>
-            <p>32 pages · PDF</p>
+            <p>34 pages · PDF</p>
             <a className="ya-btn" href="/year-ahead-2027/Year-Ahead-2027-EN.pdf" download>
               Download PDF
             </a>
@@ -73,7 +73,7 @@ export default function YearAhead2027() {
 
         <ul>
           <li>10 apuestas para 2027 con su probabilidad</li>
-          <li>Cuatro escenarios: de la «meseta cara» al «pinchazo de la IA»</li>
+          <li>Cuatro escenarios con base histórica de caídas: de la «meseta cara» al «pinchazo de la IA»</li>
           <li>S&amp;P 500, Fed, petróleo, oro, bitcoin y bono a 10 años</li>
           <li>México: PIB, inflación, Banxico, peso y T-MEC</li>
           <li>Resultados reales de mis experimentos de inversión (casi ninguno validado)</li>
