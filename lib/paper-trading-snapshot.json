@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:39:11.121753+00:00",
+  "generated_at": "2026-12-14T14:41:18.755535+00:00",
   "source": "algo_trading_platform paper trading engine (simulado, sin dinero real)",
   "buckets": {
     "largo_plazo": {
@@ -15,9 +15,9 @@
           "initial_stop_price": 129.42,
           "shares": 1,
           "asset_type": "Equity ETF",
-          "current_price": 132.89,
-          "unrealized_pnl": -4.31,
-          "unrealized_pnl_pct": -3.14
+          "current_price": 133.48,
+          "unrealized_pnl": -3.72,
+          "unrealized_pnl_pct": -2.71
         },
         {
           "symbol": "VNQ",
@@ -28,9 +28,9 @@
           "initial_stop_price": 91.09,
           "shares": 2,
           "asset_type": "Equity ETF",
-          "current_price": 94.86,
-          "unrealized_pnl": -0.78,
-          "unrealized_pnl_pct": -0.41
+          "current_price": 95.42,
+          "unrealized_pnl": 0.34,
+          "unrealized_pnl_pct": 0.18
         }
       ],
       "closed_positions": [
@@ -1279,6 +1279,24 @@
           "suspended": true,
           "suspended_reason": "Drawdown 6.8% alcanzó el límite de revisión (6%)",
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-14",
+          "equity": 406.33,
+          "cash": 82.01,
+          "unrealized_pnl": -3.38,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -5.18,
+          "closed_today_detail": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": -0.43,
+          "drawdown_pct": 6.68,
+          "daily_loss_breaker_tripped": false,
+          "suspended": true,
+          "suspended_reason": "Drawdown 6.8% alcanzó el límite de revisión (6%)",
+          "newly_suspended_today": false
         }
       ],
       "suspended": true,
@@ -1288,21 +1306,7 @@
     "mediano_plazo": {
       "starting_capital": 367.5,
       "start_date": "2026-10-31",
-      "open_positions": [
-        {
-          "symbol": "KO",
-          "strategy": "trend_following",
-          "entry_date": "2026-11-23",
-          "entry_price": 95.98,
-          "stop_price": 93.38464491707938,
-          "initial_stop_price": 91.12,
-          "shares": 1,
-          "asset_type": "Stock",
-          "current_price": 94.18,
-          "unrealized_pnl": -1.8,
-          "unrealized_pnl_pct": -1.88
-        }
-      ],
+      "open_positions": [],
       "closed_positions": [
         {
           "symbol": "XLE",
@@ -1388,6 +1392,21 @@
           "pnl_pct": -2.52,
           "reason": "stop_hit",
           "asset_type": "Equity ETF"
+        },
+        {
+          "symbol": "KO",
+          "strategy": "trend_following",
+          "entry_date": "2026-11-23",
+          "entry_price": 95.98,
+          "stop_price": 93.38464491707938,
+          "initial_stop_price": 91.12,
+          "shares": 1,
+          "exit_date": "2026-12-14",
+          "exit_price": 93.38,
+          "pnl": -2.69,
+          "pnl_pct": -2.8,
+          "reason": "stop_hit",
+          "asset_type": "Stock"
         }
       ],
       "daily_history": [
@@ -2720,6 +2739,39 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-14",
+          "equity": 342.84,
+          "cash": 342.84,
+          "unrealized_pnl": 0.0,
+          "open_count": 0,
+          "closed_today": 1,
+          "realized_pnl_today": -2.69,
+          "cumulative_return_pct": -6.71,
+          "closed_today_detail": [
+            {
+              "symbol": "KO",
+              "strategy": "trend_following",
+              "entry_date": "2026-11-23",
+              "entry_price": 95.98,
+              "stop_price": 93.38464491707938,
+              "initial_stop_price": 91.12,
+              "shares": 1,
+              "exit_date": "2026-12-14",
+              "exit_price": 93.38,
+              "pnl": -2.69,
+              "pnl_pct": -2.8,
+              "reason": "stop_hit"
+            }
+          ],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": 0.22,
+          "drawdown_pct": 7.16,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false,
@@ -2739,22 +2791,22 @@
           "initial_stop_price": 20.14,
           "shares": 2,
           "asset_type": "Stock",
-          "current_price": 31.07,
-          "unrealized_pnl": 14.54,
-          "unrealized_pnl_pct": 30.55
+          "current_price": 32.09,
+          "unrealized_pnl": 16.58,
+          "unrealized_pnl_pct": 34.83
         },
         {
           "symbol": "BILL",
           "strategy": "trend_following",
           "entry_date": "2026-11-16",
           "entry_price": 57.69,
-          "stop_price": 61.02589239392962,
+          "stop_price": 61.028037207467214,
           "initial_stop_price": 52.06,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 61.75,
-          "unrealized_pnl": 4.06,
-          "unrealized_pnl_pct": 7.04
+          "current_price": 61.82,
+          "unrealized_pnl": 4.13,
+          "unrealized_pnl_pct": 7.16
         },
         {
           "symbol": "DOCU",
@@ -2765,9 +2817,9 @@
           "initial_stop_price": 68.51,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 81.94,
-          "unrealized_pnl": 5.93,
-          "unrealized_pnl_pct": 7.8
+          "current_price": 84.25,
+          "unrealized_pnl": 8.24,
+          "unrealized_pnl_pct": 10.84
         }
       ],
       "closed_positions": [],
@@ -3603,6 +3655,24 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-14",
+          "equity": 236.81,
+          "cash": 26.56,
+          "unrealized_pnl": 28.95,
+          "open_count": 3,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": 11.89,
+          "closed_today_detail": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": -1.91,
+          "drawdown_pct": 3.45,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false,
@@ -3956,6 +4026,24 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-14",
+          "equity": 1637.58,
+          "cash": 1637.58,
+          "unrealized_pnl": 0.0,
+          "open_count": 0,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -2.71,
+          "closed_today_detail": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": -0.25,
+          "drawdown_pct": 2.71,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false,
@@ -4157,6 +4245,12 @@
           "equity": 357.93,
           "cumulative_return_pct": -5.33,
           "drawdown_pct": 8.2
+        },
+        {
+          "date": "2026-12-14",
+          "equity": 451.41,
+          "cumulative_return_pct": -5.4,
+          "drawdown_pct": 8.27
         }
       ],
       "suspended": false
@@ -4362,8 +4456,18 @@
       "precio": 131.5627,
       "shares": 0.681894,
       "motivo": "producto de cerrar XLP"
+    },
+    {
+      "bucket": "mediano_plazo",
+      "fecha": "2026-12-14",
+      "tipo": "compra",
+      "simbolo": "BLEND_SPY_GLD",
+      "monto_usd": 93.29,
+      "precio": 131.6282,
+      "shares": 0.708748,
+      "motivo": "producto de cerrar KO"
     }
   ],
-  "usd_mxn_rate": 19.9224,
-  "usd_mxn_rate_fecha": "2026-12-11"
+  "usd_mxn_rate": 19.8474,
+  "usd_mxn_rate_fecha": "2026-12-14"
 }
