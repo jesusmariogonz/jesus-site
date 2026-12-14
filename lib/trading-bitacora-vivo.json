@@ -1165,7 +1165,7 @@
     "ganadoras": 0,
     "win_rate_pct": 0.0,
     "suspended": false,
-    "actualizado": "2026-12-14T14:38:07.690075+00:00"
+    "actualizado": "2026-12-14T15:13:55.458481+00:00"
   },
   {
     "fecha": "2026-12-14",
@@ -1176,12 +1176,12 @@
     "ganancia_perdida": -41.11,
     "retorno_pct": -5.96,
     "drawdown_pct": 9.2,
-    "abiertas": 1,
-    "cerradas": 5,
+    "abiertas": 0,
+    "cerradas": 6,
     "ganadoras": 2,
-    "win_rate_pct": 40.0,
+    "win_rate_pct": 33.3,
     "suspended": false,
-    "actualizado": "2026-12-14T14:38:07.690092+00:00"
+    "actualizado": "2026-12-14T15:13:55.458500+00:00"
   },
   {
     "fecha": "2026-12-14",
@@ -1197,6 +1197,6 @@
     "ganadoras": 0,
     "win_rate_pct": 0.0,
     "suspended": false,
-    "actualizado": "2026-12-14T14:38:07.690100+00:00"
+    "actualizado": "2026-12-14T15:13:55.458508+00:00"
   }
 ]
