@@ -2,6 +2,7 @@
 titulo: 'Lo que se espera esta semana 13/12/2026'
 fecha: 2026-12-13
 categoria: fintech
+tipoNota: calendario
 tags:
   - Economía
   - Banxico
