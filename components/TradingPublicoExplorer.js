@@ -11,6 +11,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import cortosSeg from "@/lib/research/exp-cortos-seguimiento.json";
+import cortos2 from "@/lib/research/exp-cortos-cohorte2.json";
 import pilotoB from "@/lib/piloto-mean-reversion-b-snapshot.json";
 import ResumenSemanalCard from "@/components/ResumenSemanalCard";
 
@@ -1340,14 +1341,18 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
         )}
         <Link href="/pulso-mercado/research/exploratorio-cortos-5-dias" className="motor-boton" style={{ textDecoration: "none" }}>
           <span className="motor-boton-titulo">Experimento de cortos</span>
-          <span className="motor-boton-sub">Cartera simulada de cortos: DAN, BHF y WAFD, con trailing stop</span>
-          {cortosSeg?.cartera && (
+          <span className="motor-boton-sub">Cohorte 2 (5,000 MXN de papel): RH, FIS y FLG, con trailing stop</span>
+          {cortos2?.cartera ? (
             <span className="motor-boton-cifras">
-              <strong>{cortosSeg.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortosSeg.cartera.pnl_con_stop_usd).toFixed(2)}</strong>
-              <span className={`motor-boton-ret ${tonoDe(cortosSeg.cartera.pnl_con_stop_pct)}`}>{pct(cortosSeg.cartera.pnl_con_stop_pct)}</span>
+              <strong>{cortos2.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortos2.cartera.pnl_con_stop_usd).toFixed(2)}</strong>
+              <span className={`motor-boton-ret ${tonoDe(cortos2.cartera.pnl_con_stop_pct)}`}>{pct(cortos2.cartera.pnl_con_stop_pct)}</span>
             </span>
+          ) : (
+            <span className="motor-boton-sub">Entra a la apertura del {cortos2?.entrada_fecha || "14-dic"}; salida el viernes {cortos2?.salida_fecha || "18-dic"}</span>
           )}
-          <span className="motor-boton-sub">P&amp;L no realizado total · {cortosSeg?.cartera?.posiciones?.length || 0} posiciones · {cortosSeg?.cartera?.stops_activados || 0} stops activados</span>
+          {cortosSeg?.cartera && (
+            <span className="motor-boton-sub">Cohorte 1 (DAN, BHF, WAFD) cerrada el 12-10: {cortosSeg.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortosSeg.cartera.pnl_con_stop_usd).toFixed(2)} ({pct(cortosSeg.cartera.pnl_con_stop_pct)})</span>
+          )}
           <span className="motor-boton-flecha">Ver cada posición →</span>
         </Link>
         {pilotoB?.fecha_inicio && (

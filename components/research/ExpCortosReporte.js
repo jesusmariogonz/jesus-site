@@ -1,5 +1,6 @@
 import Link from "next/link";
 import c from "@/lib/research/exp-cortos-seguimiento.json";
+import c2 from "@/lib/research/exp-cortos-cohorte2.json";
 
 /* Reporte del experimento EXPLORATORIO de cortos simulados (3 acciones).
    Toda cifra sale de exp-cortos-seguimiento.json, que genera
@@ -41,6 +42,54 @@ function Dato({ valor, etiqueta, tono }) {
   );
 }
 
+const EXP_DIR2 = `${REPO_PRL}/tree/main/experiments/EXPLORATORIO-cortos-cohorte-2`;
+const mxn = (v) => (v == null ? "—" : `${Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 })} MXN`);
+
+/* Cohorte 2 (2026-12-14 → 2026-12-18): datos de lib/research/exp-cortos-cohorte2.json, generado a diario por
+   pulso-research-lab/scripts/seguimiento_cortos_cohorte2.py. La cohorte 1 se conserva abajo como registro. */
+function Cohorte2() {
+  const k = c2.cartera;
+  const pendiente = c2.estado === "sin_datos_aun" || !k;
+  const cerrada = !pendiente && c2.ultima_fecha_con_datos >= c2.salida_fecha && !c2.ultima_barra_parcial;
+  return (
+    <section id="cohorte2" className="exp-sec">
+      <h2>Cohorte 2 · 5,000 MXN de papel ({c2.entrada_fecha} → {c2.salida_fecha})</h2>
+      <p className="activo-descripcion">
+        Continuación del experimento a pedido del usuario: {mxn(c2.capital_mxn)} de papel (≈ {usd(c2.capital_mxn / c2.fx_mxn_usd, 0)} a {c2.fx_mxn_usd.toFixed(2)} MXN/USD, tipo de cambio fijo),
+        repartidos en 3 cortos de {usd(c2.nominal_por_posicion_usd)} cada uno. Entrada a la apertura del {c2.entrada_fecha}; salida al cierre del viernes {c2.salida_fecha}
+        salvo que se active el trailing stop ({c2.k_atr}× ATR diario, solo baja). Selección y reglas fijadas el 2026-12-14 antes de la apertura:{" "}
+        <Link href={EXP_DIR2}>pre-registro</Link>. El filtro bajista es una <strong>reconstrucción</strong> del de la cohorte 1, y esta cohorte excluye DAN, BHF y WAFD.
+      </p>
+      {pendiente ? (
+        <>
+          <Tabla cab={["Posición", "Cierre previo (12-11)", "Nominal", "Estado"]}
+            filas={(c2.plan || []).map((p) => [<strong key="s">{p.simbolo}</strong>, usd(p.cierre_previo), usd(c2.nominal_por_posicion_usd), "Entra a la apertura del 14-dic"])} />
+          <p className="activo-descripcion" style={{ marginTop: 12 }}>Aún sin datos de la ventana: las cifras aparecen después del primer cierre (14-dic).</p>
+        </>
+      ) : (
+        <>
+          <div className="highlights-grid">
+            <Dato valor={`${k.pnl_con_stop_usd > 0 ? "+" : ""}${usd(k.pnl_con_stop_usd)}`} etiqueta={`P&L con stop y costos (${pct(k.pnl_con_stop_pct)} · ${k.pnl_con_stop_mxn > 0 ? "+" : ""}${mxn(k.pnl_con_stop_mxn)})${cerrada ? ", final" : ", no realizado"}`} tono={k.pnl_con_stop_usd} />
+            <Dato valor={`${k.pnl_sin_stop_usd > 0 ? "+" : ""}${usd(k.pnl_sin_stop_usd)}`} etiqueta="mismo P&L sin stops" tono={k.pnl_sin_stop_usd} />
+            <Dato valor={`${k.stops_activados} de ${c2.seleccion.length}`} etiqueta="stops activados" />
+          </div>
+          <Tabla densa cab={["Posición", "Entrada", "Último", "Stop (nivel)", "Estado", "P&L neto (USD)", "P&L neto (%)"]}
+            filas={c2.seleccion.map((p) => [
+              <strong key="s">{p.simbolo}</strong>, usd(p.entrada), usd(p.ultimo_precio), usd(p.stop.nivel_actual),
+              p.stop.estado === "activado" ? `Stop activado (${p.stop.salida_en})` : cerrada ? "Cerrada al cierre de la ventana" : "Abierta",
+              <span key="u" style={{ color: col(p.pnl_con_stop_usd) }}>{usd(p.pnl_con_stop_usd)}</span>,
+              <span key="p" style={{ color: col(p.stop.retorno_neto_pct) }}>{pct(p.stop.retorno_neto_pct)}</span>,
+            ])} />
+          <p className="activo-descripcion" style={{ marginTop: 12 }}>
+            Control (otras {c2.control?.n} acciones con 4 de 4, en corto): {pct(c2.control?.dias?.at(-1)?.retorno_corto_bruto_pct)} bruto · SPY comprado: {pct(c2.spy_largo?.dias?.at(-1)?.retorno_largo_pct)}.
+            Datos generados el {ts(c2.generado)}. Con 3 acciones y 5 sesiones no se puede concluir nada estadístico.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
 export default function ExpCortosReporte() {
   const a = c.acciones;
   const fechas = [...new Set(a.seleccion.flatMap((s) => s.dias.map((d) => d.fecha)))].sort();
@@ -58,7 +107,7 @@ export default function ExpCortosReporte() {
       <nav className="exp-toc" aria-label="Contenido del reporte">
         <strong>Contenido</strong>
         {[
-          ["ficha", "Ficha técnica"], ["cartera", "Cartera combinada y trailing stop"], ["lectura", "1 · Cómo leer este reporte"], ["diseno", "2 · Diseño fijado de antemano"],
+          ["ficha", "Ficha técnica"], ["cohorte2", "Cohorte 2 (en curso)"], ["cartera", "Cohorte 1 · Cartera combinada y trailing stop"], ["lectura", "1 · Cómo leer este reporte"], ["diseno", "2 · Diseño fijado de antemano"],
           ["acciones", "3 · Los cortos de 3 acciones"],
           ["conclusion", "4 · Qué se puede y qué no se puede concluir"], ["limitaciones", "5 · Limitaciones declaradas"], ["repro", "6 · Reproducibilidad"],
         ].map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
@@ -67,7 +116,7 @@ export default function ExpCortosReporte() {
       <section id="ficha" className="exp-sec">
         <h2>Ficha técnica</h2>
         <Tabla cab={["Campo", "Valor"]} filas={[
-          ["Identificador / estado", <><strong>Exploratorio</strong> · <span className="exp-badge">EXPERIMENTAL</span> · simulación en papel</>],
+          ["Identificador / estado", <><strong>Exploratorio</strong> · <span className="exp-badge">EXPERIMENTAL</span> · simulación en papel · cohorte 1 cerrada (12-10), cohorte 2 en curso</>],
           ["Pregunta", "¿Las acciones que cumplen señales técnicas bajistas y no están en EXP-005 caen en 5 sesiones? ¿Valdría la pena abrir cortos?"],
           ["Universo", "S&P 1500 con datos completos al cierre del 2026-12-03 (1,476 acciones)."],
           ["Acciones", <>Entrada: apertura del {a.entrada_fecha} · salida: cierre del {a.salida_fecha} (5 sesiones)</>],
@@ -85,11 +134,13 @@ export default function ExpCortosReporte() {
         </p>
       </section>
 
+      <Cohorte2 />
+
       {k && (
         <section id="cartera" className="exp-sec">
-          <h2>Cartera combinada y trailing stop</h2>
+          <h2>Cohorte 1 (2026-12-04 → 2026-12-10, CERRADA) · cartera combinada y trailing stop</h2>
           <div className="highlights-grid">
-            <Dato valor={`${k.pnl_con_stop_usd > 0 ? "+" : ""}${usd(k.pnl_con_stop_usd)}`} etiqueta={`P&L total no realizado, con stop y costos (${pct(k.pnl_con_stop_pct)} sobre ${usd(k.nominal_total_usd, 0)})`} tono={k.pnl_con_stop_usd} />
+            <Dato valor={`${k.pnl_con_stop_usd > 0 ? "+" : ""}${usd(k.pnl_con_stop_usd)}`} etiqueta={`P&L total ${accionesCerradas ? "al cierre de la ventana (final)" : "no realizado"}, con stop y costos (${pct(k.pnl_con_stop_pct)} sobre ${usd(k.nominal_total_usd, 0)})`} tono={k.pnl_con_stop_usd} />
             <Dato valor={`${k.pnl_sin_stop_usd > 0 ? "+" : ""}${usd(k.pnl_sin_stop_usd)}`} etiqueta="mismo P&L si no hubiera stops (regla original)" tono={k.pnl_sin_stop_usd} />
             <Dato valor={`${k.stops_activados} de ${k.posiciones.length}`} etiqueta="stops activados" />
           </div>
@@ -103,7 +154,7 @@ export default function ExpCortosReporte() {
                 usd(p.ultimo),
                 usd(p.stop.nivel_actual),
                 p.stop.estado === "activado" ? "—" : pct(p.stop.distancia_al_stop_pct),
-                p.stop.estado === "activado" ? `Stop activado (${p.stop.salida_en})` : "Abierta",
+                p.stop.estado === "activado" ? `Stop activado (${p.stop.salida_en})` : accionesCerradas ? "Cerrada al cierre del 12-10" : "Abierta",
                 <span key="u" style={{ color: col(p.pnl_con_stop_usd) }}>{usd(p.pnl_con_stop_usd)}</span>,
                 <span key="p" style={{ color: col(p.stop.retorno_neto_pct) }}>{pct(p.stop.retorno_neto_pct)}</span>,
               ]),
