@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:19:11.345793+00:00",
+  "generated_at": "2026-12-14T21:36:17.866286+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -13,9 +13,9 @@
           "stop_price": 93.40071541922433,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 95.27,
-          "unrealized_pnl": 0.33,
-          "unrealized_pnl_pct": 0.12
+          "current_price": 94.82,
+          "unrealized_pnl": -1.02,
+          "unrealized_pnl_pct": -0.36
         },
         {
           "symbol": "DBC",
@@ -26,9 +26,9 @@
           "initial_stop_price": 27.57,
           "shares": 9,
           "asset_type": "Commodity",
-          "current_price": 28.5499,
-          "unrealized_pnl": -2.07,
-          "unrealized_pnl_pct": -0.8
+          "current_price": 28.5,
+          "unrealized_pnl": -2.52,
+          "unrealized_pnl_pct": -0.97
         }
       ],
       "closed_positions": [
@@ -1451,14 +1451,14 @@
         },
         {
           "date": "2026-12-14",
-          "equity": 552.34,
+          "equity": 550.54,
           "cash": 9.58,
           "blend_value": 0.0,
-          "unrealized_pnl": -1.74,
+          "unrealized_pnl": -3.54,
           "open_count": 2,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -2.25,
+          "cumulative_return_pct": -2.56,
           "closed_today_detail": [],
           "ordenes_fallidas_hoy": [],
           "discarded_candidates_today": [
@@ -1485,8 +1485,8 @@
               "costo_estimado": 0.0
             }
           ],
-          "daily_loss_pct": 0.07,
-          "drawdown_pct": 2.97,
+          "daily_loss_pct": 0.4,
+          "drawdown_pct": 3.29,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
@@ -2602,7 +2602,23 @@
           "cumulative_return_pct": -6.02,
           "closed_today_detail": [],
           "ordenes_fallidas_hoy": [],
-          "discarded_candidates_today": [],
+          "discarded_candidates_today": [
+            {
+              "symbol": "V",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "SBUX",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "RTX",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            }
+          ],
           "daily_loss_pct": 0.23,
           "drawdown_pct": 9.25,
           "daily_loss_breaker_tripped": false,
@@ -2624,9 +2640,9 @@
           "stop_price": 81.61965915134975,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 82.17,
-          "unrealized_pnl": 4.4,
-          "unrealized_pnl_pct": 5.66
+          "current_price": 80.7,
+          "unrealized_pnl": 2.93,
+          "unrealized_pnl_pct": 3.77
         },
         {
           "symbol": "BILL",
@@ -2637,8 +2653,8 @@
           "initial_stop_price": 54.34,
           "shares": 3,
           "asset_type": "Stock",
-          "current_price": 61.655,
-          "unrealized_pnl": -0.05,
+          "current_price": 61.66,
+          "unrealized_pnl": -0.03,
           "unrealized_pnl_pct": -0.02
         }
       ],
@@ -3451,19 +3467,36 @@
         },
         {
           "date": "2026-12-14",
-          "equity": 356.31,
+          "equity": 354.86,
           "cash": 89.18,
           "blend_value": 0.0,
-          "unrealized_pnl": 4.35,
+          "unrealized_pnl": 2.9,
           "open_count": 2,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -3.6,
+          "cumulative_return_pct": -4.0,
           "closed_today_detail": [],
-          "ordenes_fallidas_hoy": [],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": 0.02,
-          "drawdown_pct": 3.86,
+          "ordenes_fallidas_hoy": [
+            {
+              "symbol": "DOCU",
+              "accion": "SELL",
+              "error": "DOCU SELL 1: estado final = 'PreSubmitted'"
+            }
+          ],
+          "discarded_candidates_today": [
+            {
+              "symbol": "U",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "SHOP",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            }
+          ],
+          "daily_loss_pct": 0.42,
+          "drawdown_pct": 4.26,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
