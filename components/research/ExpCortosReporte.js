@@ -1,6 +1,6 @@
 import Link from "next/link";
 import c from "@/lib/research/exp-cortos-seguimiento.json";
-import c2 from "@/lib/research/exp-cortos-cohorte2.json";
+import cohortes from "@/lib/research/exp-cortos-cohortes.json";
 
 /* Reporte del experimento EXPLORATORIO de cortos simulados (3 acciones).
    Toda cifra sale de exp-cortos-seguimiento.json, que genera
@@ -45,26 +45,31 @@ function Dato({ valor, etiqueta, tono }) {
 const EXP_DIR2 = `${REPO_PRL}/tree/main/experiments/EXPLORATORIO-cortos-cohorte-2`;
 const mxn = (v) => (v == null ? "—" : `${Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 })} MXN`);
 
-/* Cohorte 2 (2026-12-14 → 2026-12-18): datos de lib/research/exp-cortos-cohorte2.json, generado a diario por
-   pulso-research-lab/scripts/seguimiento_cortos_cohorte2.py. La cohorte 1 se conserva abajo como registro. */
+/* Serie semanal (desde 2026-12-14): datos de lib/research/exp-cortos-cohortes.json, generado a diario por
+   pulso-research-lab/scripts/cortos_semanal.py. Una cohorte nueva cada lunes; la cohorte 1 (arriba/abajo) es el registro original. */
 function Cohorte2() {
+  const lista = cohortes.cohortes || [];
+  const c2 = lista.at(-1);
+  if (!c2) return null;
   const k = c2.cartera;
-  const pendiente = c2.estado === "sin_datos_aun" || !k;
-  const cerrada = !pendiente && c2.ultima_fecha_con_datos >= c2.salida_fecha && !c2.ultima_barra_parcial;
+  const pendiente = c2.estado === "pendiente" || !k;
+  const cerrada = c2.estado === "cerrada";
+  const dirUrl = `${REPO_PRL}/tree/main/experiments/${c2.dir}`;
+  const ac = cohortes.acumulado;
   return (
     <section id="cohorte2" className="exp-sec">
-      <h2>Cohorte 2 · 5,000 MXN de papel ({c2.entrada_fecha} → {c2.salida_fecha})</h2>
+      <h2>Serie semanal · 5,000 MXN de papel por cohorte · cohorte actual {c2.entrada_fecha} → {c2.salida_fecha}</h2>
       <p className="activo-descripcion">
-        Continuación del experimento a pedido del usuario: {mxn(c2.capital_mxn)} de papel (≈ {usd(c2.capital_mxn / c2.fx_mxn_usd, 0)} a {c2.fx_mxn_usd.toFixed(2)} MXN/USD, tipo de cambio fijo),
-        repartidos en 3 cortos de {usd(c2.nominal_por_posicion_usd)} cada uno. Entrada a la apertura del {c2.entrada_fecha}; salida al cierre del viernes {c2.salida_fecha}
-        salvo que se active el trailing stop ({c2.k_atr}× ATR diario, solo baja). Selección y reglas fijadas el 2026-12-14 antes de la apertura:{" "}
-        <Link href={EXP_DIR2}>pre-registro</Link>. El filtro bajista es una <strong>reconstrucción</strong> del de la cohorte 1, y esta cohorte excluye DAN, BHF y WAFD.
+        Continuación del experimento a pedido del usuario: cada lunes antes de la apertura se fija una cohorte nueva de {mxn(c2.capital_mxn)} de papel
+        (≈ {usd(c2.capital_mxn / c2.fx_mxn_usd, 0)} a {c2.fx_mxn_usd.toFixed(2)} MXN/USD, tipo de cambio fijo por cohorte) repartidos en {c2.seleccion?.length || c2.plan?.length || 3} cortos de {usd(c2.nominal_por_posicion_usd)}.
+        Entrada a la apertura del {c2.entrada_fecha}; salida al cierre del viernes {c2.salida_fecha} salvo que se active el trailing stop ({c2.k_atr}× ATR diario, solo baja).
+        Selección y reglas fijadas antes de la apertura: <Link href={dirUrl}>pre-registro de esta cohorte</Link>. El filtro bajista es una <strong>reconstrucción</strong> del de la cohorte 1.
       </p>
       {pendiente ? (
         <>
-          <Tabla cab={["Posición", "Cierre previo (12-11)", "Nominal", "Estado"]}
-            filas={(c2.plan || []).map((p) => [<strong key="s">{p.simbolo}</strong>, usd(p.cierre_previo), usd(c2.nominal_por_posicion_usd), "Entra a la apertura del 14-dic"])} />
-          <p className="activo-descripcion" style={{ marginTop: 12 }}>Aún sin datos de la ventana: las cifras aparecen después del primer cierre (14-dic).</p>
+          <Tabla cab={["Posición", "Cierre previo", "Nominal", "Estado"]}
+            filas={(c2.plan || []).map((p) => [<strong key="s">{p.simbolo}</strong>, usd(p.cierre_previo), usd(c2.nominal_por_posicion_usd), `Entra a la apertura del ${c2.entrada_fecha}`])} />
+          <p className="activo-descripcion" style={{ marginTop: 12 }}>Aún sin datos de la ventana: las cifras aparecen después del primer cierre.</p>
         </>
       ) : (
         <>
@@ -82,10 +87,29 @@ function Cohorte2() {
             ])} />
           <p className="activo-descripcion" style={{ marginTop: 12 }}>
             Control (otras {c2.control?.n} acciones con 4 de 4, en corto): {pct(c2.control?.dias?.at(-1)?.retorno_corto_bruto_pct)} bruto · SPY comprado: {pct(c2.spy_largo?.dias?.at(-1)?.retorno_largo_pct)}.
-            Datos generados el {ts(c2.generado)}. Con 3 acciones y 5 sesiones no se puede concluir nada estadístico.
+            Datos generados el {ts(cohortes.generado)}. Con 3 acciones y 5 sesiones no se puede concluir nada estadístico.
           </p>
         </>
       )}
+      {lista.length > 1 || ac ? (
+        <>
+          <h3 style={{ marginTop: 20 }}>Historial de cohortes semanales</h3>
+          <Tabla densa cab={["Cohorte (entrada → salida)", "Acciones", "Estado", "P&L con stop (USD)", "P&L (%)", "SPY comprado"]}
+            filas={lista.map((h) => [
+              `${h.entrada_fecha} → ${h.salida_fecha}`,
+              (h.seleccion || h.plan || []).map((p) => p.simbolo).join(", "),
+              h.estado === "cerrada" ? "Cerrada" : h.estado === "en_curso" ? "En curso" : "Pendiente",
+              h.cartera ? <span key="u" style={{ color: col(h.cartera.pnl_con_stop_usd) }}>{usd(h.cartera.pnl_con_stop_usd)}</span> : "—",
+              h.cartera ? <span key="p" style={{ color: col(h.cartera.pnl_con_stop_pct) }}>{pct(h.cartera.pnl_con_stop_pct)}</span> : "—",
+              pct(h.spy_largo?.dias?.at(-1)?.retorno_largo_pct),
+            ])} />
+          {ac && (
+            <p className="activo-descripcion" style={{ marginTop: 12 }}>
+              Acumulado de {ac.cohortes_cerradas} cohorte(s) cerrada(s): {ac.cohortes_ganadoras} ganadora(s), promedio {pct(ac.promedio_pnl_con_stop_pct)} por semana ({usd(ac.pnl_total_con_stop_usd)} ≈ {mxn(ac.pnl_total_con_stop_mxn)}), SPY comprado promedio {pct(ac.promedio_spy_largo_pct)}. {ac.nota}
+            </p>
+          )}
+        </>
+      ) : null}
     </section>
   );
 }
@@ -107,7 +131,7 @@ export default function ExpCortosReporte() {
       <nav className="exp-toc" aria-label="Contenido del reporte">
         <strong>Contenido</strong>
         {[
-          ["ficha", "Ficha técnica"], ["cohorte2", "Cohorte 2 (en curso)"], ["cartera", "Cohorte 1 · Cartera combinada y trailing stop"], ["lectura", "1 · Cómo leer este reporte"], ["diseno", "2 · Diseño fijado de antemano"],
+          ["ficha", "Ficha técnica"], ["cohorte2", "Serie semanal (cohorte actual e historial)"], ["cartera", "Cohorte 1 · Cartera combinada y trailing stop"], ["lectura", "1 · Cómo leer este reporte"], ["diseno", "2 · Diseño fijado de antemano"],
           ["acciones", "3 · Los cortos de 3 acciones"],
           ["conclusion", "4 · Qué se puede y qué no se puede concluir"], ["limitaciones", "5 · Limitaciones declaradas"], ["repro", "6 · Reproducibilidad"],
         ].map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}

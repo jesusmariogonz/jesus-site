@@ -11,7 +11,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import cortosSeg from "@/lib/research/exp-cortos-seguimiento.json";
-import cortos2 from "@/lib/research/exp-cortos-cohorte2.json";
+import cortosCoh from "@/lib/research/exp-cortos-cohortes.json";
+const cortos2 = (cortosCoh.cohortes || []).at(-1);
 import pilotoB from "@/lib/piloto-mean-reversion-b-snapshot.json";
 import ResumenSemanalCard from "@/components/ResumenSemanalCard";
 
@@ -1341,7 +1342,7 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
         )}
         <Link href="/pulso-mercado/research/exploratorio-cortos-5-dias" className="motor-boton" style={{ textDecoration: "none" }}>
           <span className="motor-boton-titulo">Experimento de cortos</span>
-          <span className="motor-boton-sub">Cohorte 2 (5,000 MXN de papel): RH, FIS y FLG, con trailing stop</span>
+          <span className="motor-boton-sub">Serie semanal (5,000 MXN de papel por cohorte): {(cortos2?.seleccion || cortos2?.plan || []).map((p) => p.simbolo).join(", ")}, con trailing stop</span>
           {cortos2?.cartera ? (
             <span className="motor-boton-cifras">
               <strong>{cortos2.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortos2.cartera.pnl_con_stop_usd).toFixed(2)}</strong>
@@ -1351,7 +1352,7 @@ export default function TradingPublicoExplorer({ data, dataIbkr, dataExp005, res
             <span className="motor-boton-sub">Entra a la apertura del {cortos2?.entrada_fecha || "14-dic"}; salida el viernes {cortos2?.salida_fecha || "18-dic"}</span>
           )}
           {cortosSeg?.cartera && (
-            <span className="motor-boton-sub">Cohorte 1 (DAN, BHF, WAFD) cerrada el 12-10: {cortosSeg.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortosSeg.cartera.pnl_con_stop_usd).toFixed(2)} ({pct(cortosSeg.cartera.pnl_con_stop_pct)})</span>
+            <span className="motor-boton-sub">Cohorte 1 (DAN, BHF, WAFD, cerrada el 12-10): {cortosSeg.cartera.pnl_con_stop_usd >= 0 ? "+" : "−"}${Math.abs(cortosSeg.cartera.pnl_con_stop_usd).toFixed(2)} ({pct(cortosSeg.cartera.pnl_con_stop_pct)})</span>
           )}
           <span className="motor-boton-flecha">Ver cada posición →</span>
         </Link>
