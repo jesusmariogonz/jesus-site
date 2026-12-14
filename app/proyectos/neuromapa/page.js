@@ -17,6 +17,17 @@ const REPO = "https://github.com/jesusmariogonz/jesus-site";
 
 export default function Neuromapa() {
   const enlaces = datos.aristas.filter((a) => a[2] === 1).length;
+  const gEnl = datos.nodos.map(() => 0);
+  datos.aristas.forEach(([a, b, e]) => { if (e === 1) { gEnl[a]++; gEnl[b]++; } });
+  const sinEnlace = gEnl.filter((g) => g === 0).length;
+  const sinNada = datos.nodos.filter((n) => n.g === 0).length;
+  const pct = (x) => Math.round((x / datos.nodos.length) * 100);
+  const porCat = datos.cats.map((c, i) => {
+    const ns = datos.nodos.filter((n) => n.c === i);
+    return { c, total: ns.length, aisladas: ns.filter((n) => n.g === 0).length };
+  });
+  const cat = (c) => porCat.find((x) => x.c === c);
+  const op = cat("opinion"), geo = cat("geopolitics");
   return (
     <section className="section">
       <div className="container">
@@ -25,15 +36,41 @@ export default function Neuromapa() {
           <span className="sql-meta">proyecto independiente · prototipo</span>
           <h1>Neuromapa del sitio</h1>
           <p className="pmap-intro">
-            Un mapa de las {datos.nodos.length} notas del blog y de cómo se conectan. Nació de una publicación de la
-            comunidad de Claude Code en español sobre <a href="https://github.com/lumiel777/neuromapa" rel="noopener">Neuromapa</a>{" "}
-            (un plugin MIT de Cristofer Bonifacio que dibuja la memoria de Claude Code como un cerebro 3D) y de su
-            pregunta de diseño: qué pasa con la armonía visual cuando hay miles de notas y conexiones. Esta versión no
-            copia ese código ni lo usa: es una visualización propia de las notas de este sitio.
+            <strong>
+              Un blog se lee nota por nota, pero nadie ve el archivo completo. Este mapa lo muestra: {datos.nodos.length} notas,
+              qué conversa con qué, y qué quedó aislado.
+            </strong>
+          </p>
+          <p className="pmap-intro">
+            La primera lectura ya dice algo que la lista de notas nunca mostró: {sinEnlace} notas ({pct(sinEnlace)} %) ni enlazan
+            ni son enlazadas por otra, y los enlaces se concentran en los resúmenes de Pulso de Mercado. Es un archivo
+            que por fin se ve a sí mismo.
+          </p>
+          <p className="pmap-intro">
+            La idea nació de <a href="https://github.com/lumiel777/neuromapa" rel="noopener">Neuromapa</a>, un plugin MIT de
+            Cristofer Bonifacio que dibuja la memoria de Claude Code como un cerebro 3D y la revisa con un “doctor” de notas
+            obsoletas. Aquí se aplica la misma intuición al archivo de este sitio, con código propio: no usa el suyo.
           </p>
         </header>
 
         <NeuromapaGrafo datos={datos} />
+
+        <div className="prose">
+          <h2>Lo que el mapa ya reveló</h2>
+          <ul>
+            <li><strong>{pct(sinEnlace)} % de las notas son islas editoriales:</strong> {sinEnlace} de {datos.nodos.length} no tienen ningún enlace entrante ni saliente hacia otra nota.</li>
+            <li><strong>Los hilos están concentrados:</strong> las notas más enlazadas son los resúmenes semanales y mensuales de Pulso de Mercado.</li>
+            <li>
+              <strong>Opinión y geopolítica son lo más suelto:</strong> {op.aisladas} de {op.total} notas de opinión y {geo.aisladas} de {geo.total} de
+              geopolítica no se conectan con nada, ni por enlace ni por etiquetas. Es una observación sobre el archivo, no un juicio sobre su calidad.
+            </li>
+            <li>Con los criterios actuales, {sinNada} notas ({pct(sinNada)} %) quedan sin ninguna conexión.</li>
+          </ul>
+          <p>
+            Qué sigue: un “doctor” del archivo, inspirado en el del original, que proponga qué notas enlazar entre sí.
+            Todavía no existe.
+          </p>
+        </div>
 
         <div className="prose">
           <h2>Cómo se construye</h2>
