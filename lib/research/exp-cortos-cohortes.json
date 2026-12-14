@@ -1,11 +1,12 @@
 {
   "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin fundamento científico",
-  "generado": "2026-12-14T04:32Z",
+  "generado": "2026-12-14T04:42Z",
   "cohortes": [
     {
       "id": "2026-12-14",
       "entrada_fecha": "2026-12-14",
       "salida_fecha": "2026-12-18",
+      "capital_usd": 250.0,
       "capital_mxn": 5000.0,
       "fx_mxn_usd": 20.0,
       "nominal_por_posicion_usd": 83.33,

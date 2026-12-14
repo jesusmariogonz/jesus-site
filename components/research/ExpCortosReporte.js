@@ -60,8 +60,7 @@ function Cohorte2() {
     <section id="cohorte2" className="exp-sec">
       <h2>Serie semanal · 5,000 MXN de papel por cohorte · cohorte actual {c2.entrada_fecha} → {c2.salida_fecha}</h2>
       <p className="activo-descripcion">
-        Continuación del experimento a pedido del usuario: cada lunes antes de la apertura se fija una cohorte nueva de {mxn(c2.capital_mxn)} de papel
-        (≈ {usd(c2.capital_mxn / c2.fx_mxn_usd, 0)} a {c2.fx_mxn_usd.toFixed(2)} MXN/USD, tipo de cambio fijo por cohorte) repartidos en {c2.seleccion?.length || c2.plan?.length || 3} cortos de {usd(c2.nominal_por_posicion_usd)}.
+        Continuación del experimento a pedido del usuario. La primera cohorte (2026-12-14) arrancó con 5,000 MXN de papel (≈ US$250); <strong>cada lunes se fija una cohorte nueva que entra con todo el efectivo en que terminó la anterior</strong> (capital + P&amp;L neto, ya vendidas las posiciones). Esta cohorte: {usd(c2.capital_usd)} (≈ {mxn(c2.capital_mxn)} a {c2.fx_mxn_usd.toFixed(2)} MXN/USD, solo referencia: el peso no afecta el P&amp;L), repartidos en {c2.seleccion?.length || c2.plan?.length || 3} cortos de {usd(c2.nominal_por_posicion_usd)}.
         Entrada a la apertura del {c2.entrada_fecha}; salida al cierre del viernes {c2.salida_fecha} salvo que se active el trailing stop ({c2.k_atr}× ATR diario, solo baja).
         Selección y reglas fijadas antes de la apertura: <Link href={dirUrl}>pre-registro de esta cohorte</Link>. El filtro bajista es una <strong>reconstrucción</strong> del de la cohorte 1.
       </p>
@@ -105,7 +104,7 @@ function Cohorte2() {
             ])} />
           {ac && (
             <p className="activo-descripcion" style={{ marginTop: 12 }}>
-              Acumulado de {ac.cohortes_cerradas} cohorte(s) cerrada(s): {ac.cohortes_ganadoras} ganadora(s), promedio {pct(ac.promedio_pnl_con_stop_pct)} por semana ({usd(ac.pnl_total_con_stop_usd)} ≈ {mxn(ac.pnl_total_con_stop_mxn)}), SPY comprado promedio {pct(ac.promedio_spy_largo_pct)}. {ac.nota}
+              Acumulado de {ac.cohortes_cerradas} cohorte(s) cerrada(s): {ac.cohortes_ganadoras} ganadora(s); capital de {usd(ac.capital_inicial_usd)} a {usd(ac.capital_actual_usd)} ({pct(ac.retorno_compuesto_pct)} compuesto), promedio {pct(ac.promedio_pnl_con_stop_pct)} por semana; SPY comprado promedio {pct(ac.promedio_spy_largo_pct)}. {ac.nota}
             </p>
           )}
         </>
