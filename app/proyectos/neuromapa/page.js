@@ -1,0 +1,71 @@
+import fs from "node:fs";
+import path from "node:path";
+import Link from "next/link";
+import NeuromapaGrafo from "@/components/NeuromapaGrafo";
+import { absUrl } from "@/lib/site";
+
+export const metadata = {
+  title: "Neuromapa del sitio — el mapa de mis notas",
+  description:
+    "Mapa interactivo de las notas de jgonzalez.app y sus conexiones: enlaces entre notas y afinidad por etiquetas, diseñado para seguir siendo legible con cientos de notas.",
+  alternates: { canonical: "/proyectos/neuromapa" },
+  openGraph: { type: "article", url: absUrl("/proyectos/neuromapa"), title: "Neuromapa del sitio" },
+};
+
+const datos = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/neuromapa-sitio.json"), "utf8"));
+const REPO = "https://github.com/jesusmariogonz/jesus-site";
+
+export default function Neuromapa() {
+  const enlaces = datos.aristas.filter((a) => a[2] === 1).length;
+  return (
+    <section className="section">
+      <div className="container">
+        <p><Link href="/proyectos">← Proyectos</Link></p>
+        <header>
+          <span className="sql-meta">proyecto independiente · prototipo</span>
+          <h1>Neuromapa del sitio</h1>
+          <p className="pmap-intro">
+            Un mapa de las {datos.nodos.length} notas del blog y de cómo se conectan. Nació de una publicación de la
+            comunidad de Claude Code en español sobre <a href="https://github.com/lumiel777/neuromapa" rel="noopener">Neuromapa</a>{" "}
+            (un plugin MIT de Cristofer Bonifacio que dibuja la memoria de Claude Code como un cerebro 3D) y de su
+            pregunta de diseño: qué pasa con la armonía visual cuando hay miles de notas y conexiones. Esta versión no
+            copia ese código ni lo usa: es una visualización propia de las notas de este sitio.
+          </p>
+        </header>
+
+        <NeuromapaGrafo datos={datos} />
+
+        <div className="prose">
+          <h2>Cómo se construye</h2>
+          <p>
+            Un script (<code>scripts/neuromapa-sitio.mjs</code>) lee el frontmatter de <code>content/blog/</code>,
+            excluye las notas ocultas y genera <code>data/neuromapa-sitio.json</code> con la semilla de layout fija, así
+            que el resultado es reproducible. Hay dos tipos de conexión:
+          </p>
+          <ul>
+            <li><strong>Enlace</strong> ({enlaces}): una nota enlaza a otra con <code>/blog/…</code>. Es un hecho documentado en el texto.</li>
+            <li>
+              <strong>Tema</strong> ({datos.aristas.length - enlaces}): afinidad por etiquetas (índice de Jaccard ≥ 0.2 y al menos
+              2 etiquetas en común), solo las 3 mejores por nota. Es una heurística mía, no una relación editorial: dos notas
+              con etiquetas parecidas no necesariamente dialogan.
+            </li>
+          </ul>
+          <h2>Qué se hizo para que no se sature</h2>
+          <ul>
+            <li>Por defecto solo se dibujan los enlaces explícitos; las conexiones por tema aparecen al explorar una nota (o con el interruptor).</li>
+            <li>Etiquetas solo en las 25 notas más conectadas y con zoom; al seleccionar, también las de sus vecinas.</li>
+            <li>Al enfocar una nota se atenúa todo lo demás; las categorías se apagan y la búsqueda resalta coincidencias.</li>
+            <li>Las posiciones se precalculan: el navegador solo dibuja.</li>
+          </ul>
+          <h2>Límites</h2>
+          <p>
+            {datos.nodos.filter((n) => n.g === 0).length} notas no tienen ninguna conexión con los criterios actuales y
+            quedan sueltas en su categoría. No se han medido tiempos de dibujo en dispositivos reales, y con una escala de
+            miles de notas haría falta agrupar nodos o usar WebGL. Código en <a href={`${REPO}/blob/main/scripts/neuromapa-sitio.mjs`}>el repositorio</a>.
+            Se regenera con <code>node scripts/neuromapa-sitio.mjs</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

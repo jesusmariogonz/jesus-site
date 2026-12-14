@@ -1,8 +1,8 @@
-# Neuromapa · notas del proyecto (guardadas, aún sin ejecutar)
+# Neuromapa · notas del proyecto
 
-> **Estado:** pendiente (en cola). Registrado el 2026-12-14. **Todavía no se ha construido nada, y el alcance NO está definido por el autor**: este documento solo conserva la referencia y la pregunta de diseño. En el sitio aparece como tarjeta "Próximamente" en `/proyectos` (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`).
+> **Estado:** prototipo construido el 2026-12-14. El autor eligió la opción 2: una visualización propia de las notas de jgonzalez.app (no se usa el código del repo de referencia). Código: `scripts/neuromapa-sitio.mjs`, `components/NeuromapaGrafo.js`, `app/proyectos/neuromapa/page.js`; expediente en `/proyectos/neuromapa`, entrada en `PROYECTOS`.
 >
-> **Para arrancar:** pedir al autor que defina el alcance (¿visualizar las notas/conexiones de jgonzalez.app?, ¿probar el repo tal cual?, ¿otra cosa?). No asumir.
+> Las otras dos opciones planteadas (probar el plugin con su memoria de Claude Code, o proponer una mejora al repo original) siguen sin hacerse.
 
 ---
 
