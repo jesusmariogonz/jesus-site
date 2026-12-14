@@ -13,6 +13,7 @@ export const metadata = {
 };
 
 const datos = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/neuromapa-sitio.json"), "utf8"));
+const doctor = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/doctor-blog-sitio.json"), "utf8"));
 const REPO = "https://github.com/jesusmariogonz/jesus-site";
 
 export default function Neuromapa() {
@@ -66,9 +67,42 @@ export default function Neuromapa() {
             </li>
             <li>Con los criterios actuales, {sinNada} notas ({pct(sinNada)} %) quedan sin ninguna conexión.</li>
           </ul>
+        </div>
+
+        <div className="prose">
+          <h2>Doctor Blog: del diagnóstico a la receta</h2>
           <p>
-            Qué sigue: un “doctor” del archivo, inspirado en el del original, que proponga qué notas enlazar entre sí.
-            Todavía no existe.
+            El mapa muestra el problema; el <strong>Doctor Blog</strong> propone qué hacer. Es una herramienta de línea de
+            comandos, sin dependencias y de solo lectura, que revisa los enlaces internos de un blog en Markdown y reporta tres
+            cosas: <strong>islas</strong> (notas sin enlaces entrantes ni salientes), <strong>enlaces rotos</strong> y{" "}
+            <strong>sugerencias de enlace</strong> con el motivo de cada una. No modifica tus notas.
+          </p>
+          <p>
+            En este sitio: {doctor.resumen.islas} islas de {doctor.resumen.notas} notas; para {doctor.resumen.islasConSugerencia} de
+            ellas encontró al menos una nota afín a la que enlazarla, y {doctor.resumen.enlacesRotos} enlaces internos rotos. Ejemplos de lo que sugiere:
+          </p>
+          <ul>
+            {doctor.ejemplos.map((e) => (
+              <li key={e.slug}>
+                <Link href={`/blog/${e.slug}`}>{e.titulo}</Link> ↔ <Link href={`/blog/${e.sugerencias[0].slug}`}>{e.sugerencias[0].titulo}</Link>{" "}
+                <small>(afinidad {e.sugerencias[0].puntaje}; etiquetas en común: {e.sugerencias[0].comunes.slice(0, 4).join(", ")})</small>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Las sugerencias son una heurística por etiquetas: dos notas con etiquetas parecidas no necesariamente dialogan, y cada par
+            necesita criterio editorial. Tampoco está medido que enlazar más mejore lecturas o posicionamiento.
+          </p>
+          <h3>Úsalo en tu blog</h3>
+          <p>
+            Es código abierto (MIT), pensado para reutilizarse: funciona con cualquier carpeta de <code>.md</code>/<code>.mdx</code> con
+            frontmatter (Next.js, Astro, Hugo, Jekyll, Obsidian…) y los nombres de campos y el prefijo de URL son configurables.
+          </p>
+          <pre><code>{`git clone ${REPO}.git
+cd jesus-site/doctor-blog
+node src/cli.mjs --dir ../mi-blog/content --base /blog/ --site-url https://midominio.com`}</code></pre>
+          <p>
+            Código, README y pruebas en <a href={`${REPO}/tree/main/doctor-blog`}>doctor-blog/</a>. Issues y pull requests bienvenidos.
           </p>
         </div>
 

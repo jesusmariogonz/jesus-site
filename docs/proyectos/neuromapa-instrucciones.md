@@ -29,3 +29,7 @@ Cómo mantener legible un grafo con miles de notas y decenas de miles de conexio
 ## Reglas
 
 Verificar hechos antes de afirmarlos, no inventar cifras, no guardar secretos.
+
+## Doctor Blog (2026-12-14)
+
+Por petición del autor se construyó `doctor-blog/`: CLI de Node sin dependencias, MIT, solo lectura, pensado para que cualquier blog en Markdown lo reutilice (README en español con resumen en inglés, pruebas con `node --test`). Revisa islas, enlaces rotos y sugerencias por etiquetas. Resumen para el sitio: `scripts/doctor-blog-sitio.mjs` → `data/doctor-blog-sitio.json`. Pendiente (no hecho): extraerlo a su propio repositorio, publicarlo como paquete npm, enlaces en HTML/MDX y sugerencias por similitud de texto.

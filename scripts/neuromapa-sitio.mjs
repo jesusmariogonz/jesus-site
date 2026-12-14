@@ -1,6 +1,6 @@
 // Genera data/neuromapa-sitio.json: el grafo de notas de jgonzalez.app.
 // Nodos = notas visibles de content/blog. Aristas:
-//   - "enlace": la nota enlaza a otra con ](/blog/slug)
+//   - "enlace": la nota enlaza a otra con ](/blog/slug) (misma regla que doctor-blog/)
 //   - "tema":   afinidad por etiquetas (Jaccard >= 0.2 y >= 2 etiquetas en común),
 //               solo las 3 mejores por nota, para no saturar el mapa.
 // Las posiciones se precalculan aquí (fuerzas con semilla fija) para que el
@@ -39,7 +39,7 @@ const poner = (a, b, k, w) => {
 
 notas.forEach((n, i) => {
   const vistos = new Set();
-  for (const m of n.body.matchAll(/\]\(\/blog\/([a-z0-9-]+)/g)) {
+  for (const m of n.body.matchAll(/\]\((?:https:\/\/jgonzalez\.app)?\/blog\/([A-Za-z0-9_-]+)\/?(?=[)#?\s"'])/g)) {
     const j = idx.get(m[1]);
     if (j !== undefined && !vistos.has(j)) { vistos.add(j); poner(i, j, "enlace", 1); }
   }

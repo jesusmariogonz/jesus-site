@@ -1,0 +1,281 @@
+{
+ "generado": "2026-12-14",
+ "resumen": {
+  "notas": 519,
+  "enlacesInternos": 337,
+  "islas": 298,
+  "islasConSugerencia": 177,
+  "sinEntrantes": 344,
+  "enlacesRotos": 0,
+  "incompletas": 3
+ },
+ "ejemplos": [
+  {
+   "slug": "lo-que-se-espera-esta-semana-18-10-2026",
+   "titulo": "Lo que se espera esta semana 18/10/2026",
+   "categoria": "fintech",
+   "sugerencias": [
+    {
+     "slug": "pulso-mercado-weekly-outlook-2026-10-18",
+     "titulo": "Pulso de Mercado — Weekly Outlook · semana del 19/10",
+     "puntaje": 1,
+     "comunes": [
+      "meta",
+      "tesla",
+      "netflix",
+      "fed",
+      "inpc",
+      "earnings",
+      "ia",
+      "coreweave"
+     ]
+    },
+    {
+     "slug": "pulso-mercado-daily-2026-10-19",
+     "titulo": "Pulso de Mercado — Daily · 19/10/2026",
+     "puntaje": 0.5,
+     "comunes": [
+      "meta",
+      "tesla",
+      "netflix",
+      "fed",
+      "coreweave"
+     ]
+    },
+    {
+     "slug": "pulso-mercado-daily-2026-10-20",
+     "titulo": "Pulso de Mercado — Daily · 20/10/2026",
+     "puntaje": 0.38,
+     "comunes": [
+      "meta",
+      "tesla",
+      "netflix",
+      "fed"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pulso-mercado-daily-2026-09-25",
+   "titulo": "Pulso de Mercado — Daily · 25/09/2026",
+   "categoria": "fintech",
+   "sugerencias": [
+    {
+     "slug": "pulso-mercado-weekly-review-2026-09-25",
+     "titulo": "Pulso de Mercado — Weekly Review · semana del 21/09",
+     "puntaje": 0.91,
+     "comunes": [
+      "wall street",
+      "banxico",
+      "trump-xi",
+      "costco",
+      "petróleo",
+      "treasury"
+     ]
+    },
+    {
+     "slug": "lo-mas-importante-de-esta-semana-25-09-2026",
+     "titulo": "Lo más importante de esta semana 25/09/2026",
+     "puntaje": 0.32,
+     "comunes": [
+      "banxico",
+      "trump-xi",
+      "treasury"
+     ]
+    },
+    {
+     "slug": "pulso-mercado-weekly-review-2026-09-18",
+     "titulo": "Pulso de Mercado — Weekly Review · Semana del 14 al 18 de septiembre 2026",
+     "puntaje": 0.27,
+     "comunes": [
+      "wall street",
+      "banxico"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pulso-mercado-weekly-review-2026-09-25",
+   "titulo": "Pulso de Mercado — Weekly Review · semana del 21/09",
+   "categoria": "fintech",
+   "sugerencias": [
+    {
+     "slug": "pulso-mercado-daily-2026-09-25",
+     "titulo": "Pulso de Mercado — Daily · 25/09/2026",
+     "puntaje": 0.91,
+     "comunes": [
+      "wall street",
+      "banxico",
+      "trump-xi",
+      "treasury",
+      "petróleo",
+      "costco"
+     ]
+    },
+    {
+     "slug": "pulso-mercado-daily-2026-09-24",
+     "titulo": "Pulso de Mercado — Daily · 24/09/2026",
+     "puntaje": 0.68,
+     "comunes": [
+      "wall street",
+      "banxico",
+      "trump-xi",
+      "treasury",
+      "petróleo"
+     ]
+    },
+    {
+     "slug": "pulso-mercado-daily-2026-09-28",
+     "titulo": "Pulso de Mercado — Daily · 28/09/2026",
+     "puntaje": 0.68,
+     "comunes": [
+      "wall street",
+      "treasury",
+      "peso mexicano",
+      "petróleo",
+      "costco"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ahmsa-ciesa-garantia-pago-disputado-13-octubre",
+   "titulo": "CIESA dice que pagó la garantía para comprar AHMSA. Al menos dos medios con fuentes judiciales dicen que no",
+   "categoria": "business",
+   "sugerencias": [
+    {
+     "slug": "ahmsa-ciesa-prorroga-rechazada-13-octubre",
+     "titulo": "A CIESA le niegan la prórroga: tiene hasta el 13 de octubre para garantizar la compra de AHMSA o se cae la subasta",
+     "puntaje": 0.85,
+     "comunes": [
+      "ahmsa",
+      "ciesa",
+      "coahuila",
+      "monclova",
+      "quiebra industrial",
+      "acero",
+      "subasta",
+      "caterpillar"
+     ]
+    },
+    {
+     "slug": "ahmsa-venta-ciesa-1400-millones-dolares",
+     "titulo": "AHMSA ya tiene comprador: CIESA pagó 1,400 millones de dólares por una empresa que debe casi tres veces eso",
+     "puntaje": 0.69,
+     "comunes": [
+      "ahmsa",
+      "ciesa",
+      "coahuila",
+      "monclova",
+      "quiebra industrial",
+      "acero",
+      "subasta"
+     ]
+    },
+    {
+     "slug": "arancel-acero-50-por-ciento-mexico-sin-acuerdo-coahuila",
+     "titulo": "México lleva meses prometiendo que el arancel al acero va a bajar \"antes de que termine el año\". Sigue en 50%",
+     "puntaje": 0.21,
+     "comunes": [
+      "ahmsa",
+      "coahuila",
+      "acero"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ahmsa-ciesa-prorroga-rechazada-13-octubre",
+   "titulo": "A CIESA le niegan la prórroga: tiene hasta el 13 de octubre para garantizar la compra de AHMSA o se cae la subasta",
+   "categoria": "business",
+   "sugerencias": [
+    {
+     "slug": "ahmsa-ciesa-garantia-pago-disputado-13-octubre",
+     "titulo": "CIESA dice que pagó la garantía para comprar AHMSA. Al menos dos medios con fuentes judiciales dicen que no",
+     "puntaje": 0.85,
+     "comunes": [
+      "ahmsa",
+      "ciesa",
+      "coahuila",
+      "monclova",
+      "quiebra industrial",
+      "acero",
+      "subasta",
+      "caterpillar"
+     ]
+    },
+    {
+     "slug": "ahmsa-venta-ciesa-1400-millones-dolares",
+     "titulo": "AHMSA ya tiene comprador: CIESA pagó 1,400 millones de dólares por una empresa que debe casi tres veces eso",
+     "puntaje": 0.85,
+     "comunes": [
+      "ahmsa",
+      "ciesa",
+      "arturo domínguez",
+      "coahuila",
+      "monclova",
+      "quiebra industrial",
+      "acero",
+      "subasta"
+     ]
+    },
+    {
+     "slug": "arancel-acero-50-por-ciento-mexico-sin-acuerdo-coahuila",
+     "titulo": "México lleva meses prometiendo que el arancel al acero va a bajar \"antes de que termine el año\". Sigue en 50%",
+     "puntaje": 0.21,
+     "comunes": [
+      "ahmsa",
+      "coahuila",
+      "acero"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ahmsa-venta-ciesa-1400-millones-dolares",
+   "titulo": "AHMSA ya tiene comprador: CIESA pagó 1,400 millones de dólares por una empresa que debe casi tres veces eso",
+   "categoria": "business",
+   "sugerencias": [
+    {
+     "slug": "ahmsa-ciesa-prorroga-rechazada-13-octubre",
+     "titulo": "A CIESA le niegan la prórroga: tiene hasta el 13 de octubre para garantizar la compra de AHMSA o se cae la subasta",
+     "puntaje": 0.85,
+     "comunes": [
+      "ahmsa",
+      "ciesa",
+      "arturo domínguez",
+      "coahuila",
+      "monclova",
+      "quiebra industrial",
+      "acero",
+      "subasta"
+     ]
+    },
+    {
+     "slug": "ahmsa-ciesa-garantia-pago-disputado-13-octubre",
+     "titulo": "CIESA dice que pagó la garantía para comprar AHMSA. Al menos dos medios con fuentes judiciales dicen que no",
+     "puntaje": 0.69,
+     "comunes": [
+      "ahmsa",
+      "ciesa",
+      "coahuila",
+      "monclova",
+      "quiebra industrial",
+      "acero",
+      "subasta"
+     ]
+    },
+    {
+     "slug": "arancel-acero-50-por-ciento-mexico-sin-acuerdo-coahuila",
+     "titulo": "México lleva meses prometiendo que el arancel al acero va a bajar \"antes de que termine el año\". Sigue en 50%",
+     "puntaje": 0.21,
+     "comunes": [
+      "ahmsa",
+      "coahuila",
+      "acero"
+     ]
+    }
+   ]
+  }
+ ]
+}
