@@ -1,6 +1,6 @@
 {
   "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin fundamento científico",
-  "generado": "2026-12-14T04:54Z",
+  "generado": "2026-12-14T22:11Z",
   "cohortes": [
     {
       "id": "2026-12-14",
@@ -14,21 +14,130 @@
       "k_atr": 2.5,
       "costo_por_lado_pct": 0.1,
       "dir": "EXPLORATORIO-cortos-cohorte-2",
-      "estado": "pendiente",
-      "plan": [
+      "estado": "en_curso",
+      "ultima_fecha_con_datos": "2026-12-14",
+      "ultima_barra_parcial": false,
+      "cartera": {
+        "nominal_total_usd": 170.07,
+        "pnl_sin_stop_usd": 5.82,
+        "pnl_con_stop_usd": 5.82,
+        "stops_activados": 0,
+        "pnl_sin_stop_pct": 3.42,
+        "pnl_sin_stop_mxn": 116.4,
+        "pnl_con_stop_pct": 3.42,
+        "pnl_con_stop_mxn": 116.4
+      },
+      "seleccion": [
         {
           "simbolo": "RH",
-          "cierre_previo": 64.46
+          "entrada": 64.1,
+          "dias": [
+            {
+              "fecha": "2026-12-14",
+              "cierre": 58.07,
+              "retorno_corto_bruto_pct": 9.41,
+              "parcial": false
+            }
+          ],
+          "stop": {
+            "k_atr": 2.5,
+            "distancia_pct": 32.61,
+            "estado": "abierta",
+            "nivel_actual": 77.0,
+            "salida_en": null,
+            "salida_precio": null,
+            "distancia_al_stop_pct": 32.61,
+            "retorno_bruto_pct": 9.41,
+            "retorno_neto_pct": 9.21
+          },
+          "ultimo_precio": 58.07,
+          "retorno_bruto_pct": 9.41,
+          "retorno_neto_pct": 9.21,
+          "mayor_alza_contra_pct": -0.69,
+          "mayor_baja_pct": -10.33,
+          "pnl_sin_stop_usd": 5.22,
+          "pnl_con_stop_usd": 5.22
         },
         {
           "simbolo": "FIS",
-          "cierre_previo": 22.91
+          "entrada": 23.0,
+          "dias": [
+            {
+              "fecha": "2026-12-14",
+              "cierre": 23.0,
+              "retorno_corto_bruto_pct": 0.0,
+              "parcial": false
+            }
+          ],
+          "stop": {
+            "k_atr": 2.5,
+            "distancia_pct": 10.78,
+            "estado": "abierta",
+            "nivel_actual": 25.48,
+            "salida_en": null,
+            "salida_precio": null,
+            "distancia_al_stop_pct": 10.78,
+            "retorno_bruto_pct": 0.0,
+            "retorno_neto_pct": -0.2
+          },
+          "ultimo_precio": 23.0,
+          "retorno_bruto_pct": 0.0,
+          "retorno_neto_pct": -0.2,
+          "mayor_alza_contra_pct": 1.85,
+          "mayor_baja_pct": -1.57,
+          "pnl_sin_stop_usd": -0.11,
+          "pnl_con_stop_usd": -0.11
         },
         {
           "simbolo": "FLG",
-          "cierre_previo": 9.13
+          "entrada": 9.24,
+          "dias": [
+            {
+              "fecha": "2026-12-14",
+              "cierre": 9.11,
+              "retorno_corto_bruto_pct": 1.46,
+              "parcial": false
+            }
+          ],
+          "stop": {
+            "k_atr": 2.5,
+            "distancia_pct": 8.79,
+            "estado": "abierta",
+            "nivel_actual": 9.91,
+            "salida_en": null,
+            "salida_precio": null,
+            "distancia_al_stop_pct": 8.79,
+            "retorno_bruto_pct": 1.46,
+            "retorno_neto_pct": 1.26
+          },
+          "ultimo_precio": 9.11,
+          "retorno_bruto_pct": 1.46,
+          "retorno_neto_pct": 1.26,
+          "mayor_alza_contra_pct": 0.76,
+          "mayor_baja_pct": -1.57,
+          "pnl_sin_stop_usd": 0.71,
+          "pnl_con_stop_usd": 0.71
         }
-      ]
+      ],
+      "control": {
+        "n": 49,
+        "dias": [
+          {
+            "fecha": "2026-12-14",
+            "retorno_corto_bruto_pct": 1.88,
+            "n": 49
+          }
+        ]
+      },
+      "spy_largo": {
+        "entrada": 707.55,
+        "dias": [
+          {
+            "fecha": "2026-12-14",
+            "retorno_largo_pct": -1.43
+          }
+        ]
+      }
     }
   ],
   "acumulado": null
