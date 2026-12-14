@@ -17,6 +17,12 @@ eq=line([("EXP-005",exp5_eq,"#7a1230")],base=1000,ylab=lambda v:f"${v:,.0f}",xla
 e5g=exp5_last["cumulative_return_pct"]; e5n=exp5_last["cumulative_return_neto_pct"]; e5d=exp5_last["drawdown_pct"]
 P=[]
 P.append(dict(t="cover",mast="JGONZALEZ.APP · PULSO DE MERCADO",sub="Predicciones, riesgos y escenarios para el año que viene — con probabilidades, fuentes y un marcador público para saber si acertamos.",by="Edición especial · 28 de diciembre de 2026",edition="Datos al "+CUT+" · Versión en español",seal="PREDICCIONES<br>CON<br>MARCADOR"))
+P.append(dict(t="author",kicker="Sobre el autor",title="Jesús Mario <em>González Siller</em>",role="Data, Analytics &amp; AI Solutions Architect<br>Saltillo, Coahuila, México",lede="Creo jgonzalez.app para convertir datos en decisiones — y para medir en público qué tan bien funcionan mis propias ideas.",body=[
+"Soy ingeniero en Electrónica y Comunicaciones por la UANL, con más de 13 años en tecnologías de información y datos. Hoy trabajo como Data, Analytics &amp; AI Solutions Architect en FEMSA Proximidad y Salud, donde lidero la definición y entrega de productos de datos y soluciones de analítica e inteligencia artificial.",
+"Mi trabajo parte del negocio antes que de la tecnología: entender qué decisión se quiere tomar mejor y, a partir de ahí, diseñar la arquitectura, el producto y la IA que la soportan. Soy autor del libro <em>La Analítica Avanzada: Fundamentos, Implementación y Aplicaciones en la Industria</em>.",
+"Este reporte nace de jgonzalez.app, mi sitio de análisis, donde publico Pulso de Mercado y un laboratorio de investigación abierto en el que pruebo ideas de inversión con criterios fijados de antemano. Aplico al mercado el mismo método que uso con los datos: separar el hecho de la opinión, dejar registro y rendir cuentas."],
+stats=[("13+","años en tecnologías de información y datos"),("20+","iniciativas de datos e IA en 7 países"),("5","experimentos de inversión publicados, con sus resultados")],
+disclaimer="<b>Aviso.</b> Este reporte es un proyecto personal del autor. Las opiniones y predicciones son suyas, no representan a ningún empleador ni organización, y no constituyen asesoría de inversión."))
 P.append(dict(t="letter",theme="light",kicker="Carta del autor",title="Por qué publicamos predicciones <em>con números</em>",body=[
 "Todos los años, a finales de diciembre, los grandes bancos publican su visión del año siguiente. Casi siempre es una colección de frases cómodas: «crecimiento resiliente», «volatilidad selectiva», «oportunidades en calidad». Se pueden leer completas sin que nadie pueda decir, doce meses después, que se equivocaron.",
 "Este reporte hace lo contrario. Cada sección termina con una predicción concreta —un nivel, un rango y una probabilidad— que podrás revisar el 31 de diciembre de 2027. Si fallamos, quedará escrito. Esa es la única forma honesta de pronosticar: dejar un marcador.",
@@ -28,13 +34,13 @@ P.append(dict(t="ten",theme="dark",kicker="Resumen ejecutivo",title="Las <em>10 
 ("Fed: punto medio de 4.6%","Al menos un alza más en el primer semestre: 70%. Recortes en 2027: solo 12%."),
 ("Brent: US$82","Cae desde ~96, pero no tanto como pide el optimismo. 25% de tocar US$100 en algún momento."),
 ("Capex de IA: US$1.3 billones","Los gigantes de la nube invertirán más, pero a un ritmo menor. 50% de superar 1.3 billones."),
-("Caída de 20% o más: 25%","Igual a la base histórica (1 de cada 4 años desde 1928); ver la página 15."),
+("Caída de 20% o más: 25%","Igual a la base histórica (1 de cada 4 años desde 1928); ver la página 16."),
 ("México: PIB de 1.7%","Por debajo del consenso (2.0%). 65% de que el dato final sea menor a 2.0%."),
-("Inflación en México: 4.0%","Y Banxico en 6.25% (50%); un recorte adicional (30%) es algo más probable que un alza (20%). Ver p. 18."),
+("Inflación en México: 4.0%","Y Banxico en 6.25% (50%); un recorte adicional (30%) es algo más probable que un alza (20%). Ver p. 19."),
 ("Dólar: 20.60 pesos","El peso se debilita ligeramente desde 19.86. 65% de que cierre 2027 sobre 20."),
 ("Oro: US$4,500","Por debajo del ≈5,000 de varios bancos. 25% de que alcance 5,000 a fin de año."),
 ("Bitcoin: US$62,000","Con un rango enorme (30–120 mil). Solo 12% de superar los US$100,000."),
-],note="Todas las cifras son estimaciones del autor al "+CUT+"; el marcador completo (con 14 predicciones y su fecha de resolución) está en la página 31."))
+],note="Todas las cifras son estimaciones del autor al "+CUT+"; el marcador completo (con 14 predicciones y su fecha de resolución) está en la página 32."))
 P.append(dict(t="list",theme="light",kicker="Método",title="Cómo leer <em>una predicción</em> en este reporte",lede="Separamos tres capas para que nunca confundas un dato con una opinión.",items=[
 "<b>Dato (hecho).</b> Algo que ya ocurrió y se puede verificar: el cierre del S&P 500, la decisión de la Fed, la encuesta de Banxico. Siempre con fuente y fecha.",
 "<b>Consenso (opinión de terceros).</b> Lo que pronostican bancos, organismos y encuestas. Lo citamos con su fuente; cuando dos fuentes se contradicen, lo decimos. Muchas cifras de consenso provienen de reportes de prensa, no del documento original del banco, y se marcan.",
@@ -83,7 +89,7 @@ P.append(dict(t="article",theme="light",kicker="II · Concentración y deuda",ti
 "<h3>3. Ruido de narrativa.</h3> La semana del 7 al 11 de diciembre mostró que el mercado puede vender fuerte por dudas de financiamiento, sin necesidad de un mal reporte de resultados.",
 "Lo que sí tenemos a favor: la demanda de cómputo es real, las empresas que invierten son rentables y la IA ya produce ingresos. La pregunta no es si la tecnología importa; es si el precio de los activos ya asume que todo saldrá bien."],
 quote="«La pregunta de 2027 no es si la IA funciona. Es si alguien está pagando por ella con dinero que no tiene.»",
-pred=dict(claim="Retroceso de 20% o más en el S&P 500 durante 2027: 25%.",lines=["Medido de máximo a mínimo dentro del año. Es el riesgo más relevante del reporte; ver los cuatro escenarios (p. 14) y la base histórica (p. 15)."],prob=25,glabel="caída de ≥20%")))
+pred=dict(claim="Retroceso de 20% o más en el S&P 500 durante 2027: 25%.",lines=["Medido de máximo a mínimo dentro del año. Es el riesgo más relevante del reporte; ver los cuatro escenarios (p. 15) y la base histórica (p. 16)."],prob=25,glabel="caída de ≥20%")))
 P.append(dict(t="article",theme="dark",kicker="II · Escenarios",title="Cuatro años posibles <em>para 2027</em>",lede="Nadie sabe cuál se materializará. Lo útil es asignarles probabilidades, decidir qué indicador los anunciaría y no enamorarse de uno solo.",chart=dict(title="Probabilidades que asignamos a cada escenario (suman 100%)",svg=esc_),body=[
 "<h3>La meseta cara (45%).</h3> El año base. La economía crece cerca de su tendencia, la inversión en IA sigue subiendo pero más despacio, la inflación baja con lentitud y la Fed sube una o dos veces antes de pausar. El S&P 500 termina entre 7,400 y 8,400: positivo, sin euforia. Indicador a vigilar: las utilidades de las grandes tecnológicas en enero–febrero.",
 "<h3>El reajuste de tasas (25%).</h3> La inflación resulta más persistente de lo esperado, la Fed sube por encima de 4.6% y el rendimiento del bono a 10 años supera 5%. Los múltiplos se comprimen. Indicador: el CPI de enero–marzo y la gráfica de puntos de junio.",
