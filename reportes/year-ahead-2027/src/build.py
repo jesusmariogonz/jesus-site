@@ -37,6 +37,13 @@ h1 em{font-style:italic;color:#a67c1a}.dark h1 em{color:#e8cd86}
 .card{border:1px solid rgba(166,124,26,.45);border-radius:10px;padding:.16in .2in;background:rgba(255,255,255,.55);margin:0 0 .16in}
 .dark .card{background:rgba(255,255,255,.05);border-color:rgba(232,205,134,.4)}
 .tbl td:first-child,table td:first-child{white-space:nowrap}
+.au{display:flex;gap:.3in;align-items:center;margin:.05in 0 .1in}
+.ph{width:2.1in;height:2.1in;border-radius:50%;padding:5px;background:linear-gradient(135deg,#e8cd86,#a67c1a);flex:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.role{font-size:10.5pt;letter-spacing:.14em;text-transform:uppercase;color:#e8cd86;font-weight:600;margin-top:.1in;line-height:1.5}
+.astats{display:grid;grid-template-columns:repeat(3,1fr);gap:.18in;margin:.22in 0 .18in}
+.as{border-top:2px solid #c9a24a;padding-top:.08in}.as b{display:block;font-family:'Playfair Display',serif;font-size:22pt;color:#e8cd86}.as span{font-size:8.6pt;color:#ecd9ad}
+.adis{border:1px solid rgba(232,205,134,.4);border-radius:10px;padding:.14in .18in;font-size:8.6pt;line-height:1.5;color:#d9c79b;background:rgba(255,255,255,.04)}
 .card h4{font-size:8pt;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#7a1230;margin-bottom:.07in}
 .dark .card h4{color:#e8cd86}
 .note{font-size:7.6pt;opacity:.75;line-height:1.4;margin-top:.05in}
@@ -109,6 +116,14 @@ def render_page(p, n, total, label, T):
     if t=="divider":
         return f'''<section class="page div"><div class="art" style="background-image:url(data:image/png;base64,{b64(os.path.join(ROOT,"art/divider.png"))});background-position:{p.get("pos","center")}"></div>
 <div class="c"><div class="num">{p["num"]}</div><h2>{p["title"]}</h2><p>{p["sub"]}</p><div class="rule"></div></div><div class="foot" style="color:#e8cd86"><span><b>{label}</b></span><span>{n:02d} / {total:02d}</span></div></section>'''
+    if t=="author":
+        st="".join(f'<div class="as"><b>{v}</b><span>{l}</span></div>' for v,l in p["stats"])
+        return f'''<section class="page dark"><div class="inner"><div class="kicker">{p["kicker"]}</div>
+<div class="au"><div class="ph"><img src="data:image/jpeg;base64,{b64(os.path.join(ROOT,"art/autor.jpg"))}"></div>
+<div class="ai"><h1>{p["title"]}</h1><div class="role">{p["role"]}</div></div></div>
+<div class="lede">{p["lede"]}</div><div class="body one" style="columns:1;font-size:10.2pt;line-height:1.6">{para(p["body"])}</div>
+<div class="astats">{st}</div><div class="adis">{p["disclaimer"]}</div></div>
+<div class="foot"><span><b>{label}</b></span><span>{n:02d} / {total:02d}</span></div></section>'''
     c=f'<div class="kicker">{p["kicker"]}</div><h1>{p["title"]}</h1>'
     if p.get("lede"): c+=f'<div class="lede">{p["lede"]}</div>'
     if t=="letter":
