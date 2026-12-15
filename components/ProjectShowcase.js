@@ -23,6 +23,7 @@ const PALETA = {
 const ETIQUETA_TIPO = {
   experiencia: "Experiencia profesional anonimizada",
   independiente: "Proyecto independiente reproducible",
+  hackaton: "Prototipo · Primer lugar de 21 equipos",
   proximamente: "Próximamente",
 };
 

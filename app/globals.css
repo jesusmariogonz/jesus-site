@@ -3387,6 +3387,11 @@ html:not(.dark) .pglobe-land {
   border: 1px solid var(--line);
   background: var(--surface);
 }
+.pshow-tipo--hackaton {
+  color: #8a6d00;
+  border: 1px solid #d0a21c;
+  background: rgba(245, 197, 66, 0.14);
+}
 .pshow-tipo--independiente {
   color: #eb6834;
   border: 1px solid #eb6834;

@@ -15,13 +15,14 @@ export default function Proyectos() {
     <section className="section">
       <div className="container">
         <header>
-          <span className="sql-meta">proyectos · 13 · 7 países</span>
+          <span className="sql-meta">proyectos · 14 · 7 países</span>
           <h1>Proyectos en el mundo</h1>
           <p className="pmap-intro">
             Ocho casos de experiencia profesional anonimizada, en México,
-            Latinoamérica y Europa, y cinco proyectos independientes y
+            Latinoamérica y Europa; cinco proyectos independientes y
             reproducibles donde sí puedo mostrar el detalle técnico completo
-            sin restricciones de confidencialidad.
+            sin restricciones de confidencialidad; y COMUNIA, un prototipo de
+            concurso en equipo con datos de ejemplo.
           </p>
         </header>
 
