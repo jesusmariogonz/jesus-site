@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:19:27.365406+00:00",
+  "generated_at": "2026-12-15T20:37:40.457818+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -2696,18 +2696,6 @@
       "starting_capital": 369.64,
       "open_positions": [
         {
-          "symbol": "DOCU",
-          "strategy": "trend_following",
-          "entry_date": "2026-11-08",
-          "entry_price": 77.77,
-          "stop_price": 81.61965915134975,
-          "shares": 1,
-          "asset_type": "Stock",
-          "current_price": 80.1518,
-          "unrealized_pnl": 2.38,
-          "unrealized_pnl_pct": 3.06
-        },
-        {
           "symbol": "BILL",
           "strategy": "trend_following",
           "entry_date": "2026-11-20",
@@ -2748,6 +2736,20 @@
           "pnl": -11.84,
           "pnl_pct": -12.95,
           "reason": "cierre_manual_deslaverancaje",
+          "asset_type": "Stock"
+        },
+        {
+          "symbol": "DOCU",
+          "strategy": "trend_following",
+          "entry_date": "2026-11-08",
+          "entry_price": 77.77,
+          "stop_price": 81.61965915134975,
+          "shares": 1,
+          "exit_date": "2026-12-15",
+          "exit_price": 80.7,
+          "pnl": 2.93,
+          "pnl_pct": 3.77,
+          "reason": "orden_en_cola_llenada",
           "asset_type": "Stock"
         }
       ],
