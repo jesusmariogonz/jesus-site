@@ -9,7 +9,7 @@ tags:
   - PPI
   - infraestructura de nube
   - Nscale
-resumen: 'La acción de Oracle subió con fuerza tras superar el consenso de ingresos y utilidad, impulsada por un salto de 146% en infraestructura de nube. Hoy se publica el PPI de noviembre, el primer dato de presiones de costos de la semana.'
+resumen: 'El PPI de noviembre salió mixto: la medida general sin avance, pero el núcleo más caliente. De fondo, el mercado sigue procesando la reacción positiva al reporte de Oracle, que superó el consenso de ingresos y utilidad impulsado por un salto de 146% en infraestructura de nube.'
 imagen: /blog/portadas/mercados-hoy-fija.jpg
 socialImagen: /blog/social/pulso-mercado-daily-2026-12-15.jpg
 ---
@@ -28,33 +28,33 @@ socialImagen: /blog/social/pulso-mercado-daily-2026-12-15.jpg
 | US 10Y | — | — |
 | WTI | — | — |
 
-No logramos confirmar con una fuente que nos convenza el cierre oficial de ayer lunes 14 de diciembre para ningún activo de esta tabla —ver "Pendientes de esta edición". Lo que sí está confirmado es la reacción de la acción de Oracle a su reporte de resultados: cerró ayer en cerca de $98.60 (+1.5% ese día) y subió con fuerza en el mercado posterior al cierre y en la operación previa a la apertura de hoy.
+La sesión de hoy martes 15 de diciembre cerró hace apenas minutos (16:00 ET / 21:00 UTC, horario de invierno) y todavía no logramos confirmar con una fuente que nos convenza el cierre oficial de ningún activo de esta tabla —ver "Pendientes de esta edición"—. Lo que sí está confirmado es el dato macro del día: el PPI de noviembre salió con la medida general sin cambios en el mes (-0.1%) y el núcleo subiendo 0.4%, según el Buró de Estadísticas Laborales (BLS).
 
 ## Market Regime
 
-El evento central de ayer fue el reporte de resultados de Oracle, que superó el consenso de analistas en ingresos y utilidad y confirmó un crecimiento de 146% en su negocio de infraestructura de nube. La acción cerró la sesión regular con un alza de 1.5%, subió en el mercado posterior al cierre, y en la operación previa a la apertura de hoy avanzaba con fuerza adicional (estimaciones de entre 3% y 5% según la fuente). Es la primera reacción positiva clara del mercado a un reporte de infraestructura de IA desde que Nscale sacudiera al sector la semana pasada con la pausa de su proyecto de centro de datos. No logramos confirmar el cierre oficial de los índices principales de ayer ni de los mercados mexicanos.
+El evento macro del día fue la publicación del PPI de noviembre por el Buró de Estadísticas Laborales: la medida general de demanda final bajó 0.1% en el mes (+5.7% anual, sin ajuste estacional) y el núcleo —que excluye alimentos y energía— subió 0.4% en el mes (+4.9% anual). No encontramos una cifra de consenso confiable para contrastar contra lo esperado por el mercado. De fondo, el mercado sigue procesando la reacción positiva al reporte de resultados de Oracle del viernes pasado, que superó el consenso en ingresos y utilidad y confirmó un crecimiento de 146% en su negocio de infraestructura de nube —la acción venía subiendo en la sesión regular, en el mercado posterior al cierre y en la operación previa a la apertura de ayer y hoy—. No logramos confirmar el cierre oficial de los índices principales de hoy ni de los mercados mexicanos; dado que el cierre ocurrió hace solo minutos, es probable que las fuentes de recuento noticioso aún no hayan indexado el resumen del día.
 
-Trend → ↑ (reacción positiva a Oracle, sin cierre confirmado de los índices) · Breadth → → (sin dato confirmado de amplitud) · Momentum → ↑ (segunda señal positiva consecutiva para infraestructura de IA, tras el reporte de Oracle) · Volatility → → (sin cierre confirmado del VIX) · Rates → → (sin cierre confirmado del Treasury de ayer) · USD → → (sin dato confirmado del dólar de ayer)
+Trend → — (sin cierre confirmado de los índices) · Breadth → — (sin dato confirmado de amplitud) · Momentum → ↑ (persiste la reacción positiva a Oracle, sin cierre confirmado que la contraste) · Volatility → — (sin cierre confirmado del VIX) · Rates → — (sin cierre confirmado del Treasury de hoy) · USD → — (sin dato confirmado del dólar de hoy)
 
 ## Qué importó hoy
 
-**Oracle superó el consenso de analistas y su acción subió con fuerza tras el reporte.** La empresa reportó ingresos de $22,090 millones (+38% anual) frente a un consenso de $21,320 millones, y una utilidad por acción no-GAAP de $2.04 frente a los $1.89 esperados, impulsada por un crecimiento de 146% en su negocio de infraestructura de nube (OCI), a $10,000 millones. La acción cerró ayer con un alza de 1.5%, subió cerca de 1.2% adicional en el mercado posterior al cierre, y en la operación previa a la apertura de hoy avanzaba con fuerza adicional. Horizonte: Swing.
+**El PPI de noviembre salió mixto: la medida general bajó, pero el núcleo sorprendió al alza.** El Buró de Estadísticas Laborales reportó que el índice general de precios al productor (demanda final) cayó 0.1% en noviembre frente a octubre, pero subió 5.7% frente a noviembre de 2025 (cifra sin ajuste estacional). El núcleo —que excluye alimentos, energía y márgenes comerciales— subió 0.4% en el mes y 4.9% en los últimos doce meses, una lectura más caliente que la medida general. No encontramos una cifra de consenso confiable con la cual contrastar estos números. Horizonte: Swing.
 
-**Oracle guio un crecimiento todavía más acelerado para su siguiente trimestre, aunque con una advertencia sobre flujo de caja.** La empresa proyectó un crecimiento de ingresos de 36% a 40% y de ingresos de nube de 75% a 81% para el tercer trimestre fiscal, con una utilidad por acción no-GAAP de entre $2.03 y $2.11. Al mismo tiempo, su flujo de caja libre se volvió negativo conforme acelera su gasto de capital —la misma tensión entre crecimiento y financiamiento que generó la preocupación sobre Nscale la semana pasada. Horizonte: Position.
+**La reacción positiva al reporte de Oracle de la semana pasada sigue siendo el trasfondo del sector de infraestructura de IA.** Oracle reportó ingresos de $22,090 millones (+38% anual) frente a un consenso de $21,320 millones, y una utilidad por acción no-GAAP de $2.04 frente a los $1.89 esperados, impulsada por un crecimiento de 146% en su negocio de infraestructura de nube (OCI), a $10,000 millones. La acción venía subiendo con fuerza desde el reporte, en contraste con la preocupación que generó Nscale la semana pasada con la pausa de su proyecto de centro de datos —no logramos confirmar si esa fuerza se sostuvo hasta el cierre de hoy. Horizonte: Position.
 
-No encontramos otra noticia Tier 1 o Tier 2 adicional con fuente confiable para la sesión de ayer.
+No encontramos otra noticia Tier 1 o Tier 2 adicional con fuente confiable para la sesión de hoy.
 
 ## Macro
 
-El evento macro del día es el PPI (índice de precios al productor) de noviembre en Estados Unidos, que se publica hoy a las 8:30am ET. No encontramos una expectativa de consenso confiable para este dato específico.
+El PPI de noviembre, publicado hoy por el Buró de Estadísticas Laborales, mostró una medida general sin avance (-0.1% mensual, +5.7% anual sin ajuste estacional) y un núcleo más caliente (+0.4% mensual, +4.9% anual). No encontramos una expectativa de consenso confiable para contrastar este dato.
 
 ## Tasas y bonos
 
-No logramos confirmar el cierre de ayer del Treasury a 10 años.
+No logramos confirmar el cierre de hoy del Treasury a 10 años.
 
 ## FX y commodities
 
-No logramos confirmar con una fuente que nos convenza el cierre de ayer del peso mexicano, el S&P/BMV IPC ni el petróleo WTI.
+No logramos confirmar con una fuente que nos convenza el cierre de hoy del peso mexicano, el S&P/BMV IPC ni el petróleo WTI.
 
 ## Sectores
 
@@ -62,8 +62,8 @@ El reporte de Oracle fue la referencia más relevante para el sector de infraest
 
 ## Swing
 
-- **Reacción del mercado al reporte de Oracle:** confirmada como positiva (alza en la sesión regular, en el mercado posterior al cierre, y en la operación previa a la apertura de hoy). Catalizador: si esa fuerza se sostiene hasta el cierre de hoy. Riesgo: que la atención del mercado regrese al tema del flujo de caja negativo de Oracle, en línea con la misma preocupación que afectó a Nscale.
-- **PPI de noviembre (hoy):** primer dato de presiones de costos de la semana. Catalizador: el dato en sí, a las 8:30am ET. Riesgo: una sorpresa al alza que complique la narrativa de desinflación reciente.
+- **Reacción del mercado al reporte de Oracle:** venía confirmada como positiva antes de hoy; no logramos confirmar si se sostuvo hasta el cierre de la sesión de hoy. Riesgo: que la atención del mercado regrese al tema del flujo de caja negativo de Oracle, en línea con la misma preocupación que afectó a Nscale.
+- **PPI de noviembre (hoy):** salió mixto —medida general sin avance, núcleo más caliente de lo que sugeriría la medida general—. Riesgo: que el componente núcleo, más caliente, pese más que la medida general en la lectura del mercado sobre la trayectoria de desinflación.
 
 ## Position
 
@@ -80,24 +80,24 @@ No hay otro reporte de resultados Tier 1 o Tier 2 confirmado para hoy.
 
 ## Riesgos
 
-- Que el PPI de hoy sorprenda al alza, complicando la narrativa de desinflación reciente.
+- Que el núcleo más caliente del PPI de hoy complique la narrativa de desinflación reciente.
 - Que la atención del mercado hacia Oracle regrese al tema del flujo de caja negativo, en línea con la preocupación que ya afectó a Nscale.
 - Una divergencia marcada entre los cuatro bancos centrales que deciden tasas esta semana.
 
 ## Qué vigilar mañana
 
-- El resultado del PPI de noviembre, publicado hoy.
-- Si la reacción positiva a Oracle se sostiene hasta el cierre de hoy.
-- El cierre real de ayer de los índices de EU, el peso mexicano, el S&P/BMV IPC, el Treasury a 10 años y el WTI, que no logramos confirmar para esta edición.
+- El cierre real de hoy de los índices de EU, el peso mexicano, el S&P/BMV IPC, el Treasury a 10 años y el WTI, que no logramos confirmar para esta edición.
+- Si la reacción positiva a Oracle se sostuvo hasta el cierre de hoy.
 - Las ventas al menudeo de noviembre en EU, que se publican mañana miércoles.
 - Las decisiones de Banxico, el BCE y el Banco de Inglaterra, programadas para el jueves.
 
 ## Pendientes de esta edición
 
-- Cierre oficial de ayer lunes 14 de diciembre: S&P 500, Nasdaq Composite, Russell 2000, Dow Jones y VIX — no encontramos una fuente con el cierre confirmado.
-- S&P/BMV IPC y USD/MXN: no localizamos con una fuente confiable el cierre de ayer.
-- US Treasury a 10 años y WTI: sin cierre confirmado de ayer.
-- Consenso de analistas para el PPI de noviembre de hoy: no encontramos una expectativa confiable.
+- Cierre oficial de hoy martes 15 de diciembre: S&P 500, Nasdaq Composite, Russell 2000, Dow Jones y VIX — la sesión cerró hace minutos y no encontramos todavía una fuente con el cierre confirmado.
+- S&P/BMV IPC y USD/MXN: no localizamos con una fuente confiable el cierre de hoy.
+- US Treasury a 10 años y WTI: sin cierre confirmado de hoy.
+- Consenso de analistas para el PPI de noviembre: no encontramos una expectativa confiable con la cual contrastar el dato reportado.
+- Si la reacción positiva de Oracle se sostuvo hasta el cierre de hoy: no lo pudimos confirmar.
 
 ## Fuentes
 
