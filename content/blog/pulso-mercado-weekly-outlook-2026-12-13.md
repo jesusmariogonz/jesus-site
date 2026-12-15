@@ -41,7 +41,7 @@ No encontramos confirmada ninguna publicación de la balanza comercial del INEGI
 
 | Empresa | Ticker | Fecha | Momento | Sector | Por qué importa |
 |---|---|---|---|---|---|
-| Oracle | ORCL | Lunes 14 de diciembre | Después del cierre | Software empresarial / infraestructura cloud | Primer reporte relevante de la semana; referencia sobre gasto en infraestructura de nube e IA, en un momento donde el mercado sigue sensible a cualquier señal sobre ese tema tras el episodio de Nscale la semana pasada |
+| [Oracle](/blog/oracle-resultados-14-diciembre-2026-ingresos-nube-146) | ORCL | Lunes 14 de diciembre | Después del cierre | Software empresarial / infraestructura cloud | Primer reporte relevante de la semana; referencia sobre gasto en infraestructura de nube e IA, en un momento donde el mercado sigue sensible a cualquier señal sobre ese tema tras el episodio de Nscale la semana pasada |
 
 No encontramos confirmado ningún otro reporte de resultados de empresa grande o líder sectorial dentro de este periodo —la temporada de resultados del cuarto trimestre apenas comienza a acelerar hacia enero.
 
