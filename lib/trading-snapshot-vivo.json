@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:37:40.457818+00:00",
+  "generated_at": "2026-12-15T21:35:30.837486+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -13,9 +13,9 @@
           "stop_price": 93.40071541922433,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 94.88,
-          "unrealized_pnl": -0.84,
-          "unrealized_pnl_pct": -0.29
+          "current_price": 94.62,
+          "unrealized_pnl": -1.62,
+          "unrealized_pnl_pct": -0.57
         },
         {
           "symbol": "DBC",
@@ -26,9 +26,9 @@
           "initial_stop_price": 27.57,
           "shares": 9,
           "asset_type": "Commodity",
-          "current_price": 28.385,
-          "unrealized_pnl": -3.55,
-          "unrealized_pnl_pct": -1.37
+          "current_price": 28.4,
+          "unrealized_pnl": -3.42,
+          "unrealized_pnl_pct": -1.32
         }
       ],
       "closed_positions": [
@@ -1494,14 +1494,14 @@
         },
         {
           "date": "2026-12-15",
-          "equity": 549.68,
+          "equity": 549.04,
           "cash": 9.58,
           "blend_value": 0.0,
-          "unrealized_pnl": -4.4,
+          "unrealized_pnl": -5.04,
           "open_count": 2,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -2.72,
+          "cumulative_return_pct": -2.83,
           "closed_today_detail": [],
           "ordenes_fallidas_hoy": [],
           "discarded_candidates_today": [
@@ -1528,8 +1528,8 @@
               "costo_estimado": 0.0
             }
           ],
-          "daily_loss_pct": 0.16,
-          "drawdown_pct": 3.44,
+          "daily_loss_pct": 0.27,
+          "drawdown_pct": 3.55,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
@@ -2681,7 +2681,28 @@
           "cumulative_return_pct": -6.02,
           "closed_today_detail": [],
           "ordenes_fallidas_hoy": [],
-          "discarded_candidates_today": [],
+          "discarded_candidates_today": [
+            {
+              "symbol": "DIS",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "V",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "MA",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "RTX",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            }
+          ],
           "daily_loss_pct": 0.0,
           "drawdown_pct": 9.25,
           "daily_loss_breaker_tripped": false,
@@ -2704,9 +2725,9 @@
           "initial_stop_price": 54.34,
           "shares": 3,
           "asset_type": "Stock",
-          "current_price": 61.785,
-          "unrealized_pnl": 0.34,
-          "unrealized_pnl_pct": 0.19
+          "current_price": 61.71,
+          "unrealized_pnl": 0.12,
+          "unrealized_pnl_pct": 0.06
         }
       ],
       "closed_positions": [
@@ -3569,25 +3590,35 @@
         },
         {
           "date": "2026-12-15",
-          "equity": 354.69,
-          "cash": 89.18,
+          "equity": 355.01,
+          "cash": 169.88,
           "blend_value": 0.0,
-          "unrealized_pnl": 2.73,
-          "open_count": 2,
+          "unrealized_pnl": 0.12,
+          "open_count": 1,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -4.05,
+          "cumulative_return_pct": -3.96,
           "closed_today_detail": [],
-          "ordenes_fallidas_hoy": [
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [
             {
-              "symbol": "DOCU",
-              "accion": "SELL",
-              "error": "DOCU SELL 1: la cuenta tiene 0, no se vende en corto (¿una orden anterior en cola ya se llenó?)"
+              "symbol": "U",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "NET",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
+            },
+            {
+              "symbol": "SHOP",
+              "strategy": "trend_following",
+              "reason": "mercado_cerrado"
             }
           ],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": 0.05,
-          "drawdown_pct": 4.3,
+          "daily_loss_pct": -0.04,
+          "drawdown_pct": 4.22,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
