@@ -39,6 +39,7 @@ const FIGURAS = {
   11: ["Costo aproximado de operar un piloto: cerca de US$100 al mes de infraestructura base, sin IVA, con precios públicos de lista consultados el 9-dic-2026.", "Cifra aproximada de 100 dólares al mes con el desglose por plataforma, WhatsApp, IA y capacitación."],
   12: ["Ruta del prototipo al piloto: una localidad con un equipo del DIF, aviso de privacidad y consentimiento, datos reales anonimizados y pruebas con promotoras e intérpretes. Trabajo futuro, no logrado aún.", "Cuatro pasos numerados de la ruta de validación."],
   13: ["Línea de tiempo del hackatón, del 5 al 12 de diciembre de 2026.", "Línea de tiempo con cinco hitos, del primer brief al primer lugar."],
+  15: ["Reconocimiento al equipo ganador del 1.er lugar de HackatónIA (UTEL con DIF Huixquilucan), del 7 al 12 de diciembre de 2026.", "Diploma verde con una copa y el texto de reconocimiento al equipo ganador del primer lugar de HackatónIA, con el nombre del autor y dos firmas."],
   14: ["Mar IA, el robot del sitio del prototipo: responde dudas sobre el prototipo y explica sus límites.", "Ilustración del robot Mar IA."],
 };
 
@@ -59,11 +60,11 @@ const CAPTURAS = [
 ];
 const MOVIL = [["m1_inicio", "Inicio"], ["m2_whatsapp", "WhatsApp"], ["m3_chat", "Chat web"], ["m4_mapa", "Mapa"]];
 
-function Fig({ n }) {
+function Fig({ n, w = 1600, h = 900 }) {
   const [pie, alt] = FIGURAS[n];
   return (
     <figure className="cm-fig" id={`figura-${n}`}>
-      <a href={F(n)} target="_blank" rel="noopener"><img src={F(n)} alt={alt} width="1600" height="900" loading="lazy" /></a>
+      <a href={F(n)} target="_blank" rel="noopener"><img src={F(n)} alt={alt} width={w} height={h} loading="lazy" /></a>
       <figcaption><strong>Figura {n}.</strong> {pie}</figcaption>
     </figure>
   );
@@ -330,6 +331,7 @@ export default function Comunia() {
             previa a la final; 12 de diciembre, semifinal y gran final con pitch de 5 minutos y demo en vivo.
           </p>
           <Fig n={13} />
+          <Fig n={15} w={1280} h={744} />
           <h3 id="video">En video: respuestas sobre el prototipo</h3>
           <video className="cm-video" controls preload="metadata" playsInline poster="/proyectos/comunia/comunia-respuestas-poster.jpg">
             <source src="/proyectos/comunia/comunia-respuestas.mp4" type="video/mp4" />
