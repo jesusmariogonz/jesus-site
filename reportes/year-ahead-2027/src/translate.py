@@ -11,7 +11,7 @@ def call(t):
         except Exception as e:
             err=e; import time; time.sleep(8)
     raise err
-SKIP={"t","theme","pos","num","glabel_"}
+SKIP={"t","theme","pos","num","glabel_","id"}
 strs=[]
 def walk(o):
     if isinstance(o,str): strs.append(o); return
@@ -20,7 +20,11 @@ def walk(o):
     if isinstance(o,tuple): [walk(x) for x in o]
 pages=copy.deepcopy(C.PAGES); walk(pages); walk(C.T)
 uniq=sorted(set(s for s in strs if re.search(r"[A-Za-zÁ-ú]",s)))
-with ThreadPoolExecutor(3) as ex: out=list(ex.map(call,uniq))
-M=dict(zip(uniq,out)); json.dump(M,open("en_map.json","w"),ensure_ascii=False,indent=0)
+import os
+OLD=json.load(open("src/en_map.json")) if os.path.exists("src/en_map.json") else {}
+need=[u for u in uniq if u not in OLD]
+print("need",len(need))
+with ThreadPoolExecutor(3) as ex: out=list(ex.map(call,need))
+M=dict(OLD); M.update(dict(zip(need,out))); json.dump(M,open("src/en_map.json","w"),ensure_ascii=False,indent=0)
 bad=[(a[:50]) for a,b in M.items() if a.count("<")!=b.count("<")]
 print(len(uniq),"strings; tag mismatches:",bad)

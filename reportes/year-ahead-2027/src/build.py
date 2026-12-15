@@ -50,6 +50,13 @@ h1 em{font-style:italic;color:#a67c1a}.dark h1 em{color:#e8cd86}
 .trow{display:flex;align-items:baseline;gap:.06in;break-inside:avoid;font-size:9.4pt;line-height:1.35;padding:.025in 0 .025in .45in}
 .tt{flex:none;max-width:2.55in}.td{flex:1;border-bottom:1px dotted #b08d3a;transform:translateY(-3px)}.tp{font-weight:700;color:#7a1230;font-variant-numeric:tabular-nums}
 .bl{list-style:none;margin:.3in 0 0;padding:.16in .22in;background:rgba(30,4,12,.62);border:1px solid rgba(232,205,134,.35);border-radius:10px;font-size:12pt;line-height:1.9;color:#f3e6c9;max-width:4.1in;font-size:10.5pt;line-height:1.7;text-shadow:0 2px 12px rgba(0,0,0,.7)}.bl li::before{content:"◆ ";color:#e8cd86}
+.xtra{display:grid;grid-template-columns:repeat(3,1fr);gap:.14in;margin-top:.14in}
+.xtra>div{border-top:2px solid #c9a24a;padding-top:.07in}
+.xtra h5{font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:#7a1230;margin-bottom:.05in}
+.dark .xtra h5{color:#e8cd86}
+.xtra p{font-size:8pt;line-height:1.42}
+.srcl{margin-top:.1in;font-size:7.4pt;line-height:1.4;opacity:.75}
+.card>svg{max-height:1.85in;width:auto;max-width:100%;display:block;margin:0 auto}
 .card h4{font-size:8pt;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#7a1230;margin-bottom:.07in}
 .dark .card h4{color:#e8cd86}
 .note{font-size:7.6pt;opacity:.75;line-height:1.4;margin-top:.05in}
@@ -151,6 +158,7 @@ def render_page(p, n, total, label, T):
     elif t=="ten":
         c+='<div class="ten">'+"".join(f'<div><b>{i+1}</b><span><strong>{h}</strong>{d}</span></div>' for i,(h,d) in enumerate(p["items"]))+'</div>'
         if p.get("note"): c+=f'<div class="note">{p["note"]}</div>'
+        if p.get("body"): c+=f'<div class="body one" style="columns:1;margin-top:.18in;font-size:9.6pt;line-height:1.55">{para(p["body"])}</div>'
     elif t=="table":
         c+='<table><tr>'+"".join(f'<th>{h}</th>' for h in p["head"])+'</tr>'+"".join('<tr>'+"".join(f'<td class="{"n" if j==0 and p.get("numcol") else ""}">{x}</td>' for j,x in enumerate(r))+'</tr>' for r in p["rows"])+'</table>'
         if p.get("note"): c+=f'<div class="note">{p["note"]}</div>'
@@ -165,12 +173,16 @@ def render_page(p, n, total, label, T):
             ch=p["chart"]; c+=f'<div class="card"><h4>{ch["title"]}</h4>{ch["svg"]}'+(f'<div class="note">{ch["note"]}</div>' if ch.get("note") else "")+'</div>'
         if p.get("quote"): c+=f'<div class="quote">{p["quote"]}</div>'
         if p.get("body"): c+=f'<div class="body">{para(p["body"])}</div>'
+    if p.get("how"):
+        c+=f'<div class="xtra"><div><h5>{T["x_how"]}</h5><p>{p["how"]}</p></div><div><h5>{T["x_counter"]}</h5><p>{p["counter"]}</p></div><div><h5>{T["x_watch"]}</h5><p>{p["watch"]}</p></div></div>'
+    if p.get("src"): c+=f'<div class="srcl"><b>{T["x_src"]}</b> {p["src"]}</div>'
     if p.get("pred"):
         pr=p["pred"]; det="<br>".join(pr.get("lines",[]))
         g=f'<div class="g">{gauge(pr["prob"])}<br>{pr.get("glabel",T["prob"])}</div>' if pr.get("prob") is not None else ""
         c+=f'<div class="pred"><div style="flex:1"><div class="tag">{T["pred_tag"]}</div><div class="claim">{pr["claim"]}</div><div class="det">{det}</div></div>{g}</div>'
     return pg(c,theme,n,total,label)
 
+ENCSS=".en .body{font-size:8.9pt;line-height:1.4}.en .xtra p{font-size:7.7pt;line-height:1.38}.en .card>svg{max-height:1.6in}.en .srcl{font-size:7pt}.en .lede{font-size:12.4pt}"
 def strip(s): return re.sub(r"<[^>]+>","",s.replace("<br>"," ")).replace("&amp;","&")
 def build(lang):
     mod=importlib.import_module(f"content_{lang}")
@@ -187,7 +199,7 @@ def build(lang):
             p["entries"]=ents
     body="".join(render_page(p,i+1,total,T["foot"],T) for i,p in enumerate(pages))
     body=re.sub(r"\[\[p:(\w+)\]\]",lambda m:str(ids[m.group(1)]),body)
-    h=f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{T["doc_title"]}</title><style>{FONTS}{CSS}</style></head><body>{body}</body></html>'
+    h=f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{T["doc_title"]}</title><style>{FONTS}{CSS}{ENCSS}</style></head><body class="{lang}">{body}</body></html>'
     out=os.path.join(ROOT,f"year-ahead-2027-{lang}.html"); open(out,"w",encoding="utf-8").write(h); print(out,total,"pages"); return out
 
 if __name__=="__main__":
