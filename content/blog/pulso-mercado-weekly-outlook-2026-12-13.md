@@ -27,7 +27,7 @@ La semana que entra es, en términos de decisiones de política monetaria, la m�
 
 | Fecha | Evento | País | Importancia | Qué puede afectar |
 |---|---|---|---|---|
-| Martes 15 de diciembre | PPI (índice de precios al productor) de noviembre | Estados Unidos | Media | Se publica a las 8:30am ET; funciona como anticipo de posibles presiones de costos que después se trasladan al CPI |
+| Martes 15 de diciembre | [PPI (índice de precios al productor) de noviembre](/blog/ppi-noviembre-2026-nucleo-caliente-anual-frio) | Estados Unidos | Media | Se publica a las 8:30am ET; funciona como anticipo de posibles presiones de costos que después se trasladan al CPI |
 | Miércoles 16 de diciembre | Ventas al menudeo de noviembre | Estados Unidos | Alta | Se publica a las 8:30am ET; primer dato amplio de gasto del consumidor desde el CPI en línea de la semana pasada, justo después de la peor sesión del mercado en semanas |
 | Jueves 17 de diciembre | Decisión de política monetaria de Banxico (última del año) | México | Alta | El mercado, según una encuesta de 38 instituciones publicada el 7 de diciembre, espera mayoritariamente que Banxico mantenga la tasa en 6.25%, en un contexto de peso debilitado tras romper los 20 por dólar la semana pasada |
 | Jueves 17 de diciembre (hacia las 8:15am ET) | Decisión de política monetaria del Banco Central Europeo | Zona Euro | Alta | Última decisión del año del BCE; relevante para la trayectoria del euro y, por extensión, del índice dólar |
