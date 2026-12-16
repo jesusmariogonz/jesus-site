@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T14:41:25.540442+00:00",
+  "generated_at": "2026-12-16T21:37:23.048563+00:00",
   "source": "algo_trading_platform paper trading engine (simulado, sin dinero real)",
   "buckets": {
     "largo_plazo": {
@@ -15,9 +15,9 @@
           "initial_stop_price": 91.09,
           "shares": 2,
           "asset_type": "Equity ETF",
-          "current_price": 94.31,
-          "unrealized_pnl": -1.88,
-          "unrealized_pnl_pct": -0.99
+          "current_price": 94.84,
+          "unrealized_pnl": -0.82,
+          "unrealized_pnl_pct": -0.43
         }
       ],
       "closed_positions": [
@@ -1335,17 +1335,17 @@
         },
         {
           "date": "2026-12-16",
-          "equity": 398.21,
+          "equity": 399.27,
           "cash": 209.59,
-          "unrealized_pnl": -1.88,
+          "unrealized_pnl": -0.82,
           "open_count": 1,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -7.07,
+          "cumulative_return_pct": -6.83,
           "closed_today_detail": [],
           "discarded_candidates_today": [],
-          "daily_loss_pct": 0.79,
-          "drawdown_pct": 8.55,
+          "daily_loss_pct": 0.53,
+          "drawdown_pct": 8.3,
           "daily_loss_breaker_tripped": false,
           "suspended": true,
           "suspended_reason": "Drawdown 6.8% alcanzó el límite de revisión (6%)",
@@ -1369,9 +1369,9 @@
           "initial_stop_price": 98.48,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 101.85,
-          "unrealized_pnl": -2.68,
-          "unrealized_pnl_pct": -2.56
+          "current_price": 100.61,
+          "unrealized_pnl": -3.92,
+          "unrealized_pnl_pct": -3.75
         },
         {
           "symbol": "DIS",
@@ -1382,9 +1382,9 @@
           "initial_stop_price": 123.4,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 124.5335,
-          "unrealized_pnl": -5.32,
-          "unrealized_pnl_pct": -4.09
+          "current_price": 126.24,
+          "unrealized_pnl": -3.61,
+          "unrealized_pnl_pct": -2.78
         }
       ],
       "closed_positions": [
@@ -2915,21 +2915,21 @@
         },
         {
           "date": "2026-12-16",
-          "equity": 331.66,
+          "equity": 332.13,
           "cash": 105.28,
-          "unrealized_pnl": -8.0,
+          "unrealized_pnl": -7.53,
           "open_count": 2,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": -9.75,
+          "cumulative_return_pct": -9.62,
           "closed_today_detail": [],
           "discarded_candidates_today": [],
-          "daily_loss_pct": 2.22,
-          "drawdown_pct": 10.19,
+          "daily_loss_pct": 2.08,
+          "drawdown_pct": 10.06,
           "daily_loss_breaker_tripped": true,
           "suspended": true,
           "suspended_reason": "Drawdown 10.2% alcanzó el límite de revisión (10%)",
-          "newly_suspended_today": true
+          "newly_suspended_today": false
         }
       ],
       "suspended": true,
@@ -2949,22 +2949,22 @@
           "initial_stop_price": 20.14,
           "shares": 2,
           "asset_type": "Stock",
-          "current_price": 31.885,
-          "unrealized_pnl": 16.17,
-          "unrealized_pnl_pct": 33.97
+          "current_price": 31.85,
+          "unrealized_pnl": 16.1,
+          "unrealized_pnl_pct": 33.82
         },
         {
           "symbol": "BILL",
           "strategy": "trend_following",
           "entry_date": "2026-11-16",
           "entry_price": 57.69,
-          "stop_price": 61.028037207467214,
+          "stop_price": 61.088396072387695,
           "initial_stop_price": 52.06,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 61.775,
-          "unrealized_pnl": 4.09,
-          "unrealized_pnl_pct": 7.08
+          "current_price": 61.9,
+          "unrealized_pnl": 4.21,
+          "unrealized_pnl_pct": 7.3
         },
         {
           "symbol": "U",
@@ -2975,9 +2975,9 @@
           "initial_stop_price": 40.21,
           "shares": 1,
           "asset_type": "Stock",
-          "current_price": 46.3886,
-          "unrealized_pnl": -1.37,
-          "unrealized_pnl_pct": -2.87
+          "current_price": 46.43,
+          "unrealized_pnl": -1.33,
+          "unrealized_pnl_pct": -2.78
         }
       ],
       "closed_positions": [
@@ -3929,17 +3929,29 @@
         },
         {
           "date": "2026-12-16",
-          "equity": 230.17,
+          "equity": 230.27,
           "cash": 58.24,
-          "unrealized_pnl": 18.88,
+          "unrealized_pnl": 18.98,
           "open_count": 3,
           "closed_today": 0,
           "realized_pnl_today": 0,
-          "cumulative_return_pct": 8.76,
+          "cumulative_return_pct": 8.8,
           "closed_today_detail": [],
-          "discarded_candidates_today": [],
-          "daily_loss_pct": 0.8,
-          "drawdown_pct": 6.15,
+          "discarded_candidates_today": [
+            {
+              "symbol": "SHOP",
+              "strategy": "trend_following",
+              "reason": "capital_insuficiente",
+              "entry_price": 168.26,
+              "stop_price": 147.35,
+              "risk_per_share": 20.91,
+              "risk_amount": 11.51,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            }
+          ],
+          "daily_loss_pct": 0.76,
+          "drawdown_pct": 6.11,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
@@ -4568,8 +4580,8 @@
         {
           "date": "2026-12-16",
           "equity": 373.11,
-          "cumulative_return_pct": -7.27,
-          "drawdown_pct": 10.08
+          "cumulative_return_pct": -6.72,
+          "drawdown_pct": 9.55
         }
       ],
       "suspended": false
