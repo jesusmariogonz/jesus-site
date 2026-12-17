@@ -1,6 +1,6 @@
 {
   "etiqueta": "EXPLORATORIO — simulación en papel, sin dinero ni broker, sin fundamento científico",
-  "generado": "2026-12-16T22:12Z",
+  "generado": "2026-12-17T22:12Z",
   "cohortes": [
     {
       "id": "2026-12-14",
@@ -15,17 +15,17 @@
       "costo_por_lado_pct": 0.1,
       "dir": "EXPLORATORIO-cortos-cohorte-2",
       "estado": "en_curso",
-      "ultima_fecha_con_datos": "2026-12-16",
+      "ultima_fecha_con_datos": "2026-12-17",
       "ultima_barra_parcial": false,
       "cartera": {
         "nominal_total_usd": 170.07,
-        "pnl_sin_stop_usd": 4.89,
-        "pnl_con_stop_usd": 4.89,
+        "pnl_sin_stop_usd": -0.4,
+        "pnl_con_stop_usd": -0.4,
         "stops_activados": 0,
-        "pnl_sin_stop_pct": 2.88,
-        "pnl_sin_stop_mxn": 97.8,
-        "pnl_con_stop_pct": 2.88,
-        "pnl_con_stop_mxn": 97.8
+        "pnl_sin_stop_pct": -0.24,
+        "pnl_sin_stop_mxn": -8.0,
+        "pnl_con_stop_pct": -0.24,
+        "pnl_con_stop_mxn": -8.0
       },
       "seleccion": [
         {
@@ -49,26 +49,32 @@
               "cierre": 59.01,
               "retorno_corto_bruto_pct": 7.94,
               "parcial": false
+            },
+            {
+              "fecha": "2026-12-17",
+              "cierre": 59.91,
+              "retorno_corto_bruto_pct": 6.54,
+              "parcial": false
             }
           ],
           "stop": {
             "k_atr": 2.5,
-            "distancia_pct": 28.96,
+            "distancia_pct": 27.36,
             "estado": "abierta",
-            "nivel_actual": 72.7,
+            "nivel_actual": 71.8,
             "salida_en": null,
             "salida_precio": null,
-            "distancia_al_stop_pct": 23.21,
-            "retorno_bruto_pct": 7.94,
-            "retorno_neto_pct": 7.74
+            "distancia_al_stop_pct": 19.85,
+            "retorno_bruto_pct": 6.54,
+            "retorno_neto_pct": 6.34
           },
-          "ultimo_precio": 59.01,
-          "retorno_bruto_pct": 7.94,
-          "retorno_neto_pct": 7.74,
+          "ultimo_precio": 59.91,
+          "retorno_bruto_pct": 6.54,
+          "retorno_neto_pct": 6.34,
           "mayor_alza_contra_pct": 0.0,
           "mayor_baja_pct": -12.09,
-          "pnl_sin_stop_usd": 4.39,
-          "pnl_con_stop_usd": 4.39
+          "pnl_sin_stop_usd": 3.59,
+          "pnl_con_stop_usd": 3.59
         },
         {
           "simbolo": "FIS",
@@ -91,26 +97,32 @@
               "cierre": 22.98,
               "retorno_corto_bruto_pct": 0.09,
               "parcial": false
+            },
+            {
+              "fecha": "2026-12-17",
+              "cierre": 23.98,
+              "retorno_corto_bruto_pct": -4.26,
+              "parcial": false
             }
           ],
           "stop": {
             "k_atr": 2.5,
-            "distancia_pct": 10.18,
+            "distancia_pct": 10.09,
             "estado": "abierta",
-            "nivel_actual": 25.32,
+            "nivel_actual": 25.3,
             "salida_en": null,
             "salida_precio": null,
-            "distancia_al_stop_pct": 10.18,
-            "retorno_bruto_pct": 0.09,
-            "retorno_neto_pct": -0.11
+            "distancia_al_stop_pct": 5.5,
+            "retorno_bruto_pct": -4.26,
+            "retorno_neto_pct": -4.46
           },
-          "ultimo_precio": 22.98,
-          "retorno_bruto_pct": 0.09,
-          "retorno_neto_pct": -0.11,
-          "mayor_alza_contra_pct": 1.87,
+          "ultimo_precio": 23.98,
+          "retorno_bruto_pct": -4.26,
+          "retorno_neto_pct": -4.46,
+          "mayor_alza_contra_pct": 4.87,
           "mayor_baja_pct": -2.57,
-          "pnl_sin_stop_usd": -0.06,
-          "pnl_con_stop_usd": -0.06
+          "pnl_sin_stop_usd": -2.53,
+          "pnl_con_stop_usd": -2.53
         },
         {
           "simbolo": "FLG",
@@ -133,26 +145,32 @@
               "cierre": 9.14,
               "retorno_corto_bruto_pct": 1.19,
               "parcial": false
+            },
+            {
+              "fecha": "2026-12-17",
+              "cierre": 9.47,
+              "retorno_corto_bruto_pct": -2.38,
+              "parcial": false
             }
           ],
           "stop": {
             "k_atr": 2.5,
-            "distancia_pct": 8.71,
+            "distancia_pct": 8.85,
             "estado": "abierta",
             "nivel_actual": 9.9,
             "salida_en": null,
             "salida_precio": null,
-            "distancia_al_stop_pct": 8.36,
-            "retorno_bruto_pct": 1.19,
-            "retorno_neto_pct": 0.99
+            "distancia_al_stop_pct": 4.58,
+            "retorno_bruto_pct": -2.38,
+            "retorno_neto_pct": -2.58
           },
-          "ultimo_precio": 9.14,
-          "retorno_bruto_pct": 1.19,
-          "retorno_neto_pct": 0.99,
-          "mayor_alza_contra_pct": 2.92,
+          "ultimo_precio": 9.47,
+          "retorno_bruto_pct": -2.38,
+          "retorno_neto_pct": -2.58,
+          "mayor_alza_contra_pct": 3.41,
           "mayor_baja_pct": -2.05,
-          "pnl_sin_stop_usd": 0.56,
-          "pnl_con_stop_usd": 0.56
+          "pnl_sin_stop_usd": -1.46,
+          "pnl_con_stop_usd": -1.46
         }
       ],
       "control": {
@@ -172,6 +190,11 @@
             "fecha": "2026-12-16",
             "retorno_corto_bruto_pct": 3.13,
             "n": 49
+          },
+          {
+            "fecha": "2026-12-17",
+            "retorno_corto_bruto_pct": 1.34,
+            "n": 49
           }
         ]
       },
@@ -189,6 +212,10 @@
           {
             "fecha": "2026-12-16",
             "retorno_largo_pct": -1.61
+          },
+          {
+            "fecha": "2026-12-17",
+            "retorno_largo_pct": 1.64
           }
         ]
       }
