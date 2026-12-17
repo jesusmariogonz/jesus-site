@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:35:56.983654+00:00",
+  "generated_at": "2026-12-17T14:37:35.852109+00:00",
   "source": "algo_trading_platform motor EN VIVO (cuenta paper real de IBKR, ver ADR 0022/0023)",
   "buckets": {
     "largo_plazo": {
@@ -13,22 +13,22 @@
           "stop_price": 93.40071541922433,
           "shares": 3,
           "asset_type": "Equity ETF",
-          "current_price": 94.84,
-          "unrealized_pnl": -0.96,
-          "unrealized_pnl_pct": -0.34
+          "current_price": 94.91,
+          "unrealized_pnl": -0.75,
+          "unrealized_pnl_pct": -0.26
         },
         {
           "symbol": "DBC",
           "strategy": "time_series_momentum",
           "entry_date": "2026-12-11",
           "entry_price": 28.78,
-          "stop_price": 27.586785861424037,
+          "stop_price": 27.822557858058385,
           "initial_stop_price": 27.57,
           "shares": 9,
           "asset_type": "Commodity",
-          "current_price": 28.61,
-          "unrealized_pnl": -1.53,
-          "unrealized_pnl_pct": -0.59
+          "current_price": 28.9647,
+          "unrealized_pnl": 1.66,
+          "unrealized_pnl_pct": 0.64
         }
       ],
       "closed_positions": [
@@ -1577,6 +1577,49 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 554.99,
+          "cash": 9.58,
+          "blend_value": 0.0,
+          "unrealized_pnl": 0.91,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -1.78,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [
+            {
+              "symbol": "SHY",
+              "strategy": "time_series_momentum",
+              "reason": "efectivo_insuficiente",
+              "entry_price": 81.4,
+              "stop_price": 81.03,
+              "risk_per_share": 0.38,
+              "risk_amount": 11.1,
+              "shares_calculadas": 29,
+              "costo_estimado": 2362.96
+            },
+            {
+              "symbol": "USO",
+              "strategy": "time_series_momentum",
+              "reason": "capital_insuficiente",
+              "entry_price": 135.85,
+              "stop_price": 123.39,
+              "risk_per_share": 12.45,
+              "risk_amount": 11.1,
+              "shares_calculadas": 0,
+              "costo_estimado": 0.0
+            }
+          ],
+          "daily_loss_pct": -0.62,
+          "drawdown_pct": 2.5,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false
@@ -2803,6 +2846,26 @@
           "suspended": false,
           "suspended_reason": null,
           "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 647.74,
+          "cash": 647.74,
+          "blend_value": 0.0,
+          "unrealized_pnl": 0.0,
+          "open_count": 0,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -6.02,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": 0.0,
+          "drawdown_pct": 9.25,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
         }
       ],
       "suspended": false
@@ -2819,9 +2882,22 @@
           "initial_stop_price": 54.34,
           "shares": 3,
           "asset_type": "Stock",
-          "current_price": 61.9,
-          "unrealized_pnl": 0.69,
-          "unrealized_pnl_pct": 0.37
+          "current_price": 61.84,
+          "unrealized_pnl": 0.51,
+          "unrealized_pnl_pct": 0.28
+        },
+        {
+          "symbol": "WOLF",
+          "strategy": "momentum_breakout",
+          "entry_date": "2026-12-17",
+          "entry_price": 27.79,
+          "stop_price": 23.68,
+          "initial_stop_price": 23.68,
+          "shares": 4,
+          "asset_type": "Stock",
+          "current_price": 27.41,
+          "unrealized_pnl": -1.52,
+          "unrealized_pnl_pct": -1.37
         }
       ],
       "closed_positions": [
@@ -3739,6 +3815,26 @@
           ],
           "daily_loss_pct": -0.16,
           "drawdown_pct": 4.06,
+          "daily_loss_breaker_tripped": false,
+          "suspended": false,
+          "suspended_reason": null,
+          "newly_suspended_today": false
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 353.88,
+          "cash": 58.72,
+          "blend_value": 0.0,
+          "unrealized_pnl": -1.01,
+          "open_count": 2,
+          "closed_today": 0,
+          "realized_pnl_today": 0,
+          "cumulative_return_pct": -4.26,
+          "closed_today_detail": [],
+          "ordenes_fallidas_hoy": [],
+          "discarded_candidates_today": [],
+          "daily_loss_pct": 0.05,
+          "drawdown_pct": 4.11,
           "daily_loss_breaker_tripped": false,
           "suspended": false,
           "suspended_reason": null,
