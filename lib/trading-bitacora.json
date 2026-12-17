@@ -2221,7 +2221,7 @@
     "ganadoras": 0,
     "win_rate_pct": null,
     "suspended": false,
-    "actualizado": "2026-12-17T14:41:33.057133+00:00"
+    "actualizado": "2026-12-17T21:38:07.641561+00:00"
   },
   {
     "fecha": "2026-12-17",
@@ -2230,61 +2230,61 @@
     "capital_inicial": 1007.66,
     "equity": 379.27,
     "ganancia_perdida": -628.39,
-    "retorno_pct": -5.74,
-    "drawdown_pct": 8.6,
+    "retorno_pct": -4.61,
+    "drawdown_pct": 7.51,
     "abiertas": 1,
     "cerradas": 0,
     "ganadoras": 0,
     "win_rate_pct": null,
     "suspended": false,
-    "actualizado": "2026-12-17T14:41:33.057140+00:00"
+    "actualizado": "2026-12-17T21:38:07.641566+00:00"
   },
   {
     "fecha": "2026-12-17",
     "bucket": "largo_plazo",
     "bucket_label": "Largo Plazo",
     "capital_inicial": 428.52,
-    "equity": 403.19,
-    "ganancia_perdida": -25.33,
-    "retorno_pct": -5.91,
-    "drawdown_pct": 7.4,
+    "equity": 404.87,
+    "ganancia_perdida": -23.65,
+    "retorno_pct": -5.52,
+    "drawdown_pct": 7.02,
     "abiertas": 1,
     "cerradas": 6,
     "ganadoras": 0,
     "win_rate_pct": 0.0,
     "suspended": true,
-    "actualizado": "2026-12-17T14:41:33.057085+00:00"
+    "actualizado": "2026-12-17T21:38:07.641526+00:00"
   },
   {
     "fecha": "2026-12-17",
     "bucket": "mediano_plazo",
     "bucket_label": "Mediano Plazo",
     "capital_inicial": 367.5,
-    "equity": 334.32,
-    "ganancia_perdida": -33.18,
-    "retorno_pct": -9.03,
-    "drawdown_pct": 9.47,
+    "equity": 336.17,
+    "ganancia_perdida": -31.33,
+    "retorno_pct": -8.53,
+    "drawdown_pct": 8.97,
     "abiertas": 2,
     "cerradas": 7,
     "ganadoras": 2,
     "win_rate_pct": 28.6,
     "suspended": true,
-    "actualizado": "2026-12-17T14:41:33.057113+00:00"
+    "actualizado": "2026-12-17T21:38:07.641548+00:00"
   },
   {
     "fecha": "2026-12-17",
     "bucket": "riesgo_alto",
     "bucket_label": "Riesgo Alto",
     "capital_inicial": 211.64,
-    "equity": 230.41,
-    "ganancia_perdida": 18.77,
-    "retorno_pct": 8.87,
-    "drawdown_pct": 6.06,
+    "equity": 232.53,
+    "ganancia_perdida": 20.89,
+    "retorno_pct": 9.87,
+    "drawdown_pct": 5.19,
     "abiertas": 3,
     "cerradas": 1,
     "ganadoras": 1,
     "win_rate_pct": 100.0,
     "suspended": false,
-    "actualizado": "2026-12-17T14:41:33.057123+00:00"
+    "actualizado": "2026-12-17T21:38:07.641555+00:00"
   }
 ]
