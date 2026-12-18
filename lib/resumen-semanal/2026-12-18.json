@@ -1,0 +1,320 @@
+{
+  "formato": "etoro",
+  "generado": "2026-12-18T23:24:43+00:00",
+  "semana": {
+    "inicio": "2026-12-14",
+    "fin": "2026-12-18"
+  },
+  "cuenta": "eToro demo",
+  "base_semana": "costo de entrada (primera semana de EXP-014)",
+  "snapshot_generado": "2026-12-18T23:14:41.894794+00:00",
+  "resumen": {
+    "capital_inicial_usd": 1494.75,
+    "equity_inicio_semana_usd": 1494.75,
+    "equity_fin_usd": 1488.94,
+    "pnl_semana_usd": -5.81,
+    "pnl_semana_pct": -0.39,
+    "retorno_desde_inicio_pct": -0.39,
+    "posiciones_abiertas": 14,
+    "posiciones_cerradas": 0
+  },
+  "patas": [
+    {
+      "id": "exp005",
+      "nombre": "EXP-005 — Reverse Winners",
+      "estado": "activa",
+      "nota_estado": null,
+      "equity_inicio_semana_usd": 498.25,
+      "equity_usd": 492.44,
+      "pnl_semana_usd": -5.81,
+      "pnl_semana_pct": -1.17,
+      "retorno_desde_inicio_pct": -1.17,
+      "cash_usd": 24.77,
+      "invertido_usd": 459.48,
+      "posiciones": [
+        {
+          "symbol": "DFH",
+          "nombre": "Dream Finders Homes Inc",
+          "invertido_usd": 33.12,
+          "precio_entrada": 6.89,
+          "precio_actual": 6.23,
+          "pnl_usd": -3.17,
+          "pnl_pct": -9.57,
+          "pnl_semana_usd": -3.17,
+          "stop": 5.06,
+          "distancia_stop_pct": 23.12,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "ABR",
+          "nombre": "Arbor Realty Trust Inc",
+          "invertido_usd": 33.21,
+          "precio_entrada": 0.8243,
+          "precio_actual": 0.7924,
+          "pnl_usd": -1.29,
+          "pnl_pct": -3.88,
+          "pnl_semana_usd": -1.29,
+          "stop": 0.674,
+          "distancia_stop_pct": 17.57,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "ROCK",
+          "nombre": "Gibraltar Industries Inc",
+          "invertido_usd": 33.17,
+          "precio_entrada": 25.91,
+          "precio_actual": 24.97,
+          "pnl_usd": -1.2,
+          "pnl_pct": -3.61,
+          "pnl_semana_usd": -1.2,
+          "stop": 21.95,
+          "distancia_stop_pct": 13.76,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "WHR",
+          "nombre": "Whirlpool Corp",
+          "invertido_usd": 33.19,
+          "precio_entrada": 22.35,
+          "precio_actual": 22.16,
+          "pnl_usd": -0.28,
+          "pnl_pct": -0.84,
+          "pnl_semana_usd": -0.28,
+          "stop": 19.17,
+          "distancia_stop_pct": 15.6,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "DY",
+          "nombre": "Dycom Industries Inc.",
+          "invertido_usd": 33.21,
+          "precio_entrada": 184.22,
+          "precio_actual": 183.02,
+          "pnl_usd": -0.22,
+          "pnl_pct": -0.66,
+          "pnl_semana_usd": -0.22,
+          "stop": 168.08,
+          "distancia_stop_pct": 8.89,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "COIN",
+          "nombre": "Coinbase Global Inc",
+          "invertido_usd": 33.21,
+          "precio_entrada": 92.89,
+          "precio_actual": 93.61,
+          "pnl_usd": 0.26,
+          "pnl_pct": 0.79,
+          "pnl_semana_usd": 0.26,
+          "stop": 78.96,
+          "distancia_stop_pct": 18.55,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "RH",
+          "nombre": "RH",
+          "invertido_usd": 33.2,
+          "precio_entrada": 59.97,
+          "precio_actual": 60.86,
+          "pnl_usd": 0.49,
+          "pnl_pct": 1.48,
+          "pnl_semana_usd": 0.49,
+          "stop": 48.44,
+          "distancia_stop_pct": 25.64,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "PLAB",
+          "nombre": "Photronics Inc",
+          "invertido_usd": 33.15,
+          "precio_entrada": 19.65,
+          "precio_actual": 19.99,
+          "pnl_usd": 0.57,
+          "pnl_pct": 1.72,
+          "pnl_semana_usd": 0.57,
+          "stop": 17.01,
+          "distancia_stop_pct": 17.52,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "QDEL",
+          "nombre": "Quidel Corp",
+          "invertido_usd": 33.18,
+          "precio_entrada": 7.95,
+          "precio_actual": 8.17,
+          "pnl_usd": 0.92,
+          "pnl_pct": 2.78,
+          "pnl_semana_usd": 0.92,
+          "stop": 6.39,
+          "distancia_stop_pct": 27.86,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "NVDA",
+          "nombre": "NVIDIA Corporation",
+          "invertido_usd": 33.21,
+          "precio_entrada": 136.03,
+          "precio_actual": 141.21,
+          "pnl_usd": 1.26,
+          "pnl_pct": 3.8,
+          "pnl_semana_usd": 1.26,
+          "stop": 125.69,
+          "distancia_stop_pct": 12.35,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "LEU",
+          "nombre": "Centrus Energy Corp",
+          "invertido_usd": 33.18,
+          "precio_entrada": 75.8,
+          "precio_actual": 79.64,
+          "pnl_usd": 1.68,
+          "pnl_pct": 5.07,
+          "pnl_semana_usd": 1.68,
+          "stop": 67.35,
+          "distancia_stop_pct": 18.25,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "MARA",
+          "nombre": "Marathon Digital Holdings Inc.",
+          "invertido_usd": 33.01,
+          "precio_entrada": 4.76,
+          "precio_actual": 5.03,
+          "pnl_usd": 1.87,
+          "pnl_pct": 5.67,
+          "pnl_semana_usd": 1.87,
+          "stop": 3.89,
+          "distancia_stop_pct": 29.31,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "VRRM",
+          "nombre": "Verra Mobility Corporation",
+          "invertido_usd": 32.55,
+          "precio_entrada": 1.46,
+          "precio_actual": 1.58,
+          "pnl_usd": 2.68,
+          "pnl_pct": 8.24,
+          "pnl_semana_usd": 2.68,
+          "stop": 1.36,
+          "distancia_stop_pct": 16.18,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "AGNT",
+          "nombre": "AGNT Inc",
+          "invertido_usd": 28.89,
+          "precio_entrada": 2.0,
+          "precio_actual": 2.32,
+          "pnl_usd": 4.62,
+          "pnl_pct": 16.0,
+          "pnl_semana_usd": 4.62,
+          "stop": 1.98,
+          "distancia_stop_pct": 17.17,
+          "nueva_esta_semana": false
+        }
+      ],
+      "cerradas_o_ausentes_vs_semana_previa": []
+    },
+    {
+      "id": "cortos",
+      "nombre": "Cortos",
+      "estado": "esperando_cohorte",
+      "nota_estado": "Próxima cohorte se fija el lunes, antes de la apertura. Ejecución real todavía no construida.",
+      "equity_inicio_semana_usd": 498.25,
+      "equity_usd": 498.25,
+      "pnl_semana_usd": 0.0,
+      "pnl_semana_pct": 0.0,
+      "retorno_desde_inicio_pct": 0,
+      "cash_usd": 498.25,
+      "invertido_usd": 0,
+      "posiciones": [],
+      "cerradas_o_ausentes_vs_semana_previa": []
+    },
+    {
+      "id": "exp008",
+      "nombre": "Mezcla EXP-008",
+      "estado": "sin_senal",
+      "nota_estado": "Ejecución real todavía no construida (falta el seguimiento de salidas de B/C/D).",
+      "equity_inicio_semana_usd": 498.25,
+      "equity_usd": 498.25,
+      "pnl_semana_usd": 0.0,
+      "pnl_semana_pct": 0.0,
+      "retorno_desde_inicio_pct": 0,
+      "cash_usd": 498.25,
+      "invertido_usd": 0,
+      "posiciones": [],
+      "cerradas_o_ausentes_vs_semana_previa": []
+    }
+  ],
+  "mercado": {
+    "dias": [
+      {
+        "fecha": "2026-12-14",
+        "texto": "Sin causa confirmada en las fuentes consultadas para este día.",
+        "spy_pct": -1.11,
+        "qqq_pct": -1.37,
+        "iwm_pct": -0.89,
+        "gld_pct": -1.59
+      },
+      {
+        "fecha": "2026-12-15",
+        "texto": "Cierre del martes: el más bajo del S&P 500 desde abril, según TheStreet.",
+        "spy_pct": -1.27,
+        "qqq_pct": -0.83,
+        "iwm_pct": -1.67,
+        "gld_pct": 1.12
+      },
+      {
+        "fecha": "2026-12-16",
+        "texto": "Sin causa confirmada en las fuentes consultadas para este día.",
+        "spy_pct": 1.1,
+        "qqq_pct": 1.98,
+        "iwm_pct": 0.77,
+        "gld_pct": -1.19
+      },
+      {
+        "fecha": "2026-12-17",
+        "texto": "Sin causa confirmada en las fuentes consultadas para este día.",
+        "spy_pct": 3.3,
+        "qqq_pct": 4.45,
+        "iwm_pct": 2.47,
+        "gld_pct": 1.22
+      },
+      {
+        "fecha": "2026-12-18",
+        "texto": "Sin causa confirmada en las fuentes consultadas para este día.",
+        "spy_pct": 1.15,
+        "qqq_pct": 1.57,
+        "iwm_pct": 0.71,
+        "gld_pct": -1.53
+      }
+    ],
+    "narrativa": [
+      "Semana de rebote tras un arranque débil: el S&P 500 subió ~3.3% (a 7,301) y el Nasdaq ~5.5% según las fuentes consultadas; EXP-014 en eToro demo cerró en -$5.81 (-0.39%) desde su costo de entrada, con 14 posiciones abiertas.",
+      "Según las fuentes, toda la ganancia del S&P llegó en las últimas tres sesiones, después de que el cierre del martes fue el más bajo desde abril; el índice de semiconductores subió 11.2% en la semana.",
+      "El viernes hubo vencimiento récord de opciones (~US$7.6 billones nocionales) y Micron cayó 6.2% tras resultados.",
+      "Interpretación mía: EXP-014 (posiciones pequeñas de acciones de perfil de reversión) no capturó el rally de índices y tecnología — la cartera quedó ligeramente negativa mientras el mercado subía. Es una semana, con 14 posiciones y sin comparación con un benchmark propio; no permite concluir nada sobre la estrategia."
+    ],
+    "fuentes": [
+      {
+        "titulo": "Stocks just pulled off their best 3-day rally since April 2025 (StockCircle)",
+        "url": "https://stockcircle.com/feed/stocks-just-pulled-off-their-best-3-day-rally-since-april-2025-flipping-a-8df6b154"
+      },
+      {
+        "titulo": "Nasdaq adds 5.5% this week (Seeking Alpha)",
+        "url": "https://seekingalpha.com/news/4684772-nasdaq-adds-55-this-week-as-wall-street-ends-in-the-green"
+      },
+      {
+        "titulo": "The S&P 500 notches its first three straight 1% gains since April 2025 (TheStreet)",
+        "url": "https://pro.thestreet.com/market-commentary/the-sp-500-notches-its-first-three-straight-1-gains-since-april-2025-as-all-11-sectors-rise-again"
+      },
+      {
+        "titulo": "Market Review: December 18, 2026 (Investrade)",
+        "url": "https://investrade.com/market-review-december-18-2026/"
+      }
+    ]
+  },
+  "notas_activos": {}
+}

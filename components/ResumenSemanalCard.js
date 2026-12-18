@@ -19,6 +19,29 @@ function rango(semana) {
 export default function ResumenSemanalCard({ ultima }) {
   if (!ultima) return null;
   const { resumen } = ultima;
+  if (resumen.formato === "etoro") {
+    const r = resumen.resumen;
+    return (
+      <div className="pulsodash-panel" style={{ marginBottom: 24 }}>
+        <div className="pulsodash-panel-head">
+          <span className="pulsodash-panel-title">Resumen semanal · {rango(resumen.semana)} · eToro</span>
+        </div>
+        {resumen.mercado?.narrativa?.[0] && <p style={{ marginTop: 12 }}>{resumen.mercado.narrativa[0]}</p>}
+        <div className="trading-stat-grid" style={{ marginTop: 12 }}>
+          <div className="trading-stat-card">
+            <span className="trading-stat-etiqueta">EXP-014 (eToro demo)</span>
+            <span className="trading-stat-valor" style={{ color: color(r.pnl_semana_usd) }}>{usd(r.pnl_semana_usd)}</span>
+            <span className="trading-stat-sub">{signo(r.pnl_semana_pct)}{Math.abs(r.pnl_semana_pct)}% en la semana</span>
+          </div>
+        </div>
+        <p style={{ marginTop: 12 }}>
+          <Link href="/pulso-mercado/trading/resumen-semanal" className="trading-symbol-link">
+            Ver el resumen semanal completo →
+          </Link>
+        </p>
+      </div>
+    );
+  }
   const mejor = resumen.motores
     .filter((m) => m.activos_semana?.length)
     .flatMap((m) => m.activos_semana)

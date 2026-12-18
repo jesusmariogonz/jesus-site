@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ResumenSemanalCompleto from "@/components/ResumenSemanalCompleto";
+import ResumenSemanalEtoro from "@/components/ResumenSemanalEtoro";
 import { getUltimaSemana } from "@/lib/trading/resumen-semanal";
 import { getExp005PaperPortfolio } from "@/lib/strategies/paper-portfolio";
 import cortos from "@/lib/research/exp-cortos-seguimiento.json";
@@ -45,7 +46,11 @@ export default async function ResumenSemanalPage() {
               resumen de la semana anterior.
             </p>
             <div className="trading-disclaimer">{TRADING_DISCLAIMER}</div>
-            <ResumenSemanalCompleto resumen={ultima.resumen} exp005={exp005} cortos={cortos} />
+            {ultima.resumen.formato === "etoro" ? (
+              <ResumenSemanalEtoro resumen={ultima.resumen} />
+            ) : (
+              <ResumenSemanalCompleto resumen={ultima.resumen} exp005={exp005} cortos={cortos} />
+            )}
           </>
         ) : (
           <>
