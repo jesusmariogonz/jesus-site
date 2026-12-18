@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T18:46:56.247288+00:00",
+  "generatedAt": "2026-12-18T23:14:41.894794+00:00",
   "cuenta": "eToro demo",
   "resumen": {
     "capitalInicialTotalUSD": 1494.75,
-    "equityActualTotalUSD": 1491.43,
-    "retornoTotalPct": -0.22,
+    "equityActualTotalUSD": 1488.94,
+    "retornoTotalPct": -0.39,
     "totalAbiertas": 14,
     "totalCerradas": 0
   },
@@ -15,11 +15,11 @@
       "descripcion": "Cartera diaria: compra al cierre con todo el efectivo disponible repartido entre las señales del día; recálculo y venta de lo que ya no califica cada viernes al cierre. Stop ATR(14)×2 que nunca retrocede, recalculado 3 veces al día.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 494.93,
-      "retornoPct": -0.67,
+      "equityActualUSD": 492.44,
+      "retornoPct": -1.17,
       "cash": 24.77,
       "invertidoUSD": 459.48,
-      "pnlNoRealizadoUSD": 10.68,
+      "pnlNoRealizadoUSD": 8.19,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 14,
       "posiciones": [
@@ -28,10 +28,10 @@
           "nombre": "Arbor Realty Trust Inc",
           "units": 40.286199,
           "openRate": 0.8243,
-          "currentRate": 0.9058,
+          "currentRate": 0.7924,
           "invertido": 33.21,
-          "pnl": 3.28,
-          "pnlPct": 9.88,
+          "pnl": -1.29,
+          "pnlPct": -3.88,
           "stopLossRate": 0.674
         },
         {
@@ -39,87 +39,87 @@
           "nombre": "Coinbase Global Inc",
           "units": 0.357511,
           "openRate": 92.89,
-          "currentRate": 93.25,
+          "currentRate": 93.61,
           "invertido": 33.21,
-          "pnl": 0.13,
-          "pnlPct": 0.4,
-          "stopLossRate": 78.24
+          "pnl": 0.26,
+          "pnlPct": 0.79,
+          "stopLossRate": 78.96
         },
         {
           "symbol": "DY",
           "nombre": "Dycom Industries Inc.",
           "units": 0.180288,
           "openRate": 184.22,
-          "currentRate": 182.6,
+          "currentRate": 183.02,
           "invertido": 33.21,
-          "pnl": -0.29,
-          "pnlPct": -0.87,
-          "stopLossRate": 166.84
+          "pnl": -0.22,
+          "pnlPct": -0.66,
+          "stopLossRate": 168.08
         },
         {
           "symbol": "NVDA",
           "nombre": "NVIDIA Corporation",
           "units": 0.244139,
           "openRate": 136.03,
-          "currentRate": 138.94,
+          "currentRate": 141.21,
           "invertido": 33.21,
-          "pnl": 0.71,
-          "pnlPct": 2.14,
-          "stopLossRate": 123.32
+          "pnl": 1.26,
+          "pnlPct": 3.8,
+          "stopLossRate": 125.69
         },
         {
           "symbol": "RH",
           "nombre": "RH",
           "units": 0.553574,
           "openRate": 59.97,
-          "currentRate": 60.73,
+          "currentRate": 60.86,
           "invertido": 33.2,
-          "pnl": 0.42,
-          "pnlPct": 1.27,
-          "stopLossRate": 47.37
+          "pnl": 0.49,
+          "pnlPct": 1.48,
+          "stopLossRate": 48.44
         },
         {
           "symbol": "WHR",
           "nombre": "Whirlpool Corp",
           "units": 1.485024,
           "openRate": 22.35,
-          "currentRate": 22.45,
+          "currentRate": 22.16,
           "invertido": 33.19,
-          "pnl": 0.15,
-          "pnlPct": 0.46,
-          "stopLossRate": 19.12
+          "pnl": -0.28,
+          "pnlPct": -0.84,
+          "stopLossRate": 19.17
         },
         {
           "symbol": "LEU",
           "nombre": "Centrus Energy Corp",
           "units": 0.437681,
           "openRate": 75.8,
-          "currentRate": 78.4,
+          "currentRate": 79.64,
           "invertido": 33.18,
-          "pnl": 1.14,
-          "pnlPct": 3.44,
-          "stopLossRate": 64.51
+          "pnl": 1.68,
+          "pnlPct": 5.07,
+          "stopLossRate": 67.35
         },
         {
           "symbol": "QDEL",
           "nombre": "Quidel Corp",
           "units": 4.173366,
           "openRate": 7.95,
-          "currentRate": 8.15,
+          "currentRate": 8.17,
           "invertido": 33.18,
-          "pnl": 0.83,
-          "pnlPct": 2.51,
-          "stopLossRate": 6.27
+          "pnl": 0.92,
+          "pnlPct": 2.78,
+          "stopLossRate": 6.39
         },
         {
           "symbol": "ROCK",
           "nombre": "Gibraltar Industries Inc",
           "units": 1.280154,
           "openRate": 25.91,
-          "currentRate": 24.49,
+          "currentRate": 24.97,
           "invertido": 33.17,
-          "pnl": -1.82,
-          "pnlPct": -5.48,
+          "pnl": -1.2,
+          "pnlPct": -3.61,
           "stopLossRate": 21.95
         },
         {
@@ -127,21 +127,21 @@
           "nombre": "Photronics Inc",
           "units": 1.68715,
           "openRate": 19.65,
-          "currentRate": 19.78,
+          "currentRate": 19.99,
           "invertido": 33.15,
-          "pnl": 0.22,
-          "pnlPct": 0.67,
-          "stopLossRate": 16.67
+          "pnl": 0.57,
+          "pnlPct": 1.72,
+          "stopLossRate": 17.01
         },
         {
           "symbol": "DFH",
           "nombre": "Dream Finders Homes Inc",
           "units": 4.807525,
           "openRate": 6.89,
-          "currentRate": 6.51,
+          "currentRate": 6.23,
           "invertido": 33.12,
-          "pnl": -1.83,
-          "pnlPct": -5.52,
+          "pnl": -3.17,
+          "pnlPct": -9.57,
           "stopLossRate": 5.06
         },
         {
@@ -149,22 +149,22 @@
           "nombre": "Marathon Digital Holdings Inc.",
           "units": 6.935281,
           "openRate": 4.76,
-          "currentRate": 4.92,
+          "currentRate": 5.03,
           "invertido": 33.01,
-          "pnl": 1.11,
-          "pnlPct": 3.37,
-          "stopLossRate": 3.73
+          "pnl": 1.87,
+          "pnlPct": 5.67,
+          "stopLossRate": 3.89
         },
         {
           "symbol": "VRRM",
           "nombre": "Verra Mobility Corporation",
           "units": 22.295302,
           "openRate": 1.46,
-          "currentRate": 1.55,
+          "currentRate": 1.58,
           "invertido": 32.55,
-          "pnl": 2.01,
-          "pnlPct": 6.18,
-          "stopLossRate": 1.33
+          "pnl": 2.68,
+          "pnlPct": 8.24,
+          "stopLossRate": 1.36
         },
         {
           "symbol": "AGNT",
@@ -174,8 +174,8 @@
           "currentRate": 2.32,
           "invertido": 28.89,
           "pnl": 4.62,
-          "pnlPct": 16,
-          "stopLossRate": 1.97
+          "pnlPct": 16.0,
+          "stopLossRate": 1.98
         }
       ]
     },
