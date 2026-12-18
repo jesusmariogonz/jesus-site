@@ -1,8 +1,8 @@
-# Echo Dot Assist · notas del proyecto (registrado, sin publicar, sin construir)
+# Echo Dot Assist · notas del proyecto (registrado, sin construir)
 
-> **Estado:** pendiente (en cola). Registrado el 2026-12-14 a petición del autor: *"registra el siguiente proyecto para desarrollar próximamente, solo regístralo, no lo publiques"*. **No está en `lib/proyectos.js` ni en el sitio**, y no se ha construido nada. **El alcance NO está definido por el autor**: solo se conserva la referencia.
+> **Estado:** pendiente (en cola). Registrado el 2026-12-14 sin publicar; el 2026-12-18 el autor pidió registrarlo en la página y quedó como tarjeta "Próximamente" (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`). **No se ha construido nada.** **El alcance NO está definido por el autor**: solo se conserva la referencia.
 >
-> **Para arrancar:** pedir al autor que defina qué quiere hacer (¿replicar la idea?, ¿probarlo en un Echo propio?, ¿un proyecto derivado?). No asumir. Cuando se quiera anunciar, añadirlo a `PROYECTOS_PROXIMOS` en `lib/proyectos.js` (con portada) siguiendo el flujo habitual.
+> **Para arrancar:** pedir al autor que defina qué quiere hacer (¿replicar la idea?, ¿probarlo en un Echo propio?, ¿un proyecto derivado?). No asumir.
 
 ---
 
