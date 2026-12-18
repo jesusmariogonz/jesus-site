@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-12-18T17:42:18.037Z",
+  "cuenta": "eToro demo",
+  "resumen": {
+    "capitalInicialTotalUSD": 1494.75,
+    "equityActualTotalUSD": 1487.83,
+    "retornoTotalPct": -0.46,
+    "totalAbiertas": 14,
+    "totalCerradas": 0
+  },
+  "patas": [
+    {
+      "id": "exp005",
+      "nombre": "EXP-005 — Reverse Winners",
+      "descripcion": "Cartera diaria: compra al cierre con todo el efectivo disponible repartido entre las señales del día; recálculo y venta de lo que ya no califica cada viernes al cierre. Stop ATR(14)×2 que nunca retrocede (regla nueva del 18-dic-2026), actualizado manualmente cada sesión.",
+      "estado": "activa",
+      "capitalInicialUSD": 498.25,
+      "equityActualUSD": 491.33,
+      "retornoPct": -1.39,
+      "cash": 24.77,
+      "invertidoUSD": 459.48,
+      "pnlNoRealizadoUSD": 7.08,
+      "comisionesPagadasUSD": 14.0,
+      "posicionesAbiertas": 14,
+      "posiciones": [
+        { "symbol": "ABR", "nombre": "Arbor Realty Trust Inc", "units": 40.286199, "openRate": 0.8243, "currentRate": 0.8701, "invertido": 33.21, "pnl": 1.85, "pnlPct": 5.58, "stopLossRate": 0.6179 },
+        { "symbol": "AGNT", "nombre": "AGNT Inc", "units": 14.443478, "openRate": 2.0, "currentRate": 2.33, "invertido": 28.89, "pnl": 4.77, "pnlPct": 16.52, "stopLossRate": 1.6576 },
+        { "symbol": "COIN", "nombre": "Coinbase Global Inc", "units": 0.357511, "openRate": 92.89, "currentRate": 92.5, "invertido": 33.21, "pnl": -0.14, "pnlPct": -0.42, "stopLossRate": 78.24 },
+        { "symbol": "DFH", "nombre": "Dream Finders Homes Inc", "units": 4.807525, "openRate": 6.89, "currentRate": 6.54, "invertido": 33.12, "pnl": -1.68, "pnlPct": -5.07, "stopLossRate": 5.0556 },
+        { "symbol": "DY", "nombre": "Dycom Industries Inc.", "units": 0.180288, "openRate": 184.22, "currentRate": 183.2, "invertido": 33.21, "pnl": -0.18, "pnlPct": -0.54, "stopLossRate": 166.8321 },
+        { "symbol": "LEU", "nombre": "Centrus Energy Corp", "units": 0.437681, "openRate": 75.8, "currentRate": 76.82, "invertido": 33.18, "pnl": 0.45, "pnlPct": 1.36, "stopLossRate": 63.505 },
+        { "symbol": "MARA", "nombre": "Marathon Digital Holdings Inc.", "units": 6.935281, "openRate": 4.76, "currentRate": 4.89, "invertido": 33.01, "pnl": 0.9, "pnlPct": 2.73, "stopLossRate": 3.6171 },
+        { "symbol": "NVDA", "nombre": "NVIDIA Corporation", "units": 0.244139, "openRate": 136.03, "currentRate": 139.22, "invertido": 33.21, "pnl": 0.78, "pnlPct": 2.35, "stopLossRate": 120.5014 },
+        { "symbol": "PLAB", "nombre": "Photronics Inc", "units": 1.68715, "openRate": 19.65, "currentRate": 19.67, "invertido": 33.15, "pnl": 0.03, "pnlPct": 0.1, "stopLossRate": 16.6657 },
+        { "symbol": "QDEL", "nombre": "Quidel Corp", "units": 4.173366, "openRate": 7.95, "currentRate": 8.0, "invertido": 33.18, "pnl": 0.21, "pnlPct": 0.64, "stopLossRate": 6.1643 },
+        { "symbol": "RH", "nombre": "RH", "units": 0.553574, "openRate": 59.97, "currentRate": 60.01, "invertido": 33.2, "pnl": 0.02, "pnlPct": 0.07, "stopLossRate": 46.8586 },
+        { "symbol": "ROCK", "nombre": "Gibraltar Industries Inc", "units": 1.280154, "openRate": 25.91, "currentRate": 24.54, "invertido": 33.17, "pnl": -1.75, "pnlPct": -5.27, "stopLossRate": 21.9486 },
+        { "symbol": "VRRM", "nombre": "Verra Mobility Corporation", "units": 22.295302, "openRate": 1.46, "currentRate": 1.55, "invertido": 32.55, "pnl": 2.01, "pnlPct": 6.18, "stopLossRate": 1.238 },
+        { "symbol": "WHR", "nombre": "Whirlpool Corp", "units": 1.485024, "openRate": 22.35, "currentRate": 22.19, "invertido": 33.19, "pnl": -0.24, "pnlPct": -0.72, "stopLossRate": 19.1107 }
+      ]
+    },
+    {
+      "id": "cortos",
+      "nombre": "Cortos",
+      "descripcion": "Cohorte semanal de 3 posiciones cortas, fijada cada lunes (4 filtros mecánicos), con trailing stop. Independiente de la serie exploratoria de solo-papel que ya corría antes — usa su propio capital.",
+      "estado": "esperando_cohorte",
+      "notaEstado": "Próxima cohorte se fija el lunes 21-dic-2026, antes de la apertura.",
+      "capitalInicialUSD": 498.25,
+      "equityActualUSD": 498.25,
+      "retornoPct": 0,
+      "cash": 498.25,
+      "invertidoUSD": 0,
+      "pnlNoRealizadoUSD": 0,
+      "comisionesPagadasUSD": 0,
+      "posicionesAbiertas": 0,
+      "posiciones": []
+    },
+    {
+      "id": "exp008",
+      "nombre": "Mezcla EXP-008",
+      "descripcion": "40% mediano plazo + 20% riesgo alto + 40% mean reversion RSI(2) — blend validado en la investigación de EXP-008, replicado contra la cuenta demo.",
+      "estado": "sin_senal",
+      "notaEstado": "Sin señales ejecutables el 18-dic-2026 en ninguna de las 3 sub-estrategias (día legítimo de cero señales).",
+      "capitalInicialUSD": 498.25,
+      "equityActualUSD": 498.25,
+      "retornoPct": 0,
+      "cash": 498.25,
+      "invertidoUSD": 0,
+      "pnlNoRealizadoUSD": 0,
+      "comisionesPagadasUSD": 0,
+      "posicionesAbiertas": 0,
+      "posiciones": []
+    }
+  ]
+}
