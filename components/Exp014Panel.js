@@ -101,9 +101,9 @@ function ModuloDashboard({ data }) {
       </div>
 
       <p className="pulsodash-vacio">
-        Todavía no hay una tarea programada que actualice esto solo cada día — ver la bitácora
-        de EXP-014 para el detalle. Este dato se refresca a mano por ahora; la fecha de arriba
-        dice cuándo se tomó.
+        Estos datos se actualizan con tareas programadas en la apertura y al cierre del mercado;
+        la fecha de arriba dice cuándo se tomó el último dato. Si un día no se actualiza, la
+        bitácora de EXP-014 dice por qué.
       </p>
     </div>
   );

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TRADING_DISCLAIMER } from "@/lib/trading/public-snapshot";
 import { getExp014Snapshot } from "@/lib/trading/exp014-snapshot";
 import Exp014Panel from "@/components/Exp014Panel";
+import Exp014Estrategias from "@/components/Exp014Estrategias";
 import { absUrl } from "@/lib/site";
 
 export const metadata = {
@@ -29,8 +30,8 @@ function Exp014Explicativo({ resumen }) {
             de tres estrategias ya investigadas por separado en este laboratorio. El capital de
             referencia (${resumen.capitalInicialTotalUSD} USD, ≈$10,000 MXN por pata al tipo de
             cambio del 18-dic-2026) se divide en partes iguales entre las tres. Corre de forma
-            semi-atendida por ahora — el detalle completo, incluyendo por qué, está en la
-            bitácora de decisiones (enlace abajo).
+            desatendida, con tareas programadas que operan y documentan cada día — el detalle
+            completo está en la bitácora de decisiones (enlace abajo).
           </p>
         </div>
 
@@ -51,14 +52,14 @@ function Exp014Explicativo({ resumen }) {
                 <tr>
                   <td>EXP-005</td>
                   <td>Reverse Winners — acciones muy volátiles y muy castigadas</td>
-                  <td>Diarias al cierre; recálculo y venta cada viernes</td>
+                  <td>Diarias al cierre; recálculo y venta los miércoles y viernes</td>
                   <td>ATR(14)×2, nunca retrocede</td>
                 </tr>
                 <tr>
                   <td>Cortos</td>
                   <td>3 posiciones cortas, 4 filtros mecánicos</td>
                   <td>Cohorte semanal, fijada cada lunes</td>
-                  <td>Trailing (como antes de EXP-014)</td>
+                  <td>ATR(14)×2.5, solo baja</td>
                 </tr>
                 <tr>
                   <td>Mezcla EXP-008</td>
@@ -93,10 +94,10 @@ function Exp014Explicativo({ resumen }) {
           <p>
             EXP-014 corre sin aprobación por operación (a diferencia de otro piloto de este
             laboratorio que sí la requiere), con la disciplina explícita de documentar cada
-            ejecución, cada cambio de regla y cada hallazgo operativo en tiempo real. Todavía no
-            existe una tarea programada que lo haga solo cada día — por ahora alguien tiene que
-            aprobar cada operación en el momento; el detalle de por qué, y el camino para
-            resolverlo, también está en la bitácora.
+            ejecución, cada cambio de regla y cada hallazgo operativo en tiempo real. Las tareas
+            programadas operan solas y dejan su rastro en la bitácora; los datos de mercado
+            vienen de Yahoo y a veces fallan (el 18-dic una descarga incompleta frenó las
+            compras de ese día), y en ese caso el sistema no opera con datos viejos.
           </p>
         </div>
       </div>
@@ -126,6 +127,8 @@ export default async function TradingPublicoPage() {
           <h2>¿Cómo está funcionando el sistema?</h2>
           <Exp014Panel data={data} />
         </div>
+
+        <Exp014Estrategias patas={data.patas} />
 
         <nav className="trading-subnav">
           <Link href="/pulso-mercado/trading/investigacion">Investigación →</Link>
