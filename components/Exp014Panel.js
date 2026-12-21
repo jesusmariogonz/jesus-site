@@ -138,6 +138,7 @@ function TablaPosiciones({ pata }) {
                 <Link href={`/pulso-mercado/trading/simbolo/${p.symbol}`} className="trading-symbol-link">
                   {p.symbol}
                 </Link>
+                {p.direccion === "corto" ? " ▼ corto" : ""}
               </td>
               <td>{p.units}</td>
               <td>${p.openRate}</td>

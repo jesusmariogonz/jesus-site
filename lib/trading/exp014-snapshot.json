@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-18T23:14:41.894794+00:00",
+  "generatedAt": "2026-12-21T14:53:30.400336+00:00",
   "cuenta": "eToro demo",
   "resumen": {
     "capitalInicialTotalUSD": 1494.75,
-    "equityActualTotalUSD": 1488.94,
-    "retornoTotalPct": -0.39,
-    "totalAbiertas": 14,
+    "equityActualTotalUSD": 1477.13,
+    "retornoTotalPct": -1.18,
+    "totalAbiertas": 22,
     "totalCerradas": 0
   },
   "patas": [
     {
       "id": "exp005",
       "nombre": "EXP-005 — Reverse Winners",
-      "descripcion": "Cartera diaria: compra al cierre con todo el efectivo disponible repartido entre las señales del día; recálculo y venta de lo que ya no califica cada viernes al cierre. Stop ATR(14)×2 que nunca retrocede, recalculado 3 veces al día.",
+      "descripcion": "Cartera diaria: compra al cierre con todo el efectivo disponible repartido entre las señales del día; recálculo y venta de lo que ya no califica los miércoles y viernes al cierre. Stop ATR(14)×2 que nunca retrocede, recalculado 3 veces al día.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 492.44,
-      "retornoPct": -1.17,
+      "equityActualUSD": 490.1,
+      "retornoPct": -1.64,
       "cash": 24.77,
       "invertidoUSD": 459.48,
-      "pnlNoRealizadoUSD": 8.19,
+      "pnlNoRealizadoUSD": 5.85,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 14,
       "posiciones": [
@@ -28,10 +28,10 @@
           "nombre": "Arbor Realty Trust Inc",
           "units": 40.286199,
           "openRate": 0.8243,
-          "currentRate": 0.7924,
+          "currentRate": 0.7712,
           "invertido": 33.21,
-          "pnl": -1.29,
-          "pnlPct": -3.88,
+          "pnl": -2.14,
+          "pnlPct": -6.44,
           "stopLossRate": 0.674
         },
         {
@@ -39,43 +39,43 @@
           "nombre": "Coinbase Global Inc",
           "units": 0.357511,
           "openRate": 92.89,
-          "currentRate": 93.61,
+          "currentRate": 93.56,
           "invertido": 33.21,
-          "pnl": 0.26,
-          "pnlPct": 0.79,
-          "stopLossRate": 78.96
+          "pnl": 0.24,
+          "pnlPct": 0.73,
+          "stopLossRate": 79.26
         },
         {
           "symbol": "DY",
           "nombre": "Dycom Industries Inc.",
           "units": 0.180288,
           "openRate": 184.22,
-          "currentRate": 183.02,
+          "currentRate": 185.65,
           "invertido": 33.21,
-          "pnl": -0.22,
-          "pnlPct": -0.66,
-          "stopLossRate": 168.08
+          "pnl": 0.26,
+          "pnlPct": 0.79,
+          "stopLossRate": 169.51
         },
         {
           "symbol": "NVDA",
           "nombre": "NVIDIA Corporation",
           "units": 0.244139,
           "openRate": 136.03,
-          "currentRate": 141.21,
+          "currentRate": 141.49,
           "invertido": 33.21,
-          "pnl": 1.26,
-          "pnlPct": 3.8,
-          "stopLossRate": 125.69
+          "pnl": 1.33,
+          "pnlPct": 4.01,
+          "stopLossRate": 126.1
         },
         {
           "symbol": "RH",
           "nombre": "RH",
           "units": 0.553574,
           "openRate": 59.97,
-          "currentRate": 60.86,
+          "currentRate": 58.15,
           "invertido": 33.2,
-          "pnl": 0.49,
-          "pnlPct": 1.48,
+          "pnl": -1.01,
+          "pnlPct": -3.04,
           "stopLossRate": 48.44
         },
         {
@@ -83,43 +83,43 @@
           "nombre": "Whirlpool Corp",
           "units": 1.485024,
           "openRate": 22.35,
-          "currentRate": 22.16,
+          "currentRate": 22.58,
           "invertido": 33.19,
-          "pnl": -0.28,
-          "pnlPct": -0.84,
-          "stopLossRate": 19.17
+          "pnl": 0.34,
+          "pnlPct": 1.03,
+          "stopLossRate": 19.44
         },
         {
           "symbol": "LEU",
           "nombre": "Centrus Energy Corp",
           "units": 0.437681,
           "openRate": 75.8,
-          "currentRate": 79.64,
+          "currentRate": 81.66,
           "invertido": 33.18,
-          "pnl": 1.68,
-          "pnlPct": 5.07,
-          "stopLossRate": 67.35
+          "pnl": 2.56,
+          "pnlPct": 7.72,
+          "stopLossRate": 69.65
         },
         {
           "symbol": "QDEL",
           "nombre": "Quidel Corp",
           "units": 4.173366,
           "openRate": 7.95,
-          "currentRate": 8.17,
+          "currentRate": 8.01,
           "invertido": 33.18,
-          "pnl": 0.92,
-          "pnlPct": 2.78,
-          "stopLossRate": 6.39
+          "pnl": 0.25,
+          "pnlPct": 0.76,
+          "stopLossRate": 6.4
         },
         {
           "symbol": "ROCK",
           "nombre": "Gibraltar Industries Inc",
           "units": 1.280154,
           "openRate": 25.91,
-          "currentRate": 24.97,
+          "currentRate": 24.54,
           "invertido": 33.17,
-          "pnl": -1.2,
-          "pnlPct": -3.61,
+          "pnl": -1.75,
+          "pnlPct": -5.27,
           "stopLossRate": 21.95
         },
         {
@@ -127,21 +127,21 @@
           "nombre": "Photronics Inc",
           "units": 1.68715,
           "openRate": 19.65,
-          "currentRate": 19.99,
+          "currentRate": 19.53,
           "invertido": 33.15,
-          "pnl": 0.57,
-          "pnlPct": 1.72,
-          "stopLossRate": 17.01
+          "pnl": -0.2,
+          "pnlPct": -0.6,
+          "stopLossRate": 17.07
         },
         {
           "symbol": "DFH",
           "nombre": "Dream Finders Homes Inc",
           "units": 4.807525,
           "openRate": 6.89,
-          "currentRate": 6.23,
+          "currentRate": 6.19,
           "invertido": 33.12,
-          "pnl": -3.17,
-          "pnlPct": -9.57,
+          "pnl": -3.37,
+          "pnlPct": -10.17,
           "stopLossRate": 5.06
         },
         {
@@ -149,67 +149,158 @@
           "nombre": "Marathon Digital Holdings Inc.",
           "units": 6.935281,
           "openRate": 4.76,
-          "currentRate": 5.03,
+          "currentRate": 4.75,
           "invertido": 33.01,
-          "pnl": 1.87,
-          "pnlPct": 5.67,
-          "stopLossRate": 3.89
+          "pnl": -0.07,
+          "pnlPct": -0.21,
+          "stopLossRate": 3.9
         },
         {
           "symbol": "VRRM",
           "nombre": "Verra Mobility Corporation",
           "units": 22.295302,
           "openRate": 1.46,
-          "currentRate": 1.58,
+          "currentRate": 1.61,
           "invertido": 32.55,
-          "pnl": 2.68,
-          "pnlPct": 8.24,
-          "stopLossRate": 1.36
+          "pnl": 3.34,
+          "pnlPct": 10.27,
+          "stopLossRate": 1.4
         },
         {
           "symbol": "AGNT",
           "nombre": "AGNT Inc",
           "units": 14.443478,
           "openRate": 2.0,
-          "currentRate": 2.32,
+          "currentRate": 2.42,
           "invertido": 28.89,
-          "pnl": 4.62,
-          "pnlPct": 16.0,
-          "stopLossRate": 1.98
+          "pnl": 6.07,
+          "pnlPct": 21.02,
+          "stopLossRate": 2.09
         }
       ]
     },
     {
       "id": "cortos",
       "nombre": "Cortos",
-      "descripcion": "Cortos",
-      "estado": "esperando_cohorte",
-      "notaEstado": "Próxima cohorte se fija el lunes, antes de la apertura. Ejecución real todavía no construida.",
+      "descripcion": "Cohorte semanal de 3 ventas en corto (4 filtros mecánicos, peor rendimiento a 126 sesiones vs. SPY). Entra el lunes, sale el viernes al cierre (jueves si es feriado). Stop del lado alcista que solo baja.",
+      "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 498.25,
-      "retornoPct": 0,
-      "cash": 498.25,
-      "invertidoUSD": 0,
-      "pnlNoRealizadoUSD": 0,
-      "comisionesPagadasUSD": 0,
-      "posicionesAbiertas": 0,
-      "posiciones": []
+      "equityActualUSD": 493.96,
+      "retornoPct": -0.86,
+      "cash": 0.03,
+      "invertidoUSD": 497.47,
+      "pnlNoRealizadoUSD": -3.54,
+      "comisionesPagadasUSD": null,
+      "posicionesAbiertas": 3,
+      "posiciones": [
+        {
+          "symbol": "LZB",
+          "nombre": "La-Z-Boy Incorporated",
+          "units": 7.413053,
+          "openRate": 22.37,
+          "currentRate": 22.59,
+          "invertido": 165.83,
+          "pnl": -1.63,
+          "pnlPct": -0.98,
+          "stopLossRate": 23.86,
+          "direccion": "corto"
+        },
+        {
+          "symbol": "AAP",
+          "nombre": "Advance Auto Parts Inc",
+          "units": 4.711079,
+          "openRate": 35.2,
+          "currentRate": 35.62,
+          "invertido": 165.82,
+          "pnl": -1.98,
+          "pnlPct": -1.19,
+          "stopLossRate": 37.31,
+          "direccion": "corto"
+        },
+        {
+          "symbol": "WAFD",
+          "nombre": "WaFd Inc",
+          "units": 7.092814,
+          "openRate": 23.38,
+          "currentRate": 23.37,
+          "invertido": 165.82,
+          "pnl": 0.07,
+          "pnlPct": 0.05,
+          "stopLossRate": 24.72,
+          "direccion": "corto"
+        }
+      ]
     },
     {
       "id": "exp008",
       "nombre": "Mezcla EXP-008",
-      "descripcion": "Mezcla EXP-008",
-      "estado": "sin_senal",
-      "notaEstado": "Ejecución real todavía no construida (falta el seguimiento de salidas de B/C/D).",
+      "descripcion": "Tres sub-estrategias: B Trend Following 40%, C Momentum Breakout 20%, D Mean Reversion RSI(2) 40%. Entradas y salidas diarias por señal; stops trailing que solo suben.",
+      "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 498.25,
-      "retornoPct": 0,
-      "cash": 498.25,
-      "invertidoUSD": 0,
-      "pnlNoRealizadoUSD": 0,
-      "comisionesPagadasUSD": 0,
-      "posicionesAbiertas": 0,
-      "posiciones": []
+      "equityActualUSD": 493.07,
+      "retornoPct": -1.04,
+      "cash": 207.51,
+      "invertidoUSD": 285.74,
+      "pnlNoRealizadoUSD": -0.18,
+      "comisionesPagadasUSD": null,
+      "posicionesAbiertas": 5,
+      "posiciones": [
+        {
+          "symbol": "DIS",
+          "nombre": "Walt Disney",
+          "units": 0.581093,
+          "openRate": 129.44,
+          "currentRate": 129.32,
+          "invertido": 75.22,
+          "pnl": -0.07,
+          "pnlPct": -0.09,
+          "stopLossRate": 122.28
+        },
+        {
+          "symbol": "PLTR",
+          "nombre": "Palantir Technologies Inc.",
+          "units": 0.326641,
+          "openRate": 208.4,
+          "currentRate": 208.68,
+          "invertido": 68.07,
+          "pnl": 0.09,
+          "pnlPct": 0.14,
+          "stopLossRate": 189.33
+        },
+        {
+          "symbol": "AMZN",
+          "nombre": "Amazon.com Inc",
+          "units": 0.213718,
+          "openRate": 268.08,
+          "currentRate": 268.91,
+          "invertido": 57.29,
+          "pnl": 0.18,
+          "pnlPct": 0.32,
+          "stopLossRate": 245.99
+        },
+        {
+          "symbol": "EMR",
+          "nombre": "Emerson Electric Co",
+          "units": 0.330717,
+          "openRate": 162.9,
+          "currentRate": 162.79,
+          "invertido": 53.87,
+          "pnl": -0.04,
+          "pnlPct": -0.07,
+          "stopLossRate": 150.51
+        },
+        {
+          "symbol": "WOLF",
+          "nombre": "Wolfspeed Inc",
+          "units": 1.058088,
+          "openRate": 29.57,
+          "currentRate": 29.25,
+          "invertido": 31.29,
+          "pnl": -0.34,
+          "pnlPct": -1.08,
+          "stopLossRate": 26.25
+        }
+      ]
     }
   ]
 }

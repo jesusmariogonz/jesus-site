@@ -27,7 +27,7 @@ const ESTRATEGIAS = [
     titulo: "Cortos · Tendencia bajista confirmada",
     resumen:
       "Vende en corto 3 acciones del S&P 1500 que están en caída sostenida y con presión vendedora creciente. Es lo contrario de Reverse Winners: apuesta a que lo que cae sigue cayendo.",
-    estado: "Programada: la primera cohorte se fija el lunes 21-dic-2026. Todavía sin posiciones.",
+    estado: "Operando desde el 21-dic-2026: primera cohorte LZB, AAP y WAFD (cierra el jueves 24-dic). Stops iniciales de +5%.",
     evidencia:
       "Exploratoria: cohortes semanales en papel antes de EXP-014 (la primera cerró +13.4% sobre su capital nominal, sin stop en su diseño original). No hay validación estadística.",
     reglas: [
@@ -44,7 +44,7 @@ const ESTRATEGIAS = [
     titulo: "Mezcla EXP-008 · Tres estrategias en una",
     resumen:
       "Reparte el capital entre tres estrategias de tendencia y rebote, cada una con sus propias reglas de entrada, salida y tamaño por riesgo.",
-    estado: "Programada: empieza el lunes 21-dic-2026. Todavía sin posiciones.",
+    estado: "Operando desde el 21-dic-2026: AMZN, DIS y EMR (B) y PLTR y WOLF (C). D sin señales. Comisión real: $1 por compra de acciones largas.",
     evidencia:
       "La mezcla es la única configuración con etiqueta VALIDATED del laboratorio (DSR 0.875). Pero uno de sus componentes, Mean Reversion RSI(2), se había retirado de producción en otro sistema porque su resultado no se reprodujo con datos nuevos; aquí solo se usa dentro de la mezcla.",
     reglas: [
@@ -67,7 +67,7 @@ export default function Exp014Estrategias({ patas = [] }) {
       <p className="pulsodash-vacio">
         Cada pata tiene $498.25 de capital (cuenta demo, sin dinero real). Las reglas están
         pre-registradas; cualquier cambio queda con fecha en el registro de cambios del experimento.
-        Costos: eToro cobra ~0.15% por operación (p. ej. $0.05 sobre $33) más el spread.
+        Costos: las compras de acciones largas pagan $1 de comisión por operación (verificado en fills reales), las ventas en corto ~0.15%, más el spread.
       </p>
       {ESTRATEGIAS.map((e) => {
         const p = porId[e.id];
