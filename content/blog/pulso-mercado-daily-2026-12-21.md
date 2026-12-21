@@ -9,7 +9,7 @@ tags:
   - PCE
   - triple witching
   - semana corta
-resumen: 'Wall Street abre la semana corta de Navidad sobre la base de su mejor cierre semanal en meses, tras el triple witching del viernes y la resolución sin sobresaltos del Banco de Japón. No logramos confirmar movimientos de mercados asiáticos o europeos de esta mañana ni noticias relevantes del fin de semana.'
+resumen: 'Wall Street cerró su cuarta sesión consecutiva de alza, con el Treasury a 10 años superando 5% por primera vez en dos semanas y el petróleo extendiendo su repunte por tensiones en Medio Oriente, mientras el Senado aprobó un proyecto de ley para endurecer los controles de exportación de chips a China.'
 imagen: /blog/portadas/mercados-hoy-fija.jpg
 socialImagen: /blog/social/pulso-mercado-daily-2026-12-21.jpg
 ---
@@ -18,43 +18,49 @@ socialImagen: /blog/social/pulso-mercado-daily-2026-12-21.jpg
 
 | Activo | Nivel | Cambio |
 |---|---|---|
-| S&P 500 | 7,301.33 | +1.46% |
-| Nasdaq Composite | 24,888.18 | +1.92% |
-| Russell 2000 | 2,687.17 | +0.72% |
-| Dow Jones | 49,574.63 | +1.23% |
-| VIX | 17.15 | -15.85% |
-| S&P/BMV IPC | 69,829.29 | +2.39% |
-| USD/MXN | 20.1438 | +0.79% |
-| US 10Y | 4.979% | — |
-| WTI | $80.97 | -0.66% |
+| S&P 500 | 7,349.16 | +0.66% |
+| Nasdaq Composite | 25,017.28 | +0.52% |
+| Russell 2000 | 2,695.67 | +0.32% |
+| Dow Jones | 49,799.83 | +0.45% |
+| VIX | 16.92 | -2.70% |
+| S&P/BMV IPC | — | — |
+| USD/MXN | ≈19.9353 | -0.86% |
+| US 10Y | ≈5.01% | superó 5% por primera vez en dos semanas |
+| WTI | — | — |
 
-Los niveles de la tabla corresponden al cierre del viernes 18 de diciembre, el último día hábil antes de hoy —no logramos confirmar con una fuente confiable movimientos de futuros de EU ni cierres de mercados asiáticos o europeos de esta mañana antes de la apertura—.
+Niveles confirmados directamente en Yahoo Finance al cierre de la sesión de hoy, lunes 21 de diciembre (4:16pm ET). El USD/MXN corresponde a una referencia cambiaria tomada cerca del cierre de EU, no a un fixing oficial; el Treasury a 10 años se reporta con el prefijo "≈" porque la fuente consultada lo marca a las 2:59pm ET, antes del cierre formal del mercado de bonos. El IPC y el WTI quedan sin confirmar para esta edición —ver "Pendientes de esta edición".
 
 ## Market Regime
 
-El mercado arranca la semana corta de Navidad sobre la base de su mejor cierre semanal en meses: el viernes 18 de diciembre, día de "triple witching" trimestral, los cuatro índices principales de EU cerraron al alza, el VIX cayó a su nivel más bajo en semanas, y el Banco de Japón resolvió su decisión de tasas —una tercera alza del año, a 1.5%— sin sorprender al mercado ni mover de forma duradera al yen. No hay, hasta el momento de escribir esta edición, ningún dato confirmado del fin de semana o de esta mañana que altere ese régimen de fondo; el calendario de la semana concentra su único evento de peso en el miércoles, con el PCE de noviembre y la revisión final del PIB del tercer trimestre.
+Wall Street cerró hoy su cuarta sesión consecutiva de alza, extendiendo el impulso que arrancó con la resolución sin sobresaltos de las cuatro decisiones de bancos centrales de la semana pasada. El S&P 500 y el Nasdaq marcaron nuevos máximos de la racha, mientras el Treasury a 10 años superó 5% por primera vez en dos semanas —un repunte de tasas que, por ahora, el mercado accionario no leyó como una amenaza—. El petróleo extendió el alza de casi 6% que acumuló la semana pasada, impulsado por tensiones en Medio Oriente, y el Senado aprobó el domingo un proyecto de ley para endurecer los controles de exportación de chips avanzados a China, que ahora pasa a la Cámara de Representantes. El mercado, en conjunto, parece estar operando con la vista puesta en el miércoles: el PCE de noviembre y la revisión final del PIB del tercer trimestre son el único evento de peso que falta antes de que la semana se reduzca a un horario de operación cada vez más corto por las fiestas.
 
-Trend → ↑ (continuidad de la mejor semana en meses, sin datos nuevos que lo contradigan) · Breadth — (sin confirmar para hoy) · Momentum → ↑ (cuarta sesión consecutiva de alza al cierre del viernes) · Volatility → ↓ (VIX en su nivel más bajo en semanas) · Rates → → (sin cambios confirmados) · USD → ↑ (el peso cerró el viernes por encima de 20 por dólar)
+Trend ↑ ↑ (cuarta sesión consecutiva de alza) · Breadth → ↑ (alza generalizada, aunque más moderada que la del viernes) · Momentum → ↑ (la racha se sostiene, aunque con menor fuerza que en días anteriores) · Volatility ↓ ↓ (VIX cayó otro 2.70%, a 16.92) · Rates → ↑ (el 10 años superó 5% por primera vez en dos semanas) · USD → ↑ (el peso se apreció hoy, revirtiendo parte de la depreciación del viernes)
 
 ## Qué importó hoy
 
-No encontramos, con una fuente confiable, ninguna noticia de mercado Tier 1 o Tier 2 propia de esta mañana o del fin de semana —ni movimientos de futuros, ni cierres asiáticos o europeos, ni anuncios corporativos o geopolíticos verificables—. Lo más relevante que sigue vigente es lo ya reportado el viernes: la resolución de las cuatro decisiones de bancos centrales de la semana (Banxico, el Banco Central Europeo, el Banco de Inglaterra y el Banco de Japón), todas sin sorpresas mayores, y el cierre del Banco de Japón en particular, cuya tasa de 1.5% entra en vigor formalmente hoy mismo, 21 de diciembre. Horizonte: Position.
+**El Senado aprobó un proyecto de ley para endurecer los controles de exportación de chips avanzados a China.** La votación ocurrió el domingo; el proyecto pasa ahora a la Cámara de Representantes, con una votación prevista para esta misma tarde. El Ministerio de Relaciones Exteriores de China criticó la medida, pero el mercado la absorbió sin una reacción adversa visible en los principales índices. Horizonte: Position.
+
+**El Treasury a 10 años superó 5% por primera vez en dos semanas.** El repunte de tasas de interés de largo plazo —acompañado de un 30 años cerca de 5.40% y un 5 años cerca de 4.84%, según el mismo reporte de mercado— ocurre de cara al PCE del miércoles, que podría reforzar las apuestas del mercado sobre hasta dos alzas adicionales de la Fed en 2027. Horizonte: Position.
+
+**El petróleo extendió su repunte semanal por tensiones en Medio Oriente.** Ataques atribuidos a Irán en la región, junto con ataques hutíes a un puerto saudita, mantuvieron presionado al crudo al alza, sumándose al avance de casi 6% que ya había acumulado la semana pasada. Horizonte: Swing.
+
+**Movimiento corporativo notable: Nvidia extendió su rebote, Anthropic cayó pese a flujos pasivos, y hubo actividad de M&A.** Nvidia acumuló un rebote cercano a 25% en seis sesiones, aunque un inversionista citado en el reporte de mercado (Dan Niles) advirtió sobre "vientos en contra" para la empresa en 2027. Anthropic, que se incorporó al índice Nasdaq-100, cayó más de 10% en la sesión pese a compras pasivas estimadas en cerca de $12,800 millones asociadas a ese ingreso al índice. Capital One acordó comprar Cars.com por cerca de $993 millones en efectivo, con la acción de Cars.com subiendo 33%. Berkshire Hathaway elevó su participación en Delta Air Lines a cerca de 10.6%. Horizonte: Swing.
 
 ## Macro
 
-No hay ningún dato macro programado para el día de hoy, lunes 21 de diciembre, en Estados Unidos ni en México, según el calendario que esta serie confirmó el domingo. El próximo dato relevante es la confianza del consumidor de diciembre, con fecha en disputa entre fuentes (martes 22 o más tarde), y el PCE de noviembre junto con la revisión final del PIB del tercer trimestre, ambos el miércoles 23.
+No hubo ningún dato macro programado para hoy, lunes 21 de diciembre, ni en Estados Unidos ni en México. Confirmamos directamente en el sitio del Conference Board que la confianza del consumidor de diciembre se publica mañana, martes 22, a las 10am ET —no hoy—. El PCE de noviembre y la revisión final del PIB del tercer trimestre siguen programados para el miércoles 23.
 
 ## Tasas y bonos
 
-El rendimiento del Treasury a 10 años cerró el viernes en 4.979%, prácticamente sin cambio en la semana. No encontramos movimiento confirmado de esta mañana.
+El rendimiento del Treasury a 10 años superó 5% hoy, su nivel más alto en dos semanas, según el mismo reporte de mercado que documentó la sesión; un reporte de Yahoo Finance lo ubicó en 5.01% hacia media tarde, con el 30 años cerca de 5.40% y el 5 años cerca de 4.84%. De cara al PCE del miércoles, Oxford Economics señaló que una Fed en tono "hawkish" debería mantener ancladas las expectativas de inflación.
 
 ## FX y commodities
 
-El peso mexicano cerró el viernes en 20.1438 por dólar, su segundo cierre semanal consecutivo por encima del umbral psicológico de 20. El petróleo WTI cerró en $80.97 por barril. No logramos confirmar movimientos de esta mañana en ninguno de los dos activos, ni en oro o cobre.
+El peso mexicano se apreció hoy, cotizando cerca de 19.9353 por dólar hacia el cierre de la sesión de EU —una referencia cambiaria, no un fixing oficial—, revirtiendo parte de la depreciación del viernes. El petróleo extendió su alza por tensiones en Medio Oriente (ataques atribuidos a Irán y ataques hutíes a un puerto saudita), sumándose al repunte de casi 6% de la semana pasada, aunque no logramos confirmar con certeza el nivel exacto de cierre del WTI debido a datos contradictorios entre las fuentes consultadas.
 
 ## Sectores
 
-Sin información nueva que reportar hoy: el viernes los 11 sectores del S&P 500 habían cerrado en terreno positivo, con amplitud de mercado fuertemente favorable, pero no hay datos sectoriales confirmados para la sesión de hoy todavía.
+No logramos confirmar el desempeño sectorial detallado de la sesión de hoy. El viernes los 11 sectores del S&P 500 habían cerrado en terreno positivo, con amplitud de mercado fuertemente favorable; hoy la amplitud se mantuvo positiva, aunque con un alza más moderada que la del viernes, según los niveles agregados de los índices.
 
 ## Swing
 
@@ -81,21 +87,20 @@ No encontramos confirmado ningún otro reporte de resultados de empresa grande o
 
 ## Riesgos
 
-- Que el bajo volumen propio de la semana navideña amplifique movimientos de mercado que en una semana normal pasarían desapercibidos.
+- Que el repunte del Treasury a 10 años por encima de 5% continúe y empiece a presionar a la renta variable, en vez de ser absorbido como hoy.
 - Que el PCE del miércoles sorprenda al alza justo en el entorno de menor liquidez del año.
-- Que el peso mexicano, ya por encima de 20 por dólar, siga depreciándose antes de que termine el año.
+- Que la votación de la Cámara de Representantes sobre controles de exportación de chips a China, prevista para esta tarde, genere una reacción más fuerte de la que tuvo la aprobación del Senado el domingo.
+- Que la caída de Anthropic pese a los flujos pasivos de su ingreso al Nasdaq-100 sea indicativa de una corrección más amplia en valuaciones de IA, en línea con la advertencia de RBC sobre una posible burbuja en el gasto de infraestructura de IA hacia 2027.
 
 ## Qué vigilar mañana
 
-- Si hay confirmación de la fecha exacta de la confianza del consumidor de diciembre (martes o más tarde).
+- La confianza del consumidor de diciembre, confirmada para las 10am ET de mañana martes.
+- La votación de la Cámara de Representantes sobre controles de exportación de chips a China.
 - Los posibles reportes de resultados de Paychex y KB Home, sin confirmar todavía con una segunda fuente.
-- Cualquier movimiento de mercados asiáticos o europeos que no logramos confirmar para esta edición.
 - El avance hacia el PCE y la revisión final del PIB del miércoles.
 
 ## Pendientes de esta edición
 
-- Cierres de mercados asiáticos (Nikkei, Hang Seng, Shanghai) de esta mañana: no logramos confirmarlos con una fuente confiable.
-- Movimiento de futuros de EU y de mercados europeos (FTSE, DAX, Euro Stoxx) antes de la apertura: no logramos confirmarlo.
-- Noticias relevantes del fin de semana (Tier 1/2): no encontramos ninguna con una fuente confiable.
-- Fecha exacta de la confianza del consumidor de diciembre: fuentes contradictorias entre martes 22 y una fecha posterior sin confirmar.
+- Cierre oficial del S&P/BMV IPC de hoy: no logramos confirmarlo con una fuente confiable.
+- Nivel de cierre exacto del WTI: las fuentes consultadas mostraban datos contradictorios entre sí.
 - Reportes de Paychex y KB Home el martes 23: no confirmados con una segunda fuente independiente.
