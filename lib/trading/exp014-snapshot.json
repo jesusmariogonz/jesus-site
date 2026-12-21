@@ -1,12 +1,33 @@
 {
-  "generatedAt": "2026-12-21T22:54:59.260575+00:00",
+  "generatedAt": "2026-12-21T23:02:59.025796+00:00",
   "cuenta": "eToro demo",
   "resumen": {
     "capitalInicialTotalUSD": 1494.75,
     "equityActualTotalUSD": 1472.89,
     "retornoTotalPct": -1.46,
     "totalAbiertas": 22,
-    "totalCerradas": 0
+    "totalCerradas": 0,
+    "fxMXNPorUSD": 20.07,
+    "equityActualTotalMXN": 29561,
+    "capitalInicialTotalMXN": 30000,
+    "pnlTotalUSD": -21.86,
+    "pnlTotalMXN": -439,
+    "pnlDiaUSD": -16.05,
+    "pnlDiaMXN": -322,
+    "cierreAnteriorUSD": 1488.94,
+    "invertidoUSD": 1242.69,
+    "invertidoMXN": 24941,
+    "efectivoUSD": 232.31,
+    "historial": [
+      {
+        "fecha": "2026-12-18",
+        "equityUSD": 1488.94
+      },
+      {
+        "fecha": "2026-12-21",
+        "equityUSD": 1472.89
+      }
+    ]
   },
   "patas": [
     {

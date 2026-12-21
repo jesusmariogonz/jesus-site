@@ -20,8 +20,17 @@ function pct(n, { signo = true } = {}) {
 
 function dinero(n, { signo = true } = {}) {
   if (n === null || n === undefined) return "—";
-  const s = signo && n > 0 ? "+" : "";
-  return `${s}$${n}`;
+  const s = signo && n > 0 ? "+" : n < 0 ? "-" : "";
+  return `${s}$${Math.abs(n)}`;
+}
+
+function mxn(n) {
+  return n === null || n === undefined ? "—" : `$${Number(n).toLocaleString("es-MX")}`;
+}
+
+function dineroMx(n) {
+  if (n === null || n === undefined) return "—";
+  return `${n > 0 ? "+" : n < 0 ? "-" : ""}$${Math.abs(Number(n)).toLocaleString("es-MX")}`;
 }
 
 function tonoDe(n) {
@@ -77,16 +86,42 @@ function ModuloDashboard({ data }) {
     <div>
       <div className="trading-cockpit">
         <div className="trading-cockpit-principal">
-          <span className="trading-cockpit-etiqueta">Equity actual · EXP-014 (3 patas)</span>
+          <span className="trading-cockpit-etiqueta">Valor actual · EXP-014 (3 patas)</span>
           <span className="trading-cockpit-valor">${resumen.equityActualTotalUSD}</span>
-          <span className="trading-cockpit-sub">de ${resumen.capitalInicialTotalUSD} iniciales</span>
+          <span className="trading-cockpit-sub">
+            {resumen.equityActualTotalMXN != null ? `≈ ${mxn(resumen.equityActualTotalMXN)} MXN · ` : ""}de ${resumen.capitalInicialTotalUSD} iniciales
+            {resumen.capitalInicialTotalMXN != null ? ` (≈ ${mxn(resumen.capitalInicialTotalMXN)} MXN)` : ""}
+          </span>
         </div>
         <div className="trading-cockpit-secundarios">
-          <StatCard etiqueta="Retorno acumulado" valor={pct(resumen.retornoTotalPct)} tono={tonoDe(resumen.retornoTotalPct)} />
+          {resumen.pnlDiaUSD != null && (
+            <StatCard
+              etiqueta="Hoy"
+              valor={`${dinero(resumen.pnlDiaUSD)} USD`}
+              tono={tonoDe(resumen.pnlDiaUSD)}
+              sub={`≈ ${dineroMx(resumen.pnlDiaMXN)} MXN · vs. cierre previo`}
+            />
+          )}
+          {resumen.pnlTotalUSD != null && (
+            <StatCard
+              etiqueta="Desde el inicio"
+              valor={`${dinero(resumen.pnlTotalUSD)} USD`}
+              tono={tonoDe(resumen.pnlTotalUSD)}
+              sub={`≈ ${dineroMx(resumen.pnlTotalMXN)} MXN · ${pct(resumen.retornoTotalPct)}`}
+            />
+          )}
+          {resumen.invertidoUSD != null && (
+            <StatCard etiqueta="Invertido" valor={`$${resumen.invertidoUSD}`} sub={`≈ ${mxn(resumen.invertidoMXN)} MXN`} />
+          )}
           <StatCard etiqueta="Posiciones abiertas" valor={resumen.totalAbiertas} />
           <StatCard etiqueta="Operaciones cerradas" valor={resumen.totalCerradas} />
         </div>
       </div>
+      {resumen.fxMXNPorUSD != null && (
+        <p className="pulsodash-vacio" style={{ marginTop: 8 }}>
+          Pesos al tipo de cambio de referencia del experimento (${resumen.fxMXNPorUSD} MXN por dólar, 10,000 MXN por pata); no es el tipo de cambio del día.
+        </p>
+      )}
 
       <div className="pulsodash-panel" style={{ marginTop: 24, marginBottom: 24 }}>
         <div className="pulsodash-panel-head">
