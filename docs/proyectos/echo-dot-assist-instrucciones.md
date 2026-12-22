@@ -1,6 +1,6 @@
-# Echo Dot Assist · notas del proyecto (registrado, sin construir)
+# Echo Dot Assist · notas del proyecto (retirado de la página)
 
-> **Estado:** pendiente (en cola). Registrado el 2026-12-14 sin publicar; el 2026-12-18 el autor pidió registrarlo en la página y quedó como tarjeta "Próximamente" (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`). **No se ha construido nada.** **El alcance NO está definido por el autor**: solo se conserva la referencia.
+> **Estado:** retirado de la página el 2026-12-22 a petición del autor (se quitó la tarjeta de `PROYECTOS_PROXIMOS`; la portada `public/images/proyectos/echo-dot-assist.jpg` se conserva por si se retoma). Antes: pendiente (en cola). Registrado el 2026-12-14 sin publicar; el 2026-12-18 el autor pidió registrarlo en la página y quedó como tarjeta "Próximamente" (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`). **No se ha construido nada.** **El alcance NO está definido por el autor**: solo se conserva la referencia.
 >
 > **Para arrancar:** pedir al autor que defina qué quiere hacer (¿replicar la idea?, ¿probarlo en un Echo propio?, ¿un proyecto derivado?). No asumir.
 
