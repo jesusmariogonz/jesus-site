@@ -52,7 +52,7 @@ function Exp014Explicativo({ resumen }) {
                 <tr>
                   <td>EXP-005</td>
                   <td>Reverse Winners — acciones muy volátiles y muy castigadas</td>
-                  <td>Diarias al cierre; recálculo y venta los miércoles y viernes</td>
+                  <td>Diarias al cierre; recálculo y venta cada viernes</td>
                   <td>ATR(14)×2, nunca retrocede</td>
                 </tr>
                 <tr>

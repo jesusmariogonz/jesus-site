@@ -17,9 +17,9 @@ const ESTRATEGIAS = [
       ["Universo", "S&P 1500 con historia mínima de 252 sesiones y datos completos del día (cobertura ≥95%)."],
       ["Filtros de entrada (los 4 a la vez)", "Volatilidad realizada a 20 días en el 10% más alto · drawdown a 60 días en el 10% más profundo · distancia al máximo de 20 días en el 10% más lejano · beta a 60 días en el 25% más alto."],
       ["Entradas", "Cada día, al cierre, con todo el efectivo disponible repartido en partes iguales entre las señales nuevas del día."],
-      ["Salidas", "Los miércoles y los viernes (jueves si el viernes es feriado NYSE) se vende lo que ya no califica. Desde el 19-dic-2026; antes solo los viernes. Una posición que sigue calificando se mantiene sin importar su antigüedad."],
+      ["Salidas", "Solo los viernes (jueves si el viernes es feriado NYSE) se vende lo que ya no califica. Una posición que sigue calificando se mantiene sin importar su antigüedad. Con $1 de comisión por operación, vender a media semana no es viable."],
       ["Stop", "ATR(14)×2 desde el máximo alcanzado; trailing que solo sube, recalculado 3 veces al día y aplicado en eToro."],
-      ["Por qué miércoles y viernes", "Comparación histórica 2024–2026 (costos 0.1% por lado): salida diaria +39.1% (Sharpe 0.47), solo viernes +58.4% (0.57), miércoles+viernes +71.0% (0.62). Una sola ventana, sin separar entrenamiento y prueba: evidencia débil."],
+      ["Por qué solo viernes", "Comparación histórica 2024–2026 (costos 0.1% por lado, sin la comisión fija real de $1): salida diaria +39.1% (Sharpe 0.47), solo viernes +58.4% (0.57), miércoles+viernes +71.0% (0.62). Una sola ventana y evidencia débil; con la comisión real, más salidas cuestan más, así que se eligió la regla de menor rotación."],
     ],
   },
   {
