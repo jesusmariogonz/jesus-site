@@ -10,7 +10,7 @@ tags:
   - Anthropic
   - Nvidia
   - petróleo
-resumen: 'Wall Street cerró el lunes su cuarta sesión consecutiva de alza, con el Treasury a 10 años superando 5% por primera vez en dos semanas, mientras el Senado aprobó controles más estrictos a la exportación de chips a China y el petróleo extendió su repunte por tensiones en Medio Oriente.'
+resumen: 'Wall Street cortó su racha de cuatro sesiones de alza: el S&P 500 cayó 0.42% y el Nasdaq 1.08%, con el Treasury a 10 años sosteniéndose cerca de 5%, mientras seguía sin confirmarse el desenlace del voto en la Cámara de Representantes sobre controles de exportación de chips a China.'
 imagen: /blog/portadas/mercados-hoy-fija.jpg
 socialImagen: /blog/social/pulso-mercado-daily-2026-12-22.jpg
 ---
@@ -19,48 +19,50 @@ socialImagen: /blog/social/pulso-mercado-daily-2026-12-22.jpg
 
 | Activo | Nivel | Cambio |
 |---|---|---|
-| S&P 500 | 7,349.16 | +0.66% |
-| Nasdaq Composite | 25,017.28 | +0.52% |
-| Russell 2000 | 2,695.67 | +0.32% |
-| Dow Jones | 49,799.83 | +0.45% |
-| VIX | 16.92 | -2.70% |
+| S&P 500 | 7,318.07 | -0.42% |
+| Nasdaq Composite | 24,745.98 | -1.08% |
+| Russell 2000 | — | — |
+| Dow Jones | 49,781.23 | -0.04% |
+| VIX | ≈17.24 | +1.41% |
 | S&P/BMV IPC | — | — |
-| USD/MXN | — | — |
-| US 10Y | ≈5.01% | superó 5% por primera vez en dos semanas |
+| USD/MXN | ≈19.9500 | +0.07% |
+| US 10Y | ≈5.01% | sin cambio significativo frente al lunes |
 | WTI | — | — |
 
-Los niveles de los índices de EU corresponden al cierre confirmado del lunes 21 de diciembre. No logramos confirmar, con una fuente confiable, el cierre del IPC ni del USD/MXN del lunes, ni movimientos de futuros de EU o de mercados asiáticos/europeos de esta mañana —ver "Pendientes de esta edición".
+Niveles confirmados directamente en Yahoo Finance al cierre de la sesión de hoy, martes 22 de diciembre (4:16pm ET) para S&P 500, Nasdaq y Dow. El VIX se reporta con el prefijo "≈" porque la fuente consultada mostró dos cifras ligeramente distintas entre sí. El Russell 2000 queda sin confirmar esta edición: los datos de la fuente consultada no cuadraban entre sí (el nivel reportado no reconcilia con el cambio porcentual y el cierre anterior). El USD/MXN corresponde a una referencia cambiaria cercana al cierre de EU, no a un fixing oficial. El IPC y el WTI quedan sin confirmar —ver "Pendientes de esta edición".
 
 ## Market Regime
 
-El mercado llega a esta mañana sobre la base de la cuarta sesión consecutiva de alza de Wall Street, cerrada el lunes con el Treasury a 10 años superando 5% por primera vez en dos semanas —un repunte de tasas que, hasta ahora, el mercado accionario no ha leído como una amenaza—. El telón de fondo de esa sesión fue la aprobación, el domingo, de un proyecto de ley del Senado para endurecer los controles de exportación de chips avanzados a China, con una votación en la Cámara de Representantes prevista para la tarde del lunes cuyo resultado no logramos confirmar para esta edición. No hay, hasta el momento de escribir esta nota, ningún dato confirmado de esta madrugada que altere ese régimen de fondo; el calendario de la semana concentra su único evento de peso en el miércoles, con el PCE de noviembre y la revisión final del PIB del tercer trimestre.
+Wall Street cortó hoy su racha de cuatro sesiones consecutivas de alza: el S&P 500 cayó 0.42%, el Nasdaq 1.08% —la caída más pronunciada entre los principales índices— y el Dow Jones se mantuvo prácticamente plano, apenas 0.04% abajo. La diferencia de magnitud entre el Nasdaq y el Dow sugiere una toma de utilidades más concentrada en el sector tecnológico que en el resto del mercado, aunque no logramos confirmar con una fuente confiable qué noticia específica explicó esa diferencia. El Treasury a 10 años se mantuvo cerca de 5%, sin que logremos confirmar si subió o bajó frente al cierre del lunes. El resultado del voto en la Cámara de Representantes sobre los controles de exportación de chips a China, que se esperaba desde el lunes, sigue sin confirmarse con una fuente confiable.
 
-Trend → ↑ (continuidad de la racha del lunes, sin datos nuevos que lo contradigan) · Breadth — (sin confirmar para hoy) · Momentum → ↑ (cuarta sesión consecutiva de alza al cierre del lunes) · Volatility → ↓ (VIX en su nivel más bajo en semanas) · Rates → ↑ (el 10 años superó 5% el lunes) · USD — (sin confirmar el cierre del peso del lunes)
+Trend → ↓ (corta la racha de cuatro sesiones de alza) · Breadth → ↓ (el Nasdaq cayó más del doble que el S&P, sugiriendo debilidad concentrada en tecnología) · Momentum → ↓ (primera sesión negativa después de cuatro alzas) · Volatility → ↑ (el VIX subió, aunque se mantiene en niveles bajos) · Rates → → (el 10 años se mantuvo cerca de 5%, sin cambio confirmado) · USD → → (el peso prácticamente sin cambio frente al lunes)
 
 ## Qué importó hoy
 
-No encontramos, con una fuente confiable, ninguna noticia de mercado Tier 1 o Tier 2 propia de esta madrugada —ni el resultado de la votación de la Cámara de Representantes sobre controles de exportación de chips, ni movimientos de futuros, ni cierres asiáticos o europeos—. Lo más relevante que sigue vigente es lo ya reportado el lunes: la aprobación del Senado del proyecto de controles de exportación a China, el repunte del Treasury a 10 años por encima de 5%, y el movimiento corporativo de la sesión —Nvidia extendiendo un rebote cercano a 25% en seis sesiones, Anthropic cayendo más de 10% pese a compras pasivas por su ingreso al Nasdaq-100, Capital One acordando comprar Cars.com por cerca de $993 millones, y Berkshire Hathaway elevando su participación en Delta Air Lines a cerca de 10.6%. Horizonte: Position.
+**Wall Street cortó su racha de cuatro sesiones de alza, con el Nasdaq cayendo más que el resto de los índices.** El S&P 500 cerró en 7,318.07 (-0.42%) y el Nasdaq Composite en 24,745.98 (-1.08%), mientras el Dow Jones se mantuvo casi plano en 49,781.23 (-0.04%). No logramos confirmar, con una fuente confiable, qué noticia específica explicó la caída más pronunciada del Nasdaq frente al resto del mercado. Horizonte: Swing.
+
+**El resultado del voto de la Cámara de Representantes sobre controles de exportación de chips a China sigue sin confirmarse.** El Senado había aprobado el proyecto por consentimiento unánime la madrugada del domingo; la Cámara tenía programado votarlo el lunes bajo el mecanismo de "suspensión de las reglas", que requiere mayoría de dos tercios, pero no encontramos, con una fuente confiable, el desenlace de esa votación ni si ocurrió el lunes o se movió a otro día. Horizonte: Position.
 
 ## Macro
 
-El único dato confirmado para hoy, martes 22 de diciembre, es la confianza del consumidor de diciembre del Conference Board, programada para las 10:00am ET —no logramos confirmar si ya se publicó al momento de escribir esta edición matutina—. El dato de noviembre había subido 11.4 puntos a 103.3. El PCE de noviembre y la revisión final del PIB del tercer trimestre siguen programados para mañana, miércoles 23.
+La confianza del consumidor de diciembre del Conference Board estaba programada para hoy a las 10:00am ET; no logramos confirmar el dato con una fuente confiable al cierre de esta edición. El dato de noviembre había subido 11.4 puntos a 103.3. El PCE de noviembre y la revisión final del PIB del tercer trimestre siguen programados para mañana, miércoles 23.
 
 ## Tasas y bonos
 
-El rendimiento del Treasury a 10 años superó 5% el lunes, su nivel más alto en dos semanas, según el reporte de mercado del día; el 30 años se ubicó cerca de 5.40% y el 5 años cerca de 4.84%. No encontramos movimiento confirmado de esta madrugada.
+El rendimiento del Treasury a 10 años se mantuvo cerca de 5% hoy, sin que logremos confirmar con precisión si subió o bajó frente al cierre del lunes (≈5.01%).
 
 ## FX y commodities
 
-No logramos confirmar, con una fuente confiable, el cierre del lunes del USD/MXN ni del petróleo WTI —ambos quedaron pendientes también en la edición de ayer por datos contradictorios entre fuentes—. El petróleo había estado extendiendo su alza por tensiones en Medio Oriente (ataques atribuidos a Irán y ataques hutíes a un puerto saudita), sumándose al repunte de casi 6% de la semana pasada.
+El peso mexicano cotizó cerca de 19.9500 por dólar hacia el cierre de la sesión de EU, prácticamente sin cambio frente al lunes —una referencia cambiaria, no un fixing oficial—. No logramos confirmar el cierre del S&P/BMV IPC ni del petróleo WTI por segundo día consecutivo; las fuentes consultadas para el WTI mostraban datos internamente contradictorios.
 
 ## Sectores
 
-No logramos confirmar el desempeño sectorial detallado ni de la sesión del lunes ni de esta madrugada.
+No logramos confirmar el desempeño sectorial detallado de la sesión de hoy. La brecha entre la caída del Nasdaq (-1.08%) y la del Dow (-0.04%) sugiere debilidad concentrada en tecnología, aunque no pudimos confirmarlo con datos sectoriales directos.
 
 ## Swing
 
-- **Treasury a 10 años sobre 5%:** WATCH. Superó ese nivel el lunes por primera vez en dos semanas. Catalizador: el PCE de mañana miércoles. Riesgo: que el repunte de tasas empiece a presionar a la renta variable si continúa.
-- **Petróleo al alza por Medio Oriente:** WATCH. Extendió el repunte de casi 6% de la semana pasada por tensiones geopolíticas. Riesgo: que una escalada adicional en la región acelere el movimiento más allá de lo que el mercado ya descontó.
+- **Nasdaq cortando la racha con una caída más pronunciada que el resto del mercado:** WATCH. Cayó 1.08% hoy frente a una caída casi nula del Dow. Catalizador: el PCE de mañana miércoles. Riesgo: que esta debilidad concentrada en tecnología se extienda antes del dato de inflación.
+- **Treasury a 10 años cerca de 5%:** WATCH. Se mantuvo en ese nivel por segundo día. Riesgo: que un repunte adicional de tasas presione más a la renta variable.
 
 ## Position
 
@@ -82,22 +84,22 @@ No encontramos confirmado ningún otro reporte de resultados de empresa grande o
 
 ## Riesgos
 
-- Que el repunte del Treasury a 10 años por encima de 5% continúe y empiece a presionar a la renta variable.
+- Que la debilidad del Nasdaq de hoy se extienda hacia el PCE de mañana, en vez de ser un ajuste de un solo día.
 - Que el PCE de mañana sorprenda al alza justo en el entorno de menor liquidez del año.
-- Que la votación de la Cámara de Representantes sobre controles de exportación de chips, cuyo resultado no logramos confirmar, genere una reacción más fuerte de la que tuvo la aprobación del Senado.
+- Que el resultado todavía sin confirmar del voto en la Cámara de Representantes sobre chips, una vez conocido, genere una reacción de mercado distinta a la que anticipa el precio actual.
 
 ## Qué vigilar mañana
 
-- El resultado de la votación de la Cámara de Representantes sobre controles de exportación de chips a China.
-- La confianza del consumidor de diciembre, si no se publicó ya hoy.
+- El resultado del voto en la Cámara de Representantes sobre controles de exportación de chips a China, si se confirma.
 - El PCE de noviembre y la revisión final del PIB del tercer trimestre, mañana miércoles.
 - Los posibles reportes de Paychex y KB Home, sin confirmar todavía con una segunda fuente.
+- Si la debilidad de hoy en el Nasdaq tiene una causa identificable que hoy no pudimos confirmar.
 
 ## Pendientes de esta edición
 
-- Resultado de la votación de la Cámara de Representantes sobre controles de exportación de chips a China, prevista para la tarde del lunes: no logramos confirmarlo.
-- Cierre del S&P/BMV IPC y del USD/MXN del lunes 21 de diciembre: no logramos confirmarlos con una fuente confiable.
-- Cierre del petróleo WTI del lunes: no logramos confirmarlo (datos contradictorios entre fuentes, igual que ayer).
-- Movimientos de mercados asiáticos y europeos de esta madrugada, y de futuros de EU: no logramos confirmarlos.
-- Si la confianza del consumidor de diciembre (Conference Board, 10:00am ET) ya se publicó al momento de escribir esta edición.
+- Qué noticia específica explicó la caída más pronunciada del Nasdaq frente al resto de los índices: no logramos confirmarlo.
+- Resultado del voto en la Cámara de Representantes sobre controles de exportación de chips a China: no logramos confirmarlo.
+- Si la confianza del consumidor de diciembre (Conference Board, 10:00am ET) se publicó hoy, y cuál fue el dato: no logramos confirmarlo.
+- Cierre del S&P/BMV IPC: no logramos confirmarlo por segundo día consecutivo.
+- Nivel de cierre exacto del Russell 2000 y del petróleo WTI: las fuentes consultadas mostraban datos internamente contradictorios.
 - Reportes de Paychex y KB Home del martes 23: no confirmados con una segunda fuente independiente.
