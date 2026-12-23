@@ -200,6 +200,7 @@ def build(lang):
     body="".join(render_page(p,i+1,total,T["foot"],T) for i,p in enumerate(pages))
     body=re.sub(r"\[\[p:(\w+)\]\]",lambda m:str(ids[m.group(1)]),body)
     h=f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{T["doc_title"]}</title><style>{FONTS}{CSS}{ENCSS}</style></head><body class="{lang}">{body}</body></html>'
+    h=h.replace('{{COMUNIA}}','data:image/jpeg;base64,'+b64(os.path.join(ROOT,'art','comunia.jpg')))
     out=os.path.join(ROOT,f"year-ahead-2027-{lang}.html"); open(out,"w",encoding="utf-8").write(h); print(out,total,"pages"); return out
 
 if __name__=="__main__":
