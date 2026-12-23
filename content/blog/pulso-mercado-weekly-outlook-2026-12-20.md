@@ -23,7 +23,7 @@ La semana que entra es, en volumen de noticias, la más tranquila del año hasta
 
 | Fecha | Evento | País | Importancia | Qué puede afectar |
 |---|---|---|---|---|
-| Martes 22 de diciembre | Índice de confianza del consumidor (Conference Board, diciembre) | Estados Unidos | Media | Se publica alrededor de las 10:00am ET; referencia sobre el estado de ánimo del consumidor de cara al periodo de compras navideñas |
+| Martes 22 de diciembre | [Índice de confianza del consumidor (Conference Board, diciembre)](/blog/confianza-consumidor-diciembre-2026-caida-102-puntos) | Estados Unidos | Media | Se publica alrededor de las 10:00am ET; referencia sobre el estado de ánimo del consumidor de cara al periodo de compras navideñas |
 | Miércoles 23 de diciembre | Ingreso y Gasto Personal de noviembre (incluye PCE y PCE subyacente) | Estados Unidos | Alta | Se publica a las 8:30am ET, según el calendario oficial de la BEA; es la medida de inflación preferida de la Reserva Federal, relevante para la trayectoria de tasas en 2027 tras el alza de la semana pasada |
 | Miércoles 23 de diciembre | PIB del tercer trimestre de 2026 (tercera estimación) | Estados Unidos | Media | Se publica el mismo día que el PCE, también a las 8:30am ET; es la revisión final del dato, con menor capacidad de sorprender que las dos estimaciones previas |
 | Jueves 24 de diciembre | Cierre anticipado de mercados (Nochebuena) | Estados Unidos | Baja | Bolsa cierra a la 1:00pm ET, opciones a la 1:15pm ET y bonos a las 2:00pm ET; volumen típicamente muy bajo desde la apertura |
