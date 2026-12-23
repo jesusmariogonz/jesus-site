@@ -114,7 +114,7 @@ function ModuloDashboard({ data }) {
             <StatCard etiqueta="Invertido" valor={`$${resumen.invertidoUSD}`} sub={`≈ ${mxn(resumen.invertidoMXN)} MXN`} />
           )}
           <StatCard etiqueta="Posiciones abiertas" valor={resumen.totalAbiertas} />
-          <StatCard etiqueta="Operaciones cerradas" valor={resumen.totalCerradas} />
+          <StatCard etiqueta="Operaciones cerradas" valor={resumen.totalCerradas} sub={resumen.pnlRealizadoUSD != null ? `P&L realizado ${dinero(resumen.pnlRealizadoUSD)} USD` : undefined} tono={tonoDe(resumen.pnlRealizadoUSD)} />
         </div>
       </div>
       {resumen.fxMXNPorUSD != null && (
