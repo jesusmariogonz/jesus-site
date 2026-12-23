@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { LIBROS } from "@/lib/recursos";
 import DescargaLibroBtn from "@/components/DescargaLibroBtn";
 import LibroCover from "@/components/LibroCover";
@@ -27,6 +27,8 @@ export function generateMetadata({ params }) {
 export default function LibroDetalle({ params }) {
   const libro = LIBROS.find((l) => l.id === params.slug);
   if (!libro) notFound();
+  // Entradas con página propia (ej. Year Ahead 2027): no usan la ficha estándar.
+  if (libro.accionUrl) redirect(libro.accionUrl);
 
   const d = libro.detalle || {};
 

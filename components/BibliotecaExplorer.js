@@ -36,6 +36,13 @@ function AccionLibro({ libro, descargando, onDescargar }) {
   const gratis = !libro.precio;
   const detalleUrl = libro.landingUrl || `/recursos/${libro.id}`;
 
+  if (libro.accionUrl) {
+    return (
+      <Link href={libro.accionUrl} className="btn btn-sm">
+        {libro.accionTexto || "Ver detalle"}
+      </Link>
+    );
+  }
   if (gratis) {
     return (
       <button type="button" className="btn btn-sm" onClick={onDescargar} disabled={descargando}>
