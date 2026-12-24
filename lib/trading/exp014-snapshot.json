@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-24T17:41:30.349222+00:00",
+  "generatedAt": "2026-12-24T19:20:15.717842+00:00",
   "cuenta": "eToro demo",
   "resumen": {
     "capitalInicialTotalUSD": 1494.75,
-    "equityActualTotalUSD": 1488.34,
-    "retornoTotalPct": -0.43,
+    "equityActualTotalUSD": 1470.8,
+    "retornoTotalPct": -1.6,
     "totalAbiertas": 17,
     "totalCerradas": 5,
     "fxMXNPorUSD": 20.07,
-    "equityActualTotalMXN": 29871,
+    "equityActualTotalMXN": 29519,
     "capitalInicialTotalMXN": 30000,
-    "pnlTotalUSD": -6.41,
-    "pnlTotalMXN": -129,
-    "pnlDiaUSD": 32.45,
-    "pnlDiaMXN": 651,
+    "pnlTotalUSD": -23.95,
+    "pnlTotalMXN": -481,
+    "pnlDiaUSD": 14.91,
+    "pnlDiaMXN": 299,
     "cierreAnteriorUSD": 1455.89,
     "invertidoUSD": 685.04,
     "invertidoMXN": 13749,
     "pnlRealizadoUSD": -14.49,
     "pnlRealizadoMXN": -291,
     "pnlNoRealizadoUSD": 10.29,
-    "efectivoUSD": 793.01,
+    "efectivoUSD": 775.47,
     "historial": [
       {
         "fecha": "2026-12-18",
@@ -40,7 +40,7 @@
       },
       {
         "fecha": "2026-12-24",
-        "equityUSD": 1488.34
+        "equityUSD": 1470.8
       }
     ]
   },
@@ -211,9 +211,9 @@
       "estado": "esperando_cohorte",
       "notaEstado": "Próxima cohorte se fija el lunes, antes de la apertura.",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 498.25,
-      "retornoPct": 0,
-      "cash": 498.25,
+      "equityActualUSD": 480.71,
+      "retornoPct": -3.52,
+      "cash": 480.71,
       "invertidoUSD": 0,
       "pnlNoRealizadoUSD": 0,
       "comisionesPagadasUSD": 0,
