@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T20:53:22.211668+00:00",
+  "generatedAt": "2026-12-24T22:26:14.459437+00:00",
   "cuenta": "eToro demo",
   "resumen": {
     "capitalInicialTotalUSD": 1494.75,
@@ -243,7 +243,7 @@
           "invertido": 75.22,
           "pnl": 3.93,
           "pnlPct": 5.23,
-          "stopLossRate": 127.88
+          "stopLossRate": 129.56
         },
         {
           "symbol": "PLTR",
@@ -254,7 +254,7 @@
           "invertido": 68.07,
           "pnl": -0.08,
           "pnlPct": -0.11,
-          "stopLossRate": 193.72
+          "stopLossRate": 194.53
         },
         {
           "symbol": "AMZN",
@@ -265,7 +265,7 @@
           "invertido": 57.29,
           "pnl": 1.32,
           "pnlPct": 2.31,
-          "stopLossRate": 256.36
+          "stopLossRate": 258.9
         },
         {
           "symbol": "EMR",
@@ -276,7 +276,7 @@
           "invertido": 53.87,
           "pnl": 0.49,
           "pnlPct": 0.91,
-          "stopLossRate": 153.23
+          "stopLossRate": 153.93
         }
       ]
     }
