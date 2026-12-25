@@ -31,3 +31,6 @@ node lib/studio/prueba.mjs
 
 ## Siguiente paso recomendado
 1) Una corrida real de generación + evaluación + escenas con la API key y revisar la calidad. 2) Worker de render (FFmpeg) fuera de Vercel serverless. 3) Voz y música como módulo.
+
+## Promoción que acompaña a los videos (`promos.js`)
+El catálogo de libros y kits se deriva de `lib/recursos.js` y `lib/toolkit.js`; no se escriben precios en los textos. `descripcion(plataforma, {gancho})` arma el texto para Facebook, TikTok y LinkedIn. Los 16 enlaces del catálogo se verificaron en vivo (HTTP 200). El dato «las primeras páginas se leen gratis» se tomó de la página pública del libro y debe revisarse si esa página cambia. La Muestra 03 incluye la promoción a mitad del video y el cierre con la Biblioteca.

@@ -3,8 +3,28 @@
    Solo para revisar borradores de video antes de decidir cómo publicarlos. */
 
 import Link from "next/link";
+import { descripcion } from "@/lib/studio/promos";
 
 const muestras = [
+  {
+    id: "muestra-03",
+    titulo: "Muestra 03 · Liderazgo y carácter: la decisión que pospones (con promoción del libro)",
+    nota: "Borrador · 69 s · 9:16 · promoción a mitad del video (Control Cognitivo Empresarial) y cierre con la Biblioteca · voz y música sintéticas · imágenes generadas con IA",
+    video: "/lab/studio/muestra-03.mp4",
+    poster: "/lab/studio/muestra-03.jpg",
+    gancho: "¿Cuánto te está costando una decisión que ya sabes que tienes que tomar?",
+    guion: [
+      "¿Cuánto te está costando una decisión que ya sabes que tienes que tomar?",
+      "Lo sabes desde hace semanas. Una conversación incómoda. Un proyecto que ya no funciona. Alguien en el equipo que ya no encaja.",
+      "Y esperas. A que mejore. A que el momento sea mejor. A que alguien más lo diga primero.",
+      "Pero el equipo casi nunca es ciego. Ve lo mismo que tú. Y lo que más pesa no es el problema: es cuánto tardas en enfrentarlo.",
+      "[Promoción] Escribí un libro sobre quién decide de verdad en una organización: Control Cognitivo Empresarial. Las primeras páginas son gratis en jgonzalez.app.",
+      "Posponer una decisión difícil también es decidir. Solo que decides sin mirar, y lo pagan otros.",
+      "Liderar no es evitar el costo. Es elegir quién lo paga. Y cuándo.",
+      "Tú, hoy. O tu equipo, mañana.",
+      "[Cierre] Libros gratis y recursos, en jgonzalez.app.",
+    ],
+  },
   {
     id: "muestra-02",
     titulo: "Muestra 02 · La conversación que nunca ocurrió (versión JG)",
@@ -72,6 +92,17 @@ export default function StudioLab() {
               preload="metadata"
               style={{ width: "100%", maxWidth: 420, aspectRatio: "9 / 16", background: "#05080f", borderRadius: 12, display: "block" }}
             />
+            {m.gancho && (
+              <details style={{ marginTop: 20 }}>
+                <summary style={{ cursor: "pointer", color: "#6ba5ff" }}>Textos para publicar (Facebook, TikTok, LinkedIn)</summary>
+                {["facebook", "tiktok", "linkedin"].map((pl) => (
+                  <div key={pl} style={{ marginTop: 14 }}>
+                    <p style={{ fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", opacity: 0.6, margin: "0 0 6px" }}>{pl}</p>
+                    <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", background: "#0a1121", padding: 12, borderRadius: 8, margin: 0, lineHeight: 1.5 }}>{descripcion(pl, { gancho: m.gancho })}</pre>
+                  </div>
+                ))}
+              </details>
+            )}
             <details style={{ marginTop: 20 }}>
               <summary style={{ cursor: "pointer", color: "#6ba5ff" }}>Ver guion</summary>
               <ol style={{ marginTop: 12, lineHeight: 1.6, paddingLeft: 20 }}>
