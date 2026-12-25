@@ -39,5 +39,12 @@ El autor corrió `sudo dnf install -y git zstd`. Salida (parcial, pegada por el 
 - **Causa probable (no verificada):** Fedora 39 terminó su soporte el 2024-11-26 y sus repositorios ya no están en las rutas habituales.
 - **Respuesta:** no se tocan los repositorios del sistema. Se agregó `scripts/extract_zst.py` (extrae `.tar.zst` con Python, sin `zstd` ni sudo, extracción segura) con 2 pruebas (conserva el bit ejecutable; rechaza rutas fuera de la carpeta). 92 pruebas pasan. Pendiente: que el autor compruebe `rpm -q zstd` y `rpm -q xorg-x11-drv-nvidia-cuda`.
 
+### 2026-12-25 · FASE C — Entorno y paquete de Ollama (en el equipo del autor)
+Salida pegada por el autor, en su laptop:
+- **Pruebas:** `92 passed in 6.78s` con **Python 3.12.7** (la versión de Fedora 39): queda verificado que el código corre ahí, no solo en 3.13.
+- **Auditoría del equipo (`host_audit.sh`):** kernel 6.11.9-100.fc39; i5-8365U (4 núcleos, 8 hilos, hasta 4.1 GHz, AVX2 sí, VT-x); RAM 7.6 GiB (2.5 usados, **5.0 GiB disponibles** en ese momento); zram de 7.6 GiB como swap; Intel UHD 620, sin NVIDIA; disco 237 GB, **154 GB libres**; en corriente (AC online); **SELinux Enforcing**; Python 3.12.7, **Podman 4.9.4**, git 2.47.0; sin Docker.
+- **Ollama:** `extract_zst.py` extrajo 80 entradas en `~/two-lab/ollama`; `ollama -v` reportó cliente **0.40.26** y el aviso esperado de que aún no hay servidor corriendo.
+- **Pendiente:** arrancar el servidor, descargar `qwen3:4b` y medir velocidad y memoria reales.
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).

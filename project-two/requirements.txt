@@ -1,4 +1,4 @@
-# Versiones fijadas (probadas en Python 3.13 en el entorno de desarrollo; Python 3.12 de Fedora: por probar).
+# Versiones fijadas (probadas en Python 3.13 (desarrollo) y Python 3.12.7 (equipo del autor)).
 PyYAML==6.0.3
 pytest==9.1.1
 streamlit==1.69.0

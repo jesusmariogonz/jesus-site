@@ -17,7 +17,7 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/jesusmariogon
 cd jesus-site && git sparse-checkout set project-two && cd project-two
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python3 -m pytest -q                      # esperado: 90 passed (probado en Python 3.13; en 3.12 es por probar)
+python3 -m pytest -q                      # esperado: 92 passed (verificado en Python 3.13 y en Python 3.12.7 en el equipo del autor)
 bash scripts/host_audit.sh | tee host_audit.txt
 ```
 
