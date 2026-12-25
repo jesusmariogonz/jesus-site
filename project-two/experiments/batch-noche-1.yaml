@@ -1,0 +1,8 @@
+# Lote nocturno: TWO-002 (mercados), un agente contra dos, alternando el orden para repartir el calor y el desgaste.
+batch_id: noche-1
+config: experiments/TWO-002/config.yaml
+conditions: [explorer+challenger, explorer]
+reps: 20                 # repeticiones por condición (a la velocidad medida caben unas 40 corridas en ~8-9 h; estimación)
+max_hours: 9             # no se inician corridas nuevas después de este tiempo
+base_seed: 1000          # semilla de la repetición k = base_seed + k, igual para ambas condiciones (pareadas)
+abort_after_unhealthy: 2 # se aborta el lote si 2 corridas seguidas salen defectuosas

@@ -18,7 +18,12 @@ class Agent:
     def build_messages(self, inbox_texts: list[str]) -> list[dict]:
         for t in inbox_texts:
             self.history.append({"role": "user", "content": t})
-        recent = self.history[-self.max_context_messages:]
+        # El primer mensaje (el problema común) se conserva SIEMPRE; del resto, solo los más recientes.
+        # (Antes, al pasar de ~12 mensajes el agente olvidaba el problema.)
+        if len(self.history) > self.max_context_messages:
+            recent = [self.history[0]] + self.history[-(self.max_context_messages - 1):]
+        else:
+            recent = list(self.history)
         return [{"role": "system", "content": self.system_prompt}] + recent
 
     def record_reply(self, text: str):

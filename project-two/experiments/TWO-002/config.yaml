@@ -1,0 +1,28 @@
+experiment_id: TWO-002
+title: Mejor estrategia de trading algorítmico, con la evidencia del Research Lab de jgonzalez.app
+problem_file: problem.md
+problem_extra_files: [context_research_lab.md]
+autonomy_level: 0
+max_context_messages: 8      # el problema (con su contexto) queda fijo; de la conversación solo los 7 mensajes más recientes
+model:
+  name: "qwen3:4b-instruct-2507-q4_K_M"
+  base_url: "http://127.0.0.1:11434"
+  num_ctx: 4096
+  think: null
+  raw_chatml_no_think: false
+  no_think: false
+temperature: 0.7
+seed: 1234                   # el lote lo sustituye por una semilla por repetición
+min_messages_before_finish: 6    # decisión del orquestador: al menos 3 rondas antes de aceptar un cierre mutuo (a confirmar por el autor)
+budgets:
+  max_messages: 12
+  max_tokens_total: 2400          # tokens GENERADOS, mismo total para 1 o 2 agentes
+  max_tokens_per_agent: 1500
+  max_prompt_tokens_total: 40000
+  max_seconds: 2400
+  max_model_calls: 14
+  max_files: 0
+  max_tool_uses: 0
+  max_tokens_per_reply: 220
+  max_memory_value_chars: 2000
+  max_memory_items: 50

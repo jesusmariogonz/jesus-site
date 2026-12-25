@@ -1,3 +1,4 @@
+import json
 import os
 from agents.challenger import make_challenger
 from agents.explorer import make_explorer
@@ -112,3 +113,15 @@ def test_truncated_reply_is_flagged(tmp_path):
     import json
     rows = audit.db.execute("SELECT payload FROM events WHERE type='model_call' AND agent='explorer'").fetchall()
     assert rows and json.loads(rows[0][0])["truncated"] is True
+
+
+def test_single_agent_gets_the_same_total_budget(tmp_path):
+    import yaml
+    from orchestrator.experiment_manager import run_experiment as rx
+    cfg = yaml.safe_load(open(CFG, encoding="utf-8"))
+    cfg["problem_file"] = os.path.join(ROOT, "experiments", "TWO-001", "problem.md")
+    cfg["budgets"]["max_tokens_total"] = 3000; cfg["budgets"]["max_tokens_per_agent"] = 1800
+    cp = tmp_path / "c.yaml"; cp.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    r = rx(str(cp), backend="mock", storage_dir=str(tmp_path), condition="explorer")
+    start = [json.loads(l) for l in open(os.path.join(r["run_dir"], "events.jsonl"), encoding="utf-8")][0]["payload"]
+    assert start["budgets"]["max_tokens_per_agent"] == 3000 == start["budgets"]["max_tokens_total"]
