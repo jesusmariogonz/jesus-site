@@ -1,0 +1,65 @@
+/* Zona de pruebas de JG Content Studio.
+   No indexada, sin enlaces desde el sitio ni en el sitemap.
+   Solo para revisar borradores de video antes de decidir cómo publicarlos. */
+
+const muestras = [
+  {
+    id: "muestra-01",
+    titulo: "Muestra 01 · Estoicismo moderno",
+    nota: "Borrador v5 · 50 s · 9:16 · voz y música sintéticas · imágenes generadas con IA",
+    video: "/lab/studio/muestra-01.mp4",
+    poster: "/lab/studio/muestra-01.jpg",
+    guion: [
+      "¿Cuántas noches has perdido discutiendo con una conversación que nunca ocurrió?",
+      "Mandas el mensaje. Refrescas la pantalla. Ensayas respuestas.",
+      "Y a las tres de la mañana, ya perdiste una pelea que nadie ha empezado.",
+      "Séneca lo escribió, más o menos, así: sufrimos más en la imaginación que en la realidad. (Cartas a Lucilio, 13 — paráfrasis)",
+      "Esperar es pagar por adelantado una factura que quizá nunca llegue.",
+      "Epicteto empezaba su manual con una sola distinción: lo que depende de ti, y lo que no. (Enquiridión, 1 — paráfrasis)",
+      "No controlas la respuesta. Controlas quién eres mientras esperas.",
+      "Nadie se define por lo que le contestan, sino por lo que hizo mientras no sabía.",
+      "Cierra la pantalla.",
+    ],
+  },
+];
+
+export default function StudioLab() {
+  return (
+    <section style={{ padding: "48px 0 96px" }}>
+      <div className="container" style={{ maxWidth: 760 }}>
+        <p style={{ letterSpacing: "0.3em", fontSize: 12, color: "#e8cd86", textTransform: "uppercase" }}>
+          Laboratorio · no público
+        </p>
+        <h1 style={{ fontFamily: "var(--font-playfair, 'Playfair Display', serif)", fontSize: "2.2rem", margin: "8px 0 8px" }}>
+          JG Content Studio
+        </h1>
+        <p style={{ opacity: 0.75, marginBottom: 40 }}>
+          Borradores de video para revisión. Nada de esto está publicado en redes.
+        </p>
+
+        {muestras.map((m) => (
+          <article key={m.id} style={{ marginBottom: 56 }}>
+            <h2 style={{ fontSize: "1.25rem", marginBottom: 6 }}>{m.titulo}</h2>
+            <p style={{ opacity: 0.6, fontSize: 14, marginBottom: 16 }}>{m.nota}</p>
+            <video
+              src={m.video}
+              poster={m.poster}
+              controls
+              playsInline
+              preload="metadata"
+              style={{ width: "100%", maxWidth: 420, aspectRatio: "9 / 16", background: "#05080f", borderRadius: 12, display: "block" }}
+            />
+            <details style={{ marginTop: 20 }}>
+              <summary style={{ cursor: "pointer", color: "#6ba5ff" }}>Ver guion</summary>
+              <ol style={{ marginTop: 12, lineHeight: 1.6, paddingLeft: 20 }}>
+                {m.guion.map((l, i) => (
+                  <li key={i}>{l}</li>
+                ))}
+              </ol>
+            </details>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
