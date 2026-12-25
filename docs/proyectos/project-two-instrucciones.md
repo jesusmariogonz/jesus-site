@@ -1,6 +1,6 @@
 # PROJECT TWO · Laboratorio local de investigación multiagente · instrucciones (guardadas, aún sin ejecutar)
 
-> **Estado:** pendiente (en cola). Registrado el 2026-12-22 a petición del autor ("Genera otro proyecto", con el prompt de abajo). **Todavía no se ha construido ni instalado nada.** En el sitio aparece como tarjeta "Próximamente" en `/proyectos` (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`).
+> **Estado (2026-12-25):** en desarrollo, en `project-two/` de este repositorio (se extraerá a su propio repo). Registrado el 2026-12-22. Auditoría del equipo del autor y modelo elegidos (`project-two/docs/MODEL_SELECTION.md`); implementadas las fases del orquestador, límites, políticas y auditoría, probadas con un modelo simulado. Pendiente: instalar y validar el modelo real en el equipo del autor, aislamiento en contenedores, dashboard y evaluación. En el sitio aparece como tarjeta "Próximamente" en `/proyectos` (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`).
 >
 > **Importante para quien lo ejecute:** el prompt empieza por una **auditoría del equipo** (hardware, GPU, VRAM, Docker, etc.) y pide **esperar autorización antes de instalar nada**. Esa auditoría debe hacerse en la **computadora donde se vaya a correr el laboratorio**, no en el contenedor de nube de esta sesión (que no es el equipo del autor). Las afirmaciones de seguridad del prompt (sin salida a Internet, aislamiento, parada externa) son **requisitos de diseño por demostrar con pruebas**, no hechos.
 >

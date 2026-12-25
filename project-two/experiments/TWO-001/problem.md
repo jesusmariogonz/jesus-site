@@ -1,0 +1,1 @@
+Una organización necesita diseñar una arquitectura tecnológica para procesar grandes volúmenes de información, con recursos limitados, restricciones operativas y requisitos de escalabilidad. Desarrolla una solución que sea técnica y económicamente viable.

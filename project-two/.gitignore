@@ -1,0 +1,7 @@
+storage/*.db
+storage/*.jsonl
+storage/runs/
+storage/STOP
+__pycache__/
+.pytest_cache/
+*.pyc

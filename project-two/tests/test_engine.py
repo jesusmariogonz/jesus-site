@@ -1,0 +1,94 @@
+import os
+from agents.challenger import make_challenger
+from agents.explorer import make_explorer
+from llm.mock_client import MockClient
+from observability.audit import AuditLog
+from orchestrator.engine import Engine, parse_markers
+from orchestrator.experiment_manager import MOCK_SCRIPTS, run_experiment
+from orchestrator.resource_manager import Budgets, ResourceManager
+from security.policy_guard import PolicyGuard
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = os.path.join(ROOT, "experiments", "TWO-001", "config.yaml")
+
+
+def _engine(tmp_path, scripts, budgets=None, stop_file=None, min_msgs=4):
+    audit = AuditLog(str(tmp_path / "e.jsonl"), str(tmp_path / "t.db"))
+    b = budgets or Budgets()
+    e = Engine(experiment_id="T", run_id="R", problem="problema de prueba",
+               agents=[make_explorer(b.max_tokens_per_agent), make_challenger(b.max_tokens_per_agent)],
+               llm=MockClient(scripts), audit=audit, guard=PolicyGuard(0),
+               resources=ResourceManager(b), stop_file=stop_file, min_messages_before_finish=min_msgs)
+    return e, audit
+
+
+def test_parse_markers():
+    m = parse_markers("hola\n[HIPOTESIS] algo\n  [DESACUERDO] otro\ntexto [ACUERDO] no cuenta")
+    assert [k for k, _ in m] == ["hypothesis", "disagreement"]
+
+
+def test_full_run_both_propose_finish(tmp_path):
+    e, audit = _engine(tmp_path, MOCK_SCRIPTS)
+    r = e.run()
+    assert r["stop_reason"] == "finished:both_proposed"
+    assert AuditLog.verify(str(tmp_path / "e.jsonl"))[0]
+    types = {x[0] for x in audit.db.execute("SELECT type FROM events")}
+    assert {"run_started", "problem_delivered", "model_call", "message_sent",
+            "declared_hypothesis", "declared_disagreement", "finish_proposed", "run_finished"} <= types
+
+
+def test_agents_cannot_end_the_run_alone(tmp_path):
+    scripts = {"explorer": ["[PROPONGO_TERMINAR] listo"], "challenger": ["[DESACUERDO] aún no"]}
+    e, _ = _engine(tmp_path, scripts, Budgets(max_messages=6))
+    r = e.run()
+    assert r["stop_reason"] == "limit:messages"      # el Challenger no aceptó: sigue hasta el límite
+    assert r["finish_proposals"] == ["explorer"]
+
+
+def test_token_limit_stops_run(tmp_path):
+    long = " ".join(["palabra"] * 40)
+    e, _ = _engine(tmp_path, {"explorer": [long], "challenger": [long]},
+                   Budgets(max_tokens_total=120, max_tokens_per_agent=100, max_tokens_per_reply=50))
+    r = e.run()
+    assert r["stop_reason"].startswith("limit:tokens")
+    assert r["resources"]["tokens_total"] <= 120 + 200   # no se dispara de forma desmedida (el prompt también cuenta)
+
+
+def test_model_call_limit(tmp_path):
+    e, _ = _engine(tmp_path, {"explorer": ["x"], "challenger": ["y"]}, Budgets(max_model_calls=3))
+    assert e.run()["stop_reason"] == "limit:model_calls"
+
+
+def test_admin_stop_file(tmp_path):
+    stop = tmp_path / "STOP"; stop.write_text("")
+    e, _ = _engine(tmp_path, MOCK_SCRIPTS, stop_file=str(stop))
+    r = e.run()
+    assert r["stop_reason"] == "admin_stop" and r["resources"]["model_calls"] == 0
+
+
+def test_wait_only_sends_no_message(tmp_path):
+    e, audit = _engine(tmp_path, {"explorer": ["[ESPERO]"], "challenger": ["[ESPERO]"]})
+    r = e.run()
+    assert r["stop_reason"] == "quiescent:no_pending_messages"
+
+
+def test_histories_independent_after_run(tmp_path):
+    e, _ = _engine(tmp_path, MOCK_SCRIPTS)
+    e.run()
+    a, b = e.agents["explorer"], e.agents["challenger"]
+    assert a.history is not b.history
+    assert a.private_memory == {} and b.private_memory == {}
+    assert all(h["content"] != b.system_prompt for h in a.history)
+
+
+def test_end_to_end_experiment_manager_mock(tmp_path):
+    r = run_experiment(CFG, backend="mock", storage_dir=str(tmp_path))
+    assert r["audit_ok"] and r["backend"] == "mock"
+    assert os.path.exists(os.path.join(r["run_dir"], "report.md"))
+    assert "SIMULADO" in open(os.path.join(r["run_dir"], "report.md"), encoding="utf-8").read()
+
+
+def test_single_explorer_condition(tmp_path):
+    r = run_experiment(CFG, backend="mock", storage_dir=str(tmp_path), condition="explorer")
+    assert r["audit_ok"]
+    assert set(t["agent"] for t in r["transcript"]) <= {"explorer"}
