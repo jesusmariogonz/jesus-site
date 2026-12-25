@@ -112,8 +112,8 @@ def main(argv):
             dest = f" -> {LABEL.get(r['to'], r['to'])}" if r.get("to") else ""
             print(f"[{_fmt_ts(r['ts'])}] #{r['seq']} {who}{dest} [{r['kind']}]\n{r['text']}\n", flush=True)
             seen_seq = r["seq"]
-        if not follow:
-            break
+        if not follow or any(e["type"] == "run_finished" for e in evs):
+            break                      # con --follow, termina solo cuando la corrida terminó
         time.sleep(1.0)
 
 

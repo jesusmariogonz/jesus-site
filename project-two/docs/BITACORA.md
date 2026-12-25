@@ -66,5 +66,8 @@ Salida pegada por el autor de `scripts/bench_ollama.py` (3 pruebas, 128 tokens, 
 - **Consecuencia de diseño (decisión mía, pendiente de confirmación del autor):** el presupuesto contaba tokens de prompt + generados; en cada llamada se reenvía el historial, así que con un modelo real el presupuesto de 6000 se agotaba en pocas llamadas. Ahora `max_tokens_total` y `max_tokens_per_agent` cuentan tokens **generados** (lo que cuesta el tiempo a 2.75 tok/s) y los de prompt se limitan aparte (`max_prompt_tokens_total`). Nuevos valores por defecto: 3000 generados en total, 1800 por agente, 300 por respuesta, 14 mensajes, 16 llamadas, 2400 s. 95 pruebas pasan.
 - **Estimación (aritmética, no medición):** 3000 tokens generados ÷ 2.75 tok/s ≈ 18 min de generación, más el procesado de prompts; una corrida de TWO-001 ronda **20–25 min**. Un diseño de 150 corridas serían ~50–60 h: hay que reducirlo.
 
+### 2026-12-25 · Mejora de uso: lanzar y seguir en un solo comando
+El autor ejecutó literalmente el comando con el marcador `<run_id>` que yo le di (bash lo interpretó como redirección y falló): mi instrucción era confusa. Se agregó `scripts/run_and_follow.sh` (lanza la corrida y muestra el tablero en vivo sin escribir ningún id) y `board.py --follow` ahora termina solo cuando la corrida termina. Probado con el modelo simulado; 96 pruebas pasan. **Aún no probado con el modelo real.**
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).

@@ -52,6 +52,8 @@ free -h
 Pegar `bench.txt` y `free -h`. Con la velocidad real se fija cuántas corridas son viables.
 
 ## 4. Primera corrida real de TWO-001 (solo después de ver la medición)
+Forma simple (lanza y muestra la conversación en vivo en la misma terminal): `bash scripts/run_and_follow.sh`. Lo de abajo es la forma manual.
+
 ```bash
 python3 orchestrator/experiment_manager.py experiments/TWO-001/config.yaml --backend ollama
 python3 observability/board.py storage/runs/<run_id>/events.jsonl --follow    # en otra terminal
