@@ -2,7 +2,7 @@
 
 | Métrica | Cómo se mide hoy | Estado |
 |---|---|---|
-| Mensajes, tokens (por agente y total), llamadas al modelo, tiempo | `ResourceManager` / eventos `model_call` | Implementado |
+| Mensajes, tokens **generados** (por agente y total; el presupuesto principal) y tokens de prompt (aparte), llamadas al modelo, tiempo | `ResourceManager` / eventos `model_call` | Implementado |
 | Motivo de parada | Decidido por el orquestador (`stop_reason`) | Implementado |
 | Propuestas de terminar | Etiqueta `[PROPONGO_TERMINAR]` (autodeclarada) | Implementado |
 | Hipótesis, decisiones, acuerdos, desacuerdos, cambios de estrategia | Etiquetas **autodeclaradas** por los agentes | Implementado; **no son medición independiente** |

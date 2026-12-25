@@ -13,7 +13,7 @@ class Clock:
 def test_each_limit_stops():
     for field, setup, reason in [
         ("max_messages", lambda r: [r.record_message() for _ in range(3)], "limit:messages"),
-        ("max_tokens_total", lambda r: r.record_call("a", 5, 5), "limit:tokens_total"),
+        ("max_tokens_total", lambda r: r.record_call("a", 0, 10), "limit:tokens_total"),   # cuentan tokens GENERADOS
         ("max_model_calls", lambda r: [r.record_call("a", 0, 0) for _ in range(3)], "limit:model_calls"),
     ]:
         r = ResourceManager(Budgets(**{field: 3 if field != "max_tokens_total" else 8}))
@@ -29,15 +29,15 @@ def test_time_limit_and_per_agent():
     c.t = 11
     assert r.check() == "limit:time"
     r2 = ResourceManager(Budgets(max_tokens_per_agent=50))
-    r2.record_call("explorer", 30, 25)
+    r2.record_call("explorer", 10, 60)
     assert r2.check() == "limit:tokens_agent:explorer"
 
 
 def test_reply_cap_never_exceeds_budgets():
     r = ResourceManager(Budgets(max_tokens_total=100, max_tokens_per_agent=60, max_tokens_per_reply=400))
     r.record_call("a", 40, 10)
-    assert r.reply_cap("a") == 10
-    assert r.reply_cap("b") == 50
+    assert r.reply_cap("a") == 50          # 60 de tope por agente - 10 generados
+    assert r.reply_cap("b") == 60          # el tope por agente (60) es menor que lo que resta del total (90)
 
 
 def test_private_memory_and_history_are_separate():
@@ -71,3 +71,12 @@ def test_scheduler_not_rigid_alternation():
 def test_shared_memory_is_explicit():
     m = SharedMemory(); m.write("k", "v")
     assert m.read("k") == "v" and m.keys() == ["k"]
+
+
+def test_prompt_tokens_counted_apart_and_limited():
+    r = ResourceManager(Budgets(max_tokens_total=1000, max_prompt_tokens_total=100))
+    r.record_call("a", 60, 5)
+    assert r.total_tokens() == 5 and r.total_prompt_tokens() == 60 and r.check() is None
+    r.record_call("b", 50, 5)
+    assert r.check() == "limit:prompt_tokens"
+    assert r.snapshot()["prompt_tokens_total"] == 110

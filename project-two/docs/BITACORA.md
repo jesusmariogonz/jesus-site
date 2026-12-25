@@ -58,5 +58,13 @@ Segundo intento de `ollama pull qwen3:4b` (el primero se cortó al reiniciar el 
 ### 2026-12-25 · Fallo mío en el benchmark: parecía atorado
 El autor reportó la terminal 2 "atorada" tras `ollama list`. Causa probable: `bench_ollama.py` imprimía con búfer de bloque al estar conectado a `tee`, así que no mostraba nada hasta terminar (la medición en CPU tarda minutos). **Corregido:** ahora anuncia cada prueba y vacía la salida (`flush=True`). Se le pidió comprobar actividad con `ps`/`top` en otra terminal.
 
+### 2026-12-25 · FASE D — Primera medición real de velocidad (equipo del autor, `qwen3:4b`, solo CPU)
+Salida pegada por el autor de `scripts/bench_ollama.py` (3 pruebas, 128 tokens, temperatura 0, contexto 4096):
+- Generación: **2.77, 2.95 y 2.52 tok/s (media 2.75)**. Prompt de ~30 tokens: 4.5 s, 0.3 s y 3.5 s. Carga del modelo 0.0 s (ya cargado).
+- `free -h` con el modelo cargado: usados 5.4 GiB, **disponibles 2.2 GiB**, swap (zram) usado 476 MiB. Antes, en la auditoría: 2.5 GiB usados y 5.0 disponibles. La memoria queda **ajustada**.
+- **Medición fallida (mi script):** reportó "RSS de Ollama: 52 MiB", que no es creíble: contaba procesos por el nombre y probablemente no encontró el proceso que carga el modelo. Se corrigió (ahora busca por línea de comandos) y se avisa que el RSS subestima con pesos mapeados; la referencia es `free -h`.
+- **Consecuencia de diseño (decisión mía, pendiente de confirmación del autor):** el presupuesto contaba tokens de prompt + generados; en cada llamada se reenvía el historial, así que con un modelo real el presupuesto de 6000 se agotaba en pocas llamadas. Ahora `max_tokens_total` y `max_tokens_per_agent` cuentan tokens **generados** (lo que cuesta el tiempo a 2.75 tok/s) y los de prompt se limitan aparte (`max_prompt_tokens_total`). Nuevos valores por defecto: 3000 generados en total, 1800 por agente, 300 por respuesta, 14 mensajes, 16 llamadas, 2400 s. 95 pruebas pasan.
+- **Estimación (aritmética, no medición):** 3000 tokens generados ÷ 2.75 tok/s ≈ 18 min de generación, más el procesado de prompts; una corrida de TWO-001 ronda **20–25 min**. Un diseño de 150 corridas serían ~50–60 h: hay que reducirlo.
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).

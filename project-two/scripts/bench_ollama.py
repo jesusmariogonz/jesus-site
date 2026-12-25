@@ -15,10 +15,12 @@ PROMPTS = ["Explica en 120 palabras cómo diseñar un sistema que procese muchos
 
 
 def rss_ollama_mib():
+    """Suma el RSS de todo proceso cuya línea de comandos mencione ollama (el 'runner' del modelo puede
+    tener otro nombre). Con pesos mapeados a memoria, RSS subestima: confirmar siempre con `free -h`."""
     tot = 0
     for pid in filter(str.isdigit, os.listdir("/proc")):
         try:
-            if "ollama" in open(f"/proc/{pid}/comm").read():
+            if b"ollama" in open(f"/proc/{pid}/cmdline", "rb").read():
                 for line in open(f"/proc/{pid}/status"):
                     if line.startswith("VmRSS:"):
                         tot += int(line.split()[1]) // 1024

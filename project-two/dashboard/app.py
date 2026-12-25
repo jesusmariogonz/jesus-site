@@ -81,12 +81,12 @@ with tab_live:
             m1.metric("Estado", "EN CURSO" if running else "Terminada")
             if not running:
                 st.caption(f"Motivo de parada (decidido por el orquestador): {s['stop_reason']}")
-            m2.metric("Tokens", s["tokens_total"], help=f"Presupuesto: {s['budgets'].get('max_tokens_total')}")
+            m2.metric("Tokens generados", s["tokens_total"], help=f"Presupuesto: {s['budgets'].get('max_tokens_total')} · de prompt: {s['prompt_tokens_total']}")
             m3.metric("Mensajes", s["messages"])
             m4.metric("Duración (s)", s["duration_s"])
             tot = s["budgets"].get("max_tokens_total") or 1
-            st.progress(min(1.0, s["tokens_total"] / tot), text=f"Presupuesto de tokens: {s['tokens_total']} / {tot}")
-            st.caption("Por agente: " + " · ".join(f"{NAME.get(a, a)} {t} tokens" for a, t in s["tokens_by_agent"].items()))
+            st.progress(min(1.0, s["tokens_total"] / tot), text=f"Tokens generados: {s['tokens_total']} / {tot} (prompt aparte: {s['prompt_tokens_total']})")
+            st.caption("Por agente: " + " · ".join(f"{NAME.get(a, a)} {t} generados" for a, t in s["tokens_by_agent"].items()))
             for r in entries(evs):
                 role = r["who"] if r["who"] in ICON else "assistant"
                 with st.chat_message("assistant", avatar=ICON.get(r["who"], "ℹ️")):
@@ -111,7 +111,7 @@ with tab_an:
         if chosen:
             rows = D.compare_runs(storage, chosen)
             st.dataframe(rows, use_container_width=True, hide_index=True)
-            st.bar_chart({r["run_id"]: r["tokens"] for r in rows}, y_label="tokens")
+            st.bar_chart({r["run_id"]: r["tokens_generados"] for r in rows}, y_label="tokens generados")
             first = D.run_stats(events_from_file(os.path.join(storage, "runs", chosen[0], "events.jsonl")))
             st.markdown(f"**Detalle de {chosen[0]}**")
             st.json({k: first[k] for k in ("tokens_by_agent", "model_calls_by_agent", "declared", "rejected_actions",

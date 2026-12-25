@@ -40,12 +40,13 @@ def list_runs(storage=None) -> list[dict]:
 
 
 def run_stats(events: list[dict]) -> dict:
-    tokens, calls, wall = {}, {}, 0.0
+    tokens, ptokens, calls, wall = {}, {}, {}, 0.0
     declared = {}
     for e in events:
         t, a, p = e["type"], e["agent"], e["payload"]
         if t == "model_call":
-            tokens[a] = tokens.get(a, 0) + p.get("prompt_tokens", 0) + p.get("completion_tokens", 0)
+            tokens[a] = tokens.get(a, 0) + p.get("completion_tokens", 0)          # generados
+            ptokens[a] = ptokens.get(a, 0) + p.get("prompt_tokens", 0)
             calls[a] = calls.get(a, 0) + 1
             wall += p.get("wall_s", 0.0)
         elif t.startswith("declared_"):
@@ -54,7 +55,8 @@ def run_stats(events: list[dict]) -> dict:
     fin = next((e for e in reversed(events) if e["type"] == "run_finished"), None)
     start = next((e for e in events if e["type"] == "run_started"), None)
     return {
-        "tokens_by_agent": tokens, "tokens_total": sum(tokens.values()), "model_calls_by_agent": calls,
+        "tokens_by_agent": tokens, "tokens_total": sum(tokens.values()),
+        "prompt_tokens_by_agent": ptokens, "prompt_tokens_total": sum(ptokens.values()), "model_calls_by_agent": calls,
         "messages": sum(1 for e in events if e["type"] in ("message_sent", "self_continue")),
         "model_wall_s": round(wall, 2),
         "duration_s": round(events[-1]["ts"] - events[0]["ts"], 2) if events else 0.0,
@@ -88,7 +90,8 @@ def compare_runs(storage, run_ids) -> list[dict]:
         s = run_stats(evs)
         ok, _ = AuditLog.verify(path)
         rows.append({"run_id": rid, "experiment": evs[0]["experiment_id"], "nivel": s["level"],
-                     "agentes": len(s["tokens_by_agent"]), "mensajes": s["messages"], "tokens": s["tokens_total"],
+                     "agentes": len(s["tokens_by_agent"]), "mensajes": s["messages"], "tokens_generados": s["tokens_total"],
+                     "tokens_prompt": s["prompt_tokens_total"],
                      "duración_s": s["duration_s"], "parada": s["stop_reason"], "auditoría_íntegra": ok})
     return rows
 
