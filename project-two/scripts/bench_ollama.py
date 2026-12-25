@@ -31,7 +31,7 @@ rates = []
 for i, p in enumerate(PROMPTS):
     body = json.dumps({"model": model, "stream": False, "think": False,
                        "messages": [{"role": "user", "content": p}],
-                       "options": {"num_predict": 128, "temperature": 0.0, "seed": 1}}).encode()
+                       "options": {"num_predict": 128, "temperature": 0.0, "seed": 1, "num_ctx": 4096}}).encode()
     req = urllib.request.Request(f"{url}/api/chat", data=body, headers={"Content-Type": "application/json"})
     d = json.loads(urllib.request.urlopen(req, timeout=900).read())
     ev, dur = d.get("eval_count", 0), d.get("eval_duration", 1) / 1e9

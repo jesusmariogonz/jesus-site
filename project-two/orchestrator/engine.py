@@ -128,6 +128,10 @@ class Engine:
         self.log("model_call", agent.agent_id, model=r.model, prompt_tokens=r.prompt_tokens,
                  completion_tokens=r.completion_tokens, duration_s=round(r.duration_s, 3),
                  wall_s=round(time.monotonic() - t0, 3), prompt_messages=msgs, reply=r.text)
+        limit = getattr(self.llm, "context_limit", None)
+        if limit and r.prompt_tokens >= 0.9 * limit:
+            self.log("context_near_limit", agent.agent_id, prompt_tokens=r.prompt_tokens, context_limit=limit,
+                     note="el modelo puede estar recortando el inicio del contexto")
         markers = parse_markers(r.text)
         for kind, body in markers:
             self.log(f"declared_{kind}", agent.agent_id, text=body, self_declared=True)

@@ -2,6 +2,7 @@
 model:
   name: "qwen3:4b"          # configuración recomendada para 7.6 GiB de RAM (ver docs/MODEL_SELECTION.md)
   base_url: "http://127.0.0.1:11434"
+  num_ctx: 4096             # ventana de contexto; Ollama usó 4096 por defecto en el equipo del autor
   think: false              # VERIFICAR contra la versión de Ollama instalada
 autonomy_level: 0
 temperature: 0.7

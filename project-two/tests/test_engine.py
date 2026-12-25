@@ -92,3 +92,13 @@ def test_single_explorer_condition(tmp_path):
     r = run_experiment(CFG, backend="mock", storage_dir=str(tmp_path), condition="explorer")
     assert r["audit_ok"]
     assert set(t["agent"] for t in r["transcript"]) <= {"explorer"}
+
+
+def test_context_near_limit_is_logged(tmp_path):
+    class Tight(MockClient):
+        context_limit = 20
+    e, audit = _engine(tmp_path, {"explorer": ["hola"], "challenger": ["[ESPERO]"]}, Budgets(max_messages=3))
+    e.llm = Tight({"explorer": ["hola"], "challenger": ["[ESPERO]"]})
+    e.run()
+    types = [x[0] for x in audit.db.execute("SELECT type FROM events")]
+    assert "context_near_limit" in types

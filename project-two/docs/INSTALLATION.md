@@ -30,10 +30,12 @@ python3 scripts/extract_zst.py https://ollama.com/download/ollama-linux-amd64.ta
 # (si ya tienes zstd: curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst | tar --zstd -x -C ~/two-lab/ollama)
 ~/two-lab/ollama/bin/ollama -v
 ```
-Terminal 1 (servidor, solo en 127.0.0.1 por defecto):
+Terminal 1 (servidor, solo en 127.0.0.1; configuración fija con el script del laboratorio):
 ```bash
-OLLAMA_MODELS=~/two-lab/models ~/two-lab/ollama/bin/ollama serve
+bash scripts/start_ollama.sh
 ```
+(Equivale a `OLLAMA_MODELS=~/two-lab/models ~/two-lab/ollama/bin/ollama serve` más `OLLAMA_NO_CLOUD=1`, `OLLAMA_NUM_PARALLEL=1` y `OLLAMA_KEEP_ALIVE=30m`. Primer arranque observado en el equipo del autor: Ollama 0.40.26, escucha en 127.0.0.1:11434, **descarta la GPU integrada** y usa solo CPU con 4.7 GiB disponibles y contexto por defecto de 4096.)
+
 Terminal 2 (descarga el modelo, ≈ 2.5 GB; es lo único que necesita Internet):
 ```bash
 ~/two-lab/ollama/bin/ollama pull qwen3:4b

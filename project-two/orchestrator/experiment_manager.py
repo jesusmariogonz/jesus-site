@@ -38,7 +38,8 @@ def build_llm(cfg: dict, backend: str):
     if backend == "mock":
         return MockClient(MOCK_SCRIPTS)
     m = cfg["model"]
-    return OllamaClient(m["name"], m.get("base_url", "http://127.0.0.1:11434"), think=m.get("think", False))
+    return OllamaClient(m["name"], m.get("base_url", "http://127.0.0.1:11434"), think=m.get("think", False),
+                        num_ctx=m.get("num_ctx", 4096))
 
 
 def _run_meta(config_path, llm) -> dict:

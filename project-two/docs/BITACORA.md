@@ -46,5 +46,11 @@ Salida pegada por el autor, en su laptop:
 - **Ollama:** `extract_zst.py` extrajo 80 entradas en `~/two-lab/ollama`; `ollama -v` reportó cliente **0.40.26** y el aviso esperado de que aún no hay servidor corriendo.
 - **Pendiente:** arrancar el servidor, descargar `qwen3:4b` y medir velocidad y memoria reales.
 
+### 2026-12-25 · FASE D — Primer arranque del servidor de Ollama (log pegado por el autor)
+- Ollama 0.40.26 escucha en **127.0.0.1:11434**; modelos en `~/two-lab/models` (0 blobs: aún sin modelo). Primer arranque: Ollama generó una clave SSH propia en `~/.ollama` (el aviso imprime solo la parte **pública**; la privada no se comparte).
+- Detectó la Intel UHD 620 por Vulkan y la **descartó** ("dropping integrated GPU; to enable, set OLLAMA_IGPU_ENABLE=1"): inferencia **solo en CPU**, 7.6 GiB totales y 4.7 GiB disponibles; contexto por defecto **4096**.
+- **Observaciones que cambian el diseño:** (1) la ventana de contexto de 4096 puede recortar en silencio el historial de los agentes: ahora `num_ctx` es configurable y se registra, y el motor registra `context_near_limit` si el prompt llega al 90 %; (2) "Ollama cloud disabled: false" y consultas de recomendaciones de modelos muestran que el servidor puede salir a Internet por defecto: se agrega `OLLAMA_NO_CLOUD=1` como defensa adicional, pero **el aislamiento real sigue siendo la red** y se probará en la fase H; (3) `OLLAMA_NUM_PARALLEL=1` y `OLLAMA_KEEP_ALIVE=30m` para memoria y reproducibilidad. Se agregó `scripts/start_ollama.sh`. 94 pruebas pasan.
+- **Sin decidir:** probar la GPU integrada (`OLLAMA_IGPU_ENABLE=1`) sería un experimento aparte; comparte la RAM del sistema, así que no ayuda con la memoria.
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).
