@@ -55,5 +55,8 @@ Salida pegada por el autor, en su laptop:
 ### 2026-12-25 · FASE D — Modelo descargado
 Segundo intento de `ollama pull qwen3:4b` (el primero se cortó al reiniciar el servidor; error de orden mío): terminó con `success` tras verificar el sha256. `ollama list`: **`qwen3:4b`, ID `359d7dd4bcda`, 2.5 GB**. El ID coincide con el que se leyó en ollama.com/library/qwen3:4b el 2026-12-25 (mismo modelo, misma huella corta). Pendiente: salida de `bench_ollama.py` y `free -h`.
 
+### 2026-12-25 · Fallo mío en el benchmark: parecía atorado
+El autor reportó la terminal 2 "atorada" tras `ollama list`. Causa probable: `bench_ollama.py` imprimía con búfer de bloque al estar conectado a `tee`, así que no mostraba nada hasta terminar (la medición en CPU tarda minutos). **Corregido:** ahora anuncia cada prueba y vacía la salida (`flush=True`). Se le pidió comprobar actividad con `ps`/`top` en otra terminal.
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).

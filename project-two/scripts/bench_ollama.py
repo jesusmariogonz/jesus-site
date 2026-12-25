@@ -29,6 +29,7 @@ def rss_ollama_mib():
 
 rates = []
 for i, p in enumerate(PROMPTS):
+    print(f"prueba {i+1}: enviando… (la primera incluye cargar el modelo; en CPU puede tardar minutos)", flush=True)
     body = json.dumps({"model": model, "stream": False, "think": False,
                        "messages": [{"role": "user", "content": p}],
                        "options": {"num_predict": 128, "temperature": 0.0, "seed": 1, "num_ctx": 4096}}).encode()
@@ -38,5 +39,5 @@ for i, p in enumerate(PROMPTS):
     pe, pd = d.get("prompt_eval_count", 0), d.get("prompt_eval_duration", 1) / 1e9
     load = d.get("load_duration", 0) / 1e9
     rates.append(ev / dur if dur else 0)
-    print(f"prueba {i+1}: generación {ev} tokens en {dur:.1f}s = {ev/dur:.2f} tok/s | prompt {pe} tokens en {pd:.1f}s | carga {load:.1f}s")
-print(f"\nMODELO: {model} | tok/s medio de generación: {sum(rates)/len(rates):.2f} | RSS de Ollama: {rss_ollama_mib()} MiB")
+    print(f"prueba {i+1}: generación {ev} tokens en {dur:.1f}s = {ev/dur:.2f} tok/s | prompt {pe} tokens en {pd:.1f}s | carga {load:.1f}s", flush=True)
+print(f"\nMODELO: {model} | tok/s medio de generación: {sum(rates)/len(rates):.2f} | RSS de Ollama: {rss_ollama_mib()} MiB", flush=True)
