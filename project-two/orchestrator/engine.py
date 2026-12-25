@@ -129,7 +129,8 @@ class Engine:
         self.log("model_call", agent.agent_id, model=r.model, prompt_tokens=r.prompt_tokens,
                  completion_tokens=r.completion_tokens, duration_s=round(r.duration_s, 3),
                  wall_s=round(time.monotonic() - t0, 3), prompt_messages=msgs, reply=r.text,
-                 reasoning_suspected=looks_like_reasoning(r.text), **r.extra)
+                 reasoning_suspected=looks_like_reasoning(r.text),
+                 truncated=r.completion_tokens >= max(1, cap - 1), reply_cap=cap, **r.extra)
         limit = getattr(self.llm, "context_limit", None)
         if limit and r.prompt_tokens >= 0.9 * limit:
             self.log("context_near_limit", agent.agent_id, prompt_tokens=r.prompt_tokens, context_limit=limit,

@@ -102,3 +102,13 @@ def test_context_near_limit_is_logged(tmp_path):
     e.run()
     types = [x[0] for x in audit.db.execute("SELECT type FROM events")]
     assert "context_near_limit" in types
+
+
+def test_truncated_reply_is_flagged(tmp_path):
+    long = " ".join(["palabra"] * 100)
+    e, audit = _engine(tmp_path, {"explorer": [long], "challenger": ["[ESPERO]"]},
+                       Budgets(max_tokens_per_reply=20, max_messages=3))
+    e.run()
+    import json
+    rows = audit.db.execute("SELECT payload FROM events WHERE type='model_call' AND agent='explorer'").fetchall()
+    assert rows and json.loads(rows[0][0])["truncated"] is True
