@@ -27,3 +27,10 @@ class Agent:
 
 def load_prompt(name: str) -> str:
     return (Path(__file__).parent / "prompts" / name).read_text(encoding="utf-8")
+
+
+def load_capabilities(level: int) -> str:
+    """Instrucciones de capacidades según el nivel; las fija el administrador, no el agente."""
+    if level < 1:
+        return ""
+    return (Path(__file__).parent / "prompts" / "capabilities_level1.md").read_text(encoding="utf-8")

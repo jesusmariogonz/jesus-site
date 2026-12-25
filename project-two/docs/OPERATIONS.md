@@ -5,6 +5,9 @@
 - **Verificar integridad:** `python3 scripts/verify_audit.py storage/runs/<run_id>/events.jsonl`.
 - **Los informes de corridas con `--backend mock` no son resultados:** vienen marcados como SIMULADO.
 
+## Dashboard (TWO Control Center)
+`streamlit run dashboard/app.py` (escucha solo en 127.0.0.1; telemetría de Streamlit desactivada en `.streamlit/config.toml`). Es la interfaz del **administrador**: crear y lanzar experimentos, detener (STOP), ver la conversación en vivo (se actualiza cada 2 s), línea de tiempo, analítica comparativa y diario con exportación a Markdown y JSON. Las etiquetas de la línea de tiempo son autodeclaradas por los agentes.
+
 ## Leer todo lo que dicen los agentes (tablero de solo lectura)
 - **En vivo, en la terminal:** `python3 observability/board.py storage/runs/<run_id>/events.jsonl --follow` (en otra terminal mientras corre).
 - **Después de la corrida:** abrir `storage/runs/<run_id>/board.html` en el navegador (o `board.txt`). Muestra cada mensaje del orquestador y **cada respuesta de cada agente**, también las que no se envían, con tokens y hora, y si la cadena de auditoría sigue íntegra.

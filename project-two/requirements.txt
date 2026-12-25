@@ -1,4 +1,4 @@
 # Versiones fijadas (probadas en Python 3.13 en el entorno de desarrollo; Python 3.12 de Fedora: por probar).
 PyYAML==6.0.3
 pytest==9.1.1
-# Streamlit se agregará en la fase del dashboard, con versión fijada tras probarla.
+streamlit==1.69.0

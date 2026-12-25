@@ -12,7 +12,8 @@
 | Los agentes no deciden terminar | El orquestador decide | `test_agents_cannot_end_the_run_alone` |
 | Parada externa del administrador | Archivo `storage/STOP`, revisado antes de cada llamada al modelo | `test_admin_stop_file` |
 | Alteración de registros detectable | Cadena de hashes SHA-256 | `test_audit.py` (edición, borrado, reordenamiento) |
-| Memorias privadas separadas | Estado por agente | `test_private_memory_and_history_are_separate` |
+| Memorias privadas separadas; memoria compartida no visible hasta leerla; su contenido no viaja por el canal de mensajes | Estado por agente; `strip_actions` | `tests/test_memory.py` |
+| Toda acción de memoria/documento pasa por la guardia y queda registrada (autorizada o rechazada), con tope de herramientas, de archivos y de tamaño | `Engine.request_action` | `tests/test_memory.py` |
 
 ## Limitaciones conocidas del código actual
 - La cadena de hashes **detecta**, no impide, la alteración; reescribir toda la cadena no se detecta sin un ancla externa (guardar el último hash fuera del equipo).

@@ -41,6 +41,12 @@ def entries(events):
         elif t == "model_call":
             rows.append({"seq": e["seq"], "ts": e["ts"], "who": a, "kind": "reply", "text": p.get("reply", ""),
                          "tokens": p.get("prompt_tokens", 0) + p.get("completion_tokens", 0)})
+        elif t in ("memory_write", "memory_read"):
+            verbo = "escribió en" if t == "memory_write" else "leyó de"
+            rows.append({"seq": e["seq"], "ts": e["ts"], "who": a, "kind": "memory",
+                         "text": f"{verbo} la memoria {p.get('scope')} · clave '{p.get('key')}'" + (f" (no existe)" if t == "memory_read" and not p.get("found") else "") + f"\n{p.get('value') or ''}"})
+        elif t == "document_created":
+            rows.append({"seq": e["seq"], "ts": e["ts"], "who": a, "kind": "memory", "text": f"creó el documento '{p.get('title')}'\n{p.get('text', '')}"})
         elif t == "error":
             rows.append({"seq": e["seq"], "ts": e["ts"], "who": a or "sistema", "kind": "error", "text": p.get("detail", "")})
         elif t == "action_rejected":

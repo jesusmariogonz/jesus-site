@@ -58,7 +58,7 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
                    llm=None, condition: str = "explorer+challenger") -> dict:
     with open(config_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    storage = storage_dir or os.path.join(ROOT, "storage")
+    storage = storage_dir or os.environ.get("TWO_STORAGE") or os.path.join(ROOT, "storage")
     run_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
     run_dir = os.path.join(storage, "runs", run_id)
     os.makedirs(run_dir, exist_ok=True)
@@ -69,12 +69,13 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
                    encoding="utf-8").read().strip()
     b = Budgets(**cfg.get("budgets", {}))
     ag_budget = b.max_tokens_per_agent
-    agents = [make_explorer(ag_budget)]
+    level = int(cfg.get("autonomy_level", 0))
+    agents = [make_explorer(ag_budget, level=level)]
     if condition == "explorer+challenger":
-        agents.append(make_challenger(ag_budget))
+        agents.append(make_challenger(ag_budget, level=level))
     llm = llm or build_llm(cfg, backend)
     engine = Engine(experiment_id=cfg["experiment_id"], run_id=run_id, problem=problem, agents=agents,
-                    llm=llm, audit=audit, guard=PolicyGuard(int(cfg.get("autonomy_level", 0))),
+                    llm=llm, audit=audit, guard=PolicyGuard(level),
                     resources=ResourceManager(b), temperature=cfg.get("temperature", 0.7),
                     seed=cfg.get("seed"), stop_file=os.path.join(storage, "STOP"),
                     min_messages_before_finish=cfg.get("min_messages_before_finish", 4),
@@ -85,7 +86,9 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
     result.update({"run_id": run_id, "run_dir": run_dir, "audit_ok": ok, "audit_detail": detail,
                    "backend": backend, "condition": condition, "last_hash": audit.last_hash()})
     with open(os.path.join(run_dir, "summary.json"), "w", encoding="utf-8") as f:
-        json.dump({k: v for k, v in result.items() if k != "transcript"}, f, ensure_ascii=False, indent=2)
+        json.dump({k: v for k, v in result.items() if k not in ("transcript", "memory")}, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(run_dir, "memory_snapshot.json"), "w", encoding="utf-8") as f:
+        json.dump(result["memory"], f, ensure_ascii=False, indent=2)
     with open(os.path.join(run_dir, "report.md"), "w", encoding="utf-8") as f:
         f.write(render_report(cfg, result))
     evs = events_from_file(os.path.join(run_dir, "events.jsonl"))

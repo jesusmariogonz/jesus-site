@@ -13,6 +13,8 @@ class Budgets:
     max_files: int = 0
     max_tool_uses: int = 0
     max_tokens_per_reply: int = 400
+    max_memory_value_chars: int = 2000
+    max_memory_items: int = 50
 
 
 class ResourceManager:

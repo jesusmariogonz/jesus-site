@@ -24,5 +24,12 @@ Petición del autor: poder leer todo lo que los agentes se comunican y documenta
 - Se agregó el tablero de solo lectura (`observability/board.py`) y se generan `board.html` y `board.txt` por corrida. 74 pruebas pasan (incluyen que ninguna respuesta se pierde y que el HTML escapa el contenido de los agentes).
 - **Límite:** el tablero muestra lo que los agentes dijeron y las acciones del sistema; no "pensamientos internos".
 
+### 2026-12-25 · Memoria compartida registrada y dashboard en vivo
+Petición del autor: asegurar que una futura memoria compartida quede registrada y que el panel en vivo de Streamlit exista.
+- **Implementado:** acciones de memoria/documentos solicitadas por los agentes, ejecutadas solo por el orquestador, con guardia, presupuesto y registro completo; snapshot de memoria con hash; TWO Control Center con las cinco pestañas pedidas.
+- **Error encontrado por las pruebas y corregido (fuga):** al escribir en su memoria, el agente enviaba además ese contenido al otro agente, dentro del mensaje reenviado. Se corrigió con `strip_actions` y se agregó una prueba de que el contenido solo llega por lectura explícita. 90 pruebas pasan.
+- **Verificación visual:** el dashboard se abrió en un navegador (Chromium, Playwright) con corridas simuladas: sin errores de página; Live Monitor, línea de tiempo y analítica muestran los datos. No se ha visto con un modelo real.
+- **Límites:** los niveles 2 y 3 siguen sin ejecutores de herramientas; las métricas de calidad siguen pendientes.
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).

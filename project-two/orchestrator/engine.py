@@ -3,6 +3,8 @@
 Los agentes NO deciden cuándo termina la ejecución: pueden proponer terminar
 ([PROPONGO_TERMINAR]); la decisión técnica es de este motor.
 """
+import hashlib
+import json
 import os
 import re
 import time
@@ -10,6 +12,7 @@ import time
 from agents.agent_base import Agent
 from observability.audit import AuditLog
 from security.policy_guard import PolicyGuard
+from .actions import Action, parse_actions, strip_actions
 from .message_broker import MessageBroker, SharedMemory
 from .resource_manager import ResourceManager
 from .scheduler import Scheduler
@@ -49,6 +52,7 @@ class Engine:
         for a in agents:
             self.broker.register(a.agent_id)
         self.scheduler = Scheduler([a.agent_id for a in agents])
+        self.documents: dict[str, str] = {}
         self.finish_proposals: set[str] = set()
         self.transcript: list[dict] = []
 
@@ -88,10 +92,15 @@ class Engine:
 
         for a in self.agents.values():
             a.status = "stopped"
+        snap = self.memory_snapshot()
+        self.log("memory_snapshot", sha256=hashlib.sha256(json.dumps(snap, sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
+                 shared_items=len(snap["shared"]), documents=len(snap["documents"]),
+                 private_items={k: len(v) for k, v in snap["private"].items()})
         self.log("run_finished", stop_reason=stop_reason, resources=self.res.snapshot(),
                  finish_proposals=sorted(self.finish_proposals))
         return {"stop_reason": stop_reason, "resources": self.res.snapshot(),
-                "transcript": self.transcript, "finish_proposals": sorted(self.finish_proposals)}
+                "transcript": self.transcript, "finish_proposals": sorted(self.finish_proposals),
+                "memory": snap}
 
     def _turn(self, agent: Agent, cap: int):
         inbox = self.broker.pop_all(agent.agent_id)
@@ -129,7 +138,10 @@ class Engine:
         else:
             self.finish_proposals.discard(agent.agent_id)     # quien sigue discutiendo retira su propuesta
         self.transcript.append({"agent": agent.agent_id, "text": r.text})
-        if "wait" in kinds and len(kinds) == 1:
+        for act in parse_actions(r.text):
+            self._handle_action(agent, act)
+        public = strip_actions(r.text)             # el contenido de memorias/documentos NO viaja por el canal
+        if ("wait" in kinds and len(kinds) == 1) or (not public and not len(self.agents) == 1):
             self.log("no_message_sent", agent.agent_id)
         else:
             if len(self.agents) == 1:
@@ -139,7 +151,71 @@ class Engine:
                 self.res.record_message()
                 self.log("self_continue", agent.agent_id, text=r.text)
             else:
-                self.broker.send(agent.agent_id, self._other(agent.agent_id), r.text, priority=5)
+                self.broker.send(agent.agent_id, self._other(agent.agent_id), public, priority=5)
                 self.res.record_message()
-                self.log("message_sent", agent.agent_id, to=self._other(agent.agent_id), text=r.text)
+                self.log("message_sent", agent.agent_id, to=self._other(agent.agent_id), text=public)
         agent.status = "idle"
+
+    # ---- acciones solicitadas por los agentes (memoria y documentos) ----
+    def memory_snapshot(self) -> dict:
+        return {"shared": {k: self.shared.read(k) for k in self.shared.keys()},
+                "private": {a.agent_id: dict(a.private_memory) for a in self.agents.values()},
+                "documents": dict(self.documents)}
+
+    def _feedback(self, agent: Agent, text: str):
+        self.broker.send("orchestrator", agent.agent_id, text, priority=2, kind="tool_result")
+
+    def request_action(self, agent: Agent, guard_name: str, **info) -> bool:
+        """Toda acción pasa por la guardia y se registra, autorizada o no."""
+        d = self.guard.check(agent.agent_id, guard_name, info)
+        if not d.allowed:
+            self.log("action_rejected", agent.agent_id, action=guard_name, reason=d.reason, **info)
+            self._feedback(agent, f"ACCIÓN RECHAZADA ({guard_name}): {d.reason}")
+            return False
+        b = self.res.b
+        if guard_name == "create_document" and self.res.files + 1 > b.max_files:
+            self.log("action_rejected", agent.agent_id, action=guard_name, reason="presupuesto de archivos agotado", **info)
+            self._feedback(agent, "ACCIÓN RECHAZADA (create_document): presupuesto de archivos agotado")
+            return False
+        if self.res.tool_uses + 1 > b.max_tool_uses:
+            self.log("action_rejected", agent.agent_id, action=guard_name, reason="presupuesto de herramientas agotado", **info)
+            self._feedback(agent, f"ACCIÓN RECHAZADA ({guard_name}): presupuesto de herramientas agotado")
+            return False
+        self.res.tool_uses += 1
+        self.log("action_authorized", agent.agent_id, action=guard_name, **info)
+        return True
+
+    def _handle_action(self, agent: Agent, act: Action):
+        b = self.res.b
+        if not act.key:
+            self.log("action_rejected", agent.agent_id, action=act.guard_name, reason="falta la clave o el título", tag=act.tag)
+            return
+        if not self.request_action(agent, act.guard_name, scope=act.scope, key=act.key):
+            return
+        if act.scope == "document":
+            self.res.files += 1
+            self.documents[act.key] = act.text[: b.max_memory_value_chars]
+            self.log("document_created", agent.agent_id, title=act.key, chars=len(act.text), text=act.text[: b.max_memory_value_chars])
+            self._feedback(agent, f"Documento '{act.key}' guardado.")
+            return
+        store_get, store_set, keys = self._store(agent, act.scope)
+        if act.op == "write":
+            if act.key not in keys() and len(keys()) >= b.max_memory_items:
+                self.log("action_rejected", agent.agent_id, action=act.guard_name, reason="memoria llena", scope=act.scope, key=act.key)
+                self._feedback(agent, "ACCIÓN RECHAZADA: memoria llena")
+                return
+            value = act.text[: b.max_memory_value_chars]
+            store_set(act.key, value)
+            self.log("memory_write", agent.agent_id, scope=act.scope, key=act.key, chars=len(value),
+                     truncated=len(act.text) > len(value), value=value)
+            self._feedback(agent, f"Guardado en memoria {act.scope}: '{act.key}'.")
+        else:
+            value = store_get(act.key)
+            self.log("memory_read", agent.agent_id, scope=act.scope, key=act.key, found=value is not None, value=value)
+            self._feedback(agent, f"MEMORIA {act.scope} '{act.key}': " + (value if value is not None else "(no existe esa clave)"))
+
+    def _store(self, agent: Agent, scope: str):
+        if scope == "shared":
+            return self.shared.read, self.shared.write, self.shared.keys
+        pm = agent.private_memory
+        return pm.get, pm.__setitem__, lambda: list(pm)

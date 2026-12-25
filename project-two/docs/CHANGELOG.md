@@ -1,4 +1,10 @@
 # Changelog
+## 0.2.0 — 2026-12-25
+- Memoria privada y compartida y documentos (nivel 1), con registro completo, snapshot con hash y visibles en el tablero.
+- **Corregido:** el contenido que un agente escribía en su memoria se reenviaba al otro agente dentro del mensaje (fuga); ahora se retira del canal.
+- TWO Control Center (Streamlit): Experiments, Live Monitor, Timeline, Analytics, Research Journal. Streamlit 1.69.0 fijado.
+- 90 pruebas.
+
 ## 0.1.1 — 2026-12-25
 - Cada llamada al modelo guarda el contexto completo y la respuesta completa (antes, las respuestas `[ESPERO]` no quedaban con texto).
 - `run_started` guarda hash de la configuración, commit, versión de Python y datos del modelo.

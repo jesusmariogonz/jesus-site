@@ -8,12 +8,13 @@ Laboratorio local para estudiar cómo dos agentes con **el mismo modelo** pero d
 
 | Pieza | Estado |
 |---|---|
-| Orquestador, broker, planificador, límites, guardia de políticas, auditoría con hashes, tablero de lectura | **Implementado y probado** (75 pruebas, `pytest`) usando un modelo **simulado** |
+| Orquestador, broker, planificador, límites, guardia de políticas, auditoría con hashes, tablero de lectura | **Implementado y probado** (90 pruebas, `pytest`) usando un modelo **simulado** |
 | Cliente de Ollama | Implementado; probado solo contra una respuesta simulada. **No probado con un modelo real** |
 | Modelo local (`qwen3:4b`) | **No instalado ni validado**: requiere el equipo del autor (ver `docs/INSTALLATION.md`) |
 | Aislamiento de red / contenedores sin privilegios | **Solo diseñado** (ver `docs/SECURITY.md`). Sin pruebas todavía |
-| Dashboard Streamlit | Pendiente |
-| Evaluación independiente, comparación 1 agente vs 2 | Pendiente (protocolo en `docs/EXPERIMENT_PROTOCOL.md`) |
+| Dashboard Streamlit (TWO Control Center: Experiments, Live Monitor, Timeline, Analytics, Research Journal) | **Implementado y probado** (render sin errores con AppTest y revisado en navegador, con corridas simuladas). Lanzar con `streamlit run dashboard/app.py` |
+| Memoria compartida y privada, documentos (nivel 1) | **Implementado y probado** con modelo simulado: toda lectura/escritura queda registrada, visible en el tablero y en un snapshot con hash |
+| Evaluación independiente (calidad, complementariedad…), comparación 1 agente vs 2 | Pendiente (protocolo en `docs/EXPERIMENT_PROTOCOL.md`) |
 | TWO-001 | Preparado en nivel 0; **solo se ha corrido con el modelo simulado** (no son resultados) |
 
 ## Uso rápido (sin modelo, para verificar la instalación)
