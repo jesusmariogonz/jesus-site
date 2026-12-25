@@ -1,0 +1,364 @@
+{
+  "formato": "etoro",
+  "generado": "2026-12-25T22:20:40+00:00",
+  "semana": {
+    "inicio": "2026-12-21",
+    "fin": "2026-12-24"
+  },
+  "cuenta": "eToro demo",
+  "base_semana": "semana previa",
+  "snapshot_generado": "2026-12-24T22:26:14.459437+00:00",
+  "resumen": {
+    "capital_inicial_usd": 1494.75,
+    "equity_inicio_semana_usd": 1488.94,
+    "equity_fin_usd": 1469.71,
+    "pnl_semana_usd": -19.23,
+    "pnl_semana_pct": -1.29,
+    "retorno_desde_inicio_pct": -1.68,
+    "posiciones_abiertas": 17,
+    "posiciones_cerradas": 5
+  },
+  "patas": [
+    {
+      "id": "exp005",
+      "nombre": "EXP-005 — Reverse Winners",
+      "estado": "activa",
+      "nota_estado": null,
+      "equity_inicio_semana_usd": 492.44,
+      "equity_usd": 493.57,
+      "pnl_semana_usd": 1.13,
+      "pnl_semana_pct": 0.23,
+      "retorno_desde_inicio_pct": -0.94,
+      "cash_usd": 59.44,
+      "invertido_usd": 430.59,
+      "posiciones": [
+        {
+          "symbol": "RH",
+          "nombre": "RH",
+          "invertido_usd": 33.2,
+          "precio_entrada": 59.97,
+          "precio_actual": 56.81,
+          "pnl_usd": -1.75,
+          "pnl_pct": -5.27,
+          "pnl_semana_usd": -2.24,
+          "stop": 48.68,
+          "distancia_stop_pct": 16.7,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "PLAB",
+          "nombre": "Photronics Inc",
+          "invertido_usd": 33.15,
+          "precio_entrada": 19.65,
+          "precio_actual": 19.0,
+          "pnl_usd": -1.1,
+          "pnl_pct": -3.31,
+          "pnl_semana_usd": -1.67,
+          "stop": 17.23,
+          "distancia_stop_pct": 10.27,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "WHR",
+          "nombre": "Whirlpool Corp",
+          "invertido_usd": 33.19,
+          "precio_entrada": 22.35,
+          "precio_actual": 21.1,
+          "pnl_usd": -1.86,
+          "pnl_pct": -5.6,
+          "pnl_semana_usd": -1.58,
+          "stop": 19.44,
+          "distancia_stop_pct": 8.54,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "MARA",
+          "nombre": "Marathon Digital Holdings Inc.",
+          "invertido_usd": 33.01,
+          "precio_entrada": 4.76,
+          "precio_actual": 4.89,
+          "pnl_usd": 0.9,
+          "pnl_pct": 2.73,
+          "pnl_semana_usd": -0.97,
+          "stop": 3.94,
+          "distancia_stop_pct": 24.11,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "DY",
+          "nombre": "Dycom Industries Inc.",
+          "invertido_usd": 33.21,
+          "precio_entrada": 184.22,
+          "precio_actual": 179.47,
+          "pnl_usd": -0.86,
+          "pnl_pct": -2.58,
+          "pnl_semana_usd": -0.64,
+          "stop": 170.54,
+          "distancia_stop_pct": 5.24,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "ROCK",
+          "nombre": "Gibraltar Industries Inc",
+          "invertido_usd": 33.17,
+          "precio_entrada": 25.91,
+          "precio_actual": 24.85,
+          "pnl_usd": -1.36,
+          "pnl_pct": -4.1,
+          "pnl_semana_usd": -0.16,
+          "stop": 21.98,
+          "distancia_stop_pct": 13.06,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "LEU",
+          "nombre": "Centrus Energy Corp",
+          "invertido_usd": 33.18,
+          "precio_entrada": 75.8,
+          "precio_actual": 79.49,
+          "pnl_usd": 1.62,
+          "pnl_pct": 4.89,
+          "pnl_semana_usd": -0.06,
+          "stop": 69.65,
+          "distancia_stop_pct": 14.13,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "NVDA",
+          "nombre": "NVIDIA Corporation",
+          "invertido_usd": 33.21,
+          "precio_entrada": 136.03,
+          "precio_actual": 141.82,
+          "pnl_usd": 1.41,
+          "pnl_pct": 4.25,
+          "pnl_semana_usd": 0.15,
+          "stop": 127.27,
+          "distancia_stop_pct": 11.43,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "ABR",
+          "nombre": "Arbor Realty Trust Inc",
+          "invertido_usd": 33.21,
+          "precio_entrada": 0.8243,
+          "precio_actual": 0.811,
+          "pnl_usd": -0.54,
+          "pnl_pct": -1.62,
+          "pnl_semana_usd": 0.75,
+          "stop": 0.6783,
+          "distancia_stop_pct": 19.56,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "DFH",
+          "nombre": "Dream Finders Homes Inc",
+          "invertido_usd": 33.12,
+          "precio_entrada": 6.89,
+          "precio_actual": 6.4,
+          "pnl_usd": -2.36,
+          "pnl_pct": -7.12,
+          "pnl_semana_usd": 0.81,
+          "stop": 5.13,
+          "distancia_stop_pct": 24.76,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "QDEL",
+          "nombre": "Quidel Corp",
+          "invertido_usd": 33.18,
+          "precio_entrada": 7.95,
+          "precio_actual": 8.39,
+          "pnl_usd": 1.84,
+          "pnl_pct": 5.55,
+          "pnl_semana_usd": 0.92,
+          "stop": 6.85,
+          "distancia_stop_pct": 22.48,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "VRRM",
+          "nombre": "Verra Mobility Corporation",
+          "invertido_usd": 32.55,
+          "precio_entrada": 1.46,
+          "precio_actual": 1.66,
+          "pnl_usd": 4.46,
+          "pnl_pct": 13.71,
+          "pnl_semana_usd": 1.78,
+          "stop": 1.47,
+          "distancia_stop_pct": 12.93,
+          "nueva_esta_semana": false
+        },
+        {
+          "symbol": "COIN",
+          "nombre": "Coinbase Global Inc",
+          "invertido_usd": 33.21,
+          "precio_entrada": 92.89,
+          "precio_actual": 101.66,
+          "pnl_usd": 3.14,
+          "pnl_pct": 9.46,
+          "pnl_semana_usd": 2.88,
+          "stop": 87.94,
+          "distancia_stop_pct": 15.6,
+          "nueva_esta_semana": false
+        }
+      ],
+      "cerradas_o_ausentes_vs_semana_previa": [
+        "AGNT"
+      ]
+    },
+    {
+      "id": "cortos",
+      "nombre": "Cortos",
+      "estado": "esperando_cohorte",
+      "nota_estado": "Próxima cohorte se fija el lunes, antes de la apertura.",
+      "equity_inicio_semana_usd": 498.25,
+      "equity_usd": 480.71,
+      "pnl_semana_usd": -17.54,
+      "pnl_semana_pct": -3.52,
+      "retorno_desde_inicio_pct": -3.52,
+      "cash_usd": 480.71,
+      "invertido_usd": 0,
+      "posiciones": [],
+      "cerradas_o_ausentes_vs_semana_previa": []
+    },
+    {
+      "id": "exp008",
+      "nombre": "Mezcla EXP-008",
+      "estado": "activa",
+      "nota_estado": null,
+      "equity_inicio_semana_usd": 498.25,
+      "equity_usd": 495.43,
+      "pnl_semana_usd": -2.82,
+      "pnl_semana_pct": -0.57,
+      "retorno_desde_inicio_pct": -0.57,
+      "cash_usd": 235.32,
+      "invertido_usd": 254.45,
+      "posiciones": [
+        {
+          "symbol": "PLTR",
+          "nombre": "Palantir Technologies Inc.",
+          "invertido_usd": 68.07,
+          "precio_entrada": 208.4,
+          "precio_actual": 208.14,
+          "pnl_usd": -0.08,
+          "pnl_pct": -0.11,
+          "pnl_semana_usd": -0.08,
+          "stop": 194.53,
+          "distancia_stop_pct": 7.0,
+          "nueva_esta_semana": true
+        },
+        {
+          "symbol": "EMR",
+          "nombre": "Emerson Electric Co",
+          "invertido_usd": 53.87,
+          "precio_entrada": 162.9,
+          "precio_actual": 164.38,
+          "pnl_usd": 0.49,
+          "pnl_pct": 0.91,
+          "pnl_semana_usd": 0.49,
+          "stop": 153.93,
+          "distancia_stop_pct": 6.79,
+          "nueva_esta_semana": true
+        },
+        {
+          "symbol": "AMZN",
+          "nombre": "Amazon.com Inc",
+          "invertido_usd": 57.29,
+          "precio_entrada": 268.08,
+          "precio_actual": 274.26,
+          "pnl_usd": 1.32,
+          "pnl_pct": 2.31,
+          "pnl_semana_usd": 1.32,
+          "stop": 258.9,
+          "distancia_stop_pct": 5.93,
+          "nueva_esta_semana": true
+        },
+        {
+          "symbol": "DIS",
+          "nombre": "Walt Disney",
+          "invertido_usd": 75.22,
+          "precio_entrada": 129.44,
+          "precio_actual": 136.21,
+          "pnl_usd": 3.93,
+          "pnl_pct": 5.23,
+          "pnl_semana_usd": 3.93,
+          "stop": 129.56,
+          "distancia_stop_pct": 5.13,
+          "nueva_esta_semana": true
+        }
+      ],
+      "cerradas_o_ausentes_vs_semana_previa": []
+    }
+  ],
+  "mercado": {
+    "dias": [
+      {
+        "fecha": "2026-12-21",
+        "texto": "Según una fuente secundaria, la Cámara aprobó un proyecto que limita las exportaciones de chips de IA (pasa a firma presidencial) y NVDA y AMD cayeron con fuerza; los índices cerraron al alza. Las cifras de ETF de esta tabla (SPY +0.56%) difieren ligeramente de las del resumen de la fuente (S&P +0.7%).",
+        "spy_pct": 0.56,
+        "qqq_pct": 0.01,
+        "iwm_pct": 0.29,
+        "gld_pct": -0.81
+      },
+      {
+        "fecha": "2026-12-22",
+        "texto": "El S&P 500 cayó cerca de 0.4% según la fuente consultada; QQQ −1.3%, más débil que el resto.",
+        "spy_pct": -0.38,
+        "qqq_pct": -1.3,
+        "iwm_pct": -0.75,
+        "gld_pct": -0.49
+      },
+      {
+        "fecha": "2026-12-23",
+        "texto": "El Dow cerró por encima de 50,000 y el S&P 500 y el Nasdaq subieron alrededor de 0.8% y 1.1% según la fuente. Sin causa específica confirmada en las fuentes consultadas para este día.",
+        "spy_pct": 0.79,
+        "qqq_pct": 1.21,
+        "iwm_pct": 0.45,
+        "gld_pct": 0.49
+      },
+      {
+        "fecha": "2026-12-24",
+        "texto": "Sesión corta con cierre a la 1:00 pm ET. Las fuentes difieren: una reporta S&P 500 +0.71% (7,430.93) y Nasdaq +0.63%; otra +0.3%. Chips cayeron según una de ellas. Sin causa confirmada del movimiento más allá de la sesión corta de Nochebuena.",
+        "spy_pct": 0.79,
+        "qqq_pct": 0.53,
+        "iwm_pct": 0.49,
+        "gld_pct": 0.34
+      }
+    ],
+    "narrativa": [
+      "Semana corta (4 sesiones, cierre temprano el jueves 24): EXP-014 perdió $19.23 USD (−1.29%, unos −386 MXN al tipo de cambio de referencia 20.07) y suma −$25.04 USD (−1.68%) desde el inicio; el S&P 500 subió cerca de 2% en el mismo periodo.",
+      "Hecho: la pérdida casi completa viene de Cortos (−$17.54 USD): la cohorte del 21-dic cerró con AAP −$11.97 por stop (el corto subió contra nosotros), WAFD −$4.89 y LZB +$0.07, más $0.75 de comisión de apertura. EXP-005 ganó +$1.13 y la Mezcla EXP-008 perdió −$2.82 (WOLF −$3.48 por stop).",
+      "Contexto de mercado (fuentes abajo): subieron índices en una semana dominada por AI y chips, con sacudidas por la noticia de que la Cámara aprobó un proyecto que limita la exportación de chips de IA. Interpretación mía: un mercado alcista y concentrado en tecnología no favorece a una pata de cortos de debilidad relativa.",
+      "Pendiente: hoy fue día de rebalanceo de EXP-005 (viernes 25 feriado). Las 6 ventas (COIN, DY, LEU, NVDA, QDEL, VRRM) se enviaron con el mercado ya cerrado y se ejecutan en la apertura del lunes 28-dic; la semana es corta y no cuenta ese rebalanceo como ejecutado. Con 7 días de operación no se puede concluir nada sobre las estrategias."
+    ],
+    "fuentes": [
+      {
+        "titulo": "S&P 500 climbs 0.71% to 7,430.93 as Nasdaq and Dow extend two-session winning streak (CEO Economy)",
+        "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-24"
+      },
+      {
+        "titulo": "Stock market news for Dec. 24, 2026 (CNBC)",
+        "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+      },
+      {
+        "titulo": "Stock Market Week Ahead (Dec 21-25) (Regards of Wall Street)",
+        "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-21-2026"
+      },
+      {
+        "titulo": "Stock Market News for Dec 21, 2026 (Yahoo Finance)",
+        "url": "https://ca.finance.yahoo.com/news/stock-market-news-dec-21-083200828.html"
+      }
+    ]
+  },
+  "notas_activos": {
+    "AAP": "Hecho: corto de la cohorte del 21-dic, cerrado por stop el 23-dic a 37.74 (stop 37.31), −$11.97. Fue la mayor pérdida de la semana. Según LOG.md, el stop provisional era +5%, más ajustado que 2.5×ATR del preregistro, decisión del usuario.",
+    "WOLF": "Hecho: posición C de la Mezcla EXP-008, cerrada por stop el 23-dic a 26.28 (entrada 29.57), −$3.48.",
+    "DIS": "Hecho: mayor ganador abierto de la semana (+$3.93 USD, +5.2%), posición B de la Mezcla; stop subido a 129.56.",
+    "COIN": "Hecho: +9.5% desde la entrada; en la lista de ventas del rebalanceo (ya no califica) para la apertura del lunes 28-dic; mientras tanto conserva su stop (87.94).",
+    "VRRM": "Hecho: +13.7% desde la entrada, la mejor de la cartera; en la lista de ventas del rebalanceo para el lunes 28-dic. Interpretación mía: el rebalanceo mecánico vende ganadoras que ya no cumplen el filtro; es parte de la regla, no un juicio sobre la acción.",
+    "RH": "Hecho: mayor pérdida abierta de la semana (−$2.24 USD, −5.3% desde la entrada), a 16.7% de su stop.",
+    "DFH": "Hecho: −7.1% desde la entrada, pero rebotó +$0.81 en la semana; el usuario decidió mantenerla (junto con ABR) en lugar de venderla a mano.",
+    "ABR": "Hecho: −1.6% desde la entrada tras haber llegado a −9.1% el 24-dic por la mañana; el usuario decidió mantenerla.",
+    "DY": "Hecho: la más cercana a su stop entre las de EXP-005 (5.2%); en la lista de ventas del lunes 28-dic."
+  }
+}
