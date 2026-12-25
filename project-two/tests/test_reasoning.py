@@ -33,8 +33,12 @@ def test_engine_flags_reasoning_and_no_think_in_system_prompt(tmp_path):
     ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     llm = MockClient({"explorer": ["Okay, I need to help the user. Let me think step by step. Wait, the problem says it."],
                       "challenger": ["[ESPERO]"]})
-    r = run_experiment(os.path.join(ROOT, "experiments", "TWO-001", "config.yaml"), backend="mock",
-                       storage_dir=str(tmp_path), llm=llm)
+    import yaml
+    cfg = yaml.safe_load(open(os.path.join(ROOT, "experiments", "TWO-001", "config.yaml"), encoding="utf-8"))
+    cfg["model"]["no_think"] = True                       # el interruptor es opcional (el modelo *-instruct no lo necesita)
+    cfg["problem_file"] = os.path.join(ROOT, "experiments", "TWO-001", "problem.md")
+    cp = tmp_path / "cfg.yaml"; cp.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    r = run_experiment(str(cp), backend="mock", storage_dir=str(tmp_path), llm=llm)
     evs = [json.loads(l) for l in open(os.path.join(r["run_dir"], "events.jsonl"), encoding="utf-8")]
     calls = [e for e in evs if e["type"] == "model_call"]
     assert calls[0]["payload"]["reasoning_suspected"] is True

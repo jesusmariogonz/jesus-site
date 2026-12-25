@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Lanza una corrida y muestra la conversación EN VIVO en esta misma terminal. No hay que escribir ningún run_id.
 # Uso: bash scripts/run_and_follow.sh [config.yaml] [condición]     (BACKEND=mock para probar sin modelo)
+#      corrida rápida de humo (~10 min): bash scripts/run_and_follow.sh experiments/TWO-001/config_rapida.yaml
 # - La corrida va en segundo plano y NO se interrumpe si cierras esta vista con Ctrl+C.
 # - Para detenerla: bash scripts/stop.sh (se aplica al terminar la respuesta en curso).
 cd "$(dirname "$0")/.."

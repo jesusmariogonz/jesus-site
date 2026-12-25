@@ -38,7 +38,7 @@ def build_llm(cfg: dict, backend: str):
     if backend == "mock":
         return MockClient(MOCK_SCRIPTS)
     m = cfg["model"]
-    return OllamaClient(m["name"], m.get("base_url", "http://127.0.0.1:11434"), think=m.get("think", False),
+    return OllamaClient(m["name"], m.get("base_url", "http://127.0.0.1:11434"), think=m.get("think", False),   # null en el YAML = no enviar
                         num_ctx=m.get("num_ctx", 4096), raw_chatml_no_think=m.get("raw_chatml_no_think", False))
 
 

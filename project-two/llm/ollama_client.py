@@ -15,7 +15,7 @@ from .reasoning import strip_think_blocks
 
 class OllamaClient:
     def __init__(self, model: str, base_url: str = "http://127.0.0.1:11434",
-                 think: bool = False, timeout_s: float = 600.0, num_ctx: int = 4096,
+                 think: bool | None = False, timeout_s: float = 600.0, num_ctx: int = 4096,
                  raw_chatml_no_think: bool = False):
         self.model = model
         # Modo "crudo" para modelos Qwen3: se arma el prompt ChatML a mano y se antepone un bloque de
@@ -32,8 +32,10 @@ class OllamaClient:
         options = {"num_predict": int(max_tokens), "temperature": float(temperature), "num_ctx": self.num_ctx}
         if seed is not None:
             options["seed"] = int(seed)
-        return {"model": self.model, "messages": messages, "stream": False,
-                "think": self.think, "options": options}
+        payload = {"model": self.model, "messages": messages, "stream": False, "options": options}
+        if self.think is not None:       # con modelos sin modo de razonamiento (p. ej. *-instruct) no se envía el campo
+            payload["think"] = self.think
+        return payload
 
     @staticmethod
     def build_chatml_prompt(messages) -> str:

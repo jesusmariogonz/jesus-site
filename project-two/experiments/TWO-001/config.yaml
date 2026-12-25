@@ -3,12 +3,12 @@ title: Resolución colaborativa de un problema complejo
 problem_file: problem.md
 autonomy_level: 0
 model:
-  name: "qwen3:4b"
+  name: "qwen3:4b-instruct-2507-q4_K_M"
   base_url: "http://127.0.0.1:11434"
   num_ctx: 4096             # ventana de contexto; Ollama usó 4096 por defecto en el equipo del autor
-  think: false
-  raw_chatml_no_think: false   # true = prompt ChatML manual con bloque de razonamiento vacío (solo Qwen3); activar tras comprobarlo con check_think.py
-  no_think: true            # añade "/no_think" (Qwen3) al prompt de sistema; ver BITACORA: think:false solo NO bastó
+  think: null               # modelo *-instruct: sin modo de razonamiento, no se envía el campo
+  raw_chatml_no_think: false
+  no_think: false
 temperature: 0.7
 seed: 1234
 min_messages_before_finish: 4

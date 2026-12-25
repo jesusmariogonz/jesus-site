@@ -38,7 +38,7 @@ bash scripts/start_ollama.sh
 
 Terminal 2 (descarga el modelo, ≈ 2.5 GB; es lo único que necesita Internet):
 ```bash
-~/two-lab/ollama/bin/ollama pull qwen3:4b
+~/two-lab/ollama/bin/ollama pull qwen3:4b-instruct-2507-q4_K_M   # NO qwen3:4b: esa etiqueta es la variante que siempre razona
 ~/two-lab/ollama/bin/ollama list
 ```
 Desinstalar: borrar `~/two-lab/ollama` y `~/two-lab/models`.
@@ -46,7 +46,7 @@ Desinstalar: borrar `~/two-lab/ollama` y `~/two-lab/models`.
 ## 3. Medir (decide el tamaño del experimento)
 Con el servidor encendido, en `project-two` con el entorno activado:
 ```bash
-python3 scripts/bench_ollama.py qwen3:4b | tee bench.txt
+python3 scripts/bench_ollama.py qwen3:4b-instruct-2507-q4_K_M | tee bench.txt
 free -h
 ```
 Pegar `bench.txt` y `free -h`. Con la velocidad real se fija cuántas corridas son viables.

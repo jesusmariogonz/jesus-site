@@ -49,3 +49,9 @@ def test_raw_chatml_prompt_ends_with_empty_think_block_and_uses_generate():
         r = c.chat(msgs, max_tokens=80, temperature=0.7, seed=1, agent_id="x")
     assert u.call_args[0][0].full_url.endswith("/api/generate")
     assert r.text == "Hola, propongo lotes." and (r.prompt_tokens, r.completion_tokens) == (9, 4)
+
+
+def test_think_none_omits_field():
+    c = OllamaClient("qwen3:4b-instruct-2507-q4_K_M", think=None)
+    assert "think" not in c.build_payload([{"role": "user", "content": "x"}], 10, 0.5, 1)
+    assert OllamaClient("m", think=False).build_payload([], 1, 0, 1)["think"] is False
