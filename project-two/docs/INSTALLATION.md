@@ -1,24 +1,61 @@
-# Instalación (Fedora) — cada paso que modifica el equipo requiere autorización del autor
+# Instalación en el equipo del autor (Fedora) — guía paso a paso
 
-Los comandos de abajo **no se han validado** en el equipo del autor; ejecutarlos uno a uno y reportar errores.
+**Autorización del autor (2026-12-25):** "Autorizo instalar" (Ollama, modelo `qwen3:4b` y, por separado, la actualización de Fedora).
+**Quién ejecuta:** el asistente no tiene acceso al equipo del autor (no hay computadora conectada a la sesión), así que **cada comando lo corre el autor y pega la salida**. Nada de lo de abajo se ha probado en ese equipo: si un paso falla, se detiene ahí y se documenta en `BITACORA.md`.
 
-## 0. Antes de instalar nada (solo lectura)
+## 0. Antes de empezar (lectura)
 ```bash
+rpm -q xorg-x11-drv-nvidia-cuda          # si aparece instalado: avisar; el equipo no tiene GPU NVIDIA
+command -v git zstd python3              # si falta git o zstd: sudo dnf install -y git zstd
+```
+
+## 1. Obtener el laboratorio y verificar el código (no toca el sistema)
+```bash
+mkdir -p ~/two-lab && cd ~/two-lab
+git clone --depth 1 --filter=blob:none --sparse https://github.com/jesusmariogonz/jesus-site.git
+cd jesus-site && git sparse-checkout set project-two && cd project-two
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python3 -m pytest -q                      # esperado: 90 passed (probado en Python 3.13; en 3.12 es por probar)
 bash scripts/host_audit.sh | tee host_audit.txt
 ```
-Si se aceptó por error algún paquete NVIDIA: `rpm -q xorg-x11-drv-nvidia-cuda` (no se necesita en un equipo sin GPU NVIDIA).
 
-## 1. Sistema operativo
-Fedora 39 está fuera de soporte desde 2024-11-26. Recomendado: actualizar o reinstalar una versión vigente, con respaldo previo. **Decisión del autor.**
+## 2. Ollama sin permisos de administrador (variante recomendada: reversible, sin servicio permanente)
+Fuente oficial: `docs/linux.mdx` del repositorio de Ollama (consultada el 2026-12-25) indica `curl -fsSL https://ollama.com/install.sh | sh` o la instalación manual del paquete `ollama-linux-amd64.tar.zst` en `/usr`. **La variante de abajo, en tu carpeta personal, es una adaptación nuestra, sin probar**: si no arranca, usar la instalación oficial.
+```bash
+mkdir -p ~/two-lab/ollama ~/two-lab/models
+curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst | tar --zstd -x -C ~/two-lab/ollama
+~/two-lab/ollama/bin/ollama -v
+```
+Terminal 1 (servidor, solo en 127.0.0.1 por defecto):
+```bash
+OLLAMA_MODELS=~/two-lab/models ~/two-lab/ollama/bin/ollama serve
+```
+Terminal 2 (descarga el modelo, ≈ 2.5 GB; es lo único que necesita Internet):
+```bash
+~/two-lab/ollama/bin/ollama pull qwen3:4b
+~/two-lab/ollama/bin/ollama list
+```
+Desinstalar: borrar `~/two-lab/ollama` y `~/two-lab/models`.
 
-## 2. Podman, Python y dependencias
-Podman viene en Fedora. `python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python3 -m pytest -q` (esperado: todas las pruebas pasan).
+## 3. Medir (decide el tamaño del experimento)
+Con el servidor encendido, en `project-two` con el entorno activado:
+```bash
+python3 scripts/bench_ollama.py qwen3:4b | tee bench.txt
+free -h
+```
+Pegar `bench.txt` y `free -h`. Con la velocidad real se fija cuántas corridas son viables.
 
-## 3. Ollama y modelo (necesita red, una sola vez)
-Instalar Ollama con el método oficial de su sitio, descargar `ollama pull qwen3:4b` (≈ 2.5 GB) y medir: `python3 scripts/bench_ollama.py qwen3:4b`. Guardar la salida: define cuántas corridas son realistas.
+## 4. Primera corrida real de TWO-001 (solo después de ver la medición)
+```bash
+python3 orchestrator/experiment_manager.py experiments/TWO-001/config.yaml --backend ollama
+python3 observability/board.py storage/runs/<run_id>/events.jsonl --follow    # en otra terminal
+bash scripts/stop.sh                                                          # si hay que detenerla
+```
+Si Ollama rechaza el parámetro `think`, anotarlo: el cliente lo envía como `false`.
 
-## 4. Primera corrida real
-`python3 orchestrator/experiment_manager.py experiments/TWO-001/config.yaml --backend ollama`
+## 5. Actualizar Fedora (decisión separada; no bloquea el paso 3)
+Fedora 39 terminó su soporte el 2024-11-26. Saltar de 39 a una versión vigente no es una sola actualización (`dnf system-upgrade` avanza por versiones y los repositorios de una versión terminada se mueven a archivos). La opción más limpia es una **instalación nueva** con respaldo previo. Es necesaria antes de afirmar aislamiento (fase H), no para medir el modelo; si se hace después, hay que repetir la medición del paso 3.
 
-## 5. Aislamiento
+## 6. Aislamiento
 Solo después de lo anterior (fase H). No se afirma aislamiento hasta pasar las pruebas descritas en `SECURITY.md`.

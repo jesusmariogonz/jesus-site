@@ -31,5 +31,8 @@ Petición del autor: asegurar que una futura memoria compartida quede registrada
 - **Verificación visual:** el dashboard se abrió en un navegador (Chromium, Playwright) con corridas simuladas: sin errores de página; Live Monitor, línea de tiempo y analítica muestran los datos. No se ha visto con un modelo real.
 - **Límites:** los niveles 2 y 3 siguen sin ejecutores de herramientas; las métricas de calidad siguen pendientes.
 
+### 2026-12-25 · FASE C/D — Autorización de instalar y límite del asistente
+El autor autorizó instalar. **El asistente no tiene acceso al equipo del autor** (la sesión no tiene ninguna computadora conectada), por lo que no se ejecutó nada allí. Se escribió una guía paso a paso (`INSTALLATION.md`): el autor corre cada comando y pega la salida. Las instrucciones oficiales de Ollama se consultaron en `docs/linux.mdx` de su repositorio el 2026-12-25; la variante sin permisos de administrador es adaptación nuestra, sin probar. La actualización de Fedora se separó como decisión aparte.
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).
