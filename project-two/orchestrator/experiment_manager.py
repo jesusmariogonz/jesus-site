@@ -71,9 +71,13 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
     b = Budgets(**cfg.get("budgets", {}))
     ag_budget = b.max_tokens_per_agent
     level = int(cfg.get("autonomy_level", 0))
+    no_think = bool(cfg.get("model", {}).get("no_think", False))
     agents = [make_explorer(ag_budget, level=level)]
     if condition == "explorer+challenger":
         agents.append(make_challenger(ag_budget, level=level))
+    if no_think:      # interruptor "suave" de Qwen3; va en el prompt de sistema, así queda registrado en cada llamada
+        for a in agents:
+            a.system_prompt += "\n\n/no_think"
     llm = llm or build_llm(cfg, backend)
     engine = Engine(experiment_id=cfg["experiment_id"], run_id=run_id, problem=problem, agents=agents,
                     llm=llm, audit=audit, guard=PolicyGuard(level),

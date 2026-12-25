@@ -10,6 +10,7 @@ import time
 import urllib.request
 
 from .base import LLMResult
+from .reasoning import strip_think_blocks
 
 
 class OllamaClient:
@@ -36,12 +37,16 @@ class OllamaClient:
         t0 = time.monotonic()
         with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
             data = json.loads(r.read())
+        msg = data.get("message", {})
+        text, removed = strip_think_blocks(msg.get("content", ""))
+        hidden = removed + len(msg.get("thinking") or "")
         return LLMResult(
-            text=data.get("message", {}).get("content", ""),
+            text=text,
             prompt_tokens=int(data.get("prompt_eval_count", 0)),
             completion_tokens=int(data.get("eval_count", 0)),
             duration_s=time.monotonic() - t0,
             model=data.get("model", self.model),
+            extra={"hidden_reasoning_chars": hidden} if hidden else {},
         )
 
     def describe(self) -> dict:

@@ -12,6 +12,7 @@ import time
 from agents.agent_base import Agent
 from observability.audit import AuditLog
 from security.policy_guard import PolicyGuard
+from llm.reasoning import looks_like_reasoning
 from .actions import Action, parse_actions, strip_actions
 from .message_broker import MessageBroker, SharedMemory
 from .resource_manager import ResourceManager
@@ -127,7 +128,8 @@ class Engine:
         # incluso si la respuesta es [ESPERO] y no se envía a nadie.
         self.log("model_call", agent.agent_id, model=r.model, prompt_tokens=r.prompt_tokens,
                  completion_tokens=r.completion_tokens, duration_s=round(r.duration_s, 3),
-                 wall_s=round(time.monotonic() - t0, 3), prompt_messages=msgs, reply=r.text)
+                 wall_s=round(time.monotonic() - t0, 3), prompt_messages=msgs, reply=r.text,
+                 reasoning_suspected=looks_like_reasoning(r.text), **r.extra)
         limit = getattr(self.llm, "context_limit", None)
         if limit and r.prompt_tokens >= 0.9 * limit:
             self.log("context_near_limit", agent.agent_id, prompt_tokens=r.prompt_tokens, context_limit=limit,
