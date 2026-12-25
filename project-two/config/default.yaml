@@ -4,6 +4,7 @@ model:
   base_url: "http://127.0.0.1:11434"
   num_ctx: 4096             # ventana de contexto; Ollama usó 4096 por defecto en el equipo del autor
   think: false
+  raw_chatml_no_think: false   # true = prompt ChatML manual con bloque de razonamiento vacío (solo Qwen3); activar tras comprobarlo con check_think.py
   no_think: true            # añade "/no_think" (Qwen3) al prompt de sistema; ver BITACORA: think:false solo NO bastó              # VERIFICAR contra la versión de Ollama instalada
 autonomy_level: 0
 temperature: 0.7

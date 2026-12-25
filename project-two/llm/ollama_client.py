@@ -15,8 +15,13 @@ from .reasoning import strip_think_blocks
 
 class OllamaClient:
     def __init__(self, model: str, base_url: str = "http://127.0.0.1:11434",
-                 think: bool = False, timeout_s: float = 600.0, num_ctx: int = 4096):
+                 think: bool = False, timeout_s: float = 600.0, num_ctx: int = 4096,
+                 raw_chatml_no_think: bool = False):
         self.model = model
+        # Modo "crudo" para modelos Qwen3: se arma el prompt ChatML a mano y se antepone un bloque de
+        # razonamiento VACÍO (así entra Qwen3 en modo sin razonamiento). Existe porque think:false y /no_think
+        # NO bastaron con qwen3:4b en el equipo del autor (ver BITACORA). No sirve para modelos que no usen ChatML.
+        self.raw_chatml_no_think = bool(raw_chatml_no_think)
         self.num_ctx = int(num_ctx)          # ventana de contexto fija y registrada (si el prompt la excede, Ollama recorta)
         self.context_limit = self.num_ctx
         self.base_url = base_url.rstrip("/")
@@ -30,15 +35,34 @@ class OllamaClient:
         return {"model": self.model, "messages": messages, "stream": False,
                 "think": self.think, "options": options}
 
+    @staticmethod
+    def build_chatml_prompt(messages) -> str:
+        body = "".join(f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages)
+        return body + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+    def build_generate_payload(self, messages, max_tokens, temperature, seed):
+        options = {"num_predict": int(max_tokens), "temperature": float(temperature), "num_ctx": self.num_ctx,
+                   "stop": ["<|im_end|>"]}
+        if seed is not None:
+            options["seed"] = int(seed)
+        return {"model": self.model, "prompt": self.build_chatml_prompt(messages), "raw": True,
+                "stream": False, "options": options}
+
     def chat(self, messages, *, max_tokens, temperature, seed, agent_id):
-        payload = json.dumps(self.build_payload(messages, max_tokens, temperature, seed)).encode()
-        req = urllib.request.Request(f"{self.base_url}/api/chat", data=payload,
+        if self.raw_chatml_no_think:
+            endpoint = "/api/generate"
+            payload = json.dumps(self.build_generate_payload(messages, max_tokens, temperature, seed)).encode()
+        else:
+            endpoint = "/api/chat"
+            payload = json.dumps(self.build_payload(messages, max_tokens, temperature, seed)).encode()
+        req = urllib.request.Request(f"{self.base_url}{endpoint}", data=payload,
                                      headers={"Content-Type": "application/json"})
         t0 = time.monotonic()
         with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
             data = json.loads(r.read())
         msg = data.get("message", {})
-        text, removed = strip_think_blocks(msg.get("content", ""))
+        raw_text = data.get("response", "") if self.raw_chatml_no_think else msg.get("content", "")
+        text, removed = strip_think_blocks(raw_text)
         hidden = removed + len(msg.get("thinking") or "")
         return LLMResult(
             text=text,
@@ -52,7 +76,8 @@ class OllamaClient:
     def describe(self) -> dict:
         """Versión de Ollama y huella (digest) del modelo, para la reproducibilidad.
         POR VALIDAR contra una instalación real de Ollama; si falla, devuelve el error en vez de inventar."""
-        info = {"model": self.model, "base_url": self.base_url, "num_ctx": self.num_ctx, "think": self.think}
+        info = {"model": self.model, "base_url": self.base_url, "num_ctx": self.num_ctx, "think": self.think,
+                "raw_chatml_no_think": self.raw_chatml_no_think}
         try:
             with urllib.request.urlopen(f"{self.base_url}/api/version", timeout=10) as r:
                 info["ollama_version"] = json.loads(r.read()).get("version")
