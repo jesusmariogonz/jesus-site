@@ -2,10 +2,28 @@
    No indexada, sin enlaces desde el sitio ni en el sitemap.
    Solo para revisar borradores de video antes de decidir cómo publicarlos. */
 
+import Link from "next/link";
+
 const muestras = [
   {
+    id: "muestra-02",
+    titulo: "Muestra 02 · La conversación que nunca ocurrió (versión JG)",
+    nota: "Borrador v6 · 51 s · 9:16 · reescritura editorial: un solo filósofo, historia con tensión y resolución · voz y música sintéticas · imágenes generadas con IA",
+    video: "/lab/studio/muestra-02.mp4",
+    poster: "/lab/studio/muestra-02.jpg",
+    guion: [
+      "¿Cuántas noches has perdido discutiendo con alguien que ni siquiera está ahí?",
+      "Envías un mensaje. Revisas el teléfono. Imaginas qué quiso decir. Preparas respuestas para preguntas que nadie te ha hecho.",
+      "Y sin darte cuenta, conviertes una posibilidad en un problema real. Sufres por una conversación que todavía no existe.",
+      "Séneca reflexionaba sobre esto: muchas veces sufrimos más por lo que imaginamos que por lo que realmente sucede. (Cartas a Lucilio, 13 — paráfrasis)",
+      "No puedes controlar lo que alguien piensa de ti. Pero sí puedes decidir cuánto espacio le das en tu mente.",
+      "Esta noche, recupera tu tranquilidad.",
+      "No todas las conversaciones merecen suceder dos veces.",
+    ],
+  },
+  {
     id: "muestra-01",
-    titulo: "Muestra 01 · Estoicismo moderno",
+    titulo: "Muestra 01 · Estoicismo moderno (v5, primera versión)",
     nota: "Borrador v5 · 50 s · 9:16 · voz y música sintéticas · imágenes generadas con IA",
     video: "/lab/studio/muestra-01.mp4",
     poster: "/lab/studio/muestra-01.jpg",
@@ -33,8 +51,13 @@ export default function StudioLab() {
         <h1 style={{ fontFamily: "var(--font-playfair, 'Playfair Display', serif)", fontSize: "2.2rem", margin: "8px 0 8px" }}>
           JG Content Studio
         </h1>
-        <p style={{ opacity: 0.75, marginBottom: 40 }}>
+        <p style={{ opacity: 0.75, marginBottom: 16 }}>
           Borradores de video para revisión. Nada de esto está publicado en redes.
+        </p>
+        <p style={{ marginBottom: 40 }}>
+          <Link href="/lab/studio/estudio" style={{ color: "#6ba5ff" }}>
+            Abrir herramientas: Script Lab · Memoria editorial · Director visual →
+          </Link>
         </p>
 
         {muestras.map((m) => (
