@@ -1,7 +1,10 @@
 """Crea y ejecuta experimentos a partir de un YAML; escribe el informe de la corrida."""
 import argparse
+import hashlib
 import json
 import os
+import platform
+import subprocess
 import sys
 import time
 import uuid
@@ -16,6 +19,7 @@ from agents.explorer import make_explorer              # noqa: E402
 from llm.mock_client import MockClient                 # noqa: E402
 from llm.ollama_client import OllamaClient             # noqa: E402
 from observability.audit import AuditLog               # noqa: E402
+from observability.board import events_from_file, render_html, render_text  # noqa: E402
 from orchestrator.engine import Engine                 # noqa: E402
 from orchestrator.resource_manager import Budgets, ResourceManager  # noqa: E402
 from security.policy_guard import PolicyGuard          # noqa: E402
@@ -35,6 +39,19 @@ def build_llm(cfg: dict, backend: str):
         return MockClient(MOCK_SCRIPTS)
     m = cfg["model"]
     return OllamaClient(m["name"], m.get("base_url", "http://127.0.0.1:11434"), think=m.get("think", False))
+
+
+def _run_meta(config_path, llm) -> dict:
+    meta = {"config_sha256": hashlib.sha256(open(config_path, "rb").read()).hexdigest(),
+            "python": platform.python_version(), "platform": platform.platform()}
+    try:
+        meta["code_commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                             text=True, timeout=5).stdout.strip() or None
+    except Exception:
+        meta["code_commit"] = None
+    if hasattr(llm, "describe"):
+        meta["llm"] = llm.describe()
+    return meta
 
 
 def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str | None = None,
@@ -60,7 +77,8 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
                     llm=llm, audit=audit, guard=PolicyGuard(int(cfg.get("autonomy_level", 0))),
                     resources=ResourceManager(b), temperature=cfg.get("temperature", 0.7),
                     seed=cfg.get("seed"), stop_file=os.path.join(storage, "STOP"),
-                    min_messages_before_finish=cfg.get("min_messages_before_finish", 4))
+                    min_messages_before_finish=cfg.get("min_messages_before_finish", 4),
+                    run_meta=_run_meta(config_path, llm))
     result = engine.run()
     audit.end_run(run_id, "finished", result["stop_reason"])
     ok, detail = AuditLog.verify(os.path.join(run_dir, "events.jsonl"))
@@ -70,6 +88,14 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
         json.dump({k: v for k, v in result.items() if k != "transcript"}, f, ensure_ascii=False, indent=2)
     with open(os.path.join(run_dir, "report.md"), "w", encoding="utf-8") as f:
         f.write(render_report(cfg, result))
+    evs = events_from_file(os.path.join(run_dir, "events.jsonl"))
+    title = f"{cfg['experiment_id']} · {run_id}" + (" · SIMULADO" if backend == "mock" else "")
+    with open(os.path.join(run_dir, "board.html"), "w", encoding="utf-8") as f:
+        f.write(render_html(evs, title, audit_ok=ok, audit_detail=detail))
+    with open(os.path.join(run_dir, "board.txt"), "w", encoding="utf-8") as f:
+        f.write(render_text(evs))
+    with open(os.path.join(run_dir, "config_snapshot.yaml"), "w", encoding="utf-8") as f:
+        yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
     return result
 
 

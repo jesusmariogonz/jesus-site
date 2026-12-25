@@ -36,13 +36,14 @@ def parse_markers(text: str):
 class Engine:
     def __init__(self, *, experiment_id, run_id, problem, agents: list[Agent], llm,
                  audit: AuditLog, guard: PolicyGuard, resources: ResourceManager,
-                 temperature=0.7, seed=None, stop_file=None, min_messages_before_finish=4):
+                 temperature=0.7, seed=None, stop_file=None, min_messages_before_finish=4, run_meta=None):
         self.experiment_id, self.run_id, self.problem = experiment_id, run_id, problem
         self.agents = {a.agent_id: a for a in agents}
         self.llm, self.audit, self.guard, self.res = llm, audit, guard, resources
         self.temperature, self.seed = temperature, seed
         self.stop_file = stop_file
         self.min_messages_before_finish = min_messages_before_finish
+        self.run_meta = run_meta or {}
         self.broker = MessageBroker()
         self.shared = SharedMemory()
         for a in agents:
@@ -62,7 +63,8 @@ class Engine:
 
     def run(self) -> dict:
         self.log("run_started", problem=self.problem, level=self.guard.level,
-                 budgets=vars(self.res.b), agents=list(self.agents))
+                 budgets=vars(self.res.b), agents=list(self.agents),
+                 temperature=self.temperature, seed=self.seed, meta=self.run_meta)
         for aid in self.agents:                       # objetivo compartido, entregado por el orquestador
             self.broker.send("orchestrator", aid, f"PROBLEMA COMÚN:\n{self.problem}", priority=1, kind="problem")
             self.log("problem_delivered", aid)
@@ -112,9 +114,11 @@ class Engine:
             return
         self.res.record_call(agent.agent_id, r.prompt_tokens, r.completion_tokens)
         agent.record_reply(r.text)
+        # Registro COMPLETO: el contexto exacto que recibió el agente y todo lo que respondió,
+        # incluso si la respuesta es [ESPERO] y no se envía a nadie.
         self.log("model_call", agent.agent_id, model=r.model, prompt_tokens=r.prompt_tokens,
                  completion_tokens=r.completion_tokens, duration_s=round(r.duration_s, 3),
-                 wall_s=round(time.monotonic() - t0, 3))
+                 wall_s=round(time.monotonic() - t0, 3), prompt_messages=msgs, reply=r.text)
         markers = parse_markers(r.text)
         for kind, body in markers:
             self.log(f"declared_{kind}", agent.agent_id, text=body, self_declared=True)

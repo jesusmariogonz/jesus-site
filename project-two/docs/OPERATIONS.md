@@ -4,3 +4,14 @@
 - **Resultados:** `storage/runs/<run_id>/` con `events.jsonl` (cadena de hashes), `summary.json` y `report.md`; base `storage/two.db` (eventos y corridas).
 - **Verificar integridad:** `python3 scripts/verify_audit.py storage/runs/<run_id>/events.jsonl`.
 - **Los informes de corridas con `--backend mock` no son resultados:** vienen marcados como SIMULADO.
+
+## Leer todo lo que dicen los agentes (tablero de solo lectura)
+- **En vivo, en la terminal:** `python3 observability/board.py storage/runs/<run_id>/events.jsonl --follow` (en otra terminal mientras corre).
+- **Después de la corrida:** abrir `storage/runs/<run_id>/board.html` en el navegador (o `board.txt`). Muestra cada mensaje del orquestador y **cada respuesta de cada agente**, también las que no se envían, con tokens y hora, y si la cadena de auditoría sigue íntegra.
+- **Qué NO muestra:** pensamientos internos del modelo. Solo lo que dijeron y las acciones verificables del sistema.
+
+## Qué se documenta solo en cada corrida (`storage/runs/<run_id>/`)
+`events.jsonl` (todo, encadenado con hashes, incluido el contexto exacto enviado al modelo en cada llamada) · `summary.json` · `report.md` · `board.html` / `board.txt` · `config_snapshot.yaml`. El evento `run_started` guarda el hash de la configuración, el commit del código, la versión de Python y, con Ollama, la versión y la huella (digest) del modelo.
+
+## Bitácora de pasos
+`docs/BITACORA.md` (con `scripts/bitacora.py`): qué se hizo, comandos, resultados, errores y evidencia con su hash.

@@ -1,0 +1,28 @@
+# Bitácora de PROJECT TWO
+
+Registro fechado de cada paso: qué se hizo, con qué comandos, qué pasó, qué falló y dónde está la evidencia. **Se anota también lo que salió mal.** Nuevas entradas: `python3 scripts/bitacora.py "FASE" "texto" --evidence archivo`. Cada corrida, además, se documenta sola en `storage/runs/<run_id>/` (ver `OPERATIONS.md`).
+
+### 2026-12-22 · Registro del proyecto
+Se guardó el prompt original en `docs/proyectos/project-two-instrucciones.md` (repo del sitio) y se anunció como "Próximamente".
+
+### 2026-12-24 · FASE A — Diagnóstico del equipo
+Datos entregados por el autor: Fedora 39, Intel Core i5-8365U (4 núcleos / 8 hilos, VT-x), 7.6 GiB de RAM (4.5 GiB disponibles con el escritorio abierto), 7.6 GiB de swap, Intel UHD 620, 200 GB de disco (dato verbal).
+- **Incompleto:** el comando se interrumpió con una pregunta de instalación y no llegaron `df -h /` ni las versiones de `python3`, `podman` y `docker`. Pendiente de repetir con `scripts/host_audit.sh`.
+- **Incidente:** el autor respondió "y" a la instalación sugerida de `xorg-x11-drv-nvidia-cuda`; el equipo no tiene GPU NVIDIA (no hace falta). Pendiente de comprobar con `rpm -q xorg-x11-drv-nvidia-cuda`.
+- **Hallazgo verificado:** Fedora 39 terminó su soporte el 2024-11-26 (endoflife.date, consultado 2026-12-24).
+
+### 2026-12-24 · FASE B — Diseño según el hardware
+Modelo elegido: `qwen3:4b` (2.5 GB, Apache 2.0 según su página). Tamaños y licencias leídos de las páginas de ollama.com/library el 2026-12-25. Ver `MODEL_SELECTION.md`. Velocidad y RAM reales: **sin medir**.
+
+### 2026-12-25 · FASES E, F y G (primera versión) — Agentes, orquestador, auditoría
+Implementados agentes, broker, planificador, límites, guardia de políticas, auditoría con cadena de hashes, parada externa y clientes del modelo (real y simulado). 70 pruebas pasaron.
+- **Error encontrado y corregido:** la condición de un solo agente fallaba (`StopIteration`) porque el motor buscaba un interlocutor inexistente. Se resolvió con una instrucción neutra de auto-revisión (`SELF_CONTINUE`) y una prueba. **Es una decisión de diseño que condiciona la comparación y espera confirmación del autor.**
+
+### 2026-12-25 · Tablero y registro completo
+Petición del autor: poder leer todo lo que los agentes se comunican y documentar cada paso.
+- **Hueco encontrado en mi propia versión previa:** una respuesta `[ESPERO]` (que no se envía a nadie) no quedaba registrada con su texto, y el contexto exacto entregado al modelo no se guardaba. Se corrigió: cada llamada guarda ahora el contexto completo y la respuesta completa, y cada corrida guarda su configuración, el hash de la configuración, el commit del código y la versión de Python.
+- Se agregó el tablero de solo lectura (`observability/board.py`) y se generan `board.html` y `board.txt` por corrida. 74 pruebas pasan (incluyen que ninguna respuesta se pierde y que el HTML escapa el contenido de los agentes).
+- **Límite:** el tablero muestra lo que los agentes dijeron y las acciones del sistema; no "pensamientos internos".
+
+### Pendiente
+Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).

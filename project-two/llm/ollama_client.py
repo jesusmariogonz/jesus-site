@@ -41,3 +41,18 @@ class OllamaClient:
             duration_s=time.monotonic() - t0,
             model=data.get("model", self.model),
         )
+
+    def describe(self) -> dict:
+        """Versión de Ollama y huella (digest) del modelo, para la reproducibilidad.
+        POR VALIDAR contra una instalación real de Ollama; si falla, devuelve el error en vez de inventar."""
+        info = {"model": self.model, "base_url": self.base_url}
+        try:
+            with urllib.request.urlopen(f"{self.base_url}/api/version", timeout=10) as r:
+                info["ollama_version"] = json.loads(r.read()).get("version")
+            with urllib.request.urlopen(f"{self.base_url}/api/tags", timeout=10) as r:
+                for m in json.loads(r.read()).get("models", []):
+                    if m.get("name") == self.model or m.get("model") == self.model:
+                        info["digest"] = m.get("digest")
+        except Exception as e:
+            info["describe_error"] = str(e)[:200]
+        return info

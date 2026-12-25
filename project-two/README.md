@@ -8,7 +8,7 @@ Laboratorio local para estudiar cómo dos agentes con **el mismo modelo** pero d
 
 | Pieza | Estado |
 |---|---|
-| Orquestador, broker, planificador, límites, guardia de políticas, auditoría con hashes | **Implementado y probado** (70 pruebas, `pytest`) usando un modelo **simulado** |
+| Orquestador, broker, planificador, límites, guardia de políticas, auditoría con hashes, tablero de lectura | **Implementado y probado** (75 pruebas, `pytest`) usando un modelo **simulado** |
 | Cliente de Ollama | Implementado; probado solo contra una respuesta simulada. **No probado con un modelo real** |
 | Modelo local (`qwen3:4b`) | **No instalado ni validado**: requiere el equipo del autor (ver `docs/INSTALLATION.md`) |
 | Aislamiento de red / contenedores sin privilegios | **Solo diseñado** (ver `docs/SECURITY.md`). Sin pruebas todavía |
@@ -30,4 +30,4 @@ Con Ollama y el modelo ya descargados: `--backend ollama` (ver `docs/INSTALLATIO
 ## Mapa
 `agents/` agentes y prompts · `orchestrator/` motor, planificador, broker, límites · `security/` guardia de políticas · `observability/` auditoría · `llm/` clientes del modelo · `experiments/` experimentos · `scripts/` auditoría del equipo, benchmark, parada · `tests/` · `docs/`.
 
-Documentos: ARCHITECTURE, SECURITY, MODEL_SELECTION, INSTALLATION, OPERATIONS, EXPERIMENT_PROTOCOL, METRICS, CHANGELOG. El conjunto de problemas propuesto está en `docs/proyectos/project-two-problemas.md` del repositorio del sitio.
+Bitácora de cada paso: `docs/BITACORA.md`. Tablero de lectura: `observability/board.py`. Documentos: ARCHITECTURE, SECURITY, MODEL_SELECTION, INSTALLATION, OPERATIONS, EXPERIMENT_PROTOCOL, METRICS, CHANGELOG. El conjunto de problemas propuesto está en `docs/proyectos/project-two-problemas.md` del repositorio del sitio.
