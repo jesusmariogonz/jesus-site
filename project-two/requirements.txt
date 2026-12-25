@@ -2,3 +2,4 @@
 PyYAML==6.0.3
 pytest==9.1.1
 streamlit==1.69.0
+zstandard==0.26.0  # solo para scripts/extract_zst.py (extraer .tar.zst sin el programa zstd)

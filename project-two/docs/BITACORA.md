@@ -34,5 +34,10 @@ Petición del autor: asegurar que una futura memoria compartida quede registrada
 ### 2026-12-25 · FASE C/D — Autorización de instalar y límite del asistente
 El autor autorizó instalar. **El asistente no tiene acceso al equipo del autor** (la sesión no tiene ninguna computadora conectada), por lo que no se ejecutó nada allí. Se escribió una guía paso a paso (`INSTALLATION.md`): el autor corre cada comando y pega la salida. Las instrucciones oficiales de Ollama se consultaron en `docs/linux.mdx` de su repositorio el 2026-12-25; la variante sin permisos de administrador es adaptación nuestra, sin probar. La actualización de Fedora se separó como decisión aparte.
 
+### 2026-12-25 · FASE C — Primer intento de instalación: errores de `dnf` en Fedora 39
+El autor corrió `sudo dnf install -y git zstd`. Salida (parcial, pegada por el autor): `rpmfusion-nonfree-nvidia-driver` falló con 404 en su metalink de Fedora 39 y fue descartado; el repositorio COPR de PyCharm también se descartó; `git` ya estaba instalado (2.47.0); **`zstd`: "No hay coincidencias"**, y la transacción terminó en error (no se instaló nada).
+- **Causa probable (no verificada):** Fedora 39 terminó su soporte el 2024-11-26 y sus repositorios ya no están en las rutas habituales.
+- **Respuesta:** no se tocan los repositorios del sistema. Se agregó `scripts/extract_zst.py` (extrae `.tar.zst` con Python, sin `zstd` ni sudo, extracción segura) con 2 pruebas (conserva el bit ejecutable; rechaza rutas fuera de la carpeta). 92 pruebas pasan. Pendiente: que el autor compruebe `rpm -q zstd` y `rpm -q xorg-x11-drv-nvidia-cuda`.
+
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).

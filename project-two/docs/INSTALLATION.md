@@ -6,8 +6,9 @@
 ## 0. Antes de empezar (lectura)
 ```bash
 rpm -q xorg-x11-drv-nvidia-cuda          # si aparece instalado: avisar; el equipo no tiene GPU NVIDIA
-command -v git zstd python3              # si falta git o zstd: sudo dnf install -y git zstd
+command -v git python3 zstd              # zstd puede faltar: NO lo instales con dnf (ver nota); usamos un script
 ```
+**Nota (2026-12-25):** en Fedora 39 `dnf` ya no funciona bien: el repositorio `rpmfusion-nonfree-nvidia-driver` responde 404 y `dnf install zstd` dijo "No hay coincidencias". Es consecuencia de que Fedora 39 terminó su soporte; **no se arregla tocando repositorios a ciegas**. Por eso la instalación de abajo evita `dnf`. (Esto es un motivo más para reinstalar una versión vigente.)
 
 ## 1. Obtener el laboratorio y verificar el código (no toca el sistema)
 ```bash
@@ -24,7 +25,9 @@ bash scripts/host_audit.sh | tee host_audit.txt
 Fuente oficial: `docs/linux.mdx` del repositorio de Ollama (consultada el 2026-12-25) indica `curl -fsSL https://ollama.com/install.sh | sh` o la instalación manual del paquete `ollama-linux-amd64.tar.zst` en `/usr`. **La variante de abajo, en tu carpeta personal, es una adaptación nuestra, sin probar**: si no arranca, usar la instalación oficial.
 ```bash
 mkdir -p ~/two-lab/ollama ~/two-lab/models
-curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst | tar --zstd -x -C ~/two-lab/ollama
+# Sin el programa zstd ni sudo: extrae con Python (usa la biblioteca zstandard del entorno del paso 1).
+python3 scripts/extract_zst.py https://ollama.com/download/ollama-linux-amd64.tar.zst ~/two-lab/ollama
+# (si ya tienes zstd: curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst | tar --zstd -x -C ~/two-lab/ollama)
 ~/two-lab/ollama/bin/ollama -v
 ```
 Terminal 1 (servidor, solo en 127.0.0.1 por defecto):
