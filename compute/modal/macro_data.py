@@ -141,13 +141,24 @@ def _alinear_point_in_time(vintages: pd.DataFrame, fechas_backtest: pd.DatetimeI
     if vintages.empty:
         return pd.Series(index=fechas_backtest, dtype=float)
 
+    # merge_asof exige que las columnas de fecha de ambos lados tengan
+    # EXACTAMENTE la misma unidad de datetime64 (p.ej. [s] vs [us] ya
+    # truena con MergeError) -- fechas_backtest llega con la unidad que
+    # le haya dado yfinance/pandas en ese momento, que no siempre
+    # coincide con la de pd.to_datetime() sobre el JSON de FRED. Se
+    # normalizan ambos lados a [ns] para no depender de eso. Visto en
+    # vivo: sin esto, el error queda atrapado por el try/except de
+    # construir_macro() y la columna entera sale en NaN sin aviso.
+    vintages = vintages.copy()
+    vintages["fecha_dato"] = vintages["fecha_dato"].astype("datetime64[ns]")
+    vintages["publicado_el"] = vintages["publicado_el"].astype("datetime64[ns]")
     vintages = vintages.sort_values("publicado_el")
     primeras_publicaciones = (
         vintages.loc[vintages.groupby("fecha_dato")["publicado_el"].idxmin()]
         [["publicado_el", "fecha_dato"]].sort_values("publicado_el")
     )
 
-    fechas_ordenadas = pd.DatetimeIndex(fechas_backtest).sort_values()
+    fechas_ordenadas = pd.DatetimeIndex(fechas_backtest).astype("datetime64[ns]").sort_values()
     pit = pd.merge_asof(
         pd.DataFrame({"fecha_backtest": fechas_ordenadas}),
         primeras_publicaciones,
