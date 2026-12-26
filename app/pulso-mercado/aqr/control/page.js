@@ -1,0 +1,196 @@
+"use client";
+
+/* Control Center de AQR — /pulso-mercado/aqr/control. Clave propia
+   (AQR_CONTROL_SECRET) guardada solo en sessionStorage, mismo patrón que
+   /admin/llm y /admin/moderacion pero sin compartir su clave: este panel
+   puede pausar investigación y cambiar presupuesto, así que tiene su
+   propio secreto (ver blueprint FASE 1 §8). */
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+
+const CLAVE_STORAGE = "aqr_control_secret";
+const usd = (n) => `$${Number(n || 0).toFixed(2)}`;
+
+export default function AqrControlPage() {
+  const [secret, setSecret] = useState("");
+  const [listo, setListo] = useState(false);
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [guardando, setGuardando] = useState(false);
+
+  useEffect(() => {
+    const g = sessionStorage.getItem(CLAVE_STORAGE);
+    if (g) { setSecret(g); setListo(true); }
+  }, []);
+
+  async function cargar(s) {
+    setError(null);
+    try {
+      const res = await fetch("/api/aqr/control", { headers: { "x-admin-secret": s } });
+      if (res.status === 401) {
+        setError("Clave incorrecta.");
+        sessionStorage.removeItem(CLAVE_STORAGE);
+        setListo(false);
+        return;
+      }
+      setData(await res.json());
+    } catch {
+      setError("No se pudo cargar el estado de AQR.");
+    }
+  }
+
+  useEffect(() => {
+    if (listo) cargar(secret);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listo]);
+
+  async function actualizar(parcial) {
+    setGuardando(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/aqr/control", {
+        method: "POST",
+        headers: { "x-admin-secret": secret, "Content-Type": "application/json" },
+        body: JSON.stringify(parcial),
+      });
+      if (!res.ok) throw new Error();
+      await cargar(secret);
+    } catch {
+      setError("No se pudo guardar el cambio.");
+    } finally {
+      setGuardando(false);
+    }
+  }
+
+  if (!listo) {
+    return (
+      <div className="container admin-login">
+        <h1>AQR — Control Center</h1>
+        <form onSubmit={(e) => { e.preventDefault(); sessionStorage.setItem(CLAVE_STORAGE, secret); setListo(true); }}>
+          <input type="password" placeholder="Clave de control de AQR" value={secret}
+            onChange={(e) => setSecret(e.target.value)} autoFocus />
+          <button type="submit">Entrar</button>
+        </form>
+        {error && <p className="postura-aviso error">{error}</p>}
+      </div>
+    );
+  }
+
+  const c = data?.config;
+  const consumo = data?.consumoMes || 0;
+  const presupuesto = c?.presupuesto_mensual_usd || 0;
+  const pctConsumo = presupuesto ? Math.min(100, (consumo / presupuesto) * 100) : 0;
+
+  return (
+    <div className="container admin-moderacion">
+      <span className="pulsodash-eyebrow">
+        <Link href="/pulso-mercado/aqr">AQR</Link> · Control Center
+      </span>
+      <h1>Control Center</h1>
+      <p className="admin-moderacion-sub">
+        Aquí se pausa o activa la investigación autónoma y se fijan sus límites. No ejecuta código ni
+        toca dinero real — ver{" "}
+        <a href="/docs/aqr/01-architecture-blueprint.md" target="_blank" rel="noopener noreferrer">
+          el blueprint
+        </a>{" "}
+        §8 (plan de seguridad).
+      </p>
+      {error && <p className="postura-aviso error">{error}</p>}
+      {!data && !error && <p>Cargando…</p>}
+      {data && (
+        <>
+          <h2 className="admin-moderacion-seccion">Estado</h2>
+          <table className="admin-llm-tabla">
+            <tbody>
+              <tr>
+                <td>Investigación autónoma</td>
+                <td>
+                  <strong style={{ color: c.pausado ? "#dc2626" : "#16a34a" }}>
+                    {c.pausado ? "PAUSADA" : "ACTIVA"}
+                  </strong>{" "}
+                  <button disabled={guardando} onClick={() => actualizar({ pausado: !c.pausado })}>
+                    {c.pausado ? "Activar" : "Pausar"}
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Consumo del mes / presupuesto</td>
+                <td>{usd(consumo)} / {usd(presupuesto)} ({pctConsumo.toFixed(1)}%)</td>
+              </tr>
+              <tr>
+                <td>Sesiones (completadas / en curso / saltadas por presupuesto / error)</td>
+                <td>
+                  {data.sesionesPorEstado.COMPLETADO} / {data.sesionesPorEstado.EN_CURSO} /{" "}
+                  {data.sesionesPorEstado.SALTADO_PRESUPUESTO} / {data.sesionesPorEstado.ERROR}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 className="admin-moderacion-seccion">Límites</h2>
+          <table className="admin-llm-tabla">
+            <tbody>
+              <tr>
+                <td>Presupuesto mensual (USD)</td>
+                <td>
+                  <input
+                    type="number" min="0" step="1" defaultValue={c.presupuesto_mensual_usd}
+                    onBlur={(e) => {
+                      const v = Number(e.target.value);
+                      if (v !== c.presupuesto_mensual_usd) actualizar({ presupuesto_mensual_usd: v });
+                    }}
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Experimentos máx. por mes</td>
+                <td>
+                  <input
+                    type="number" min="0" step="1" defaultValue={c.limite_experimentos_mes}
+                    onBlur={(e) => {
+                      const v = Number(e.target.value);
+                      if (v !== c.limite_experimentos_mes) actualizar({ limite_experimentos_mes: v });
+                    }}
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Duración máx. por ciclo (minutos)</td>
+                <td>
+                  <input
+                    type="number" min="0" step="1" defaultValue={c.limite_ciclo_minutos}
+                    onBlur={(e) => {
+                      const v = Number(e.target.value);
+                      if (v !== c.limite_ciclo_minutos) actualizar({ limite_ciclo_minutos: v });
+                    }}
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 className="admin-moderacion-seccion">Jobs de cómputo recientes</h2>
+          <table className="admin-llm-tabla">
+            <thead><tr><th>Tipo</th><th>Proveedor</th><th>Estado</th><th>Duración</th><th>Costo</th><th>Cuándo</th></tr></thead>
+            <tbody>
+              {data.jobsRecientes.map((j) => (
+                <tr key={j.id}>
+                  <td>{j.tipo}</td>
+                  <td>{j.proveedor}</td>
+                  <td>{j.estado}</td>
+                  <td>{j.duracion_ms ? `${Math.round(j.duracion_ms / 1000)}s` : "—"}</td>
+                  <td>{usd(j.costo_usd)}</td>
+                  <td>{new Date(j.created_at).toLocaleString("es-MX")}</td>
+                </tr>
+              ))}
+              {data.jobsRecientes.length === 0 && (
+                <tr><td colSpan={6}>Aún no se ha ejecutado ningún job de cómputo (el Research Engine llega en FASE 3).</td></tr>
+              )}
+            </tbody>
+          </table>
+        </>
+      )}
+    </div>
+  );
+}
