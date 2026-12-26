@@ -22,7 +22,7 @@ def build() -> dict:
         cfg.update(experiment_id=f"TWO-{tid}", title=f"{m.ID} · {m.TITLE}", problem_file="problem.md",
                    min_messages_before_finish=4)
         cfg["budgets"] = {**BASE["budgets"], "max_messages": 10, "max_tokens_total": 2400, "max_tokens_per_agent": 1400,
-                          "max_seconds": 2400, "max_model_calls": 12, "max_tokens_per_reply": 260}
+                          "max_seconds": 2400, "max_model_calls": 12, "max_tokens_per_reply": 380}
         if getattr(m, "PRIVATE", None):
             cfg["private_context"] = {}
             for aid, txt in m.PRIVATE.items():

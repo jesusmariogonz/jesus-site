@@ -11,4 +11,4 @@ Diseño:
 
 Formato de la respuesta final: una lista numerada, un defecto por línea.
 
-Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado.
+Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado. Escriban esa línea AL FINAL de un mensaje corto (sin razonar antes en ese mensaje) para que no se corte.

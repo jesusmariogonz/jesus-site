@@ -117,3 +117,7 @@ Evidencia: `docs/evidencia/TWO-001-rapida-20261225-163412.md`. Corrida `20261225
 
 ### Pendiente
 Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); aislamiento y su evidencia (FASE H); dashboard Streamlit en vivo (FASE I); evaluación independiente; ejecutar TWO-001 con el modelo real (FASE J).
+
+### 2026-12-26 · Piloto técnico T6 (agente solo): hallazgo de instrumentación
+- Corrida `20261226-120816`/`121414` (agente solo, 426 s, 4 llamadas, 730 tokens generados, 4876 de prompt): el razonamiento llegó a la solución correcta (Ana verde-perro, Beto azul-pez, Carla rojo-gato, Diego amarillo-loro), pero la única `RESPUESTA FINAL:` quedó **cortada** por el tope de respuesta ("…Carla: rojo,") y no se reemitió; el calificador la marcó incorrecta. Es un artefacto de medición, no de razonamiento.
+- Cambios: el protocolo pide la línea final en un mensaje corto aparte; tope por respuesta 260 → 380 tokens; `final_answer` prefiere una respuesta final completa sobre una cortada. 124 pruebas. Las corridas del piloto previo no son comparables con las nuevas.

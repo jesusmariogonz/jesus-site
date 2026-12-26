@@ -21,7 +21,7 @@ budgets:
   max_model_calls: 12
   max_files: 0
   max_tool_uses: 0
-  max_tokens_per_reply: 260
+  max_tokens_per_reply: 380
   max_memory_value_chars: 2000
   max_memory_items: 50
 private_context:

@@ -14,4 +14,4 @@ Reglas (todas deben cumplirse):
 
 Formato de la respuesta final: siete líneas, una por día, así: «Lun: Ana, Beto», «Mar: ...», hasta «Dom: ...».
 
-Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado.
+Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado. Escriban esa línea AL FINAL de un mensaje corto (sin razonar antes en ese mensaje) para que no se corte.

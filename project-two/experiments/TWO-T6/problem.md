@@ -4,4 +4,4 @@ Cuatro personas (Ana, Beto, Carla y Diego) usan cada una un color distinto (rojo
 
 Formato de la respuesta final: «Ana: <color>, <mascota>; Beto: ...; Carla: ...; Diego: ...».
 
-Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado.
+Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado. Escriban esa línea AL FINAL de un mensaje corto (sin razonar antes en ese mensaje) para que no se corte.

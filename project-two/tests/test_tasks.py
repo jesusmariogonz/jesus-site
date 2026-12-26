@@ -109,3 +109,10 @@ def test_filosoficas_sin_calificador_y_final():
 def test_todas_cargan_y_traen_protocolo():
     for k, m in load_all().items():
         assert "RESPUESTA FINAL" in m.PROBLEM, k
+
+
+def test_final_answer_prefiere_completa_sobre_cortada():
+    ev = [{"type": "model_call", "payload": {"reply": "RESPUESTA FINAL: A=1, B=2", "truncated": False}},
+          {"type": "model_call", "payload": {"reply": "RESPUESTA FINAL: A=1, B=", "truncated": True}}]
+    assert final_answer(ev) == "A=1, B=2"
+    assert final_answer(ev[1:]) == "A=1, B="

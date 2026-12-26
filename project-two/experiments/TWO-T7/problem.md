@@ -4,4 +4,4 @@ Deben dimensionar un clúster que guarda un conjunto de datos de 96 GB. Hay que 
 
 Formato de la respuesta final: «n=<n>, r=<GB>, k=<k>; costo=<USD>».
 
-Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado.
+Cuando lleguen a una solución, UNO de ustedes escribe una línea que empiece con «RESPUESTA FINAL:» seguida de la solución en el formato indicado. No inventen datos que no estén en el enunciado. Escriban esa línea AL FINAL de un mensaje corto (sin razonar antes en ese mensaje) para que no se corte.
