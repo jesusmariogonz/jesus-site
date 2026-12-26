@@ -57,7 +57,9 @@ export default async function AqrHipotesisPage() {
 
             {hipotesis.length === 0 ? (
               <p className="activo-descripcion">
-                Todavía no hay hipótesis registradas — el motor de HYPOTHESIZE se construye en <strong>FASE 3</strong>.
+                Todavía no hay hipótesis registradas — se formulan con Claude al correr un ciclo desde el{" "}
+                <Link href="/pulso-mercado/aqr/control">Control Center</Link> (una fuente no siempre deriva
+                en una hipótesis testeable: AQR lo dice cuando descarta una, no fuerza una débil).
               </p>
             ) : (
               <table className="admin-llm-tabla">

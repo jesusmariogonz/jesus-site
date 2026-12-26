@@ -53,9 +53,13 @@ export default async function AqrDashboardPage() {
           <a href="/docs/aqr/01-architecture-blueprint.md" target="_blank" rel="noopener noreferrer">
             el blueprint de arquitectura
           </a>
-          . Está en <strong>FASE 2 (Foundation)</strong>: esta interfaz y su base de datos ya existen;
-          la investigación automática (FASE 3) y el entrenamiento de modelos (FASE 4) todavía no corren,
-          así que los números de abajo están en cero a propósito — nunca se muestra un dato inventado.
+          . Está en <strong>FASE 3 (Research Engine)</strong>: DISCOVER (arXiv), HYPOTHESIZE, DESIGN y DECIDE
+          ya corren de verdad (disparo manual desde el{" "}
+          <Link href="/pulso-mercado/aqr/control">Control Center</Link>). EXPERIMENT corre contra un proveedor
+          de cómputo <strong>SIMULADO</strong> mientras no haya cuenta de Modal — nunca se presenta un
+          resultado simulado como un backtest real. El entrenamiento de modelos propios (FASE 4) está en
+          <Link href="/pulso-mercado/aqr/modelos"> Model Intelligence</Link>: con arquitectura lista, pendiente de
+          suficiente evidencia real.
         </p>
 
         {errorCarga && (
@@ -92,7 +96,7 @@ export default async function AqrDashboardPage() {
               {ultimasSesiones.length === 0 ? (
                 <p className="activo-descripcion">
                   Todavía no se ha ejecutado ningún ciclo DISCOVER→DECIDE. Se activa manualmente desde el{" "}
-                  <Link href="/pulso-mercado/aqr/control">Control Center</Link> en FASE 3.
+                  <Link href="/pulso-mercado/aqr/control">Control Center</Link>.
                 </p>
               ) : (
                 <table className="admin-llm-tabla">

@@ -43,7 +43,8 @@ export default async function AqrExploradorPage() {
 
         {!errorCarga && fuentes.length === 0 && (
           <p className="activo-descripcion">
-            Todavía no hay fuentes registradas — el motor de DISCOVER se construye en <strong>FASE 3</strong>.
+            Todavía no hay fuentes registradas — se registran al correr un ciclo desde el{" "}
+            <Link href="/pulso-mercado/aqr/control">Control Center</Link>.
           </p>
         )}
 

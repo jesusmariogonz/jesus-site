@@ -18,6 +18,8 @@ export default function AqrControlPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [guardando, setGuardando] = useState(false);
+  const [corriendoCiclo, setCorriendoCiclo] = useState(false);
+  const [resultadoCiclo, setResultadoCiclo] = useState(null);
 
   useEffect(() => {
     const g = sessionStorage.getItem(CLAVE_STORAGE);
@@ -60,6 +62,25 @@ export default function AqrControlPage() {
       setError("No se pudo guardar el cambio.");
     } finally {
       setGuardando(false);
+    }
+  }
+
+  async function ejecutarCiclo() {
+    setCorriendoCiclo(true);
+    setResultadoCiclo(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/aqr/ciclo", {
+        method: "POST",
+        headers: { "x-admin-secret": secret },
+      });
+      const json = await res.json().catch(() => null);
+      setResultadoCiclo(json || { ok: false, error: `La API respondió ${res.status}.` });
+      await cargar(secret);
+    } catch (e) {
+      setResultadoCiclo({ ok: false, error: e.message || "No se pudo ejecutar el ciclo." });
+    } finally {
+      setCorriendoCiclo(false);
     }
   }
 
@@ -127,6 +148,64 @@ export default function AqrControlPage() {
               </tr>
             </tbody>
           </table>
+
+          <h2 className="admin-moderacion-seccion">Proveedor de cómputo (Compute Provider Interface)</h2>
+          <table className="admin-llm-tabla">
+            <thead><tr><th>Proveedor</th><th>Estado</th></tr></thead>
+            <tbody>
+              {(data.proveedoresComputo || []).map((p) => (
+                <tr key={p.nombre}>
+                  <td>{p.nombre}</td>
+                  <td>
+                    {p.nombre === "mock" ? (
+                      <span style={{ color: "#f59e0b" }}>SIMULADO — prueba de interfaz, nunca un backtest real</span>
+                    ) : p.disponible ? (
+                      <span style={{ color: "#16a34a" }}>REAL — activo</span>
+                    ) : (
+                      <span style={{ color: "#6b7280" }}>PENDIENTE DE INFRAESTRUCTURA — sin MODAL_ENDPOINT_URL (ver docs/aqr/04-compute-provider.md)</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h2 className="admin-moderacion-seccion">Ejecutar un ciclo de investigación</h2>
+          <p className="admin-moderacion-sub">
+            Corre DISCOVER → HYPOTHESIZE → DESIGN → EXPERIMENT → DECIDE una sola vez, ahora mismo. DISCOVER,
+            HYPOTHESIZE, DESIGN y DECIDE son reales (arXiv + Claude). EXPERIMENT corre contra el proveedor de
+            cómputo de arriba — hoy SIMULADO mientras no haya cuenta de Modal.
+          </p>
+          <button disabled={corriendoCiclo || c.pausado} onClick={ejecutarCiclo}>
+            {corriendoCiclo ? "Ejecutando…" : "Ejecutar ciclo manual"}
+          </button>
+          {c.pausado && <p className="postura-aviso">Activa la investigación autónoma arriba antes de correr un ciclo.</p>}
+          {resultadoCiclo && (
+            <div className="rr-callout" style={{ marginTop: "1rem" }}>
+              {resultadoCiclo.saltado && <p>Ciclo saltado: {resultadoCiclo.razon}</p>}
+              {resultadoCiclo.error && !resultadoCiclo.saltado && <p className="postura-aviso error">Error: {resultadoCiclo.error}</p>}
+              {resultadoCiclo.etapas && (
+                <ul>
+                  {Object.entries(resultadoCiclo.etapas).map(([etapa, r]) => (
+                    <li key={etapa}>
+                      <strong>{etapa.toUpperCase()}</strong>:{" "}
+                      {r.ok === false ? `no corrió — ${r.razon || r.error || "sin detalle"}` : (
+                        <>
+                          {r.simulado && <span style={{ color: "#f59e0b" }}>SIMULADO</span>}
+                          {r.real && !r.simulado && <span style={{ color: "#16a34a" }}>REAL</span>}
+                          {r.viable === false && ` — hipótesis descartada: ${r.razon}`}
+                          {r.hipotesis && ` — ${r.hipotesis.codigo}: ${r.hipotesis.nombre}`}
+                          {r.experimento && ` — experimento #${r.experimento.id}`}
+                          {r.decision && ` — ${r.decision.siguiente_paso}`}
+                          {r.advertencia && <em> ({r.advertencia})</em>}
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
 
           <h2 className="admin-moderacion-seccion">Límites</h2>
           <table className="admin-llm-tabla">

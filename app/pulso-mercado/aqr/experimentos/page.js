@@ -41,7 +41,10 @@ export default async function AqrExperimentosPage() {
 
         {!errorCarga && experimentos.length === 0 && (
           <p className="activo-descripcion">
-            Todavía no hay experimentos — el motor de EXPERIMENT/VALIDATE se construye en <strong>FASE 3</strong>.
+            Todavía no hay experimentos — DESIGN crea uno al correr un ciclo desde el{" "}
+            <Link href="/pulso-mercado/aqr/control">Control Center</Link>. EXPERIMENT corre contra la Compute
+            Provider Interface: hoy siempre <strong>SIMULADO</strong> (sin cuenta de Modal todavía) — ver{" "}
+            <a href="/docs/aqr/04-compute-provider.md" target="_blank" rel="noopener noreferrer">cómo activarlo</a>.
           </p>
         )}
 
@@ -53,13 +56,20 @@ export default async function AqrExperimentosPage() {
               <p className="activo-descripcion">Sin resultados todavía.</p>
             ) : (
               <table className="admin-llm-tabla">
-                <thead><tr><th>Corrida</th><th>Veredicto</th><th>Métricas</th></tr></thead>
+                <thead><tr><th>Corrida</th><th>Proveedor</th><th>Veredicto</th><th>Métricas</th></tr></thead>
                 <tbody>
                   {e.resultados.map((r) => (
                     <tr key={r.id}>
                       <td>{new Date(r.created_at).toLocaleString("es-MX")}</td>
+                      <td>
+                        {r.proveedor === "mock" ? (
+                          <span style={{ color: "#f59e0b" }}>SIMULADO</span>
+                        ) : (
+                          <span style={{ color: "#16a34a" }}>REAL ({r.proveedor})</span>
+                        )}
+                      </td>
                       <td>{r.veredicto || "—"}</td>
-                      <td><code>{JSON.stringify(r.metricas)}</code></td>
+                      <td><code>{r.metricas ? JSON.stringify(r.metricas) : "sin métricas (simulado)"}</code></td>
                     </tr>
                   ))}
                 </tbody>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { absUrl } from "@/lib/site";
 import AqrSubnav from "@/components/AqrSubnav";
-import { listResearchDecisions } from "@/lib/aqr/db";
+import { listResearchDecisions, listLearningRecords } from "@/lib/aqr/db";
 
 export const dynamic = "force-dynamic";
 
@@ -13,9 +13,9 @@ export const metadata = {
 };
 
 export default async function AqrConocimientoPage() {
-  let decisiones = [], errorCarga = null;
+  let decisiones = [], aprendizajes = [], errorCarga = null;
   try {
-    decisiones = await listResearchDecisions(20);
+    [decisiones, aprendizajes] = await Promise.all([listResearchDecisions(20), listLearningRecords(20)]);
   } catch (err) {
     errorCarga = err.message || String(err);
   }
@@ -31,12 +31,14 @@ export default async function AqrConocimientoPage() {
         <p className="activo-descripcion">
           Memoria estructurada de todo lo que AQR ha aprendido, incluidos los experimentos fallidos — un
           rechazo documentado aquí evita que AQR vuelva a proponer la misma hipótesis sin saberlo. La
-          búsqueda semántica (pgvector sobre <code>research_sources</code> e <code>hypotheses</code>) se
-          activa en <strong>FASE 3</strong>, junto con el importador de solo lectura del historial de{" "}
+          búsqueda semántica (pgvector sobre <code>research_sources</code> e <code>hypotheses</code>) y el
+          importador de solo lectura del historial de{" "}
           <a href="https://github.com/jesusmariogonz/pulso-research-lab" target="_blank" rel="noopener noreferrer">
             pulso-research-lab
           </a>{" "}
-          (decisión ya tomada: AQR debe conocer esos 26+ experimentos para no re-investigarlos).
+          siguen pendientes (decisión ya tomada: AQR debe conocer esos 26+ experimentos para no
+          re-investigarlos) — mientras tanto, lo que sigue abajo son los aprendizajes y decisiones reales
+          que AQR ya está acumulando desde su propio ciclo.
         </p>
 
         {errorCarga && (
@@ -47,13 +49,35 @@ export default async function AqrConocimientoPage() {
           <div className="activo-bloque">
             <h2>Últimas decisiones de qué investigar después</h2>
             {decisiones.length === 0 ? (
-              <p className="activo-descripcion">Todavía no hay decisiones registradas (etapa DECIDE, FASE 3).</p>
+              <p className="activo-descripcion">Todavía no hay decisiones registradas (etapa DECIDE).</p>
             ) : (
               <table className="admin-llm-tabla">
                 <thead><tr><th>Siguiente paso</th><th>Razón</th><th>Cuándo</th></tr></thead>
                 <tbody>
                   {decisiones.map((d) => (
                     <tr key={d.id}><td>{d.siguiente_paso}</td><td>{d.razon}</td><td>{new Date(d.created_at).toLocaleString("es-MX")}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        )}
+
+        {!errorCarga && (
+          <div className="activo-bloque">
+            <h2>Aprendizajes registrados</h2>
+            {aprendizajes.length === 0 ? (
+              <p className="activo-descripcion">Todavía no hay aprendizajes registrados.</p>
+            ) : (
+              <table className="admin-llm-tabla">
+                <thead><tr><th>Tipo</th><th>Contenido</th><th>Hipótesis</th><th>Cuándo</th></tr></thead>
+                <tbody>
+                  {aprendizajes.map((a) => (
+                    <tr key={a.id}>
+                      <td>{a.tipo}</td><td>{a.contenido}</td>
+                      <td>{a.hipotesis_codigo ? <code>{a.hipotesis_codigo}</code> : "—"}</td>
+                      <td>{new Date(a.created_at).toLocaleString("es-MX")}</td>
+                    </tr>
                   ))}
                 </tbody>
               </table>

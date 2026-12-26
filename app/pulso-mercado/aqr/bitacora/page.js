@@ -40,7 +40,10 @@ export default async function AqrBitacoraPage() {
         )}
 
         {!errorCarga && eventos.length === 0 && (
-          <p className="activo-descripcion">Todavía no hay actividad registrada — AQR está en FASE 2 (Foundation), sin ciclos autónomos activos todavía.</p>
+          <p className="activo-descripcion">
+            Todavía no hay actividad registrada — corre un ciclo desde el{" "}
+            <Link href="/pulso-mercado/aqr/control">Control Center</Link> para que aparezca aquí.
+          </p>
         )}
 
         {!errorCarga && eventos.length > 0 && (

@@ -6,6 +6,7 @@ import {
   contarSesionesPorEstado,
   listComputeJobs,
 } from "@/lib/aqr/db";
+import { listarProveedores } from "@/lib/aqr/compute";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -29,7 +30,10 @@ export async function GET(request) {
     contarSesionesPorEstado(),
     listComputeJobs(20),
   ]);
-  return NextResponse.json({ config, consumoMes, sesionesPorEstado, jobsRecientes });
+  return NextResponse.json({
+    config, consumoMes, sesionesPorEstado, jobsRecientes,
+    proveedoresComputo: listarProveedores(),
+  });
 }
 
 const CLAVES_PERMITIDAS = new Set([

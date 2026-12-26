@@ -54,3 +54,13 @@ de forma segura).
 `npm run build` completo (795 páginas) sin errores nuevos — el único
 warning del build (`buscarProducto` no exportado de `lib/toolkit`) es
 preexistente, no relacionado con AQR.
+
+## Actualización — FASE 3 ya corre
+
+Lo de "Qué NO existe todavía" de arriba quedó desactualizado en varios
+puntos: DISCOVER/HYPOTHESIZE/DESIGN/DECIDE y la Compute Provider
+Interface (con Modal como proveedor real, código listo sin desplegar)
+ya corren — ver `03-research-engine.md` y `04-compute-provider.md`. El
+Learning Engine sigue sin datos (correcto: exige evidencia real, ver
+`05-learning-engine.md`) y `pgvector`/el importador de
+`pulso-research-lab` siguen pendientes.

@@ -311,3 +311,14 @@ Guardrails no negociables, todos verificables en el modelo de datos de §4:
 *Documento vivo: se ajusta si FASE 2 encuentra que algo de esto no aplica en
 la práctica. No reemplaza decisiones de producto — solo la forma técnica de
 llevarlas a cabo.*
+
+## Addendum (FASE 3) — Compute Provider Interface
+
+El plano de cómputo descrito en §2-3 (Modal) se implementó detrás de una
+interfaz explícita (`lib/aqr/compute/`), no como una dependencia directa:
+EXPERIMENT y el entrenamiento del Learning Engine hablan con
+`getComputeProvider()`, nunca con Modal directamente — así, correr sin
+cuenta de Modal (proveedor `mock`, siempre marcado SIMULADO en la
+interfaz) o migrar a otro proveedor más adelante no toca el Research
+Engine ni el Learning Engine. Detalle completo, incluida la activación
+real de Modal, en `04-compute-provider.md`.
