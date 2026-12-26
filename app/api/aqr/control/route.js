@@ -12,6 +12,7 @@ import {
   actualizarSesion,
   contarHipotesisPorEstado,
   registrarAprendizaje,
+  listExperimentsConResultados,
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
@@ -34,6 +35,31 @@ export async function GET(request) {
   if (!autorizado(request)) {
     return NextResponse.json({ error: "No autorizado." }, { status: 401 });
   }
+
+  // Diagnóstico de solo lectura -- universo y último resultado real de
+  // cada experimento, para revisar retroactivamente si alguno quedó
+  // ambiguo (MIXED/INCONCLUSIVE) por poco poder estadístico (universo
+  // demasiado angosto), igual que se encontró en AQR-006.
+  if (new URL(request.url).searchParams.get("resumenExperimentos")) {
+    const experimentos = await listExperimentsConResultados(50);
+    const resumen = experimentos.map((e) => {
+      const ultimo = (e.resultados || [])[0] || null;
+      return {
+        experimentoId: e.id,
+        codigo: e.hipotesis_codigo,
+        nombre: e.hipotesis_nombre,
+        universo: e.config?.universo,
+        nUniverso: Array.isArray(e.config?.universo) ? e.config.universo.length : null,
+        seriesMacro: e.config?.series_macro,
+        clasificacion: ultimo?.clasificacion ?? null,
+        clasificacionRazon: ultimo?.clasificacion_razon ?? null,
+        metricas: ultimo?.metricas ?? null,
+        creadoEl: e.created_at,
+      };
+    });
+    return NextResponse.json({ resumen });
+  }
+
   const [config, consumoMes, sesionesPorEstado, jobsRecientes] = await Promise.all([
     getControlSettings(),
     getConsumoMes(),
