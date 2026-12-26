@@ -3,18 +3,27 @@ AQR — proveedor de cómputo Modal (compute/modal/app.py)
 ========================================================
 Implementación real de la Compute Provider Interface que define
 lib/aqr/compute/modal.js en el lado de Next.js. Este archivo está
-listo para desplegarse pero NO se despliega automáticamente — no hay
-cuenta de Modal configurada todavía (ver docs/aqr/04-compute-provider.md
-para los pasos exactos de activación).
+listo para desplegarse — ver docs/aqr/04-compute-provider.md para los
+pasos exactos de activación (incluye el workflow de GitHub Actions
+.github/workflows/deploy-modal.yml, para no depender de una terminal
+local).
+
+Las tres rutas viven bajo UNA sola app de FastAPI montada con
+@modal.asgi_app(), así que las tres comparten una única URL pública
+(https://<workspace>--aqr-compute-api.modal.run) — si cada función se
+expusiera por separado con @modal.fastapi_endpoint, Modal le asignaría
+a cada una su propio subdominio distinto, lo cual no calzaría con
+lib/aqr/compute/modal.js (que espera una sola MODAL_ENDPOINT_URL base
+con /submit, /status y /cancel como rutas).
 
 Contrato HTTP que implementa (debe calzar con lib/aqr/compute/modal.js):
-  POST /submit  body: {"tipo": "backtest"|"training", "payload": {...}}
+  POST {base}/submit  body: {"tipo": "backtest"|"training", "payload": {...}}
     -> {"jobId": "<call_id>", "estado": "CORRIENDO"}
-  GET  /status?jobId=...
+  GET  {base}/status?jobId=...
     -> {"jobId", "estado": "CORRIENDO"|"COMPLETADO"|"ERROR",
         "resultado": {...} | null, "error": str | null,
         "duracionMs": int | null, "costoUsd": float}
-  POST /cancel  body: {"jobId": "..."}
+  POST {base}/cancel  body: {"jobId": "..."}
     -> {"ok": bool}
 
 Autenticación: header "Authorization: Bearer <secreto>", el secreto vive
@@ -25,10 +34,10 @@ Recursos: CPU únicamente (cpu=1, memory=2048 MB, timeout=600s) — nunca
 GPU permanente, acorde al presupuesto del piloto (<= $50/mes).
 """
 
-import os
 import time
 
 import modal
+from fastapi import FastAPI, Header, HTTPException
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -47,11 +56,13 @@ app = modal.App("aqr-compute", image=image)
 
 # El secreto se crea una sola vez con:
 #   modal secret create aqr-webhook-secret AQR_WEBHOOK_SECRET=<valor-largo-aleatorio>
+# (el workflow de GitHub Actions ya lo hace solo, con --force, en cada corrida)
 # y ese mismo valor va en Vercel como MODAL_WEBHOOK_SECRET (ver docs/aqr/04-compute-provider.md).
 WEBHOOK_SECRET = modal.Secret.from_name("aqr-webhook-secret")
 
 
 def _autorizado(authorization: str | None) -> bool:
+    import os
     esperado = os.environ.get("AQR_WEBHOOK_SECRET")
     if not esperado or not authorization:
         return False
@@ -70,11 +81,11 @@ def run_training(payload: dict) -> dict:
     return ejecutar(payload)
 
 
-@app.function(secrets=[WEBHOOK_SECRET])
-@modal.fastapi_endpoint(method="POST")
-def submit(item: dict, authorization: str = None):
-    from fastapi import HTTPException
+web_app = FastAPI()
 
+
+@web_app.post("/submit")
+async def submit(item: dict, authorization: str | None = Header(default=None)):
     if not _autorizado(authorization):
         raise HTTPException(status_code=401, detail="No autorizado.")
 
@@ -90,11 +101,8 @@ def submit(item: dict, authorization: str = None):
     return {"jobId": call.object_id, "estado": "CORRIENDO"}
 
 
-@app.function(secrets=[WEBHOOK_SECRET])
-@modal.fastapi_endpoint(method="GET")
-def status(jobId: str, authorization: str = None):
-    from fastapi import HTTPException
-
+@web_app.get("/status")
+async def status(jobId: str, authorization: str | None = Header(default=None)):
     if not _autorizado(authorization):
         raise HTTPException(status_code=401, detail="No autorizado.")
 
@@ -113,11 +121,8 @@ def status(jobId: str, authorization: str = None):
         return {"jobId": jobId, "estado": "ERROR", "resultado": None, "error": str(err), "duracionMs": None, "costoUsd": 0}
 
 
-@app.function(secrets=[WEBHOOK_SECRET])
-@modal.fastapi_endpoint(method="POST")
-def cancel(item: dict, authorization: str = None):
-    from fastapi import HTTPException
-
+@web_app.post("/cancel")
+async def cancel(item: dict, authorization: str | None = Header(default=None)):
     if not _autorizado(authorization):
         raise HTTPException(status_code=401, detail="No autorizado.")
     try:
@@ -125,3 +130,10 @@ def cancel(item: dict, authorization: str = None):
         return {"ok": True}
     except Exception:
         return {"ok": False}
+
+
+@app.function(secrets=[WEBHOOK_SECRET])
+@modal.concurrent(max_inputs=20)
+@modal.asgi_app()
+def api():
+    return web_app

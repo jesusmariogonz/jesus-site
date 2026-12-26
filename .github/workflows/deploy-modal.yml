@@ -1,0 +1,48 @@
+name: Deploy AQR compute (Modal)
+
+# Despliega compute/modal/app.py al proveedor de cómputo real de AQR.
+# Corre en una máquina de GitHub, no en una computadora personal — ver
+# docs/aqr/04-compute-provider.md para el resto de la activación
+# (variables de Vercel: MODAL_ENDPOINT_URL, MODAL_WEBHOOK_SECRET,
+# AQR_COMPUTE_PROVIDER=modal).
+#
+# Requiere estos secretos del repo (Settings → Secrets and variables →
+# Actions → New repository secret):
+#   MODAL_TOKEN_ID, MODAL_TOKEN_SECRET  — de tu cuenta de Modal
+#   AQR_WEBHOOK_SECRET                  — mismo valor que MODAL_WEBHOOK_SECRET en Vercel
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "compute/modal/**"
+      - ".github/workflows/deploy-modal.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar Modal
+        # fastapi también localmente: modal deploy ejecuta app.py para
+        # descubrir las funciones (incluida la app de FastAPI que monta
+        # @modal.asgi_app()), no solo dentro del contenedor remoto.
+        run: pip install modal "fastapi[standard]"
+
+      - name: Crear/actualizar el secreto compartido del webhook
+        run: |
+          modal secret create aqr-webhook-secret \
+            AQR_WEBHOOK_SECRET="${{ secrets.AQR_WEBHOOK_SECRET }}" \
+            --force
+
+      - name: Desplegar compute/modal/app.py
+        run: modal deploy compute/modal/app.py
