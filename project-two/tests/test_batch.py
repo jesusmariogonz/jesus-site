@@ -103,3 +103,16 @@ def test_export_ciego(tmp_path):
     blind, key = m.export(str(tmp_path / "batches" / "cg" / "manifest.jsonl"), str(tmp_path))
     txt = open(blind, encoding="utf-8").read()
     assert "Muestra 4" in txt and "explorer+challenger" not in txt and len(json.load(open(key))) == 4
+
+
+def test_export_evidencia(tmp_path):
+    import importlib.util
+    b = {"batch_id": "ev", "configs": ["experiments/TWO-T2/config.yaml"], "conditions": ["explorer"], "reps": 1, "base_seed": 1, "max_hours": 1}
+    p = tmp_path / "b.yaml"; p.write_text(yaml.safe_dump(b), encoding="utf-8")
+    rb.main([str(p), "--backend", "mock", "--storage", str(tmp_path)])
+    spec = importlib.util.spec_from_file_location("ee", os.path.join(ROOT, "scripts", "export_evidencia.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    out = m.export("ev", str(tmp_path), str(tmp_path / "out"))
+    files = os.listdir(out)
+    assert "README.md" in files and any(f.endswith(".board.txt") for f in files) and any(f.endswith(".events.jsonl.gz") for f in files)
+    assert "Evidencia del lote" in open(os.path.join(out, "README.md"), encoding="utf-8").read()
