@@ -170,11 +170,33 @@ export default function AqrControlPage() {
             </tbody>
           </table>
 
+          <h2 className="admin-moderacion-seccion">Proveedor de razonamiento (LLM Provider Interface)</h2>
+          <p className="admin-moderacion-sub">
+            HYPOTHESIZE, DESIGN y DECIDE usan el modelo de aquí abajo. DISCOVER se queda siempre en Claude — su
+            respaldo de búsqueda depende de una herramienta exclusiva de Anthropic.
+          </p>
+          <table className="admin-llm-tabla">
+            <thead><tr><th>Proveedor</th><th>Estado</th></tr></thead>
+            <tbody>
+              {(data.proveedoresLlm || []).map((p) => (
+                <tr key={p.nombre}>
+                  <td>{p.nombre}</td>
+                  <td>
+                    {p.disponible ? (
+                      <span style={{ color: "#16a34a" }}>DISPONIBLE{p.nombre === (data.proveedorLlmActivo || "anthropic") ? " — activo" : ""}</span>
+                    ) : (
+                      <span style={{ color: "#6b7280" }}>PENDIENTE — falta DEEPSEEK_API_KEY</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
           <h2 className="admin-moderacion-seccion">Ejecutar un ciclo de investigación</h2>
           <p className="admin-moderacion-sub">
-            Corre DISCOVER → HYPOTHESIZE → DESIGN → EXPERIMENT → DECIDE una sola vez, ahora mismo. DISCOVER,
-            HYPOTHESIZE, DESIGN y DECIDE son reales (arXiv + Claude). EXPERIMENT corre contra el proveedor de
-            cómputo de arriba — hoy SIMULADO mientras no haya cuenta de Modal.
+            Corre DISCOVER → HYPOTHESIZE → DESIGN → EXPERIMENT → DECIDE una sola vez, ahora mismo. EXPERIMENT y el
+            razonamiento corren contra los proveedores de arriba.
           </p>
           <button disabled={corriendoCiclo || c.pausado} onClick={ejecutarCiclo}>
             {corriendoCiclo ? "Ejecutando…" : "Ejecutar ciclo manual"}

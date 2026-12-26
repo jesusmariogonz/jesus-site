@@ -7,6 +7,7 @@ import {
   listComputeJobs,
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
+import { listarProveedoresLlm } from "@/lib/aqr/llm";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -33,6 +34,8 @@ export async function GET(request) {
   return NextResponse.json({
     config, consumoMes, sesionesPorEstado, jobsRecientes,
     proveedoresComputo: listarProveedores(),
+    proveedoresLlm: listarProveedoresLlm(),
+    proveedorLlmActivo: process.env.AQR_LLM_PROVIDER || "anthropic",
   });
 }
 
