@@ -60,6 +60,7 @@ SERIES_DISPONIBLES = {
     "INDPRO": "Índice de producción industrial, mensual, se revisa",
     "UMCSENT": "Índice de confianza del consumidor (U. Michigan), mensual, se revisa un poco",
     "PAYEMS": "Nómina no agrícola, mensual, se revisa bastante",
+    "GDPC1": "PIB real (trimestral, dólares encadenados), se revisa varias veces por trimestre (estimado -> 2da -> 3ra)",
 }
 
 # Series diarias de mercado, nunca revisadas -- confirmado en vivo que
