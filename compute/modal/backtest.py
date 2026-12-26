@@ -53,7 +53,7 @@ _BUILTINS_SEGUROS = {
     "round": round, "sum": sum, "enumerate": enumerate, "zip": zip,
     "sorted": sorted, "reversed": reversed, "float": float, "int": int,
     "bool": bool, "str": str, "list": list, "dict": dict, "tuple": tuple,
-    "set": set, "True": True, "False": False, "None": None,
+    "set": set, "all": all, "any": any, "True": True, "False": False, "None": None,
     "ValueError": ValueError, "TypeError": TypeError, "KeyError": KeyError,
     "IndexError": IndexError, "ZeroDivisionError": ZeroDivisionError,
 }
