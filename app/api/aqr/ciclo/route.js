@@ -11,10 +11,12 @@ function autorizado(request) {
   return Boolean(expected) && secret === expected;
 }
 
-// 240s: deja margen para el sondeo acotado de EXPERIMENT (hasta 90s) sumado
-// a DISCOVER/HYPOTHESIZE/DESIGN/DECIDE, sin acercarse al techo de 300s de
-// Vercel (Fluid compute).
-export const maxDuration = 240;
+// 290s: lo más cerca posible del techo real de 300s (Fluid compute, plan
+// actual). 240s se quedó corto: un ciclo que retoma una hipótesis PROPOSED
+// (DESIGN+DEVELOP+EXPERIMENT reales, nada reciclado) puede tardar ~4min
+// solo hasta VALIDATE, sin dejarle tiempo a DECIDE -- la sesión queda
+// EN_CURSO para siempre porque un timeout real no deja correr ni el catch.
+export const maxDuration = 290;
 
 export async function POST(request) {
   if (!autorizado(request)) {
