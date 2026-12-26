@@ -13,24 +13,32 @@ revisa 2-3 veces en los meses siguientes; "saber" la cifra final
 revisada en la fecha del Q1 es información que nadie tenía ese día.
 ALFRED es el mismo endpoint de FRED (fred/series/observations): pedir
 el output_type por defecto (1, "por periodo real") con un rango de
-realtime_start/realtime_end lo más amplio posible (1776-07-04 a
-9999-12-31, el rango que la propia documentación de FRED usa como
-ejemplo de "todo el periodo real disponible") devuelve, para cada fecha
-del dato, una fila por cada revisión histórica con su propio rango
-realtime_start/realtime_end -- de ahí se reconstruye, para cada fecha
-del backtest, cuál era el valor CONOCIDO ese día exacto, nunca uno
-publicado después. NOTA: esto no se pudo probar en vivo contra datos
-reales durante el diseño (hace falta la api_key, que no vive en esta
-sesión) -- si en la práctica FRED no devuelve varias filas por fecha
-con este patrón, el peor caso es degradar a "solo primera publicación
-conocida" (sin look-ahead, solo menos rico), nunca un error de
-look-ahead -- pero igual queda pendiente una verificación en vivo en
-cuanto exista la api_key (ver docs/aqr/04-compute-provider.md).
+realtime_start/realtime_end amplio devuelve, para cada fecha del dato,
+una fila por cada revisión histórica con su propio rango realtime_start/
+realtime_end -- de ahí se reconstruye, para cada fecha del backtest,
+cuál era el valor CONOCIDO ese día exacto, nunca uno publicado después.
+
+VERIFICADO EN VIVO (26-dic-2026, con api_key real): para UNRATE, el
+rango 1776-07-04..9999-12-31 sí devuelve múltiples filas por fecha —
+ej. desempleo de nov-2025 publicado el 16-dic-2025 en 4.6, revisado el
+9-ene-2026 a 4.5 — y _alinear_point_in_time() reconstruye correctamente
+cuál de las dos estaba vigente en cada fecha del backtest, sin usar
+jamás la revisión futura. Igual para CPIAUCSL, INDPRO, UMCSENT, PAYEMS.
+
+PERO: para series DIARIAS sin revisión real (VIXCLS, T10Y2Y, T10Y3M,
+DFF), el mismo rango amplio SÍ FALLA en vivo -- "Bad Request...  There
+are 4001 vintage dates in the specified real-time period... exceeds the
+maximum... (2000)": al no revisarse nunca, cada día cuenta como su
+propia "vintage" distinta, así que décadas de historia diaria superan
+el límite que FRED pone por request. Para esas series no hace falta de
+todos modos el truco de vintages -- su valor en una fecha nunca cambia
+después --, así que se traen con un fetch simple (sin realtime_start/
+realtime_end), que no tiene ese límite.
 
 DESIGN (lib/aqr/engine/design.js) solo puede pedir series de
 SERIES_DISPONIBLES -- la validación real pasa ahí (filtra cualquier
-código inventado por el LLM antes de que llegue aquí), pero
-_fetch_vintages también la respeta como defensa en profundidad.
+código inventado por el LLM antes de que llegue aquí), pero las
+funciones de abajo también la respetan como defensa en profundidad.
 """
 
 import json
@@ -54,12 +62,18 @@ SERIES_DISPONIBLES = {
     "PAYEMS": "Nómina no agrícola, mensual, se revisa bastante",
 }
 
+# Series diarias de mercado, nunca revisadas -- confirmado en vivo que
+# pedirles el rango real-time completo excede el límite de FRED de 2000
+# "vintage dates" por request. No necesitan el tratamiento de vintages de
+# todos modos (su valor en una fecha es final desde el día que se publica).
+SERIES_SIN_REVISION = {"VIXCLS", "T10Y2Y", "T10Y3M", "DFF"}
+
 
 def _fetch_vintages(series_id: str, api_key: str) -> pd.DataFrame:
-    """Trae TODAS las revisiones históricas de una serie en una sola
-    llamada, pidiendo el rango real-time más amplio posible. Devuelve
-    columnas [fecha_dato, publicado_el, valor], o un DataFrame vacío si
-    la serie no tiene observaciones usables."""
+    """Para series que SÍ se revisan: trae todas las revisiones
+    históricas en una sola llamada, pidiendo el rango real-time más
+    amplio posible. Devuelve columnas [fecha_dato, publicado_el, valor],
+    o un DataFrame vacío si la serie no tiene observaciones usables."""
     params = urllib.parse.urlencode({
         "series_id": series_id,
         "api_key": api_key,
@@ -73,6 +87,35 @@ def _fetch_vintages(series_id: str, api_key: str) -> pd.DataFrame:
     obs = data.get("observations", [])
     filas = [
         {"fecha_dato": o["date"], "publicado_el": o["realtime_start"], "valor": o["value"]}
+        for o in obs if o.get("value") not in (None, ".", "")
+    ]
+    if not filas:
+        return pd.DataFrame(columns=["fecha_dato", "publicado_el", "valor"])
+    df = pd.DataFrame(filas)
+    df["fecha_dato"] = pd.to_datetime(df["fecha_dato"])
+    df["publicado_el"] = pd.to_datetime(df["publicado_el"])
+    df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
+    return df.dropna(subset=["valor"])
+
+
+def _fetch_serie_sin_revision(series_id: str, api_key: str) -> pd.DataFrame:
+    """Para series diarias sin revisión real: fetch simple, sin pedir
+    vintages (el request fallaría por el límite de FRED, y de todos
+    modos no aporta nada -- el valor de una fecha nunca cambia). Se
+    trata publicado_el = fecha_dato, igual convención que precios/
+    volumen (DEVELOP ya tiene la regla de hacer .shift(1) para no usar
+    el cierre del mismo día)."""
+    params = urllib.parse.urlencode({
+        "series_id": series_id,
+        "api_key": api_key,
+        "file_type": "json",
+    })
+    url = f"{FRED_API}?{params}"
+    with urllib.request.urlopen(url, timeout=30) as resp:
+        data = json.load(resp)
+    obs = data.get("observations", [])
+    filas = [
+        {"fecha_dato": o["date"], "publicado_el": o["date"], "valor": o["value"]}
         for o in obs if o.get("value") not in (None, ".", "")
     ]
     if not filas:
@@ -142,7 +185,10 @@ def construir_macro(series_pedidas: list, fechas_backtest: pd.DatetimeIndex) -> 
             columnas[serie_id] = pd.Series(index=fechas_backtest, dtype=float)
             continue
         try:
-            vintages = _fetch_vintages(serie_id, api_key)
+            if serie_id in SERIES_SIN_REVISION:
+                vintages = _fetch_serie_sin_revision(serie_id, api_key)
+            else:
+                vintages = _fetch_vintages(serie_id, api_key)
             columnas[serie_id] = _alinear_point_in_time(vintages, fechas_backtest)
         except Exception:
             columnas[serie_id] = pd.Series(index=fechas_backtest, dtype=float)
