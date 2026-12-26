@@ -50,7 +50,7 @@ image = (
         "scikit-learn",
         "lightgbm",
     )
-    .add_local_python_source("backtest", "training")
+    .add_local_python_source("backtest", "training", "macro_data")
 )
 
 app = modal.App("aqr-compute", image=image)
@@ -61,6 +61,16 @@ app = modal.App("aqr-compute", image=image)
 # y ese mismo valor va en Vercel como MODAL_WEBHOOK_SECRET (ver docs/aqr/04-compute-provider.md).
 WEBHOOK_SECRET = modal.Secret.from_name("aqr-webhook-secret")
 
+# Mismo patrón, para que DEVELOP pueda usar datos macro point-in-time
+# además de precio/volumen (ver macro_data.py): api_key gratuita de FRED,
+# el workflow de GitHub Actions crea este secreto solo a partir del repo
+# secret FRED_API_KEY (con --force, igual que el de arriba) -- incluso si
+# ese repo secret todavía no se configuró (valor vacío), el secreto de
+# Modal se crea igual con valor vacío; construir_macro() revisa
+# FRED_API_KEY en runtime y simplemente no trae datos macro si está
+# vacío, nunca rompe el backtest.
+FRED_SECRET = modal.Secret.from_name("aqr-fred-key")
+
 
 def _autorizado(authorization: str | None) -> bool:
     import os
@@ -70,7 +80,7 @@ def _autorizado(authorization: str | None) -> bool:
     return authorization.removeprefix("Bearer ").strip() == esperado
 
 
-@app.function(cpu=1, memory=2048, timeout=900)
+@app.function(cpu=1, memory=2048, timeout=900, secrets=[FRED_SECRET])
 def run_backtest(payload: dict) -> dict:
     from backtest import ejecutar
     return ejecutar(payload)

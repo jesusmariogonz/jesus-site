@@ -10,6 +10,11 @@ name: Deploy AQR compute (Modal)
 # Actions → New repository secret):
 #   MODAL_TOKEN_ID, MODAL_TOKEN_SECRET  — de tu cuenta de Modal
 #   AQR_WEBHOOK_SECRET                  — mismo valor que MODAL_WEBHOOK_SECRET en Vercel
+#   FRED_API_KEY                        — opcional, api_key gratuita e instantánea de
+#                                          https://fredaccount.stlouisfed.org/apikeys, para que DESIGN
+#                                          pueda usar datos macro point-in-time (ver compute/modal/macro_data.py)
+#                                          además de precio/volumen. Si no se configura, AQR sigue
+#                                          funcionando igual de bien, solo sin esa fuente adicional.
 
 on:
   workflow_dispatch: {}
@@ -42,6 +47,16 @@ jobs:
         run: |
           modal secret create aqr-webhook-secret \
             AQR_WEBHOOK_SECRET="${{ secrets.AQR_WEBHOOK_SECRET }}" \
+            --force
+
+      - name: Crear/actualizar el secreto de la api_key de FRED
+        # Si el repo secret FRED_API_KEY todavía no existe, esto crea el
+        # secreto de Modal igual pero con valor vacío -- construir_macro()
+        # en macro_data.py revisa eso en runtime y simplemente no trae
+        # datos macro si está vacío, nunca rompe el backtest.
+        run: |
+          modal secret create aqr-fred-key \
+            FRED_API_KEY="${{ secrets.FRED_API_KEY }}" \
             --force
 
       - name: Desplegar compute/modal/app.py

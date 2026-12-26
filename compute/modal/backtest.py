@@ -37,6 +37,8 @@ import pandas as pd
 import yfinance as yf
 from scipy import stats
 
+from macro_data import construir_macro
+
 # ---------- Sandbox para el código de señal generado por DEVELOP ----------
 
 _IDENTIFICADORES_PROHIBIDOS = {
@@ -85,8 +87,12 @@ def _compilar_senal(codigo_fuente: str):
     # que lo abra nunca es un módulo Python válido. Hay que envolverlo primero
     # y validar la fuente completa (el AST de la validación igual recorre el
     # cuerpo de la función, así que no se pierde ninguna protección).
+    #
+    # `macro` es el 4to parámetro, agregado para datos point-in-time además de
+    # precio/volumen (ver macro_data.py) -- código viejo que no lo usa sigue
+    # funcionando igual, Python solo deja ese nombre disponible sin tocarlo.
     cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
-    fuente_completa = f"def senal(precios, volumen, parametros):\n{cuerpo_indentado}\n"
+    fuente_completa = f"def senal(precios, volumen, macro, parametros):\n{cuerpo_indentado}\n"
     error = _validar_codigo_senal(fuente_completa)
     if error:
         raise ValueError(error)
@@ -214,6 +220,7 @@ def ejecutar(payload: dict) -> dict:
     direccion_esperada = payload.get("direccion_esperada") or "positiva"
     n_bloques_wf = payload.get("walkforward_bloques", 4)
     n_pruebas_dsr = payload.get("n_pruebas_dsr", 1)
+    series_macro = payload.get("series_macro") or []
 
     if not codigo_senal:
         return {"metricas": None, "nota": "Sin código de señal (DEVELOP no corrió o falló) -- no se corrió ningún backtest.", "costoUsd": 0}
@@ -243,8 +250,13 @@ def ejecutar(payload: dict) -> dict:
     if precios.empty or len(precios) < 60:
         return {"metricas": None, "nota": f"No hay suficientes datos reales de mercado para {universo} en [{inicio}, {fin}].", "costoUsd": 0}
 
+    # Solo llama a FRED si la hipótesis de verdad pidió alguna serie macro
+    # (la mayoría no) -- sin eso, cero llamadas de red adicionales, cero
+    # riesgo nuevo para el camino existente.
+    macro = construir_macro(series_macro, precios.index) if series_macro else pd.DataFrame(index=precios.index)
+
     try:
-        pesos = fn_senal(precios, volumen, parametros)
+        pesos = fn_senal(precios, volumen, macro, parametros)
     except Exception as e:
         return {"metricas": None, "nota": f"El código de señal generado falló al ejecutarse: {e}", "costoUsd": 0}
 
