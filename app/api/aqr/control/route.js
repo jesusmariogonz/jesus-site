@@ -61,8 +61,10 @@ export async function POST(request) {
   // fallo técnico de resultado real) -- la devuelve a DESIGNED para que
   // el backlog la retome, nunca borra ni "mejora" nada más.
   if (body.reabrirHipotesisId) {
-    await reabrirHipotesisParaReintento(Number(body.reabrirHipotesisId));
-    return NextResponse.json({ ok: true, reabierta: Number(body.reabrirHipotesisId) });
+    await reabrirHipotesisParaReintento(Number(body.reabrirHipotesisId), {
+      regenerarCodigo: Boolean(body.regenerarCodigo),
+    });
+    return NextResponse.json({ ok: true, reabierta: Number(body.reabrirHipotesisId), regenerarCodigo: Boolean(body.regenerarCodigo) });
   }
 
   const parcial = {};

@@ -253,6 +253,22 @@ def ejecutar(payload: dict) -> dict:
 
     pesos = pesos.reindex(index=precios.index, columns=precios.columns).fillna(0.0).clip(-1, 1)
 
+    # Red de seguridad de exposición de portafolio: el clip de arriba solo
+    # acota cada peso POR ACTIVO a [-1, 1] -- con un universo de N activos,
+    # una señal que calcula cada peso de forma independiente (p.ej. vol
+    # targeting por activo, cada uno acotado a [0,1] por separado) puede
+    # sumar hasta Nx de apalancamiento bruto real sin que el código de la
+    # señal lo sepa ni lo quiera. Pasó en AQR-002: 13 ETFs, cada uno dentro
+    # de su rango individual, sumaron hasta 13x en días de baja volatilidad
+    # simultánea (drawdown -99%, vol anualizada 116%). Esto escala TODO el
+    # día hacia abajo si la suma de |peso| excede leverage_cap (o 1.0 si no
+    # se declaró), preservando la asignación relativa entre activos --
+    # nunca escala hacia arriba.
+    tope_exposicion_bruta = float(parametros.get("leverage_cap", 1.0)) if isinstance(parametros, dict) else 1.0
+    exposicion_bruta = pesos.abs().sum(axis=1)
+    factor_escala = (tope_exposicion_bruta / exposicion_bruta).clip(upper=1.0).fillna(1.0)
+    pesos = pesos.mul(factor_escala, axis=0)
+
     retornos_diarios = precios.pct_change()
     retorno_bruto = (pesos.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
     cambio_posicion = pesos.diff().abs().sum(axis=1).fillna(0)
