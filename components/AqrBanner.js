@@ -2,18 +2,17 @@ import Link from "next/link";
 
 /* Banner hacia /pulso-mercado/aqr, mismo patrón que ResearchLabBanner
    pero con acento violeta (.aqr-banner) para distinguirlo como el
-   investigador autónomo, separado del Research Lab manual. Usa un SVG
-   propio (public/pulso/aqr-banner.svg: curvas de distribución + red de
-   nodos) en vez de una foto generada por IA — generar esa foto requiere
-   HF_TOKEN y red externa que este entorno de desarrollo no tiene (ver
-   scripts/generar-portadas-huggingface.mjs); se puede reemplazar después
-   corriendo ese script a mano, igual que las demás portadas del banco. */
+   investigador autónomo, separado del Research Lab manual. Portada
+   generada con la API de imágenes de OpenAI (public/pulso/aqr-banner.jpg):
+   bucle infinito (ciclo autónomo DISCOVER→HYPOTHESIZE→DECIDE) con red de
+   nodos y curvas de distribución, mismo lenguaje visual que research-lab.jpg
+   / trading-algoritmico.jpg / strategy-lab.jpg. */
 export default function AqrBanner() {
   return (
     <Link href="/pulso-mercado/aqr" className="aqr-banner">
       <span
         className="area-banner-img"
-        style={{ backgroundImage: "url(/pulso/aqr-banner.svg)" }}
+        style={{ backgroundImage: "url(/pulso/aqr-banner.jpg)" }}
         aria-hidden="true"
       >
         <span className="area-banner-img-overlay" />

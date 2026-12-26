@@ -193,6 +193,7 @@ export default function AqrControlPage() {
                         <>
                           {r.simulado && <span style={{ color: "#f59e0b" }}>SIMULADO</span>}
                           {r.real && !r.simulado && <span style={{ color: "#16a34a" }}>REAL</span>}
+                          {r.fuenteDescubrimiento && ` (fuente: ${r.fuenteDescubrimiento}${r.arxivError ? `, arXiv falló: ${r.arxivError}` : ""})`}
                           {r.viable === false && ` — hipótesis descartada: ${r.razon}`}
                           {r.hipotesis && ` — ${r.hipotesis.codigo}: ${r.hipotesis.nombre}`}
                           {r.experimento && ` — experimento #${r.experimento.id}`}

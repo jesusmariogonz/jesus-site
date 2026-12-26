@@ -36,6 +36,15 @@ metadata (título, resumen, link) — nunca reproduce el PDF completo, y
 cada fuente se guarda con su licencia ("arXiv.org — metadata pública
 vía API oficial").
 
+**Respaldo si arXiv falla** (rate limit, caída): `descubrirFuentes()`
+cae a la herramienta de búsqueda web de Claude (`lib/llm/cliente.js`,
+parámetro `tools`), con un guardrail extra además del prompt — cada URL
+que Claude reporta se valida contra las URLs que la búsqueda realmente
+devolvió antes de guardarla, así que no puede colarse una fuente
+inventada aunque el modelo alucine. Cada fuente guarda en `licencia` si
+vino de arXiv o de este respaldo, y la UI del Control Center muestra
+cuál se usó en cada ciclo.
+
 ### HYPOTHESIZE
 
 Toma la primera fuente nueva del ciclo y le pide a Claude (tier según
