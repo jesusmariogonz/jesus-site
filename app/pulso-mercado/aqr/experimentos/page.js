@@ -43,8 +43,8 @@ export default async function AqrExperimentosPage() {
           <p className="activo-descripcion">
             Todavía no hay experimentos — DESIGN crea uno al correr un ciclo desde el{" "}
             <Link href="/pulso-mercado/aqr/control">Control Center</Link>. EXPERIMENT corre contra la Compute
-            Provider Interface: hoy siempre <strong>SIMULADO</strong> (sin cuenta de Modal todavía) — ver{" "}
-            <a href="/docs/aqr/04-compute-provider.md" target="_blank" rel="noopener noreferrer">cómo activarlo</a>.
+            Provider Interface configurada ahí — ver{" "}
+            <a href="/docs/aqr/04-compute-provider.md" target="_blank" rel="noopener noreferrer">cómo activarla</a>.
           </p>
         )}
 
@@ -52,11 +52,22 @@ export default async function AqrExperimentosPage() {
           <div className="activo-bloque" key={e.id}>
             <h2>Experimento #{e.id} — {e.hipotesis_codigo}: {e.hipotesis_nombre}</h2>
             <p className="activo-descripcion">Estado: {e.estado} · Creado: {new Date(e.created_at).toLocaleString("es-MX")}</p>
+            {e.codigo_senal && (
+              <details style={{ marginBottom: "1rem" }}>
+                <summary>
+                  Código de señal generado por DEVELOP {e.desarrollo_ok ? "(aceptado por el sandbox)" : "(RECHAZADO por el sandbox)"}
+                  {!e.desarrollo_ok && e.desarrollo_error ? ` — ${e.desarrollo_error}` : ""}
+                </summary>
+                <pre style={{ whiteSpace: "pre-wrap", fontSize: "0.85em", background: "#0a0a0a0d", padding: "0.75rem", borderRadius: "6px" }}>
+                  <code>def senal(precios, volumen, parametros):{"\n"}{e.codigo_senal}</code>
+                </pre>
+              </details>
+            )}
             {e.resultados.length === 0 ? (
               <p className="activo-descripcion">Sin resultados todavía.</p>
             ) : (
               <table className="admin-llm-tabla">
-                <thead><tr><th>Corrida</th><th>Proveedor</th><th>Veredicto</th><th>Métricas</th></tr></thead>
+                <thead><tr><th>Corrida</th><th>Proveedor</th><th>Clasificación</th><th>Nota</th><th>Métricas</th></tr></thead>
                 <tbody>
                   {e.resultados.map((r) => (
                     <tr key={r.id}>
@@ -66,6 +77,20 @@ export default async function AqrExperimentosPage() {
                           <span style={{ color: "#f59e0b" }}>SIMULADO</span>
                         ) : (
                           <span style={{ color: "#16a34a" }}>REAL ({r.proveedor})</span>
+                        )}
+                      </td>
+                      <td>
+                        {r.clasificacion ? (
+                          <span style={{
+                            color: r.clasificacion === "VALIDATED" ? "#16a34a"
+                              : r.clasificacion === "REJECTED" ? "#dc2626"
+                              : r.clasificacion === "MIXED" ? "#f59e0b" : "#737373",
+                          }}>
+                            {r.clasificacion}
+                          </span>
+                        ) : "—"}
+                        {r.clasificacion_razon && (
+                          <div style={{ fontSize: "0.8em", color: "#737373", marginTop: "0.25rem" }}>{r.clasificacion_razon}</div>
                         )}
                       </td>
                       <td>{r.veredicto || "—"}</td>

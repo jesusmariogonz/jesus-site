@@ -45,6 +45,7 @@ image = (
         "fastapi[standard]",
         "pandas",
         "numpy",
+        "scipy",
         "yfinance",
         "scikit-learn",
         "lightgbm",
@@ -69,7 +70,7 @@ def _autorizado(authorization: str | None) -> bool:
     return authorization.removeprefix("Bearer ").strip() == esperado
 
 
-@app.function(cpu=1, memory=2048, timeout=600)
+@app.function(cpu=1, memory=2048, timeout=900)
 def run_backtest(payload: dict) -> dict:
     from backtest import ejecutar
     return ejecutar(payload)

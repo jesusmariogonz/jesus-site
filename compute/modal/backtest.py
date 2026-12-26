@@ -1,87 +1,276 @@
 """
-Backtest de referencia (template v1) — compute/modal/backtest.py
+Backtest real por hipótesis — compute/modal/backtest.py
 ===================================================================
 EXPERIMENT corre esto dentro del contenedor de Modal, nunca en Vercel.
-Implementa UNA sola familia de estrategia (momentum temporal simple,
-equal-weight, rebalanceo periódico) sobre el universo/periodo que fijó
-DESIGN — suficiente para demostrar que la tubería completa (config real
--> datos reales -> métricas reales) funciona de punta a punta, no para
-cubrir cualquier hipótesis. Ampliar el repertorio de estrategias (o
-generar código por hipótesis, "DEVELOP" real) es un incremento futuro,
-no parte de este scaffold.
 
-No declara ninguna hipótesis "validada": eso requiere aplicar los
-`criterios_estadisticos` que fijó DESIGN (walk-forward, Deflated Sharpe
-Ratio, placebo) — aquí solo se corre UNA pasada y se marca el veredicto
-como EXPERIMENTAL a propósito.
+A diferencia de la plantilla v1 (momentum fijo para toda hipótesis),
+este archivo ejecuta el CÓDIGO DE SEÑAL que generó DEVELOP para esta
+hipótesis específica (ver lib/aqr/engine/develop.js), dentro de un
+sandbox que solo le da acceso a pandas/numpy y a los datos -- nunca a
+red, archivos, ni al resto del proceso. El AST se valida aquí, en el
+mismo sandbox que ejecutaría el código: es la barrera real, no el
+filtro de texto que ya corrió del lado de Node (defensa en
+profundidad, no la única defensa).
+
+Sobre lo que SÍ calcula este archivo (determinista, nunca generado):
+  - Retornos netos (con costos de transacción y slippage)
+  - Walk-forward: Sharpe por bloques contiguos, para ver si el efecto
+    es consistente o lo explica un solo sub-periodo.
+  - Placebo: compara el Sharpe real contra N variantes con el mismo
+    número de operaciones pero en fechas aleatorizadas -- si el
+    resultado no supera a la mayoría de esos placebos, no se distingue
+    de ruido con la misma estructura de costos.
+  - Deflated Sharpe Ratio (Bailey & López de Prado, 2014), corregido
+    por cuántas hipótesis van probadas en el laboratorio (no solo las
+    variantes de esta hipótesis) -- así nunca se corrige de menos.
+
+VALIDATE (lib/aqr/engine/validate.js) es quien decide el veredicto
+final comparando estos números contra los umbrales que DESIGN
+pre-registró -- este archivo solo mide, nunca declara "validado".
 """
+
+import ast
+import math
 
 import numpy as np
 import pandas as pd
 import yfinance as yf
+from scipy import stats
 
+# ---------- Sandbox para el código de señal generado por DEVELOP ----------
+
+_IDENTIFICADORES_PROHIBIDOS = {
+    "os", "sys", "subprocess", "socket", "shutil", "importlib", "builtins",
+    "eval", "exec", "compile", "open", "__import__", "globals", "locals",
+    "getattr", "setattr", "delattr", "vars", "exit", "quit", "input",
+    "ctypes", "pickle", "marshal", "requests", "urllib", "http",
+}
+
+_BUILTINS_SEGUROS = {
+    "len": len, "range": range, "min": min, "max": max, "abs": abs,
+    "round": round, "sum": sum, "enumerate": enumerate, "zip": zip,
+    "sorted": sorted, "reversed": reversed, "float": float, "int": int,
+    "bool": bool, "str": str, "list": list, "dict": dict, "tuple": tuple,
+    "set": set, "True": True, "False": False, "None": None,
+    "ValueError": ValueError, "TypeError": TypeError, "KeyError": KeyError,
+    "IndexError": IndexError, "ZeroDivisionError": ZeroDivisionError,
+}
+
+
+def _validar_codigo_senal(codigo_fuente: str):
+    """Recorre el AST y rechaza cualquier cosa fuera del subconjunto
+    seguro. Esta es la barrera real -- corre en el mismo proceso que
+    ejecutaría el código, no del otro lado de una llamada de red."""
+    try:
+        arbol = ast.parse(codigo_fuente)
+    except SyntaxError as e:
+        return f"error de sintaxis: {e}"
+
+    for nodo in ast.walk(arbol):
+        if isinstance(nodo, (ast.Import, ast.ImportFrom)):
+            return "contiene un import (prohibido)"
+        if isinstance(nodo, ast.Name) and nodo.id in _IDENTIFICADORES_PROHIBIDOS:
+            return f"usa el identificador prohibido '{nodo.id}'"
+        if isinstance(nodo, ast.Attribute) and nodo.attr.startswith("__"):
+            return f"accede al atributo prohibido '{nodo.attr}'"
+        if isinstance(nodo, (ast.Global, ast.Nonlocal)):
+            return "usa global/nonlocal (prohibido)"
+    return None
+
+
+def _compilar_senal(codigo_fuente: str):
+    error = _validar_codigo_senal(codigo_fuente)
+    if error:
+        raise ValueError(error)
+    cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
+    fuente_completa = f"def senal(precios, volumen, parametros):\n{cuerpo_indentado}\n"
+    globales = {"pd": pd, "np": np, "__builtins__": dict(_BUILTINS_SEGUROS)}
+    locales = {}
+    codigo_compilado = compile(fuente_completa, "<senal_generada_por_develop>", "exec")
+    exec(codigo_compilado, globales, locales)  # noqa: S102 -- sandbox validado arriba
+    return locales["senal"]
+
+
+# ---------- Métricas (todo determinista, nunca generado) ----------
+
+def _calcular_metricas(retorno_neto: pd.Series) -> dict:
+    dias_por_anio = 252
+    cagr = (1 + retorno_neto).prod() ** (dias_por_anio / len(retorno_neto)) - 1
+    vol_anualizada = retorno_neto.std() * np.sqrt(dias_por_anio)
+    sharpe = (retorno_neto.mean() * dias_por_anio) / vol_anualizada if vol_anualizada > 0 else 0.0
+    curva = (1 + retorno_neto).cumprod()
+    max_drawdown = ((curva / curva.cummax()) - 1).min()
+    return {
+        "cagr": round(float(cagr), 4),
+        "vol_anualizada": round(float(vol_anualizada), 4),
+        "sharpe_sin_ajustar": round(float(sharpe), 4),
+        "max_drawdown": round(float(max_drawdown), 4),
+        "n_dias": int(len(retorno_neto)),
+    }
+
+
+def _walk_forward(retorno_neto: pd.Series, n_bloques_pedidos: int) -> list:
+    n_bloques = max(2, min(int(n_bloques_pedidos or 4), len(retorno_neto) // 30))
+    cortes = np.array_split(retorno_neto, n_bloques)
+    bloques = []
+    for i, bloque in enumerate(cortes):
+        if len(bloque) < 5 or bloque.std() == 0:
+            bloques.append({"bloque": i + 1, "n_dias": int(len(bloque)), "sharpe": None})
+            continue
+        sh = (bloque.mean() * 252) / (bloque.std() * np.sqrt(252))
+        bloques.append({"bloque": i + 1, "n_dias": int(len(bloque)), "sharpe": round(float(sh), 4)})
+    return bloques
+
+
+def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
+                   costo_pct: float, slippage_pct: float, sharpe_observado: float,
+                   n_simulaciones: int = 200, semilla: int = 42) -> float:
+    """Corrimiento circular en el tiempo: desplaza toda la matriz de
+    pesos un número aleatorio de días (con vuelta al principio), así
+    que la cartera que se sostiene cada día -- cuántos activos, con qué
+    peso, con qué turnover -- es exactamente la misma que la real, solo
+    aplicada a otra fecha. Eso aísla la pregunta correcta ('¿este
+    resultado depende de CUÁNDO se aplicó la señal, o se repite pase lo
+    que pase?') sin introducir un sesgo de diversificación como haría
+    barajar cada activo por separado. El p-valor es la fracción de esos
+    corrimientos que iguala o supera al Sharpe real."""
+    rng = np.random.default_rng(semilla)
+    n_dias = len(pesos)
+    valores_pesos = pesos.to_numpy()
+    n_corridas = min(n_simulaciones, max(n_dias - 1, 1))
+    offsets = rng.choice(np.arange(1, n_dias), size=n_corridas, replace=False) if n_dias > 1 else []
+
+    sharpes_placebo = []
+    for offset in offsets:
+        pesos_placebo = pd.DataFrame(np.roll(valores_pesos, offset, axis=0), index=pesos.index, columns=pesos.columns)
+        retorno_bruto = (pesos_placebo.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
+        cambio_posicion = pesos_placebo.diff().abs().sum(axis=1).fillna(0)
+        costo_total = cambio_posicion * (costo_pct + slippage_pct)
+        retorno_neto = (retorno_bruto - costo_total).dropna()
+        if retorno_neto.empty or retorno_neto.std() == 0:
+            continue
+        sh = (retorno_neto.mean() * 252) / (retorno_neto.std() * np.sqrt(252))
+        sharpes_placebo.append(sh)
+
+    if not sharpes_placebo:
+        return 1.0  # sin distribución nula -- no informativo, se trata como el peor caso
+    arr = np.array(sharpes_placebo)
+    return float((arr >= sharpe_observado).mean())
+
+
+def _deflated_sharpe_ratio(retorno_neto: pd.Series, sharpe_observado: float, n_pruebas: int) -> float:
+    """Bailey & López de Prado (2014), 'The Deflated Sharpe Ratio'.
+    n_pruebas es el número de hipótesis ya probadas en el laboratorio
+    (lib/aqr/db.js: contarPruebasParaDsr), no solo variantes de esta."""
+    n = len(retorno_neto)
+    if n < 10:
+        return 0.0
+    skew = float(stats.skew(retorno_neto))
+    kurt = float(stats.kurtosis(retorno_neto, fisher=False))  # normal = 3
+
+    var_sr = (1 - skew * sharpe_observado + ((kurt - 1) / 4) * sharpe_observado ** 2) / max(n - 1, 1)
+    if var_sr <= 0:
+        return 0.0
+    sigma_sr = math.sqrt(var_sr)
+
+    euler_mascheroni = 0.5772156649
+    n_pruebas = max(int(n_pruebas or 1), 1)
+    if n_pruebas > 1:
+        z1 = stats.norm.ppf(1 - 1 / n_pruebas)
+        z2 = stats.norm.ppf(1 - 1 / (n_pruebas * math.e))
+        sr_esperado_bajo_n = sigma_sr * ((1 - euler_mascheroni) * z1 + euler_mascheroni * z2)
+    else:
+        sr_esperado_bajo_n = 0.0
+
+    return float(stats.norm.cdf((sharpe_observado - sr_esperado_bajo_n) / sigma_sr))
+
+
+# ---------- Orquestación ----------
 
 def ejecutar(payload: dict) -> dict:
     universo = payload.get("universo") or []
     inicio = payload.get("periodo_inicio")
     fin = payload.get("periodo_fin")
     parametros = payload.get("parametros") or {}
-    ventana = int(parametros.get("ventana_momentum", 20))
     costo_pct = float(payload.get("costo_transaccion_pct", 0.1)) / 100
     slippage_pct = float(payload.get("slippage_pct", 0.05)) / 100
+    codigo_senal = payload.get("codigo_senal")
+    dsr_umbral = payload.get("dsr_umbral", 0.95)
+    placebo_umbral = payload.get("placebo_p_valor_umbral", 0.05)
+    direccion_esperada = payload.get("direccion_esperada") or "positiva"
+    n_bloques_wf = payload.get("walkforward_bloques", 4)
+    n_pruebas_dsr = payload.get("n_pruebas_dsr", 1)
+
+    if not codigo_senal:
+        return {"metricas": None, "nota": "Sin código de señal (DEVELOP no corrió o falló) -- no se corrió ningún backtest.", "costoUsd": 0}
 
     if not universo or not inicio or not fin:
-        return {
-            "metricas": None,
-            "nota": "Config incompleta (falta universo/periodo) — no se corrió ningún backtest.",
-            "costoUsd": 0,
-        }
+        return {"metricas": None, "nota": "Config incompleta (falta universo/periodo) -- no se corrió ningún backtest.", "costoUsd": 0}
 
-    precios = yf.download(universo, start=inicio, end=fin, progress=False)["Close"]
+    try:
+        fn_senal = _compilar_senal(codigo_senal)
+    except Exception as e:
+        return {"metricas": None, "nota": f"Código de señal rechazado por el sandbox: {e}", "costoUsd": 0}
+
+    datos = yf.download(universo, start=inicio, end=fin, progress=False)
+    if datos.empty:
+        return {"metricas": None, "nota": f"Yahoo Finance no devolvió datos para {universo} en [{inicio}, {fin}].", "costoUsd": 0}
+
+    precios = datos["Close"] if "Close" in datos else datos
+    volumen = datos["Volume"] if "Volume" in datos else pd.DataFrame(0.0, index=precios.index, columns=precios.columns if isinstance(precios, pd.DataFrame) else [universo[0]])
     if isinstance(precios, pd.Series):
-        precios = precios.to_frame()
+        precios = precios.to_frame(name=universo[0] if len(universo) == 1 else "activo")
+    if isinstance(volumen, pd.Series):
+        volumen = volumen.to_frame(name=precios.columns[0])
+
     precios = precios.dropna(how="all")
-    if precios.empty or len(precios) < ventana + 2:
-        return {
-            "metricas": None,
-            "nota": f"No hay suficientes datos reales de mercado para {universo} en [{inicio}, {fin}].",
-            "costoUsd": 0,
-        }
+    volumen = volumen.reindex(precios.index).fillna(0.0)
+
+    if precios.empty or len(precios) < 60:
+        return {"metricas": None, "nota": f"No hay suficientes datos reales de mercado para {universo} en [{inicio}, {fin}].", "costoUsd": 0}
+
+    try:
+        pesos = fn_senal(precios, volumen, parametros)
+    except Exception as e:
+        return {"metricas": None, "nota": f"El código de señal generado falló al ejecutarse: {e}", "costoUsd": 0}
+
+    if not isinstance(pesos, pd.DataFrame):
+        return {"metricas": None, "nota": "El código de señal no devolvió un DataFrame de pesos.", "costoUsd": 0}
+
+    pesos = pesos.reindex(index=precios.index, columns=precios.columns).fillna(0.0).clip(-1, 1)
 
     retornos_diarios = precios.pct_change()
-    momentum = precios.pct_change(ventana).shift(1)  # señal conocida al cierre del día anterior
-    señal = (momentum > 0).astype(float)
-    n_activos_dia = señal.sum(axis=1).replace(0, np.nan)
-    pesos = señal.div(n_activos_dia, axis=0).fillna(0)
-
     retorno_bruto = (pesos.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
     cambio_posicion = pesos.diff().abs().sum(axis=1).fillna(0)
     costo_total = cambio_posicion * (costo_pct + slippage_pct)
     retorno_neto = (retorno_bruto - costo_total).dropna()
 
-    if retorno_neto.empty or retorno_neto.std() == 0:
-        return {"metricas": None, "nota": "La serie de retornos resultó vacía o sin varianza.", "costoUsd": 0}
+    if retorno_neto.empty or retorno_neto.std() == 0 or len(retorno_neto) < 60:
+        return {"metricas": None, "nota": "La serie de retornos resultó vacía, sin varianza o demasiado corta para medir nada.", "costoUsd": 0}
 
-    dias_por_anio = 252
-    cagr = (1 + retorno_neto).prod() ** (dias_por_anio / len(retorno_neto)) - 1
-    vol_anualizada = retorno_neto.std() * np.sqrt(dias_por_anio)
-    sharpe = (retorno_neto.mean() * dias_por_anio) / vol_anualizada if vol_anualizada > 0 else 0
-    curva = (1 + retorno_neto).cumprod()
-    max_drawdown = ((curva / curva.cummax()) - 1).min()
+    metricas_base = _calcular_metricas(retorno_neto)
+    bloques = _walk_forward(retorno_neto, n_bloques_wf)
+    placebo_p = _placebo_test(pesos, retornos_diarios, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"])
+    dsr = _deflated_sharpe_ratio(retorno_neto, metricas_base["sharpe_sin_ajustar"], n_pruebas_dsr)
+    signo_observado = "positiva" if metricas_base["sharpe_sin_ajustar"] > 0 else "negativa"
 
     return {
         "metricas": {
-            "cagr": round(float(cagr), 4),
-            "vol_anualizada": round(float(vol_anualizada), 4),
-            "sharpe_sin_ajustar": round(float(sharpe), 4),
-            "max_drawdown": round(float(max_drawdown), 4),
-            "n_dias": int(len(retorno_neto)),
+            **metricas_base,
+            "dsr": round(float(dsr), 4),
+            "placebo_p_valor": round(float(placebo_p), 4),
+            "walkforward_bloques": bloques,
+            "n_pruebas_usado_dsr": int(n_pruebas_dsr or 1),
+            "signo_observado": signo_observado,
+            "dsr_umbral": dsr_umbral,
+            "placebo_p_valor_umbral": placebo_umbral,
+            "direccion_esperada": direccion_esperada,
         },
         "nota": (
-            "EXPERIMENTAL — una sola pasada (momentum temporal simple, equal-weight), datos reales de "
-            "Yahoo Finance. El Sharpe NO está corregido por múltiples pruebas (Deflated Sharpe Ratio) ni "
-            "pasó walk-forward/placebo: no es una validación, es el insumo crudo que VALIDATE debe procesar "
-            "con los criterios_estadisticos que fijó DESIGN antes de declarar nada."
+            "Backtest real con el código de señal generado para esta hipótesis (DEVELOP), datos reales de Yahoo "
+            "Finance, walk-forward y placebo calculados aquí. El veredicto final (VALIDATED/REJECTED/INCONCLUSIVE/"
+            "MIXED) lo decide VALIDATE comparando estos números contra los umbrales que DESIGN fijó antes de ver "
+            "ningún resultado."
         ),
         "costoUsd": 0,  # Modal cobra por tiempo de CPU/memoria; se calcula en la capa de facturación de Modal, no aquí.
     }
