@@ -5,6 +5,7 @@ import {
   getConsumoMes,
   contarSesionesPorEstado,
   listComputeJobs,
+  reabrirHipotesisParaReintento,
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
@@ -54,6 +55,16 @@ export async function POST(request) {
   if (!body || typeof body !== "object") {
     return NextResponse.json({ error: "Cuerpo inválido." }, { status: 400 });
   }
+
+  // Acción administrativa puntual: reabrir una hipótesis mal clasificada
+  // por un fallo técnico (p.ej. de antes de que el ciclo distinguiera
+  // fallo técnico de resultado real) -- la devuelve a DESIGNED para que
+  // el backlog la retome, nunca borra ni "mejora" nada más.
+  if (body.reabrirHipotesisId) {
+    await reabrirHipotesisParaReintento(Number(body.reabrirHipotesisId));
+    return NextResponse.json({ ok: true, reabierta: Number(body.reabrirHipotesisId) });
+  }
+
   const parcial = {};
   for (const [k, v] of Object.entries(body)) {
     if (CLAVES_PERMITIDAS.has(k)) parcial[k] = v;
