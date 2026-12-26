@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Labios">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.png">
+<title>Banco de pruebas · Lectura de labios</title>
+<style>
+:root{--bg:#0f1220;--fg:#e8ebf7;--card:#1a1f36;--ac:#4fc3f7;--warn:#f5a623}
+body{margin:0;padding:16px;font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:1.2rem;margin:0 0 8px}.card{background:var(--card);border-radius:12px;padding:12px;margin:12px 0}
+video{width:100%;border-radius:10px;background:#000;transform:scaleX(-1)} video.rec{transform:none}
+button,select{font:inherit;padding:12px 14px;border-radius:10px;border:0;margin:4px 4px 4px 0}
+button.p{background:var(--ac);color:#04202e;font-weight:700}button:disabled{opacity:.4}
+.sent{font-size:1.4rem;line-height:1.4;padding:8px 0}.warn{color:var(--warn);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px;border-bottom:1px solid #334;text-align:left;vertical-align:top}
+</style></head><body>
+<h1>Banco de pruebas · lectura de labios</h1>
+<p class="warn">Prototipo de investigación. Los subtítulos automáticos pueden equivocarse: no los uses como única fuente.</p>
+<div class="card">
+  <select id="lang"><option value="es">Español</option><option value="en">English</option></select>
+  <select id="sent"></select>
+  <div class="sent" id="text">…</div>
+  <small>Di la frase en voz normal, con la cara cerca y bien iluminada (la boca debe verse grande).</small>
+</div>
+<div class="card">
+  <video id="cam" autoplay playsinline muted></video>
+  <button class="p" id="rec">● Grabar</button><button id="stop" disabled>■ Detener</button><button id="cam-on">Activar cámara</button>
+  <div id="status" class="warn"></div>
+</div>
+<div class="card">
+  <label><input type="checkbox" id="consent"> La persona filmada acepta que su video se procese (el adaptador <b>Astra</b> envía fotogramas a OpenAI).</label><br>
+  <label><input type="checkbox" id="ad-w" checked> Voz local (Whisper)</label>
+  <label><input type="checkbox" id="ad-a"> GPT-6.3 Astra (labios, de pago)</label><br>
+  <button class="p" id="send" disabled>Enviar y evaluar</button>
+</div>
+<div class="card"><table id="res"><thead><tr><th>Modelo</th><th>Texto</th><th>WER</th></tr></thead><tbody></tbody></table><div id="ref"></div></div>
+<script src="/app.js"></script></body></html>

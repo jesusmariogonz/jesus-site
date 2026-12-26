@@ -1,6 +1,6 @@
 # Lectura de labios con IA: subtítulos y traducción en tiempo real · notas del proyecto (guardadas, aún sin ejecutar)
 
-> **Estado:** pendiente (en cola). Registrado el 2026-12-18 a petición del autor. **Todavía no se ha construido nada.** En el sitio aparece como tarjeta "Próximamente" en `/proyectos` (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`).
+> **Estado (2026-12-26):** en desarrollo en `lip-reader/` de este repositorio (informe de factibilidad `lip-reader/docs/RESEARCH.md` y banco de pruebas web). Registrado el 2026-12-18. El autor quiere una app para iPhone; se empieza por una app web/PWA porque desde el entorno de desarrollo no se puede compilar una app nativa (hace falta Mac y Xcode). En el sitio aparece como tarjeta "Próximamente" en `/proyectos` (`PROYECTOS_PROXIMOS` en `lib/proyectos.js`).
 >
 > **Para arrancar:** *"Lee este documento completo, inspecciona el repo y presenta la arquitectura propuesta antes de implementar."* Seguir el flujo habitual (ver CLAUDE.md y `docs/proyectos/*-instrucciones.md`).
 
