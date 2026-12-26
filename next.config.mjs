@@ -39,11 +39,19 @@ const nextConfig = {
     "/api/newsletter/notify": ["./content/blog/**/*"],
   },
   async redirects() {
-    return LIBROS_CON_LANDING_PROPIA.map((id) => ({
-      source: `/recursos/${id}`,
-      destination: `/${id}`,
-      permanent: true,
-    }));
+    return [
+      ...LIBROS_CON_LANDING_PROPIA.map((id) => ({
+        source: `/recursos/${id}`,
+        destination: `/${id}`,
+        permanent: true,
+      })),
+      // Strategy Lab se integró a Research Lab (dic-2026).
+      {
+        source: "/pulso-mercado/estrategias",
+        destination: "/pulso-mercado/research#estrategias",
+        permanent: true,
+      },
+    ];
   },
 };
 export default withBotId(nextConfig);

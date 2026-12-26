@@ -6858,3 +6858,21 @@ html:not(.dark) .pglobe-land {
   font-style: italic;
   color: var(--meta);
 }
+
+/* ---------- Research Lab: registro consultable ---------- */
+.rr-callout { border: 1px solid var(--border); border-left: 4px solid #eab308; border-radius: var(--radius); padding: 14px 18px; margin: 0 0 8px; font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); }
+.rr-controles { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px; }
+.rr-buscar { flex: 1 1 280px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.rr-controles select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.rr-conteo { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); margin: 6px 0 12px; }
+.rr-grupo { margin-top: 24px; }
+.rr-grupo-titulo { font-size: 1.05rem; margin: 0 0 10px; }
+.rr-grupo-titulo span { color: var(--text-dim); font-weight: 400; }
+.rr-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.rr-item { border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+.rr-item-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.rr-id { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
+.rr-meta { font-size: 0.78rem; color: var(--text-dim); margin: 4px 0 8px; }
+.rr-resumen, .rr-veredicto { margin: 0 0 6px; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+.rr-veredicto strong { color: var(--text); }
+.rr-enlaces { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; font-size: 0.85rem; }
