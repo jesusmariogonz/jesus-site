@@ -11,7 +11,10 @@ function autorizado(request) {
   return Boolean(expected) && secret === expected;
 }
 
-export const maxDuration = 120;
+// 240s: deja margen para el sondeo acotado de EXPERIMENT (hasta 90s) sumado
+// a DISCOVER/HYPOTHESIZE/DESIGN/DECIDE, sin acercarse al techo de 300s de
+// Vercel (Fluid compute).
+export const maxDuration = 240;
 
 export async function POST(request) {
   if (!autorizado(request)) {
