@@ -19,10 +19,13 @@ from orchestrator.experiment_manager import run_experiment  # noqa: E402
 def plan(batch: dict) -> list[dict]:
     rng = random.Random(f"{batch['batch_id']}:{batch.get('base_seed', 0)}")
     items, idx = [], 0
+    cfgs = batch.get("configs") or [batch.get("config", "")]
     for rep in range(int(batch["reps"])):
-        conds = list(batch["conditions"]); rng.shuffle(conds)
-        for c in conds:
-            items.append({"idx": idx, "rep": rep, "condition": c, "seed": int(batch.get("base_seed", 0)) + rep}); idx += 1
+        order = [(cf, c) for cf in cfgs for c in batch["conditions"]]
+        rng.shuffle(order)                       # configuraciones y condiciones intercaladas dentro de cada repetición
+        for cf, c in order:
+            items.append({"idx": idx, "rep": rep, "condition": c, "config": cf,
+                          "seed": int(batch.get("base_seed", 0)) + rep}); idx += 1
     return items
 
 
@@ -50,7 +53,6 @@ def main(argv=None):
     ap.add_argument("--storage", default=os.environ.get("TWO_STORAGE") or os.path.join(ROOT, "storage"))
     a = ap.parse_args(argv)
     batch = yaml.safe_load(open(a.batch, encoding="utf-8"))
-    cfg_path = os.path.join(ROOT, batch["config"]) if not os.path.isabs(batch["config"]) else batch["config"]
     bdir = os.path.join(a.storage, "batches", batch["batch_id"]); os.makedirs(bdir, exist_ok=True)
     mpath = os.path.join(bdir, "manifest.jsonl")
     done = {}
@@ -70,16 +72,19 @@ def main(argv=None):
             summary["aborted"] = "ollama_no_responde"; break
         t0 = time.time(); rec = {**it, "ts": t0}
         try:
+            cf = it["config"]
+            cfg_path = cf if os.path.isabs(cf) else os.path.join(ROOT, cf)
             r = run_experiment(cfg_path, a.backend, a.storage, condition=it["condition"], seed=it["seed"])
             h = health(events_from_file(os.path.join(r["run_dir"], "events.jsonl")))
-            rec.update(status="done", run_id=r["run_id"], stop_reason=r["stop_reason"], audit_ok=r["audit_ok"],
+            rec.update(status="done", run_id=r["run_id"], score=r.get("score"), stop_reason=r["stop_reason"], audit_ok=r["audit_ok"],
                        seconds=round(time.time() - t0, 1), health=h)
         except Exception as e:                                   # una corrida fallida no tumba la noche
             rec.update(status="failed", error=str(e)[:300], seconds=round(time.time() - t0, 1), health={"healthy": False})
         with open(mpath, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        print(f"[{time.strftime('%H:%M:%S')}] corrida {it['idx']+1} ({it['condition']}, rep {it['rep']}): "
-              f"{rec['status']} · {rec.get('stop_reason')} · {rec['seconds']} s · sana={rec['health']['healthy']}", flush=True)
+        print(f"[{time.strftime('%H:%M:%S')}] corrida {it['idx']+1} ({os.path.basename(os.path.dirname(it['config']))}, {it['condition']}, rep {it['rep']}): "
+              f"{rec['status']} · {rec.get('stop_reason')} · {rec['seconds']} s · sana={rec['health']['healthy']}"
+              + (f" · correcta={rec['score'].get('correct')}" if rec.get("score") else ""), flush=True)
         summary["completed"] += 1
         unhealthy_streak = 0 if rec["health"]["healthy"] else unhealthy_streak + 1
         if rec.get("stop_reason") == "admin_stop":

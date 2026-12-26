@@ -70,7 +70,10 @@ def analyze(manifest_path: str, storage: str | None = None) -> dict:
     per = []
     for r in rows:
         ev = events_from_file(os.path.join(storage, "runs", r["run_id"], "events.jsonl"))
-        per.append({**{k: r[k] for k in ("rep", "condition", "run_id", "seed")}, **run_metrics(ev), "sana": r["health"]["healthy"]})
+        sc = r.get("score") or {}
+        per.append({**{k: r[k] for k in ("rep", "condition", "run_id", "seed")}, "config": r.get("config", ""),
+                    **run_metrics(ev), "sana": r["health"]["healthy"],
+                    "tarea": sc.get("task"), "correcta": sc.get("correct"), "formato_ok": sc.get("format_ok")})
     conds = sorted({p["condition"] for p in per})
     metrics = ["tokens_generados", "duracion_s", "mensajes", "cortadas", "cifras_inventadas", "eco"]
     by_cond = {c: {m: boot_ci([p[m] for p in per if p["condition"] == c and p[m] is not None]) for m in metrics}
@@ -81,12 +84,24 @@ def analyze(manifest_path: str, storage: str | None = None) -> dict:
         a, b = conds
         for m in metrics:
             d = []
-            for rep in sorted({p["rep"] for p in per}):
-                pa = [p[m] for p in per if p["rep"] == rep and p["condition"] == a and p[m] is not None]
-                pb = [p[m] for p in per if p["rep"] == rep and p["condition"] == b and p[m] is not None]
+            for rep in sorted({(p["rep"], p["config"]) for p in per}):
+                pa = [p[m] for p in per if (p["rep"], p["config"]) == rep and p["condition"] == a and p[m] is not None]
+                pb = [p[m] for p in per if (p["rep"], p["config"]) == rep and p["condition"] == b and p[m] is not None]
                 if pa and pb: d.append(pa[0] - pb[0])
             paired[m] = {"diferencia": f"{a} − {b}", "n_pares": len(d), "media_IC95": boot_ci(d)}
-    return {"corridas": per, "por_condicion": by_cond, "pareado": paired}
+    tareas = {}
+    for p in per:
+        if p["tarea"]:
+            tareas.setdefault(p["tarea"], {}).setdefault(p["condition"], []).append(p)
+    por_tarea = {}
+    for t, cs in sorted(tareas.items()):
+        por_tarea[t] = {}
+        for c, ps in cs.items():
+            v = [p for p in ps if p["correcta"] is not None]
+            por_tarea[t][c] = {"n": len(ps), "con_formato": sum(1 for p in ps if p["formato_ok"]),
+                               "correctas": sum(1 for p in v if p["correcta"]),
+                               "tasa": round(sum(1 for p in v if p["correcta"]) / len(v), 2) if v else None}
+    return {"corridas": per, "por_condicion": by_cond, "pareado": paired, "por_tarea": por_tarea}
 
 
 def markdown(res: dict) -> str:
@@ -100,6 +115,13 @@ def markdown(res: dict) -> str:
         L.append("## Diferencias pareadas por repetición")
         for m, d in res["pareado"].items():
             L.append(f"- {m} ({d['diferencia']}), {d['n_pares']} pares: {d['media_IC95'][0]} [{d['media_IC95'][1]}, {d['media_IC95'][2]}]")
+    if res.get("por_tarea"):
+        L += ["", "## Exactitud por tarea (calificación automática, no por los agentes)", "",
+              "| Tarea | Condición | Corridas | Con formato | Correctas | Tasa |", "|---|---|---|---|---|---|"]
+        for t, cs in res["por_tarea"].items():
+            for c, d in cs.items():
+                L.append(f"| {t} | {c} | {d['n']} | {d['con_formato']} | {d['correctas']} | {d['tasa']} |")
+        L.append("\nCon n pequeño las tasas son orientativas: no hay potencia para concluir diferencias.")
     return "\n".join(L)
 
 

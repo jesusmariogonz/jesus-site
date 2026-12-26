@@ -70,6 +70,9 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
     problem = open(os.path.join(base_dir, cfg["problem_file"]), encoding="utf-8").read().strip()
     for extra in cfg.get("problem_extra_files", []):          # contexto anexo (p. ej. datos del Research Lab)
         problem += "\n\n" + open(os.path.join(base_dir, extra), encoding="utf-8").read().strip()
+    private = {}
+    for aid, f in (cfg.get("private_context") or {}).items():
+        private[aid] = open(os.path.join(base_dir, f), encoding="utf-8").read().strip()
     b = Budgets(**cfg.get("budgets", {}))
     if condition == "explorer":
         # Mismo presupuesto TOTAL de tokens generados que el par: el agente solo puede usar todo el total.
@@ -83,6 +86,8 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
     agents = [make_explorer(ag_budget, level=level, max_context_messages=ctx_msgs)]
     if condition == "explorer+challenger":
         agents.append(make_challenger(ag_budget, level=level, max_context_messages=ctx_msgs))
+    if condition == "explorer" and private:       # un solo agente: recibe TODA la información (ambas mitades)
+        private = {"explorer": "\n\n".join(private[k] for k in sorted(private))}
     if no_think:      # interruptor "suave" de Qwen3; va en el prompt de sistema, así queda registrado en cada llamada
         for a in agents:
             a.system_prompt += "\n\n/no_think"
@@ -92,8 +97,15 @@ def run_experiment(config_path: str, backend: str = "ollama", storage_dir: str |
                     resources=ResourceManager(b), temperature=cfg.get("temperature", 0.7),
                     seed=cfg.get("seed"), stop_file=os.path.join(storage, "STOP"),
                     min_messages_before_finish=cfg.get("min_messages_before_finish", 4),
-                    run_meta=_run_meta(config_path, llm))
+                    run_meta=_run_meta(config_path, llm), private_context=private)
     result = engine.run()
+    if cfg.get("scorer"):                           # calificación objetiva posterior (no la hacen los agentes)
+        from evaluation.extract import final_answer
+        from evaluation.tasks import score as score_task
+        evs0 = events_from_file(os.path.join(run_dir, "events.jsonl"))
+        ans = final_answer(evs0)
+        result["score"] = {"task": cfg["scorer"], "answer": ans, **score_task(cfg["scorer"], ans)}
+        audit.append(cfg["experiment_id"], run_id, "auto_score", None, result["score"])
     audit.end_run(run_id, "finished", result["stop_reason"])
     ok, detail = AuditLog.verify(os.path.join(run_dir, "events.jsonl"))
     result.update({"run_id": run_id, "run_dir": run_dir, "audit_ok": ok, "audit_detail": detail,

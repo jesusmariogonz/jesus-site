@@ -1,0 +1,16 @@
+batch_id: tecnicos-1
+configs:
+- experiments/TWO-T1/config.yaml
+- experiments/TWO-T2/config.yaml
+- experiments/TWO-T3/config.yaml
+- experiments/TWO-T4/config.yaml
+- experiments/TWO-T5/config.yaml
+- experiments/TWO-T6/config.yaml
+- experiments/TWO-T7/config.yaml
+conditions:
+- explorer+challenger
+- explorer
+reps: 4
+base_seed: 4000
+max_hours: 9
+abort_after_unhealthy: 3

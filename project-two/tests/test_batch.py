@@ -66,3 +66,40 @@ def test_invented_figures_are_counted(tmp_path):
     log.append("E", "R", "run_finished", None, {"stop_reason": "x"})
     m = ab.run_metrics(ab.events_from_file(str(tmp_path / "e.jsonl")))
     assert m["cifras_inventadas"] == 1          # 12.5 no está en el contexto; 0.27 sí
+
+
+def test_multiconfig_privado_y_calificador(tmp_path):
+    b = {"batch_id": "mc", "configs": ["experiments/TWO-T6/config.yaml", "experiments/TWO-T2/config.yaml"],
+         "conditions": ["explorer+challenger", "explorer"], "reps": 1, "base_seed": 1, "max_hours": 1}
+    p = tmp_path / "b.yaml"; p.write_text(yaml.safe_dump(b), encoding="utf-8")
+    s = rb.main([str(p), "--backend", "mock", "--storage", str(tmp_path)])
+    assert s["completed"] == 4
+    rows = [json.loads(l) for l in open(tmp_path / "batches" / "mc" / "manifest.jsonl")]
+    assert {r["config"] for r in rows} == set(b["configs"]) and all(r["score"]["task"] in ("T6", "T2") for r in rows)
+    from observability.board import events_from_file
+    for r in rows:
+        if "T6" in r["config"]:
+            ev = events_from_file(str(tmp_path / "runs" / r["run_id"] / "events.jsonl"))
+            texts = [e["payload"]["text"] for e in ev if e["type"] == "message_received" and e["payload"].get("kind") == "problem"]
+            joined = "\n".join(texts)
+            assert "INFORMACIÓN PRIVADA" in joined
+            if r["condition"] == "explorer":          # un solo agente recibe ambas mitades
+                assert "Beto usa azul" in joined and "Carla tiene el gato" in joined
+            else:                                      # el par: cada uno solo su mitad
+                a = [t for t in texts if "Beto usa azul" in t]; c = [t for t in texts if "Carla tiene el gato" in t]
+                assert len(a) == 1 and len(c) == 1 and a[0] != c[0] and "Carla tiene el gato" not in a[0]
+    res = ab.analyze(str(tmp_path / "batches" / "mc" / "manifest.jsonl"), str(tmp_path))
+    assert set(res["por_tarea"]) == {"T6", "T2"} and "Exactitud por tarea" in ab.markdown(res)
+
+
+def test_export_ciego(tmp_path):
+    b = {"batch_id": "cg", "configs": ["experiments/TWO-F1/config.yaml"], "conditions": ["explorer+challenger", "explorer"],
+         "reps": 2, "base_seed": 1, "max_hours": 1}
+    p = tmp_path / "b.yaml"; p.write_text(yaml.safe_dump(b), encoding="utf-8")
+    rb.main([str(p), "--backend", "mock", "--storage", str(tmp_path)])
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("eb", os.path.join(ROOT, "scripts", "export_blind.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    blind, key = m.export(str(tmp_path / "batches" / "cg" / "manifest.jsonl"), str(tmp_path))
+    txt = open(blind, encoding="utf-8").read()
+    assert "Muestra 4" in txt and "explorer+challenger" not in txt and len(json.load(open(key))) == 4

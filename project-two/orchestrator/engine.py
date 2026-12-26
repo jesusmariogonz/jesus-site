@@ -40,7 +40,8 @@ def parse_markers(text: str):
 class Engine:
     def __init__(self, *, experiment_id, run_id, problem, agents: list[Agent], llm,
                  audit: AuditLog, guard: PolicyGuard, resources: ResourceManager,
-                 temperature=0.7, seed=None, stop_file=None, min_messages_before_finish=4, run_meta=None):
+                 temperature=0.7, seed=None, stop_file=None, min_messages_before_finish=4, run_meta=None,
+                 private_context=None):
         self.experiment_id, self.run_id, self.problem = experiment_id, run_id, problem
         self.agents = {a.agent_id: a for a in agents}
         self.llm, self.audit, self.guard, self.res = llm, audit, guard, resources
@@ -48,6 +49,7 @@ class Engine:
         self.stop_file = stop_file
         self.min_messages_before_finish = min_messages_before_finish
         self.run_meta = run_meta or {}
+        self.private_context = private_context or {}     # {agent_id: texto que SOLO ese agente recibe}
         self.broker = MessageBroker()
         self.shared = SharedMemory()
         for a in agents:
@@ -71,8 +73,11 @@ class Engine:
                  budgets=vars(self.res.b), agents=list(self.agents),
                  temperature=self.temperature, seed=self.seed, meta=self.run_meta)
         for aid in self.agents:                       # objetivo compartido, entregado por el orquestador
-            self.broker.send("orchestrator", aid, f"PROBLEMA COMÚN:\n{self.problem}", priority=1, kind="problem")
-            self.log("problem_delivered", aid)
+            text = f"PROBLEMA COMÚN:\n{self.problem}"
+            if self.private_context.get(aid):
+                text += f"\n\nINFORMACIÓN PRIVADA (solo tú la ves; compártela con tu compañero si la necesita):\n{self.private_context[aid]}"
+            self.broker.send("orchestrator", aid, text, priority=1, kind="problem")
+            self.log("problem_delivered", aid, private=bool(self.private_context.get(aid)))
 
         stop_reason = None
         while True:

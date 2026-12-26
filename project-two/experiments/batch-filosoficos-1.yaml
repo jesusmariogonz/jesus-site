@@ -1,0 +1,15 @@
+batch_id: filosoficos-1
+configs:
+- experiments/TWO-F1/config.yaml
+- experiments/TWO-F2/config.yaml
+- experiments/TWO-F3/config.yaml
+- experiments/TWO-F4/config.yaml
+- experiments/TWO-F5/config.yaml
+- experiments/TWO-F6/config.yaml
+conditions:
+- explorer+challenger
+- explorer
+reps: 3
+base_seed: 4000
+max_hours: 9
+abort_after_unhealthy: 3
