@@ -83,12 +83,12 @@ export async function POST(request) {
     if (!fuente) {
       return NextResponse.json({ error: `No existe la fuente ${body.reformularFuenteId}.` }, { status: 404 });
     }
-    const sessionId = await crearSesion("reformular_fuente");
+    const sessionId = await crearSesion("manual");
     const conteoHipotesis = await contarHipotesisPorEstado();
     const totalHipotesis = Object.values(conteoHipotesis).reduce((a, b) => a + b, 0);
     const resultado = await formularHipotesis({ sessionId, fuente, siguienteNumero: totalHipotesis + 1 });
     await actualizarSesion(sessionId, {
-      estado: "COMPLETADA",
+      estado: "COMPLETADO",
       etapa_actual: "HYPOTHESIZE",
       incrementoCostoLlm: resultado.costoUsd || 0,
       notas: resultado.ok
