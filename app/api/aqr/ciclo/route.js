@@ -23,7 +23,8 @@ export async function POST(request) {
     return NextResponse.json({ error: "No autorizado." }, { status: 401 });
   }
   try {
-    const resultado = await correrCiclo({ disparadoPor: "manual" });
+    const body = await request.json().catch(() => null);
+    const resultado = await correrCiclo({ disparadoPor: "manual", dominioForzado: body?.dominio || null });
     return NextResponse.json(resultado);
   } catch (err) {
     return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
