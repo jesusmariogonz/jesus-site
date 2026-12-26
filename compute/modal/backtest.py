@@ -79,11 +79,17 @@ def _validar_codigo_senal(codigo_fuente: str):
 
 
 def _compilar_senal(codigo_fuente: str):
-    error = _validar_codigo_senal(codigo_fuente)
-    if error:
-        raise ValueError(error)
+    # OJO: el cuerpo que manda DEVELOP ya viene indentado (así se le pide en el
+    # prompt), así que validar codigo_fuente *suelto* con ast.parse() fallaría
+    # siempre con "unexpected indent" -- un bloque indentado sin la línea `def`
+    # que lo abra nunca es un módulo Python válido. Hay que envolverlo primero
+    # y validar la fuente completa (el AST de la validación igual recorre el
+    # cuerpo de la función, así que no se pierde ninguna protección).
     cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
     fuente_completa = f"def senal(precios, volumen, parametros):\n{cuerpo_indentado}\n"
+    error = _validar_codigo_senal(fuente_completa)
+    if error:
+        raise ValueError(error)
     globales = {"pd": pd, "np": np, "__builtins__": dict(_BUILTINS_SEGUROS)}
     locales = {}
     codigo_compilado = compile(fuente_completa, "<senal_generada_por_develop>", "exec")
