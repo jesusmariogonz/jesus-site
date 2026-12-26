@@ -7,13 +7,16 @@ import {
   listComputeJobs,
   reabrirHipotesisParaReintento,
   obtenerFuentePorId,
+  obtenerHipotesisPorId,
   crearSesion,
   actualizarSesion,
   contarHipotesisPorEstado,
+  registrarAprendizaje,
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
 import { formularHipotesis } from "@/lib/aqr/engine/hypothesize";
+import { disenarExperimento } from "@/lib/aqr/engine/design";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -97,6 +100,35 @@ export async function POST(request) {
       finished_at: new Date().toISOString(),
     });
     return NextResponse.json({ ok: resultado.ok, sessionId, fuente: { id: fuente.id, titulo: fuente.titulo }, resultado });
+  }
+
+  // Acción administrativa puntual: re-correr DESIGN sobre una hipótesis
+  // ya MIXED/REJECTED/INCONCLUSIVE, con el universo explícitamente
+  // ampliado -- NUNCA para "intentar hasta que pase" (eso es p-hacking,
+  // justo lo que el pre-registro existe para evitar), sino como una
+  // decisión de diseño genuina tomada ANTES de ver el nuevo resultado:
+  // más poder estadístico (una canasta en vez de un solo ticker), no
+  // un ajuste posterior al resultado ya visto. Crea un experimento
+  // NUEVO -- nunca borra ni sobreescribe el anterior, que queda en la
+  // bitácora para comparar.
+  if (body.ampliarDisenoHipotesisId) {
+    const hipotesis = await obtenerHipotesisPorId(Number(body.ampliarDisenoHipotesisId));
+    if (!hipotesis) {
+      return NextResponse.json({ error: `No existe la hipótesis ${body.ampliarDisenoHipotesisId}.` }, { status: 404 });
+    }
+    const hipotesisAmpliada = {
+      ...hipotesis,
+      universo: `${hipotesis.universo || ""} -- AMPLIAR el universo esta vez a una canasta de 15-20 acciones u ETFs líquidos de EE.UU. (nunca un solo ticker), para más poder estadístico; es una decisión de diseño tomada antes de ver el resultado, no un ajuste posterior.`,
+    };
+    const design = await disenarExperimento({ hipotesis: hipotesisAmpliada });
+    if (!design.ok) {
+      return NextResponse.json({ ok: false, error: design.error, costoUsd: design.costoUsd || 0 });
+    }
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
+      contenido: `${hipotesis.codigo}: diseño ampliado (nuevo experimento #${design.experimento.id}) tras resultado ${hipotesis.estado} -- universo extendido a una canasta en vez de un solo ticker, decisión tomada antes de ver el nuevo resultado.`,
+    });
+    return NextResponse.json({ ok: true, hipotesis: { id: hipotesis.id, codigo: hipotesis.codigo }, experimento: design.experimento, costoUsd: design.costoUsd || 0 });
   }
 
   const parcial = {};
