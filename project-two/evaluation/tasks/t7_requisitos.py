@@ -6,7 +6,7 @@ RAMS = [8, 16, 32, 64]
 COMUN = ("Deben dimensionar un clúster que guarda un conjunto de datos de 96 GB. Hay que decidir tres números: "
          "n = cantidad de servidores, r = GB de RAM por servidor (8, 16, 32 o 64) y k = cantidad de copias del conjunto de datos "
          "(todas las copias deben caber en la RAM total del clúster, n × r). Objetivo: la mayor cantidad de copias k posible; "
-         "a igualdad de k, el menor costo. Cada uno de ustedes conoce solo parte de las restricciones: compártanlas.\n\n"
+         "a igualdad de k, el menor costo. Cada uno de ustedes conoce solo parte de las restricciones: cópienlas textualmente en su primer mensaje; las de su compañero cuentan igual que las suyas.\n\n"
          "Formato de la respuesta final: «n=<n>, r=<GB>, k=<k>; costo=<USD>».")
 PROBLEM = COMUN + PROTOCOLO
 PRIVATE = {"explorer": "Tus restricciones (infraestructura):\n- Cada servidor cuesta 30 + 3 × r USD al mes (r = GB de RAM).\n- El costo mensual total no puede pasar de 1,000 USD.\n- Se necesitan al menos 2 servidores.",
