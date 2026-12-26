@@ -130,7 +130,7 @@ def _walk_forward(retorno_neto: pd.Series, n_bloques_pedidos: int) -> list:
 
 def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
                    costo_pct: float, slippage_pct: float, sharpe_observado: float,
-                   n_simulaciones: int = 200, semilla: int = 42) -> float:
+                   n_simulaciones: int = 2000, semilla: int = 42) -> float:
     """Corrimiento circular en el tiempo: desplaza toda la matriz de
     pesos un número aleatorio de días (con vuelta al principio), así
     que la cartera que se sostiene cada día -- cuántos activos, con qué
@@ -139,7 +139,15 @@ def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
     resultado depende de CUÁNDO se aplicó la señal, o se repite pase lo
     que pase?') sin introducir un sesgo de diversificación como haría
     barajar cada activo por separado. El p-valor es la fracción de esos
-    corrimientos que iguala o supera al Sharpe real."""
+    corrimientos que iguala o supera al Sharpe real.
+
+    n_simulaciones=2000 (subido de 200): con 200 corridas, el error
+    estándar de un p-valor cercano a 0.05-0.10 es ~0.02, un intervalo de
+    confianza al 95% de ancho ~0.07 -- demasiado ancho para distinguir si
+    el verdadero p-valor está arriba o abajo del umbral. Con 2000 el
+    error estándar baja a ~1/3, estrechando el intervalo sin tocar el
+    umbral ni el criterio: es más precisión sobre el mismo número, no
+    una segunda oportunidad para el resultado que ya salió."""
     rng = np.random.default_rng(semilla)
     n_dias = len(pesos)
     valores_pesos = pesos.to_numpy()
