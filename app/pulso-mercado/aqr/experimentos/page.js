@@ -63,6 +63,16 @@ export default async function AqrExperimentosPage() {
                 </pre>
               </details>
             )}
+            {e.codigo_comparacion && (
+              <details style={{ marginBottom: "1rem" }}>
+                <summary>
+                  Código de comparación (Diebold-Mariano, tratamiento vs. base) generado por DEVELOP
+                </summary>
+                <pre style={{ whiteSpace: "pre-wrap", fontSize: "0.85em", background: "#0a0a0a0d", padding: "0.75rem", borderRadius: "6px" }}>
+                  <code>def comparar_pronostico(precios, volumen, macro, parametros):{"\n"}{e.codigo_comparacion}</code>
+                </pre>
+              </details>
+            )}
             {e.resultados.length === 0 ? (
               <p className="activo-descripcion">Sin resultados todavía.</p>
             ) : (

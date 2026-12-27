@@ -91,7 +91,7 @@ def _validar_codigo_senal(codigo_fuente: str):
     return None
 
 
-def _compilar_senal(codigo_fuente: str):
+def _compilar_funcion(codigo_fuente: str, nombre_funcion: str):
     # OJO: el cuerpo que manda DEVELOP ya viene indentado (así se le pide en el
     # prompt), así que validar codigo_fuente *suelto* con ast.parse() fallaría
     # siempre con "unexpected indent" -- un bloque indentado sin la línea `def`
@@ -102,16 +102,28 @@ def _compilar_senal(codigo_fuente: str):
     # `macro` es el 4to parámetro, agregado para datos point-in-time además de
     # precio/volumen (ver macro_data.py) -- código viejo que no lo usa sigue
     # funcionando igual, Python solo deja ese nombre disponible sin tocarlo.
+    #
+    # Genérico desde que existe `comparar_pronostico` (ver design.js
+    # config.comparacion / develop.js): misma firma de 4 argumentos, mismo
+    # sandbox, solo cambia el nombre de la función que DEVELOP escribió.
     cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
-    fuente_completa = f"def senal(precios, volumen, macro, parametros):\n{cuerpo_indentado}\n"
+    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros):\n{cuerpo_indentado}\n"
     error = _validar_codigo_senal(fuente_completa)
     if error:
         raise ValueError(error)
     globales = {"pd": pd, "np": np, "__builtins__": dict(_BUILTINS_SEGUROS)}
     locales = {}
-    codigo_compilado = compile(fuente_completa, "<senal_generada_por_develop>", "exec")
+    codigo_compilado = compile(fuente_completa, f"<{nombre_funcion}_generada_por_develop>", "exec")
     exec(codigo_compilado, globales, locales)  # noqa: S102 -- sandbox validado arriba
-    return locales["senal"]
+    return locales[nombre_funcion]
+
+
+def _compilar_senal(codigo_fuente: str):
+    return _compilar_funcion(codigo_fuente, "senal")
+
+
+def _compilar_comparacion(codigo_fuente: str):
+    return _compilar_funcion(codigo_fuente, "comparar_pronostico")
 
 
 # ---------- Métricas (todo determinista, nunca generado) ----------
@@ -250,6 +262,74 @@ def _deflated_sharpe_ratio(retorno_neto: pd.Series, sharpe_observado: float, n_p
     return float(stats.norm.cdf((sharpe_observado - sr_esperado_bajo_n) / sigma_sr))
 
 
+def _diebold_mariano(error_tratamiento: pd.Series, error_base: pd.Series) -> dict:
+    """Diebold & Mariano (1995): compara qué tan bien pronostica cada modelo
+    contra el mismo 'realizado' -- la pregunta de una hipótesis con
+    config.comparacion.requerida=true (ver design.js/develop.js), separada
+    de si la estrategia resultante es rentable (eso lo mide
+    _trades_y_profit_factor/_calcular_metricas aparte, sobre `pesos`).
+    Pérdida = error cuadrático (estándar en la literatura de comparación de
+    pronósticos de volatilidad). Varianza de largo plazo por Newey-West
+    (1994, regla de ventana 4*(n/100)^(2/9)) porque errores de pronóstico
+    a 1 día pueden traer autocorrelación residual; corrección de muestra
+    pequeña de Harvey, Leybourne & Newbold (1997) para h=1. Esta función
+    solo mide -- no decide qué p-valor cuenta como "gana"; eso es del
+    Policy Engine (lib/aqr/engine/policyEngine.js), igual que con el resto
+    de las métricas de este archivo."""
+    d = error_tratamiento.to_numpy() ** 2 - error_base.to_numpy() ** 2
+    n = len(d)
+    if n < 30:
+        return {"error": f"Muestra de comparación demasiado chica ({n} días con 'tratamiento'/'base'/'realizado' presentes a la vez) para un DM test confiable (mínimo 30)."}
+
+    d_media = float(np.mean(d))
+    rezago = max(int(4 * (n / 100) ** (2 / 9)), 1)
+    gamma0 = float(np.var(d, ddof=0))
+    varianza_lp = gamma0
+    for k in range(1, min(rezago, n - 1) + 1):
+        peso = 1 - k / (rezago + 1)
+        cov_k = float(np.mean((d[k:] - d_media) * (d[:-k] - d_media)))
+        varianza_lp += 2 * peso * cov_k
+    varianza_lp = max(varianza_lp, 1e-15)
+    error_estandar = math.sqrt(varianza_lp / n)
+
+    dm_stat = d_media / error_estandar if error_estandar > 0 else 0.0
+    correccion = math.sqrt(max((n - 1) / n, 0))  # Harvey-Leybourne-Newbold, h=1
+    dm_stat_corregido = dm_stat * correccion
+    p_valor = float(2 * (1 - stats.t.cdf(abs(dm_stat_corregido), df=max(n - 1, 1))))
+
+    return {
+        "dm_estadistico": round(dm_stat_corregido, 4),
+        "dm_p_valor": round(p_valor, 4),
+        "error_cuadratico_medio_tratamiento": round(float(np.mean(error_tratamiento.to_numpy() ** 2)), 8),
+        "error_cuadratico_medio_base": round(float(np.mean(error_base.to_numpy() ** 2)), 8),
+        "n_obs_comparacion": int(n),
+        "menor_error": "tratamiento" if d_media < 0 else ("base" if d_media > 0 else "empate"),
+    }
+
+
+def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros) -> dict:
+    """Corre comparar_pronostico (ver develop.js) y mide con Diebold-Mariano
+    si 'tratamiento' pronostica mejor que 'base' sobre la misma variable
+    objetivo. No usa walk-forward por bloques como el backtest de pesos --
+    la pregunta aquí es sobre calidad de pronóstico en toda la muestra
+    disponible, la comparación es intrínsecamente out-of-sample si el
+    código de DEVELOP construyó cada pronóstico point-in-time (igual que
+    se exige para `senal`)."""
+    try:
+        resultado = fn_comparacion(precios, volumen, macro, parametros)
+    except Exception as e:
+        return {"error": f"comparar_pronostico falló al ejecutarse: {e}"}
+
+    if not isinstance(resultado, pd.DataFrame) or not {"tratamiento", "base", "realizado"}.issubset(resultado.columns):
+        return {"error": "comparar_pronostico no devolvió un DataFrame con las columnas 'tratamiento', 'base', 'realizado'."}
+
+    df = resultado[["tratamiento", "base", "realizado"]].dropna()
+    if df.empty:
+        return {"error": "comparar_pronostico no dejó ninguna fila sin NaN en las tres columnas -- no hay nada que comparar."}
+
+    return _diebold_mariano(df["realizado"] - df["tratamiento"], df["realizado"] - df["base"])
+
+
 # ---------- Orquestación ----------
 
 def ejecutar(payload: dict) -> dict:
@@ -266,6 +346,9 @@ def ejecutar(payload: dict) -> dict:
     n_bloques_wf = payload.get("walkforward_bloques", 4)
     n_pruebas_dsr = payload.get("n_pruebas_dsr", 1)
     series_macro = payload.get("series_macro") or []
+    comparacion_cfg = payload.get("comparacion") or {}
+    comparacion_requerida = bool(comparacion_cfg.get("requerida"))
+    codigo_comparacion = payload.get("codigo_comparacion")
 
     if not codigo_senal:
         return {"metricas": None, "nota": "Sin código de señal (DEVELOP no corrió o falló) -- no se corrió ningún backtest.", "costoUsd": 0}
@@ -277,6 +360,20 @@ def ejecutar(payload: dict) -> dict:
         fn_senal = _compilar_senal(codigo_senal)
     except Exception as e:
         return {"metricas": None, "nota": f"Código de señal rechazado por el sandbox: {e}", "costoUsd": 0}
+
+    # Esta hipótesis exige responder "¿el tratamiento pronostica mejor que
+    # el modelo base?" (DESIGN marcó comparacion.requerida) -- si el código
+    # de esa comparación no llegó o no compila, es lo mismo que si fallara
+    # codigo_senal: la pregunta real de la hipótesis queda sin poder
+    # contestarse, así que no tiene caso ni correr el backtest de pesos.
+    fn_comparacion = None
+    if comparacion_requerida:
+        if not codigo_comparacion:
+            return {"metricas": None, "nota": "El diseño requiere comparación (Diebold-Mariano) pero no hay codigo_comparacion (DEVELOP no lo generó o falló) -- no se corrió ningún backtest.", "costoUsd": 0}
+        try:
+            fn_comparacion = _compilar_comparacion(codigo_comparacion)
+        except Exception as e:
+            return {"metricas": None, "nota": f"Código de comparación rechazado por el sandbox: {e}", "costoUsd": 0}
 
     datos = yf.download(universo, start=inicio, end=fin, progress=False)
     if datos.empty:
@@ -299,6 +396,17 @@ def ejecutar(payload: dict) -> dict:
     # (la mayoría no) -- sin eso, cero llamadas de red adicionales, cero
     # riesgo nuevo para el camino existente.
     macro = construir_macro(series_macro, precios.index) if series_macro else pd.DataFrame(index=precios.index)
+
+    # Corre ANTES de que `precios` se recorte al tramo con posición (más
+    # abajo, para el backtest de pesos) -- la comparación de pronósticos
+    # tiene su propio criterio de qué filas usar (dropna de las 3 columnas
+    # dentro de _comparar_pronosticos) y no depende de cuándo la ESTRATEGIA
+    # DE TRADING empieza a operar.
+    comparacion_resultado = (
+        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros)
+        if fn_comparacion is not None
+        else None
+    )
 
     try:
         pesos = fn_senal(precios, volumen, macro, parametros)
@@ -375,6 +483,8 @@ def ejecutar(payload: dict) -> dict:
             "dsr_umbral": dsr_umbral,
             "placebo_p_valor_umbral": placebo_umbral,
             "direccion_esperada": direccion_esperada,
+            "comparacion_requerida": comparacion_requerida,
+            "comparacion": comparacion_resultado,
         },
         "nota": (
             "Backtest real con el código de señal generado para esta hipótesis (DEVELOP), datos reales de Yahoo "
