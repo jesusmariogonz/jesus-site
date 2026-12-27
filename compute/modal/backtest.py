@@ -333,7 +333,20 @@ def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, e
     if df.empty:
         return {"error": "comparar_pronostico no dejó ninguna fila sin NaN en las tres columnas -- no hay nada que comparar."}
 
-    return _diebold_mariano(df["realizado"] - df["tratamiento"], df["realizado"] - df["base"])
+    error_tratamiento = df["realizado"] - df["tratamiento"]
+    error_base = df["realizado"] - df["base"]
+
+    # Guarda contra un caso degenerado real (visto en AQR-018): si DEVELOP
+    # define 'realizado' como literalmente igual a 'tratamiento' (o a
+    # 'base'), ese lado tiene error cero en TODAS las observaciones -- no
+    # porque pronostique bien, sino porque la comparación es tautológica
+    # por construcción. El DM test entonces "gana" automáticamente sin
+    # medir ninguna calidad de pronóstico real. 'realizado' tiene que ser
+    # un valor observado de forma independiente a ambos pronósticos.
+    if float(np.std(error_tratamiento.to_numpy())) < 1e-12 or float(np.std(error_base.to_numpy())) < 1e-12:
+        return {"error": "comparar_pronostico es degenerado: 'realizado' es prácticamente idéntico a 'tratamiento' o a 'base' (varianza del error ~0), lo que vuelve el test de Diebold-Mariano tautológico (el lado con error cero gana sin medir pronóstico real) -- 'realizado' debe ser un valor observado de forma independiente a ambos pronósticos, nunca igual a uno de ellos."}
+
+    return _diebold_mariano(error_tratamiento, error_base)
 
 
 # ---------- Orquestación ----------
