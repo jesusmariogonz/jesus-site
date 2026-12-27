@@ -77,6 +77,25 @@ export async function GET(request) {
     return NextResponse.json({ resumen });
   }
 
+  // Diagnóstico de solo lectura -- el código de señal/comparación real
+  // que DEVELOP generó para un experimento, para poder auditar a mano un
+  // resultado que se ve demasiado bueno (ej. error de pronóstico exacto
+  // 0, profit factor extremo) antes de confiar en la clasificación.
+  const experimentoIdCodigo = new URL(request.url).searchParams.get("codigoDeExperimento");
+  if (experimentoIdCodigo) {
+    const experimento = await obtenerExperimentoCompletoPorId(Number(experimentoIdCodigo));
+    if (!experimento) {
+      return NextResponse.json({ error: `No existe el experimento ${experimentoIdCodigo}.` }, { status: 404 });
+    }
+    return NextResponse.json({
+      experimentoId: experimento.id,
+      hypothesisId: experimento.hypothesis_id,
+      config: experimento.config,
+      codigoSenal: experimento.codigo_senal,
+      codigoComparacion: experimento.codigo_comparacion,
+    });
+  }
+
   // Diagnóstico de solo lectura -- todas las evaluaciones de Policy
   // Engine (DISCOVERY/VALIDATION) de un backtest_result dado, más
   // recientes primero. Nunca se borra ni se reemplaza una evaluación
