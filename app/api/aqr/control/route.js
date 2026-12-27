@@ -8,16 +8,20 @@ import {
   reabrirHipotesisParaReintento,
   obtenerFuentePorId,
   obtenerHipotesisPorId,
+  obtenerExperimentoConUltimoResultado,
   crearSesion,
   actualizarSesion,
   contarHipotesisPorEstado,
   registrarAprendizaje,
   listExperimentsConResultados,
+  listEvaluacionesPolicy,
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
 import { formularHipotesis } from "@/lib/aqr/engine/hypothesize";
 import { disenarExperimento } from "@/lib/aqr/engine/design";
+import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
+import { PERFILES } from "@/lib/aqr/engine/policyEngine";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -58,6 +62,16 @@ export async function GET(request) {
       };
     });
     return NextResponse.json({ resumen });
+  }
+
+  // Diagnóstico de solo lectura -- todas las evaluaciones de Policy
+  // Engine (DISCOVERY/VALIDATION) de un backtest_result dado, más
+  // recientes primero. Nunca se borra ni se reemplaza una evaluación
+  // vieja al pedir una nueva contra otro perfil (ver reevaluarConPolicy).
+  const backtestResultId = new URL(request.url).searchParams.get("evaluacionesPolicyDe");
+  if (backtestResultId) {
+    const evaluaciones = await listEvaluacionesPolicy(Number(backtestResultId));
+    return NextResponse.json({ backtestResultId: Number(backtestResultId), evaluaciones });
   }
 
   const [config, consumoMes, sesionesPorEstado, jobsRecientes] = await Promise.all([
@@ -155,6 +169,30 @@ export async function POST(request) {
       contenido: `${hipotesis.codigo}: diseño ampliado (nuevo experimento #${design.experimento.id}) tras resultado ${hipotesis.estado} -- universo extendido a una canasta en vez de un solo ticker, decisión tomada antes de ver el nuevo resultado.`,
     });
     return NextResponse.json({ ok: true, hipotesis: { id: hipotesis.id, codigo: hipotesis.codigo }, experimento: design.experimento, costoUsd: design.costoUsd || 0 });
+  }
+
+  // POLICY ENGINE: re-evaluar el backtest_result más reciente de un
+  // experimento contra un perfil distinto (ej. VALIDATION, una vez que ya
+  // pasó DISCOVERY) -- NUNCA sobreescribe la clasificación original de
+  // VALIDATE ni hypotheses.estado; solo agrega una fila versionada nueva
+  // en aqr.policy_evaluations (ver lib/aqr/engine/validate.js,
+  // reevaluarConPolicy).
+  if (body.reevaluarPolicyExperimentoId) {
+    const perfil = body.perfil === "VALIDATION" ? "VALIDATION" : body.perfil === "DISCOVERY" ? "DISCOVERY" : null;
+    if (!perfil) {
+      return NextResponse.json({ error: `perfil debe ser uno de: ${Object.keys(PERFILES).join(", ")}.` }, { status: 400 });
+    }
+    const exp = await obtenerExperimentoConUltimoResultado(Number(body.reevaluarPolicyExperimentoId));
+    if (!exp || !exp.resultado) {
+      return NextResponse.json({ error: `No existe el experimento ${body.reevaluarPolicyExperimentoId}, o no tiene ningún backtest_result todavía.` }, { status: 404 });
+    }
+    const hipotesis = await obtenerHipotesisPorId(exp.hypothesis_id);
+    try {
+      const evaluacion = await reevaluarConPolicy({ hipotesis, resultado: exp.resultado, config: exp.config, perfil });
+      return NextResponse.json({ ok: true, experimentoId: exp.id, hipotesisId: exp.hypothesis_id, evaluacion });
+    } catch (err) {
+      return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 400 });
+    }
   }
 
   const parcial = {};

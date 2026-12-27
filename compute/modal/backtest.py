@@ -179,6 +179,40 @@ def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
     return float((arr >= sharpe_observado).mean())
 
 
+def _trades_y_profit_factor(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
+                             costo_pct: float, slippage_pct: float) -> dict:
+    """No hay un blotter de operaciones discretas -- este backtest es de
+    pesos de portafolio rebalanceados, no de entradas/salidas con ticket.
+    Se reconstruye el "trade" más parecido: un tramo contiguo donde un
+    activo sostiene una posición del mismo signo sin interrupción (abre al
+    pasar de 0/signo contrario a un signo nuevo, cierra al volver a 0 o
+    cambiar de signo). El P&L de cada trade es la suma de su contribución
+    neta de costos durante ese tramo -- ya neto, como pide la metodología.
+    profit_factor = ganancias brutas / |pérdidas brutas|; si no hay ningún
+    trade perdedor se reporta None (no infinito: JSON no lo representa, y
+    "sin pérdidas todavía" no es lo mismo que "ventaja infinita")."""
+    contribucion_bruta = pesos.shift(1).fillna(0) * retornos_diarios
+    cambio_posicion = pesos.diff()
+    cambio_posicion.iloc[0] = pesos.iloc[0]
+    costo_diario = cambio_posicion.abs() * (costo_pct + slippage_pct)
+    contribucion_neta = contribucion_bruta - costo_diario
+
+    signos = np.sign(pesos.fillna(0))
+    pnl_trades = []
+    for col in pesos.columns:
+        s = signos[col]
+        id_tramo = (s != s.shift(1).fillna(0)).cumsum()
+        for _, grupo in contribucion_neta[col].groupby(id_tramo):
+            if (s.loc[grupo.index] == 0).all():
+                continue  # tramo plano, sin posición -- no es un trade
+            pnl_trades.append(float(grupo.sum()))
+
+    ganancias = sum(p for p in pnl_trades if p > 0)
+    perdidas = sum(p for p in pnl_trades if p < 0)
+    profit_factor = round(ganancias / abs(perdidas), 4) if perdidas != 0 else None
+    return {"n_trades": len(pnl_trades), "profit_factor": profit_factor}
+
+
 def _deflated_sharpe_ratio(retorno_neto: pd.Series, sharpe_observado: float, n_pruebas: int) -> float:
     """Bailey & López de Prado (2014), 'The Deflated Sharpe Ratio'.
     n_pruebas es el número de hipótesis ya probadas en el laboratorio
@@ -316,6 +350,7 @@ def ejecutar(payload: dict) -> dict:
     placebo_p = _placebo_test(pesos, retornos_diarios, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"])
     dsr = _deflated_sharpe_ratio(retorno_neto, metricas_base["sharpe_sin_ajustar"], n_pruebas_dsr)
     signo_observado = "positiva" if metricas_base["sharpe_sin_ajustar"] > 0 else "negativa"
+    trades = _trades_y_profit_factor(pesos, retornos_diarios, costo_pct, slippage_pct)
 
     return {
         "metricas": {
@@ -325,6 +360,8 @@ def ejecutar(payload: dict) -> dict:
             "walkforward_bloques": bloques,
             "n_pruebas_usado_dsr": int(n_pruebas_dsr or 1),
             "signo_observado": signo_observado,
+            "n_trades": trades["n_trades"],
+            "profit_factor": trades["profit_factor"],
             "dsr_umbral": dsr_umbral,
             "placebo_p_valor_umbral": placebo_umbral,
             "direccion_esperada": direccion_esperada,
