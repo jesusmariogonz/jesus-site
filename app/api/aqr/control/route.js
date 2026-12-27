@@ -62,6 +62,7 @@ export async function GET(request) {
       const ultimo = (e.resultados || [])[0] || null;
       return {
         experimentoId: e.id,
+        hipotesisId: e.hypothesis_id,
         codigo: e.hipotesis_codigo,
         nombre: e.hipotesis_nombre,
         universo: e.config?.universo,
