@@ -8,14 +8,18 @@ Fedora 39, Intel Core i5-8365U (4 núcleos, 8 hilos, VT-x), **7.6 GiB de RAM** (
 |---|---|---|---|---|
 | qwen3:1.7b | 2.03B | Q4_K_M | 1.4 GB | Sí |
 | qwen3.5:2b | 1.88B | Q8_0 | 2.7 GB | Sí |
-| **qwen3:4b** | 4.02B | Q4_K_M | **2.5 GB** | **Sí (elegido)** |
+| qwen3:4b (= thinking-2507) | 4.02B | Q4_K_M | 2.5 GB | Sí, pero **siempre razona en voz alta** (descartado) |
+| **qwen3:4b-instruct-2507-q4_K_M** | ≈4B | Q4_K_M | **2.5 GB** | **Sí (elegido tras la corrección)** |
 | qwen3.5:4b | 4.21B | Q4_K_M | 3.3 GB (incluye módulo de visión de 676 MB) | Justo |
 | qwen3:8b | 8.19B | Q4_K_M | 5.2 GB | No cómodamente |
 | qwen3.5:9b | 8.95B | Q4_K_M | 6.6 GB | No |
 
 También existen qwen3.6, qwen3.8 y qwen4 en la biblioteca, pero solo con tamaños de 27B o más (≥ 18 GB), inviables en este equipo.
 
-## Decisión
+## Corrección importante (2026-12-25): `qwen3:4b` es la variante de razonamiento permanente
+La primera corrida real mostró que `qwen3:4b` responde razonando en inglés aunque se use `think:false`, `/no_think` o un bloque de razonamiento vacío. `ollama show` indica contexto de 262144 y capacidad "thinking" activada por defecto. La página de etiquetas de ollama.com/library/qwen3 (consultada el 2026-12-25) lo confirma: **`qwen3:4b` tiene el mismo ID (`359d7dd4bcda`) que `qwen3:4b-thinking-2507-q4_K_M`**. Por eso se cambia a **`qwen3:4b-instruct-2507-q4_K_M`** (ID `0edcdef34593`, 2.5 GB, contexto 256K, sin modo de razonamiento). Verificar su licencia en su página al descargar (la página de la familia indica Apache 2.0).
+
+## Decisión (histórica, antes de la corrección)
 **`qwen3:4b`** (configuración recomendada): el mayor modelo que deja margen de RAM para el sistema, los contenedores y el contexto. Ambos agentes usan **los mismos pesos y la misma versión**: un solo servidor de Ollama con un modelo cargado; los agentes se distinguen por prompt, contexto y memoria, no por copias del modelo.
 
 ## Pendiente (no afirmado)

@@ -1,0 +1,26 @@
+{
+  "es": [
+    {"id": "es01", "text": "Mañana voy al mercado a comprar frutas y verduras"},
+    {"id": "es02", "text": "El perro corre por el parque cada tarde"},
+    {"id": "es03", "text": "Necesito una cita con el médico esta semana"},
+    {"id": "es04", "text": "La reunión empieza a las nueve de la mañana"},
+    {"id": "es05", "text": "Por favor abre la ventana porque hace calor"},
+    {"id": "es06", "text": "Mi hermana trabaja en una escuela de la ciudad"},
+    {"id": "es07", "text": "Quiero un vaso de agua y un poco de pan"},
+    {"id": "es08", "text": "El tren sale de la estación a las cinco"},
+    {"id": "es09", "text": "Gracias por tu ayuda me sirvió muchísimo"},
+    {"id": "es10", "text": "Hoy llovió mucho y las calles se inundaron"}
+  ],
+  "en": [
+    {"id": "en01", "text": "Tomorrow I am going to the market to buy fruit"},
+    {"id": "en02", "text": "The dog runs through the park every afternoon"},
+    {"id": "en03", "text": "I need an appointment with the doctor this week"},
+    {"id": "en04", "text": "The meeting starts at nine in the morning"},
+    {"id": "en05", "text": "Please open the window because it is hot"},
+    {"id": "en06", "text": "My sister works at a school in the city"},
+    {"id": "en07", "text": "I would like a glass of water and some bread"},
+    {"id": "en08", "text": "The train leaves the station at five"},
+    {"id": "en09", "text": "Thank you for your help it meant a lot"},
+    {"id": "en10", "text": "It rained a lot today and the streets flooded"}
+  ]
+}

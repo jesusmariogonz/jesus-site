@@ -6792,8 +6792,39 @@ html:not(.dark) .pglobe-land {
 /* ── Portadas generadas con IA en los banners de áreas de Pulso de Mercado ── */
 .area-banner-img { position: relative; display: block; width: 100%; aspect-ratio: 16 / 6; background-size: cover; background-position: center; transition: transform .5s ease; }
 .area-banner-img-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 19, 36, 0) 40%, rgba(11, 19, 36, .85) 100%); }
-.research-lab-banner:hover .area-banner-img, .trading-algo-banner:hover .area-banner-img, .strategy-lab-banner:hover .area-banner-img { transform: scale(1.04); }
-.research-lab-banner, .trading-algo-banner, .strategy-lab-banner { position: relative; }
+.research-lab-banner:hover .area-banner-img, .trading-algo-banner:hover .area-banner-img, .strategy-lab-banner:hover .area-banner-img, .aqr-banner:hover .area-banner-img { transform: scale(1.04); }
+.research-lab-banner, .trading-algo-banner, .strategy-lab-banner, .aqr-banner { position: relative; }
+
+/* ── AQR (Autonomous Quant Researcher) — mismo patrón que research-lab-banner,
+   acento violeta para distinguirlo como el investigador autónomo ── */
+.aqr-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #0b1324, #19112e);
+  border: 1px solid #2b1f45;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.aqr-banner:hover { transform: translateY(-2px); border-color: #a78bfa; }
+.aqr-banner-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a78bfa;
+}
+.aqr-banner-titulo { color: #fff; font-size: 1.15rem; font-weight: 700; margin: 0; }
+.aqr-banner-desc { color: #a9b4c7; font-size: 0.88rem; line-height: 1.5; margin: 0; }
+.aqr-banner-cta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #a78bfa;
+}
 .area-banner-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 22px 20px; position: relative; background: inherit; }
 
 /* ── Banner de libros: portadas, qué incluye, precio y disponibilidad ── */
@@ -6858,3 +6889,21 @@ html:not(.dark) .pglobe-land {
   font-style: italic;
   color: var(--meta);
 }
+
+/* ---------- Research Lab: registro consultable ---------- */
+.rr-callout { border: 1px solid var(--border); border-left: 4px solid #eab308; border-radius: var(--radius); padding: 14px 18px; margin: 0 0 8px; font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); }
+.rr-controles { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px; }
+.rr-buscar { flex: 1 1 280px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.rr-controles select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.rr-conteo { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); margin: 6px 0 12px; }
+.rr-grupo { margin-top: 24px; }
+.rr-grupo-titulo { font-size: 1.05rem; margin: 0 0 10px; }
+.rr-grupo-titulo span { color: var(--text-dim); font-weight: 400; }
+.rr-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.rr-item { border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+.rr-item-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.rr-id { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
+.rr-meta { font-size: 0.78rem; color: var(--text-dim); margin: 4px 0 8px; }
+.rr-resumen, .rr-veredicto { margin: 0 0 6px; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+.rr-veredicto strong { color: var(--text); }
+.rr-enlaces { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; font-size: 0.85rem; }

@@ -1,5 +1,5 @@
 """Interfaz mínima de acceso al modelo. El orquestador es el único que la usa."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 
@@ -10,6 +10,7 @@ class LLMResult:
     completion_tokens: int
     duration_s: float
     model: str
+    extra: dict = field(default_factory=dict)      # p. ej. hidden_reasoning_chars
 
 
 class LLMClient(Protocol):

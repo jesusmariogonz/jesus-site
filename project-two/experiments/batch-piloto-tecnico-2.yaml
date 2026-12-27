@@ -1,0 +1,9 @@
+batch_id: piloto-tecnico-2
+configs:
+- experiments/TWO-T6/config.yaml
+- experiments/TWO-T2/config.yaml
+conditions: [explorer+challenger, explorer]
+reps: 1
+base_seed: 4100
+max_hours: 2
+abort_after_unhealthy: 3

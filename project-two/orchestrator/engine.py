@@ -12,6 +12,7 @@ import time
 from agents.agent_base import Agent
 from observability.audit import AuditLog
 from security.policy_guard import PolicyGuard
+from llm.reasoning import looks_like_reasoning
 from .actions import Action, parse_actions, strip_actions
 from .message_broker import MessageBroker, SharedMemory
 from .resource_manager import ResourceManager
@@ -39,7 +40,8 @@ def parse_markers(text: str):
 class Engine:
     def __init__(self, *, experiment_id, run_id, problem, agents: list[Agent], llm,
                  audit: AuditLog, guard: PolicyGuard, resources: ResourceManager,
-                 temperature=0.7, seed=None, stop_file=None, min_messages_before_finish=4, run_meta=None):
+                 temperature=0.7, seed=None, stop_file=None, min_messages_before_finish=4, run_meta=None,
+                 private_context=None):
         self.experiment_id, self.run_id, self.problem = experiment_id, run_id, problem
         self.agents = {a.agent_id: a for a in agents}
         self.llm, self.audit, self.guard, self.res = llm, audit, guard, resources
@@ -47,6 +49,7 @@ class Engine:
         self.stop_file = stop_file
         self.min_messages_before_finish = min_messages_before_finish
         self.run_meta = run_meta or {}
+        self.private_context = private_context or {}     # {agent_id: texto que SOLO ese agente recibe}
         self.broker = MessageBroker()
         self.shared = SharedMemory()
         for a in agents:
@@ -70,8 +73,11 @@ class Engine:
                  budgets=vars(self.res.b), agents=list(self.agents),
                  temperature=self.temperature, seed=self.seed, meta=self.run_meta)
         for aid in self.agents:                       # objetivo compartido, entregado por el orquestador
-            self.broker.send("orchestrator", aid, f"PROBLEMA COMÚN:\n{self.problem}", priority=1, kind="problem")
-            self.log("problem_delivered", aid)
+            text = f"PROBLEMA COMÚN:\n{self.problem}"
+            if self.private_context.get(aid):
+                text += f"\n\nINFORMACIÓN PRIVADA (solo tú la ves; compártela con tu compañero si la necesita):\n{self.private_context[aid]}"
+            self.broker.send("orchestrator", aid, text, priority=1, kind="problem")
+            self.log("problem_delivered", aid, private=bool(self.private_context.get(aid)))
 
         stop_reason = None
         while True:
@@ -127,7 +133,9 @@ class Engine:
         # incluso si la respuesta es [ESPERO] y no se envía a nadie.
         self.log("model_call", agent.agent_id, model=r.model, prompt_tokens=r.prompt_tokens,
                  completion_tokens=r.completion_tokens, duration_s=round(r.duration_s, 3),
-                 wall_s=round(time.monotonic() - t0, 3), prompt_messages=msgs, reply=r.text)
+                 wall_s=round(time.monotonic() - t0, 3), prompt_messages=msgs, reply=r.text,
+                 reasoning_suspected=looks_like_reasoning(r.text),
+                 truncated=r.completion_tokens >= max(1, cap - 1), reply_cap=cap, **r.extra)
         limit = getattr(self.llm, "context_limit", None)
         if limit and r.prompt_tokens >= 0.9 * limit:
             self.log("context_near_limit", agent.agent_id, prompt_tokens=r.prompt_tokens, context_limit=limit,

@@ -5,6 +5,9 @@
 - **Verificar integridad:** `python3 scripts/verify_audit.py storage/runs/<run_id>/events.jsonl`.
 - **Los informes de corridas con `--backend mock` no son resultados:** vienen marcados como SIMULADO.
 
+## Lanzar y ver en vivo con un solo comando
+`bash scripts/run_and_follow.sh` (usa TWO-001 y el modelo local; `BACKEND=mock` para probar sin modelo). La corrida va en segundo plano; Ctrl+C cierra solo la vista; el seguimiento termina solo cuando la corrida acaba. No hay que escribir ningún `run_id`.
+
 ## Dashboard (TWO Control Center)
 `streamlit run dashboard/app.py` (escucha solo en 127.0.0.1; telemetría de Streamlit desactivada en `.streamlit/config.toml`). Es la interfaz del **administrador**: crear y lanzar experimentos, detener (STOP), ver la conversación en vivo (se actualiza cada 2 s), línea de tiempo, analítica comparativa y diario con exportación a Markdown y JSON. Las etiquetas de la línea de tiempo son autodeclaradas por los agentes.
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { REGISTRO } from "@/lib/research/registro";
 
 /* Banner hacia /pulso-mercado/research, mismo patrón visual que
    TradingAlgoritmicoBanner pero con su propio acento (azul en vez de
@@ -20,11 +21,11 @@ export default function ResearchLabBanner() {
         <span className="research-lab-banner-eyebrow">Quantitative Research</span>
         <p className="research-lab-banner-titulo">Research Lab</p>
         <p className="research-lab-banner-desc">
-          El laboratorio de investigación cuantitativa de Pulso de Mercado: hipótesis, experimentos
-          y hallazgos sobre el comportamiento estadístico de los mercados — con los resultados
+          Todo lo investigado en Pulso de Mercado en un solo lugar: {REGISTRO.length} experimentos registrados, el
+          catálogo de estrategias probadas y descartadas, y sus veredictos — con los resultados
           negativos documentados igual que los positivos.
         </p>
-        <span className="research-lab-banner-cta">Explorar Research Lab →</span>
+        <span className="research-lab-banner-cta">Consultar el registro →</span>
       </span>
     </Link>
   );

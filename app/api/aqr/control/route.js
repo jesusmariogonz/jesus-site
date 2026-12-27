@@ -1,0 +1,207 @@
+import { NextResponse } from "next/server";
+import {
+  getControlSettings,
+  setControlSettings,
+  getConsumoMes,
+  contarSesionesPorEstado,
+  listComputeJobs,
+  reabrirHipotesisParaReintento,
+  obtenerFuentePorId,
+  obtenerHipotesisPorId,
+  obtenerExperimentoConUltimoResultado,
+  crearSesion,
+  actualizarSesion,
+  contarHipotesisPorEstado,
+  registrarAprendizaje,
+  listExperimentsConResultados,
+  listEvaluacionesPolicy,
+} from "@/lib/aqr/db";
+import { listarProveedores } from "@/lib/aqr/compute";
+import { listarProveedoresLlm } from "@/lib/aqr/llm";
+import { formularHipotesis } from "@/lib/aqr/engine/hypothesize";
+import { disenarExperimento } from "@/lib/aqr/engine/design";
+import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
+import { PERFILES } from "@/lib/aqr/engine/policyEngine";
+
+/* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
+   /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
+   no un sistema de usuarios. Separada de ADMIN_MODERATION_SECRET y de
+   TRADING_DASHBOARD_SECRET a propósito (ver blueprint FASE 1 §8: "sin
+   escritura irrestricta", cada subsistema con su propio secreto). */
+
+function autorizado(request) {
+  const secret = request.headers.get("x-admin-secret");
+  const expected = process.env.AQR_CONTROL_SECRET;
+  return Boolean(expected) && secret === expected;
+}
+
+export async function GET(request) {
+  if (!autorizado(request)) {
+    return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+  }
+
+  // Diagnóstico de solo lectura -- universo y último resultado real de
+  // cada experimento, para revisar retroactivamente si alguno quedó
+  // ambiguo (MIXED/INCONCLUSIVE) por poco poder estadístico (universo
+  // demasiado angosto), igual que se encontró en AQR-006.
+  if (new URL(request.url).searchParams.get("resumenExperimentos")) {
+    const experimentos = await listExperimentsConResultados(50);
+    const resumen = experimentos.map((e) => {
+      const ultimo = (e.resultados || [])[0] || null;
+      return {
+        experimentoId: e.id,
+        codigo: e.hipotesis_codigo,
+        nombre: e.hipotesis_nombre,
+        universo: e.config?.universo,
+        nUniverso: Array.isArray(e.config?.universo) ? e.config.universo.length : null,
+        seriesMacro: e.config?.series_macro,
+        clasificacion: ultimo?.clasificacion ?? null,
+        clasificacionRazon: ultimo?.clasificacion_razon ?? null,
+        metricas: ultimo?.metricas ?? null,
+        creadoEl: e.created_at,
+      };
+    });
+    return NextResponse.json({ resumen });
+  }
+
+  // Diagnóstico de solo lectura -- todas las evaluaciones de Policy
+  // Engine (DISCOVERY/VALIDATION) de un backtest_result dado, más
+  // recientes primero. Nunca se borra ni se reemplaza una evaluación
+  // vieja al pedir una nueva contra otro perfil (ver reevaluarConPolicy).
+  const backtestResultId = new URL(request.url).searchParams.get("evaluacionesPolicyDe");
+  if (backtestResultId) {
+    const evaluaciones = await listEvaluacionesPolicy(Number(backtestResultId));
+    return NextResponse.json({ backtestResultId: Number(backtestResultId), evaluaciones });
+  }
+
+  const [config, consumoMes, sesionesPorEstado, jobsRecientes] = await Promise.all([
+    getControlSettings(),
+    getConsumoMes(),
+    contarSesionesPorEstado(),
+    listComputeJobs(20),
+  ]);
+  return NextResponse.json({
+    config, consumoMes, sesionesPorEstado, jobsRecientes,
+    proveedoresComputo: listarProveedores(),
+    proveedoresLlm: listarProveedoresLlm(),
+    proveedorLlmActivo: process.env.AQR_LLM_PROVIDER || "anthropic",
+  });
+}
+
+const CLAVES_PERMITIDAS = new Set([
+  "pausado",
+  "presupuesto_mensual_usd",
+  "limite_experimentos_mes",
+  "limite_ciclo_minutos",
+]);
+
+export async function POST(request) {
+  if (!autorizado(request)) {
+    return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+  }
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Cuerpo inválido." }, { status: 400 });
+  }
+
+  // Acción administrativa puntual: reabrir una hipótesis mal clasificada
+  // por un fallo técnico (p.ej. de antes de que el ciclo distinguiera
+  // fallo técnico de resultado real) -- la devuelve a DESIGNED para que
+  // el backlog la retome, nunca borra ni "mejora" nada más.
+  if (body.reabrirHipotesisId) {
+    await reabrirHipotesisParaReintento(Number(body.reabrirHipotesisId), {
+      regenerarCodigo: Boolean(body.regenerarCodigo),
+    });
+    return NextResponse.json({ ok: true, reabierta: Number(body.reabrirHipotesisId), regenerarCodigo: Boolean(body.regenerarCodigo) });
+  }
+
+  // Acción administrativa puntual: re-correr HYPOTHESIZE sobre una fuente
+  // ya descubierta que antes se descartó por "no viable" -- útil cuando
+  // la razón del rechazo (ej. le faltaba un tipo de dato) ya no aplica.
+  // No reabre nada (no había hipótesis que reabrir: HYPOTHESIZE nunca creó
+  // una fila si dijo no-viable), simplemente le da a esa fuente una
+  // segunda oportunidad real, con el prompt actual, no uno retocado ad hoc.
+  if (body.reformularFuenteId) {
+    const fuente = await obtenerFuentePorId(Number(body.reformularFuenteId));
+    if (!fuente) {
+      return NextResponse.json({ error: `No existe la fuente ${body.reformularFuenteId}.` }, { status: 404 });
+    }
+    const sessionId = await crearSesion("manual");
+    const conteoHipotesis = await contarHipotesisPorEstado();
+    const totalHipotesis = Object.values(conteoHipotesis).reduce((a, b) => a + b, 0);
+    const resultado = await formularHipotesis({ sessionId, fuente, siguienteNumero: totalHipotesis + 1 });
+    await actualizarSesion(sessionId, {
+      estado: "COMPLETADO",
+      etapa_actual: "HYPOTHESIZE",
+      incrementoCostoLlm: resultado.costoUsd || 0,
+      notas: resultado.ok
+        ? (resultado.viable ? `Reformulada desde fuente #${fuente.id}: viable, se creó ${resultado.hipotesis?.codigo}.` : `Reformulada desde fuente #${fuente.id}: sigue no viable -- ${resultado.razon}`)
+        : `Reformulada desde fuente #${fuente.id}: error -- ${resultado.error}`,
+      finished_at: new Date().toISOString(),
+    });
+    return NextResponse.json({ ok: resultado.ok, sessionId, fuente: { id: fuente.id, titulo: fuente.titulo }, resultado });
+  }
+
+  // Acción administrativa puntual: re-correr DESIGN sobre una hipótesis
+  // ya MIXED/REJECTED/INCONCLUSIVE, con el universo explícitamente
+  // ampliado -- NUNCA para "intentar hasta que pase" (eso es p-hacking,
+  // justo lo que el pre-registro existe para evitar), sino como una
+  // decisión de diseño genuina tomada ANTES de ver el nuevo resultado:
+  // más poder estadístico (una canasta en vez de un solo ticker), no
+  // un ajuste posterior al resultado ya visto. Crea un experimento
+  // NUEVO -- nunca borra ni sobreescribe el anterior, que queda en la
+  // bitácora para comparar.
+  if (body.ampliarDisenoHipotesisId) {
+    const hipotesis = await obtenerHipotesisPorId(Number(body.ampliarDisenoHipotesisId));
+    if (!hipotesis) {
+      return NextResponse.json({ error: `No existe la hipótesis ${body.ampliarDisenoHipotesisId}.` }, { status: 404 });
+    }
+    const hipotesisAmpliada = {
+      ...hipotesis,
+      universo: `${hipotesis.universo || ""} -- AMPLIAR el universo esta vez a una canasta de al menos 60-100 acciones u ETFs líquidos de EE.UU. (nunca un solo ticker) si la hipótesis es de selección cross-sectional, para más poder estadístico; es una decisión de diseño tomada antes de ver el resultado, no un ajuste posterior.`,
+    };
+    const design = await disenarExperimento({ hipotesis: hipotesisAmpliada });
+    if (!design.ok) {
+      return NextResponse.json({ ok: false, error: design.error, costoUsd: design.costoUsd || 0 });
+    }
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
+      contenido: `${hipotesis.codigo}: diseño ampliado (nuevo experimento #${design.experimento.id}) tras resultado ${hipotesis.estado} -- universo extendido a una canasta en vez de un solo ticker, decisión tomada antes de ver el nuevo resultado.`,
+    });
+    return NextResponse.json({ ok: true, hipotesis: { id: hipotesis.id, codigo: hipotesis.codigo }, experimento: design.experimento, costoUsd: design.costoUsd || 0 });
+  }
+
+  // POLICY ENGINE: re-evaluar el backtest_result más reciente de un
+  // experimento contra un perfil distinto (ej. VALIDATION, una vez que ya
+  // pasó DISCOVERY) -- NUNCA sobreescribe la clasificación original de
+  // VALIDATE ni hypotheses.estado; solo agrega una fila versionada nueva
+  // en aqr.policy_evaluations (ver lib/aqr/engine/validate.js,
+  // reevaluarConPolicy).
+  if (body.reevaluarPolicyExperimentoId) {
+    const perfil = body.perfil === "VALIDATION" ? "VALIDATION" : body.perfil === "DISCOVERY" ? "DISCOVERY" : null;
+    if (!perfil) {
+      return NextResponse.json({ error: `perfil debe ser uno de: ${Object.keys(PERFILES).join(", ")}.` }, { status: 400 });
+    }
+    const exp = await obtenerExperimentoConUltimoResultado(Number(body.reevaluarPolicyExperimentoId));
+    if (!exp || !exp.resultado) {
+      return NextResponse.json({ error: `No existe el experimento ${body.reevaluarPolicyExperimentoId}, o no tiene ningún backtest_result todavía.` }, { status: 404 });
+    }
+    const hipotesis = await obtenerHipotesisPorId(exp.hypothesis_id);
+    try {
+      const evaluacion = await reevaluarConPolicy({ hipotesis, resultado: exp.resultado, config: exp.config, perfil });
+      return NextResponse.json({ ok: true, experimentoId: exp.id, hipotesisId: exp.hypothesis_id, evaluacion });
+    } catch (err) {
+      return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 400 });
+    }
+  }
+
+  const parcial = {};
+  for (const [k, v] of Object.entries(body)) {
+    if (CLAVES_PERMITIDAS.has(k)) parcial[k] = v;
+  }
+  if (Object.keys(parcial).length === 0) {
+    return NextResponse.json({ error: "Nada que actualizar." }, { status: 400 });
+  }
+  const config = await setControlSettings(parcial);
+  return NextResponse.json({ config });
+}

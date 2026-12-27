@@ -133,7 +133,7 @@ export default async function TradingPublicoPage() {
         <nav className="trading-subnav">
           <Link href="/pulso-mercado/trading/investigacion">Investigación →</Link>
           <Link href="/pulso-mercado/trading/bitacora">Bitácora de decisiones →</Link>
-          <Link href="/pulso-mercado/estrategias">Strategy Lab →</Link>
+          <Link href="/pulso-mercado/research">Research Lab →</Link>
         </nav>
 
         <Exp014Explicativo resumen={data.resumen} />

@@ -39,3 +39,12 @@ def test_html_escapes_agent_content():
            "payload": {"reply": "<script>alert(1)</script>", "prompt_tokens": 1, "completion_tokens": 1}}]
     out = render_html(ev, "t")
     assert "<script>alert(1)</script>" not in out and "&lt;script&gt;" in out
+
+
+def test_follow_exits_when_run_finished(tmp_path):
+    import subprocess, sys
+    r = run_experiment(CFG, backend="mock", storage_dir=str(tmp_path))
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "observability", "board.py"),
+                          os.path.join(r["run_dir"], "events.jsonl"), "--follow"],
+                         capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0 and "Fin ·" in out.stdout

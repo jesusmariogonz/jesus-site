@@ -46,7 +46,7 @@ const ESTRATEGIAS = [
       "Reparte el capital entre tres estrategias de tendencia y rebote, cada una con sus propias reglas de entrada, salida y tamaño por riesgo.",
     estado: "Operando desde el 21-dic-2026: AMZN, DIS y EMR (B) y PLTR y WOLF (C). D sin señales. Comisión real: $1 por compra de acciones largas.",
     evidencia:
-      "La mezcla es la única configuración con etiqueta VALIDATED del laboratorio (DSR 0.875). Pero uno de sus componentes, Mean Reversion RSI(2), se había retirado de producción en otro sistema porque su resultado no se reprodujo con datos nuevos; aquí solo se usa dentro de la mezcla.",
+      "La mezcla fue la configuración más cercana a validarse en el laboratorio, pero no la alcanzó: tras corregir por las 300 configuraciones probadas su mejor DSR es 0.822 (umbral 0.95) y EXP-008 quedó INCONCLUSIVE. Pero uno de sus componentes, Mean Reversion RSI(2), se había retirado de producción en otro sistema porque su resultado no se reprodujo con datos nuevos; aquí solo se usa dentro de la mezcla.",
     reglas: [
       ["B · Trend Following · 40%", "Compra acciones en tendencia alcista del universo de mediano plazo; riesgo 2% del capital de la sub-pata por operación; sale cuando el cierre cae bajo su stop."],
       ["C · Momentum Breakout · 20%", "Compra rupturas de máximos con impulso en el universo de riesgo alto; riesgo 5% por operación; mismo tipo de salida por stop."],

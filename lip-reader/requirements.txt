@@ -1,0 +1,5 @@
+# Probadas en Python 3.13 (desarrollo). El servidor y la app web solo usan la biblioteca estándar.
+pytest==9.1.1
+faster-whisper==1.2.1      # solo para el adaptador whisper_audio (voz local)
+numpy==2.5.3
+# Además: ffmpeg instalado en el sistema.

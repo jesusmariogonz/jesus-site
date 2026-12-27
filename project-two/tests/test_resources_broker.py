@@ -80,3 +80,14 @@ def test_prompt_tokens_counted_apart_and_limited():
     r.record_call("b", 50, 5)
     assert r.check() == "limit:prompt_tokens"
     assert r.snapshot()["prompt_tokens_total"] == 110
+
+
+def test_problem_message_is_never_dropped_from_context():
+    a = make_explorer(1000, max_context_messages=6)
+    a.build_messages(["PROBLEMA COMÚN: X"])
+    for i in range(20):
+        a.record_reply(f"r{i}")
+        msgs = a.build_messages([f"mensaje {i}"])
+    contents = [m["content"] for m in msgs]
+    assert contents[1] == "PROBLEMA COMÚN: X"            # el problema sigue ahí tras 20 intercambios
+    assert len(msgs) == 1 + 6 and contents[-1] == "mensaje 19"
