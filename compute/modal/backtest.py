@@ -57,6 +57,16 @@ _BUILTINS_SEGUROS = {
     "True": True, "False": False, "None": None,
     "ValueError": ValueError, "TypeError": TypeError, "KeyError": KeyError,
     "IndexError": IndexError, "ZeroDivisionError": ZeroDivisionError,
+    # OJO: esto NO abre un hueco para que el código generado importe nada --
+    # el AST de _validar_codigo_senal ya rechaza cualquier ast.Import/ImportFrom
+    # y cualquier ast.Name literal "__import__" en el código del usuario, antes
+    # de que esto exista siquiera. Pero numpy/pandas internamente, al ejecutar
+    # ciertas operaciones (confirmado con np.ndarray.mean(axis=...), muy probable
+    # en más reducciones con eje), resuelven el builtin __import__ a través del
+    # frame que las llama -- con __builtins__ como un dict restringido que no
+    # trae esa clave, eso truena con KeyError('__import__') en OPERACIONES
+    # NUMÉRICAS NORMALES que no tienen nada que ver con importar código.
+    "__import__": __import__,
 }
 
 
