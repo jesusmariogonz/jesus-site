@@ -171,6 +171,31 @@ export async function POST(request) {
     return NextResponse.json({ ok: true, hipotesis: { id: hipotesis.id, codigo: hipotesis.codigo }, experimento: design.experimento, costoUsd: design.costoUsd || 0 });
   }
 
+  // Re-diseñar una hipótesis YA clasificada desde cero, con el diseño
+  // actual de DESIGN (sin ningún hint extra, a diferencia de
+  // ampliarDisenoHipotesisId) -- uso típico: DESIGN ganó una capacidad
+  // nueva (ej. config.comparacion/Diebold-Mariano, Policy Engine Fase 1)
+  // después de que esta hipótesis ya corrió, y vale la pena ver si el
+  // nuevo diseño la cubre. Crea un experimento NUEVO, nunca toca el
+  // anterior, y dentro de disenarExperimento ya pone la hipótesis de
+  // vuelta en 'DESIGNED' -- el próximo /api/aqr/ciclo la retoma del
+  // backlog como cualquier otra.
+  if (body.redisenarHipotesisId) {
+    const hipotesis = await obtenerHipotesisPorId(Number(body.redisenarHipotesisId));
+    if (!hipotesis) {
+      return NextResponse.json({ error: `No existe la hipótesis ${body.redisenarHipotesisId}.` }, { status: 404 });
+    }
+    const design = await disenarExperimento({ hipotesis });
+    if (!design.ok) {
+      return NextResponse.json({ ok: false, error: design.error, costoUsd: design.costoUsd || 0 });
+    }
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
+      contenido: `${hipotesis.codigo}: re-diseñada desde cero (nuevo experimento #${design.experimento.id}) tras resultado ${hipotesis.estado} -- comparacion.requerida=${design.experimento.config?.comparacion?.requerida ?? "?"}.`,
+    });
+    return NextResponse.json({ ok: true, hipotesis: { id: hipotesis.id, codigo: hipotesis.codigo }, experimento: design.experimento, costoUsd: design.costoUsd || 0 });
+  }
+
   // POLICY ENGINE: re-evaluar el backtest_result más reciente de un
   // experimento contra un perfil distinto (ej. VALIDATION, una vez que ya
   // pasó DISCOVERY) -- NUNCA sobreescribe la clasificación original de
