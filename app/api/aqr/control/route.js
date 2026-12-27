@@ -144,7 +144,7 @@ export async function POST(request) {
     }
     const hipotesisAmpliada = {
       ...hipotesis,
-      universo: `${hipotesis.universo || ""} -- AMPLIAR el universo esta vez a una canasta de 15-20 acciones u ETFs líquidos de EE.UU. (nunca un solo ticker), para más poder estadístico; es una decisión de diseño tomada antes de ver el resultado, no un ajuste posterior.`,
+      universo: `${hipotesis.universo || ""} -- AMPLIAR el universo esta vez a una canasta de al menos 60-100 acciones u ETFs líquidos de EE.UU. (nunca un solo ticker) si la hipótesis es de selección cross-sectional, para más poder estadístico; es una decisión de diseño tomada antes de ver el resultado, no un ajuste posterior.`,
     };
     const design = await disenarExperimento({ hipotesis: hipotesisAmpliada });
     if (!design.ok) {
