@@ -264,7 +264,7 @@ export async function POST(request) {
   // en aqr.policy_evaluations (ver lib/aqr/engine/validate.js,
   // reevaluarConPolicy).
   if (body.reevaluarPolicyExperimentoId) {
-    const perfil = body.perfil === "VALIDATION" ? "VALIDATION" : body.perfil === "DISCOVERY" ? "DISCOVERY" : null;
+    const perfil = Object.keys(PERFILES).includes(body.perfil) ? body.perfil : null;
     if (!perfil) {
       return NextResponse.json({ error: `perfil debe ser uno de: ${Object.keys(PERFILES).join(", ")}.` }, { status: 400 });
     }
@@ -273,8 +273,12 @@ export async function POST(request) {
       return NextResponse.json({ error: `No existe el experimento ${body.reevaluarPolicyExperimentoId}, o no tiene ningún backtest_result todavía.` }, { status: 404 });
     }
     const hipotesis = await obtenerHipotesisPorId(exp.hypothesis_id);
+    // DEPLOYMENT (Fase 3) es el único perfil que de verdad usa esto --
+    // sin confirmaciones registradas, su criterio simplemente no se
+    // cumple (ver evaluarReproduccionesOos), nunca un PASS por defecto.
+    const confirmacionesOos = perfil === "DEPLOYMENT" ? await listConfirmacionesOos(exp.id) : undefined;
     try {
-      const evaluacion = await reevaluarConPolicy({ hipotesis, resultado: exp.resultado, config: exp.config, perfil });
+      const evaluacion = await reevaluarConPolicy({ hipotesis, resultado: exp.resultado, config: exp.config, perfil, confirmacionesOos });
       return NextResponse.json({ ok: true, experimentoId: exp.id, hipotesisId: exp.hypothesis_id, evaluacion });
     } catch (err) {
       return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 400 });
