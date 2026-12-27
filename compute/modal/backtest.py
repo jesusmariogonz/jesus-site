@@ -307,14 +307,17 @@ def _diebold_mariano(error_tratamiento: pd.Series, error_base: pd.Series) -> dic
     }
 
 
-def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros) -> dict:
+def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, evaluar_desde: str | None = None) -> dict:
     """Corre comparar_pronostico (ver develop.js) y mide con Diebold-Mariano
     si 'tratamiento' pronostica mejor que 'base' sobre la misma variable
     objetivo. No usa walk-forward por bloques como el backtest de pesos --
     la pregunta aquí es sobre calidad de pronóstico en toda la muestra
     disponible, la comparación es intrínsecamente out-of-sample si el
     código de DEVELOP construyó cada pronóstico point-in-time (igual que
-    se exige para `senal`)."""
+    se exige para `senal`). `evaluar_desde` (Fase 2, confirmación out-of-
+    sample reservada): si viene, solo se mide el tramo desde esa fecha --
+    el resto de la muestra sigue estando disponible para `fn_comparacion`
+    por si la necesita como contexto, pero no entra al DM test."""
     try:
         resultado = fn_comparacion(precios, volumen, macro, parametros)
     except Exception as e:
@@ -323,7 +326,10 @@ def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros) -
     if not isinstance(resultado, pd.DataFrame) or not {"tratamiento", "base", "realizado"}.issubset(resultado.columns):
         return {"error": "comparar_pronostico no devolvió un DataFrame con las columnas 'tratamiento', 'base', 'realizado'."}
 
-    df = resultado[["tratamiento", "base", "realizado"]].dropna()
+    df = resultado[["tratamiento", "base", "realizado"]]
+    if evaluar_desde:
+        df = df.loc[evaluar_desde:]
+    df = df.dropna()
     if df.empty:
         return {"error": "comparar_pronostico no dejó ninguna fila sin NaN en las tres columnas -- no hay nada que comparar."}
 
@@ -349,6 +355,15 @@ def ejecutar(payload: dict) -> dict:
     comparacion_cfg = payload.get("comparacion") or {}
     comparacion_requerida = bool(comparacion_cfg.get("requerida"))
     codigo_comparacion = payload.get("codigo_comparacion")
+    # Fase 2 del roadmap de aplicación real (ver MESES_RESERVADOS_OOS en
+    # design.js): cuando viene, periodo_inicio/periodo_fin siguen cubriendo
+    # TODO el rango (para que la señal tenga el lookback con el que se
+    # diseñó), pero solo se puntúa -- Sharpe, walk-forward, placebo, DSR,
+    # trades, comparación -- el tramo desde esta fecha en adelante, que es
+    # el tramo que ningún DESIGN pudo ver nunca. No es un backtest nuevo:
+    # es el mismo código ya congelado, corrido sobre datos genuinamente
+    # nunca vistos.
+    evaluar_desde = payload.get("evaluar_desde")
 
     if not codigo_senal:
         return {"metricas": None, "nota": "Sin código de señal (DEVELOP no corrió o falló) -- no se corrió ningún backtest.", "costoUsd": 0}
@@ -403,7 +418,7 @@ def ejecutar(payload: dict) -> dict:
     # dentro de _comparar_pronosticos) y no depende de cuándo la ESTRATEGIA
     # DE TRADING empieza a operar.
     comparacion_resultado = (
-        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros)
+        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, evaluar_desde=evaluar_desde)
         if fn_comparacion is not None
         else None
     )
@@ -463,12 +478,33 @@ def ejecutar(payload: dict) -> dict:
     if retorno_neto.empty or retorno_neto.std() == 0 or len(retorno_neto) < 60:
         return {"metricas": None, "nota": "La serie de retornos resultó vacía, sin varianza o demasiado corta para medir nada.", "costoUsd": 0}
 
-    metricas_base = _calcular_metricas(retorno_neto)
-    bloques = _walk_forward(retorno_neto, n_bloques_wf)
-    placebo_p = _placebo_test(pesos, retornos_diarios, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"])
-    dsr = _deflated_sharpe_ratio(retorno_neto, metricas_base["sharpe_sin_ajustar"], n_pruebas_dsr)
+    # Fase 2: si viene evaluar_desde, cambio_posicion/retorno_neto de arriba
+    # ya están calculados contra el día ANTERIOR real (nunca contra "cero"),
+    # así que recortar aquí no inventa un costo de "entrada en falso" al
+    # principio de la ventana reservada -- es justo lo que se quiere: el
+    # mismo código, el mismo libro de pesos, solo que ahora se puntúa nada
+    # más el tramo que nunca existió cuando se diseñó ni cuando se corrió
+    # el backtest original.
+    if evaluar_desde:
+        pesos_eval = pesos.loc[evaluar_desde:]
+        retornos_diarios_eval = retornos_diarios.loc[evaluar_desde:]
+        retorno_neto_eval = retorno_neto.loc[evaluar_desde:]
+        minimo_dias_eval = 40
+    else:
+        pesos_eval = pesos
+        retornos_diarios_eval = retornos_diarios
+        retorno_neto_eval = retorno_neto
+        minimo_dias_eval = 60
+
+    if retorno_neto_eval.empty or retorno_neto_eval.std() == 0 or len(retorno_neto_eval) < minimo_dias_eval:
+        return {"metricas": None, "nota": "La ventana a evaluar (evaluar_desde) resultó vacía, sin varianza o demasiado corta para medir nada.", "costoUsd": 0}
+
+    metricas_base = _calcular_metricas(retorno_neto_eval)
+    bloques = _walk_forward(retorno_neto_eval, n_bloques_wf)
+    placebo_p = _placebo_test(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"])
+    dsr = _deflated_sharpe_ratio(retorno_neto_eval, metricas_base["sharpe_sin_ajustar"], n_pruebas_dsr)
     signo_observado = "positiva" if metricas_base["sharpe_sin_ajustar"] > 0 else "negativa"
-    trades = _trades_y_profit_factor(pesos, retornos_diarios, costo_pct, slippage_pct)
+    trades = _trades_y_profit_factor(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct)
 
     return {
         "metricas": {
@@ -485,8 +521,14 @@ def ejecutar(payload: dict) -> dict:
             "direccion_esperada": direccion_esperada,
             "comparacion_requerida": comparacion_requerida,
             "comparacion": comparacion_resultado,
+            "evaluar_desde": evaluar_desde,
+            "n_dias_eval": int(len(retorno_neto_eval)),
         },
         "nota": (
+            "Confirmación out-of-sample sobre la ventana reservada (Fase 2): mismo código de señal ya congelado, "
+            "corrido con lookback completo pero puntuado solo desde evaluar_desde en adelante -- datos que nunca "
+            "existieron cuando se diseñó ni cuando corrió el backtest original."
+            if evaluar_desde else
             "Backtest real con el código de señal generado para esta hipótesis (DEVELOP), datos reales de Yahoo "
             "Finance, walk-forward y placebo calculados aquí. El veredicto final (VALIDATED/REJECTED/INCONCLUSIVE/"
             "MIXED) lo decide VALIDATE comparando estos números contra los umbrales que DESIGN fijó antes de ver "

@@ -15,11 +15,15 @@ import {
   registrarAprendizaje,
   listExperimentsConResultados,
   listEvaluacionesPolicy,
+  crearHipotesis,
+  obtenerExperimentoCompletoPorId,
+  listConfirmacionesOos,
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
 import { formularHipotesis } from "@/lib/aqr/engine/hypothesize";
 import { disenarExperimento } from "@/lib/aqr/engine/design";
+import { confirmarOutOfSample } from "@/lib/aqr/engine/confirmarOos";
 import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
 
@@ -72,6 +76,14 @@ export async function GET(request) {
   if (backtestResultId) {
     const evaluaciones = await listEvaluacionesPolicy(Number(backtestResultId));
     return NextResponse.json({ backtestResultId: Number(backtestResultId), evaluaciones });
+  }
+
+  // Diagnóstico de solo lectura -- confirmaciones out-of-sample (Fase 2)
+  // de un experimento, más recientes primero.
+  const experimentIdOos = new URL(request.url).searchParams.get("confirmacionesOosDe");
+  if (experimentIdOos) {
+    const confirmaciones = await listConfirmacionesOos(Number(experimentIdOos));
+    return NextResponse.json({ experimentId: Number(experimentIdOos), confirmaciones });
   }
 
   const [config, consumoMes, sesionesPorEstado, jobsRecientes] = await Promise.all([
@@ -194,6 +206,55 @@ export async function POST(request) {
       contenido: `${hipotesis.codigo}: re-diseñada desde cero (nuevo experimento #${design.experimento.id}) tras resultado ${hipotesis.estado} -- comparacion.requerida=${design.experimento.config?.comparacion?.requerida ?? "?"}.`,
     });
     return NextResponse.json({ ok: true, hipotesis: { id: hipotesis.id, codigo: hipotesis.codigo }, experimento: design.experimento, costoUsd: design.costoUsd || 0 });
+  }
+
+  // Uso administrativo puntual: DISCOVER+HYPOTHESIZE solo intentan la
+  // primera fuente nueva que encuentran cada ciclo, y esa fuente debe ser
+  // un paper RECIENTE (últimos 2-3 meses) -- por diseño, casi nunca un
+  // paper nuevo replica un factor ya clásico (ej. momentum cross-sectional
+  // 12-1), así que encadenar varios dominios forzados puede fallar varias
+  // veces seguidas sin producir nada testeable con los datos de AQR
+  // (confirmado el 2026-12-27: 5 intentos distintos de dominio, todos
+  // no viables). Esta acción permite registrar directamente una hipótesis
+  // sin pasar por DISCOVER/HYPOTHESIZE, siempre que esté fundamentada en
+  // evidencia académica real y ya asentada (no inventada) -- queda en
+  // PROPOSED igual que cualquier otra, así que el próximo /api/aqr/ciclo
+  // la retoma del backlog y corre DESIGN con el mismo rigor de siempre.
+  if (body.proponerHipotesisManual) {
+    const h = body.proponerHipotesisManual;
+    if (!h.nombre || !h.descripcion || !h.fundamento || !h.universo || !h.horizonte || !h.metricaExito) {
+      return NextResponse.json({ error: "Faltan campos obligatorios (nombre, descripcion, fundamento, universo, horizonte, metricaExito)." }, { status: 400 });
+    }
+    const conteoHipotesis = await contarHipotesisPorEstado();
+    const totalHipotesis = Object.values(conteoHipotesis).reduce((a, b) => a + b, 0);
+    const codigo = `AQR-${String(totalHipotesis + 1).padStart(3, "0")}`;
+    const hipotesis = await crearHipotesis({
+      sessionId: null, sourceId: null, codigo,
+      nombre: h.nombre, descripcion: h.descripcion, fundamento: h.fundamento,
+      universo: h.universo, horizonte: h.horizonte, metricaExito: h.metricaExito, riesgos: h.riesgos || null,
+    });
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
+      contenido: `${codigo}: propuesta manualmente (sin pasar por DISCOVER/HYPOTHESIZE) tras varios intentos de dominio sin fuente viable -- fundamentada en literatura académica ya asentada, no en un paper nuevo descubierto. Queda en PROPOSED para que DESIGN la tome del backlog normal.`,
+    });
+    return NextResponse.json({ ok: true, hipotesis });
+  }
+
+  // Fase 2 del roadmap de aplicación real: corre la confirmación
+  // out-of-sample sobre la ventana reservada de un experimento ya
+  // existente (mismo código de señal/comparación, sin tocar nada) --
+  // ver lib/aqr/engine/confirmarOos.js. Guarda una fila nueva en
+  // aqr.oos_confirmations sin tocar la clasificación original.
+  if (body.confirmarOosExperimentoId) {
+    const experimento = await obtenerExperimentoCompletoPorId(Number(body.confirmarOosExperimentoId));
+    if (!experimento) {
+      return NextResponse.json({ error: `No existe el experimento ${body.confirmarOosExperimentoId}.` }, { status: 404 });
+    }
+    const resultado = await confirmarOutOfSample({ experimento });
+    if (!resultado.ok) {
+      return NextResponse.json({ ok: false, error: resultado.error, costoUsd: resultado.costoUsd || 0 });
+    }
+    return NextResponse.json({ ok: true, confirmacion: resultado.confirmacion, costoUsd: resultado.costoUsd || 0 });
   }
 
   // POLICY ENGINE: re-evaluar el backtest_result más reciente de un
