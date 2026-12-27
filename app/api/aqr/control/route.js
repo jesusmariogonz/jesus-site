@@ -18,6 +18,13 @@ import {
   crearHipotesis,
   obtenerExperimentoCompletoPorId,
   listConfirmacionesOos,
+  obtenerPaperDeploymentPorId,
+  listPaperDeployments,
+  actualizarEstadoPaperDeployment,
+  listSnapshotsPesos,
+  listPaperPositions,
+  obtenerPosicionPorId,
+  resolverPosicion,
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
@@ -26,6 +33,7 @@ import { disenarExperimento } from "@/lib/aqr/engine/design";
 import { confirmarOutOfSample } from "@/lib/aqr/engine/confirmarOos";
 import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
+import { activarPaperTrading, calcularPesosActuales, generarPropuestas } from "@/lib/aqr/engine/paperTrading";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -84,6 +92,20 @@ export async function GET(request) {
   if (experimentIdOos) {
     const confirmaciones = await listConfirmacionesOos(Number(experimentIdOos));
     return NextResponse.json({ experimentId: Number(experimentIdOos), confirmaciones });
+  }
+
+  // Diagnóstico de solo lectura -- Fase 4 (paper trading, cuenta DEMO).
+  if (new URL(request.url).searchParams.get("paperDeployments")) {
+    const deployments = await listPaperDeployments();
+    return NextResponse.json({ deployments });
+  }
+  const deploymentIdDetalle = new URL(request.url).searchParams.get("paperDeploymentDetalle");
+  if (deploymentIdDetalle) {
+    const [snapshots, posiciones] = await Promise.all([
+      listSnapshotsPesos(Number(deploymentIdDetalle)),
+      listPaperPositions(Number(deploymentIdDetalle)),
+    ]);
+    return NextResponse.json({ deploymentId: Number(deploymentIdDetalle), snapshots, posiciones });
   }
 
   const [config, consumoMes, sesionesPorEstado, jobsRecientes] = await Promise.all([
@@ -283,6 +305,84 @@ export async function POST(request) {
     } catch (err) {
       return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 400 });
     }
+  }
+
+  // ========== Fase 4: Paper trading (cuenta DEMO de eToro, modo
+  // semi-autónomo -- ver lib/aqr/engine/paperTrading.js) ==========
+
+  // Activa paper trading para un experimento ya PASS contra DEPLOYMENT.
+  // body: { activarPaperTradingExperimentoId, capitalAsignadoUsd }
+  if (body.activarPaperTradingExperimentoId) {
+    const experimento = await obtenerExperimentoCompletoPorId(Number(body.activarPaperTradingExperimentoId));
+    if (!experimento) {
+      return NextResponse.json({ error: `No existe el experimento ${body.activarPaperTradingExperimentoId}.` }, { status: 404 });
+    }
+    const resultado = await activarPaperTrading({ experimento, capitalAsignadoUsd: Number(body.capitalAsignadoUsd) });
+    if (!resultado.ok) return NextResponse.json(resultado, { status: 400 });
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: experimento.hypothesis_id, tipo: "nota",
+      contenido: `Experimento #${experimento.id}: paper trading activado (deployment #${resultado.deployment.id}, capital $${body.capitalAsignadoUsd}) -- modo semi-autónomo, cuenta DEMO de eToro, cada operación requiere aprobación humana explícita.`,
+    });
+    return NextResponse.json({ ok: true, deployment: resultado.deployment });
+  }
+
+  // Le pide a Modal el peso objetivo de hoy (solo_pesos_actuales) y
+  // guarda un snapshot nuevo. body: { calcularPesosDeploymentId }
+  if (body.calcularPesosDeploymentId) {
+    const deployment = await obtenerPaperDeploymentPorId(Number(body.calcularPesosDeploymentId));
+    if (!deployment) {
+      return NextResponse.json({ error: `No existe el deployment ${body.calcularPesosDeploymentId}.` }, { status: 404 });
+    }
+    const experimento = await obtenerExperimentoCompletoPorId(deployment.experiment_id);
+    const resultado = await calcularPesosActuales({ deployment, experimento });
+    if (!resultado.ok) return NextResponse.json(resultado, { status: 400 });
+    return NextResponse.json({ ok: true, snapshot: resultado.snapshot, costoUsd: resultado.costoUsd });
+  }
+
+  // Diff puro (sin tocar ningún bróker) entre el snapshot y el libro
+  // propio de AQR -- genera filas PROPUESTA en aqr.paper_positions.
+  // body: { generarPropuestasDeploymentId, snapshotId }
+  if (body.generarPropuestasDeploymentId) {
+    const deployment = await obtenerPaperDeploymentPorId(Number(body.generarPropuestasDeploymentId));
+    if (!deployment) {
+      return NextResponse.json({ error: `No existe el deployment ${body.generarPropuestasDeploymentId}.` }, { status: 404 });
+    }
+    const snapshots = await listSnapshotsPesos(deployment.id);
+    const snapshot = body.snapshotId ? snapshots.find((s) => s.id === Number(body.snapshotId)) : snapshots[0];
+    if (!snapshot) {
+      return NextResponse.json({ error: "No hay ningún snapshot de pesos para este deployment -- corre calcularPesosDeploymentId primero." }, { status: 400 });
+    }
+    const resultado = await generarPropuestas({ deployment, snapshot });
+    return NextResponse.json({ ok: true, propuestas: resultado.propuestas });
+  }
+
+  // Registra lo que de verdad pasó al intentar una propuesta en eToro
+  // (siempre después del hecho) -- nunca ejecuta nada por sí solo.
+  // body: { resolverPosicionId, estado, etoroOrderId, etoroPositionId, nota }
+  if (body.resolverPosicionId) {
+    const ESTADOS_VALIDOS = new Set(["EJECUTADA", "RECHAZADA", "EXPIRADA", "CERRADA"]);
+    if (!ESTADOS_VALIDOS.has(body.estado)) {
+      return NextResponse.json({ error: `estado debe ser uno de: ${[...ESTADOS_VALIDOS].join(", ")}.` }, { status: 400 });
+    }
+    const posicion = await obtenerPosicionPorId(Number(body.resolverPosicionId));
+    if (!posicion) {
+      return NextResponse.json({ error: `No existe la posición ${body.resolverPosicionId}.` }, { status: 404 });
+    }
+    const resuelta = await resolverPosicion(posicion.id, {
+      estado: body.estado, etoroOrderId: body.etoroOrderId, etoroPositionId: body.etoroPositionId, nota: body.nota,
+    });
+    return NextResponse.json({ ok: true, posicion: resuelta });
+  }
+
+  // Pausa/reanuda/detiene un deployment -- nunca borra el historial.
+  // body: { cambiarEstadoPaperDeploymentId, estado: "ACTIVA"|"PAUSADA"|"DETENIDA" }
+  if (body.cambiarEstadoPaperDeploymentId) {
+    const ESTADOS_VALIDOS = new Set(["ACTIVA", "PAUSADA", "DETENIDA"]);
+    if (!ESTADOS_VALIDOS.has(body.estado)) {
+      return NextResponse.json({ error: `estado debe ser uno de: ${[...ESTADOS_VALIDOS].join(", ")}.` }, { status: 400 });
+    }
+    await actualizarEstadoPaperDeployment(Number(body.cambiarEstadoPaperDeploymentId), body.estado);
+    return NextResponse.json({ ok: true, deploymentId: Number(body.cambiarEstadoPaperDeploymentId), estado: body.estado });
   }
 
   const parcial = {};

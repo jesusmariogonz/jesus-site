@@ -382,7 +382,7 @@ def ejecutar(payload: dict) -> dict:
     # codigo_senal: la pregunta real de la hipótesis queda sin poder
     # contestarse, así que no tiene caso ni correr el backtest de pesos.
     fn_comparacion = None
-    if comparacion_requerida:
+    if comparacion_requerida and not payload.get("solo_pesos_actuales"):
         if not codigo_comparacion:
             return {"metricas": None, "nota": "El diseño requiere comparación (Diebold-Mariano) pero no hay codigo_comparacion (DEVELOP no lo generó o falló) -- no se corrió ningún backtest.", "costoUsd": 0}
         try:
@@ -417,9 +417,13 @@ def ejecutar(payload: dict) -> dict:
     # tiene su propio criterio de qué filas usar (dropna de las 3 columnas
     # dentro de _comparar_pronosticos) y no depende de cuándo la ESTRATEGIA
     # DE TRADING empieza a operar.
+    # Se salta por completo cuando solo se piden los pesos de hoy (Fase 4)
+    # -- esa llamada no mide nada, no tiene sentido pagar el costo de
+    # correr la comparación de pronósticos para un resultado que de
+    # todas formas no se va a devolver.
     comparacion_resultado = (
         _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, evaluar_desde=evaluar_desde)
-        if fn_comparacion is not None
+        if fn_comparacion is not None and not payload.get("solo_pesos_actuales")
         else None
     )
 
@@ -448,6 +452,25 @@ def ejecutar(payload: dict) -> dict:
     exposicion_bruta = pesos.abs().sum(axis=1)
     factor_escala = (tope_exposicion_bruta / exposicion_bruta).clip(upper=1.0).fillna(1.0)
     pesos = pesos.mul(factor_escala, axis=0)
+
+    # Fase 4 del roadmap de aplicación real (paper trading): no corre
+    # ningún backtest ni mide nada -- misma descarga de datos, mismo
+    # código de señal ya congelado, mismo tope de apalancamiento, pero en
+    # vez de puntuar una serie histórica, solo se quiere "¿qué posición
+    # tendría la estrategia HOY con datos reales hasta el cierre más
+    # reciente?". Por diseño, nunca ejecuta nada por sí solo -- devuelve
+    # el objetivo para que quien llamó (lib/aqr/engine/paperTrading.js)
+    # decida qué proponer, y un humano apruebe cada operación antes de
+    # que se mande a cualquier bróker.
+    if payload.get("solo_pesos_actuales"):
+        ultima_fila = pesos.iloc[-1]
+        return {
+            "metricas": None,
+            "pesos_actuales": {col: round(float(v), 6) for col, v in ultima_fila.items()},
+            "fecha_pesos": str(pesos.index[-1].date()),
+            "nota": "Pesos objetivo del día más reciente con datos reales -- no se corrió ningún backtest ni se ejecutó ninguna operación.",
+            "costoUsd": 0,
+        }
 
     # Recortar el tramo inicial sin operar: muchas hipótesis necesitan años de
     # historia solo para entrenar (walk-forward con ventana expansiva, ej. 60
