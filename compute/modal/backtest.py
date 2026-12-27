@@ -282,6 +282,26 @@ def ejecutar(payload: dict) -> dict:
     factor_escala = (tope_exposicion_bruta / exposicion_bruta).clip(upper=1.0).fillna(1.0)
     pesos = pesos.mul(factor_escala, axis=0)
 
+    # Recortar el tramo inicial sin operar: muchas hipótesis necesitan años de
+    # historia solo para entrenar (walk-forward con ventana expansiva, ej. 60
+    # meses antes del primer bloque out-of-sample) -- precios/volumen cubren
+    # ese tramo porque la señal lo necesita como insumo, pero la cartera no
+    # tiene ninguna posición ahí (pesos en cero todos los días). Si se puntúa
+    # el Sharpe/walk-forward/placebo sobre TODO el rango descargado, ese
+    # tramo plano diluye el Sharpe real, puede dejar un bloque entero de
+    # walk-forward con varianza cero (confundido con un fallo técnico) y le
+    # da al placebo una ventana circular más ancha en la que un corrimiento
+    # al azar puede aterrizar por suerte en un régimen favorable del activo
+    # -- un sesgo real, encontrado comparando AQR-007 (bloque 1 con varianza
+    # cero, exactamente del tamaño del entrenamiento inicial) contra
+    # hipótesis sin ese entrenamiento previo. La puntuación debe empezar
+    # desde el primer día en que la cartera de verdad tiene una posición.
+    dias_con_posicion = pesos[exposicion_bruta > 0].index
+    if len(dias_con_posicion) > 0:
+        primer_dia_activo = dias_con_posicion[0]
+        pesos = pesos.loc[primer_dia_activo:]
+        precios = precios.loc[primer_dia_activo:]
+
     retornos_diarios = precios.pct_change()
     retorno_bruto = (pesos.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
     cambio_posicion = pesos.diff().abs().sum(axis=1).fillna(0)
