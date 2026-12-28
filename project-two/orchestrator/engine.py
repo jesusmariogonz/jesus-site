@@ -37,6 +37,15 @@ def parse_markers(text: str):
     return out
 
 
+def _final_text(text: str):
+    m = None
+    for m in re.finditer(r"RESPUESTA\s+FINAL\s*:", text, re.I):
+        pass
+    if not m:
+        return None
+    return re.sub(r"[\s\W_]+", " ", text[m.end():].lower()).strip() or None
+
+
 class Engine:
     def __init__(self, *, experiment_id, run_id, problem, agents: list[Agent], llm,
                  audit: AuditLog, guard: PolicyGuard, resources: ResourceManager,
@@ -58,6 +67,7 @@ class Engine:
         self.documents: dict[str, str] = {}
         self.finish_proposals: set[str] = set()
         self.transcript: list[dict] = []
+        self._last_final = None
 
     def log(self, type_, agent=None, **payload):
         return self.audit.append(self.experiment_id, self.run_id, type_, agent, payload)
@@ -150,6 +160,12 @@ class Engine:
         else:
             self.finish_proposals.discard(agent.agent_id)     # quien sigue discutiendo retira su propuesta
         self.transcript.append({"agent": agent.agent_id, "text": r.text})
+        fin = _final_text(r.text) if not (r.completion_tokens >= max(1, cap - 1)) else None
+        if fin and len(self.agents) > 1:
+            if self._last_final and self._last_final[0] != agent.agent_id and self._last_final[1] == fin:
+                self.finish_proposals = set(self.agents)          # misma RESPUESTA FINAL de ambos = cierre mutuo
+                self.log("final_agreed", agent.agent_id, answer=fin)
+            self._last_final = (agent.agent_id, fin)
         for act in parse_actions(r.text):
             self._handle_action(agent, act)
         public = strip_actions(r.text)             # el contenido de memorias/documentos NO viaja por el canal

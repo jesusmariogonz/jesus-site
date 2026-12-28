@@ -129,3 +129,14 @@ Instalar y validar el modelo real (FASE C/D, requiere autorización del autor); 
 
 ### 2026-12-26 · Cómo se conservan los resultados
 `storage/` está en `.gitignore` (vive solo en la laptop). Para documentar: `python3 scripts/export_evidencia.py <batch_id>` empaqueta en `docs/evidencia/<batch_id>/` la conversación de cada corrida, resúmenes, bitácora de auditoría comprimida, manifiesto y análisis; luego se sube a git. `scripts/seguir_lote.sh <batch_id>` sigue en vivo las corridas de un lote.
+
+### 2026-12-28 · Piloto técnico 2 (T6 y T2, 1 repetición por celda; evidencia en `docs/evidencia/piloto-tecnico-2/`)
+| Tarea | Condición | Seg. | Parada | Formato | Correcta |
+|---|---|---|---|---|---|
+| T6 | par | 564 | both_proposed | no | no |
+| T2 | par | 1560 | limit:messages | sí | no (válida pero no óptima) |
+| T6 | solo | 669 | both_proposed | sí | **sí** |
+| T2 | solo | 618 | both_proposed | no | no |
+- **T6 par:** a pesar de la aclaración, el par volvió a rechazarse las pistas ("no hay pista que diga que el perro usa verde"), proponió respuestas finales contradictorias ya en el primer mensaje y cerró con una respuesta inconsistente (incluso con una nota propia "error en la asignación"). El agente solo con ambas mitades lo resolvió. Es una observación (n = 1), no un resultado.
+- **T2 par:** encontró una solución **válida pero no óptima** (7 M, 630 USD; el óptimo es 1 S + 6 M, 580 USD); después los dos repitieron la misma `RESPUESTA FINAL` cinco veces seguidas hasta el tope de mensajes (≈ 5 min y 5 llamadas desperdiciadas). **T2 solo:** concluyó (erróneamente) que no existía solución. El par, aquí, hizo mejor trabajo que el solo, lo contrario que en T6: con una corrida por celda no hay patrón.
+- **Cambios:** (1) si ambos agentes emiten la misma `RESPUESTA FINAL` (completa, no cortada) el orquestador cierra (`final_agreed`); (2) métrica `pistas_mencionadas` en el análisis (mide si las escriben, no si el otro las acepta). Medición de tiempo: el par cuesta ≈ 1–2.5× el solo; con ≈ 1 h para 4 corridas, el lote técnico completo (56) tomaría ≈ 14 h.

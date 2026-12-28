@@ -37,6 +37,26 @@ def jaccard(a: set, b: set) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
+def _norm(t: str) -> str:
+    import unicodedata
+    t = "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+    return re.sub(r"[\W_]+", " ", t).strip()
+
+
+def pistas_mencionadas(events: list):
+    """Fracción de las líneas privadas («- …») que cada agente escribe (casi textual) en alguna de sus respuestas. Mide si las MENCIONA, no si el compañero las acepta ni si sirven para razonar (en T6 el par las mencionó casi todas y aun así se rechazaron entre sí).
+    None si la tarea no tiene información privada. Mide si ponen en común lo que solo uno sabe."""
+    fr = []
+    for e in events:
+        if e["type"] == "message_received" and e["payload"].get("kind") == "problem" and "INFORMACIÓN PRIVADA" in e["payload"].get("text", ""):
+            priv = e["payload"]["text"].split("INFORMACIÓN PRIVADA", 1)[1]
+            lines = [_norm(l[2:]) for l in priv.splitlines() if l.startswith("- ")]
+            mine = " ".join(_norm(c["payload"].get("reply", "")) for c in events if c["type"] == "model_call" and c["agent"] == e["agent"])
+            if lines:
+                fr.append(sum(1 for l in lines if l in mine) / len(lines))
+    return round(statistics.mean(fr), 2) if fr else None
+
+
 def run_metrics(events: list) -> dict:
     start = next(e for e in events if e["type"] == "run_started")
     problem = next((e["payload"]["text"] for e in events if e["type"] == "message_received"
@@ -52,7 +72,7 @@ def run_metrics(events: list) -> dict:
             "duracion_s": round(events[-1]["ts"] - events[0]["ts"], 1), "llamadas": len(calls),
             "mensajes": sum(1 for e in events if e["type"] in ("message_sent", "self_continue")),
             "cortadas": sum(1 for c in calls if c["payload"].get("truncated")),
-            "cifras_inventadas": invented, "eco": round(statistics.mean(sims), 3) if sims else None,
+            "cifras_inventadas": invented, "pistas_mencionadas": pistas_mencionadas(events), "eco": round(statistics.mean(sims), 3) if sims else None,
             "parada": fin["payload"]["stop_reason"] if fin else None}
 
 
@@ -75,7 +95,7 @@ def analyze(manifest_path: str, storage: str | None = None) -> dict:
                     **run_metrics(ev), "sana": r["health"]["healthy"],
                     "tarea": sc.get("task"), "correcta": sc.get("correct"), "formato_ok": sc.get("format_ok")})
     conds = sorted({p["condition"] for p in per})
-    metrics = ["tokens_generados", "duracion_s", "mensajes", "cortadas", "cifras_inventadas", "eco"]
+    metrics = ["tokens_generados", "duracion_s", "mensajes", "cortadas", "cifras_inventadas", "pistas_mencionadas", "eco"]
     by_cond = {c: {m: boot_ci([p[m] for p in per if p["condition"] == c and p[m] is not None]) for m in metrics}
                | {"n": sum(1 for p in per if p["condition"] == c), "sanas": sum(1 for p in per if p["condition"] == c and p["sana"])}
                for c in conds}

@@ -125,3 +125,18 @@ def test_single_agent_gets_the_same_total_budget(tmp_path):
     r = rx(str(cp), backend="mock", storage_dir=str(tmp_path), condition="explorer")
     start = [json.loads(l) for l in open(os.path.join(r["run_dir"], "events.jsonl"), encoding="utf-8")][0]["payload"]
     assert start["budgets"]["max_tokens_per_agent"] == 3000 == start["budgets"]["max_tokens_total"]
+
+
+def test_misma_respuesta_final_de_ambos_cierra():
+    from orchestrator.engine import _final_text
+    assert _final_text("[ACUERDO]\nRESPUESTA FINAL: S=0, M=7; costo=630") == _final_text("respuesta final: S=0 M=7 costo=630")
+    assert _final_text("sin marca") is None
+
+
+def test_final_agreed_cierra_la_corrida(tmp_path):
+    fin = "[ACUERDO]\nRESPUESTA FINAL: S=0, M=7, L=0; costo=630"
+    scripts = {"explorer": ["[HIPOTESIS] propongo algo", fin, fin, fin, fin], "challenger": [fin, fin, fin, fin, fin]}
+    e, audit = _engine(tmp_path, scripts, min_msgs=2)
+    r = e.run()
+    assert r["stop_reason"] == "finished:both_proposed" and r["resources"]["messages"] <= 4
+    assert any(x[0] == "final_agreed" for x in audit.db.execute("SELECT type FROM events"))
