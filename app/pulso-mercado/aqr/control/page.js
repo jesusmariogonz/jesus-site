@@ -3,8 +3,10 @@
 /* Control Center de AQR — /pulso-mercado/aqr/control. Clave propia
    (AQR_CONTROL_SECRET) guardada solo en sessionStorage, mismo patrón que
    /admin/llm y /admin/moderacion pero sin compartir su clave: este panel
-   puede pausar investigación y cambiar presupuesto, así que tiene su
-   propio secreto (ver blueprint FASE 1 §8). */
+   puede pausar investigación y cambiar límites, así que tiene su
+   propio secreto (ver blueprint FASE 1 §8). Ya no hay presupuesto
+   mensual editable -- el límite real es el saldo de la cuenta del
+   proveedor LLM activo (quitado 2026-12-28). */
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -100,8 +102,7 @@ export default function AqrControlPage() {
 
   const c = data?.config;
   const consumo = data?.consumoMes || 0;
-  const presupuesto = c?.presupuesto_mensual_usd || 0;
-  const pctConsumo = presupuesto ? Math.min(100, (consumo / presupuesto) * 100) : 0;
+  const saldoDeepSeek = data?.saldoRealDeepSeek;
 
   return (
     <div className="container admin-moderacion">
@@ -136,8 +137,16 @@ export default function AqrControlPage() {
                 </td>
               </tr>
               <tr>
-                <td>Consumo del mes / presupuesto</td>
-                <td>{usd(consumo)} / {usd(presupuesto)} ({pctConsumo.toFixed(1)}%)</td>
+                <td>Consumo del mes (informativo, ya no limita nada)</td>
+                <td>{usd(consumo)}</td>
+              </tr>
+              <tr>
+                <td>Saldo real en DeepSeek</td>
+                <td>
+                  {saldoDeepSeek
+                    ? <>{usd(saldoDeepSeek.saldoUsd)} {!saldoDeepSeek.disponible && <strong style={{ color: "#dc2626" }}> (cuenta no disponible)</strong>}</>
+                    : <em>No se pudo consultar (¿proveedor activo no es DeepSeek, o sin DEEPSEEK_API_KEY?)</em>}
+                </td>
               </tr>
               <tr>
                 <td>Sesiones (completadas / en curso / saltadas por presupuesto / error)</td>
@@ -233,18 +242,6 @@ export default function AqrControlPage() {
           <h2 className="admin-moderacion-seccion">Límites</h2>
           <table className="admin-llm-tabla">
             <tbody>
-              <tr>
-                <td>Presupuesto mensual (USD)</td>
-                <td>
-                  <input
-                    type="number" min="0" step="1" defaultValue={c.presupuesto_mensual_usd}
-                    onBlur={(e) => {
-                      const v = Number(e.target.value);
-                      if (v !== c.presupuesto_mensual_usd) actualizar({ presupuesto_mensual_usd: v });
-                    }}
-                  />
-                </td>
-              </tr>
               <tr>
                 <td>Experimentos máx. por mes</td>
                 <td>

@@ -28,6 +28,7 @@ import {
 } from "@/lib/aqr/db";
 import { listarProveedores } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
+import { consultarSaldoDeepSeek } from "@/lib/llm/deepseek";
 import { formularHipotesis } from "@/lib/aqr/engine/hypothesize";
 import { disenarExperimento } from "@/lib/aqr/engine/design";
 import { confirmarOutOfSample } from "@/lib/aqr/engine/confirmarOos";
@@ -131,23 +132,27 @@ export async function GET(request) {
     return NextResponse.json({ deploymentId: Number(deploymentIdDetalle), snapshots, posiciones });
   }
 
-  const [config, consumoMes, sesionesPorEstado, jobsRecientes] = await Promise.all([
+  const [config, consumoMes, sesionesPorEstado, jobsRecientes, saldoRealDeepSeek] = await Promise.all([
     getControlSettings(),
     getConsumoMes(),
     contarSesionesPorEstado(),
     listComputeJobs(20),
+    consultarSaldoDeepSeek(),
   ]);
   return NextResponse.json({
-    config, consumoMes, sesionesPorEstado, jobsRecientes,
+    config, consumoMes, sesionesPorEstado, jobsRecientes, saldoRealDeepSeek,
     proveedoresComputo: listarProveedores(),
     proveedoresLlm: listarProveedoresLlm(),
     proveedorLlmActivo: process.env.AQR_LLM_PROVIDER || "anthropic",
   });
 }
 
+// presupuesto_mensual_usd ya no se usa como límite (quitado 2026-12-28 --
+// el límite real ahora es el saldo de verdad de DeepSeek/Anthropic, ver
+// ciclo.js) -- se saca de las claves editables para no sugerir que sigue
+// haciendo algo; la columna en control_settings queda como está, sin migrar.
 const CLAVES_PERMITIDAS = new Set([
   "pausado",
-  "presupuesto_mensual_usd",
   "limite_experimentos_mes",
   "limite_ciclo_minutos",
 ]);
