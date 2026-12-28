@@ -25,6 +25,12 @@ import {
   listPaperPositions,
   obtenerPosicionPorId,
   resolverPosicion,
+  registrarResultado,
+  cerrarJobComputo,
+  actualizarEstadoExperimento,
+  actualizarEstadoHipotesis,
+  registrarIntentoFallidoDevelop,
+  actualizarCodigoSenal,
 } from "@/lib/aqr/db";
 import { listarProveedores, getComputeProvider } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
@@ -32,7 +38,7 @@ import { consultarSaldoDeepSeek } from "@/lib/llm/deepseek";
 import { formularHipotesis } from "@/lib/aqr/engine/hypothesize";
 import { disenarExperimento } from "@/lib/aqr/engine/design";
 import { confirmarOutOfSample } from "@/lib/aqr/engine/confirmarOos";
-import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
+import { reevaluarConPolicy, validarResultado } from "@/lib/aqr/engine/validate";
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
 import { activarPaperTrading, calcularPesosActuales, generarPropuestas, evaluarSalvaguardas } from "@/lib/aqr/engine/paperTrading";
 import { solicitarEntrenamiento } from "@/lib/aqr/engine/learning";
@@ -300,6 +306,58 @@ export async function POST(request) {
       contenido: `${codigo}: propuesta manualmente (sin pasar por DISCOVER/HYPOTHESIZE) tras varios intentos de dominio sin fuente viable -- fundamentada en literatura académica ya asentada, no en un paper nuevo descubierto. Queda en PROPOSED para que DESIGN la tome del backlog normal.`,
     });
     return NextResponse.json({ ok: true, hipotesis });
+  }
+
+  // Cierra formalmente un job de Modal que el ciclo dejó "pendiente"
+  // (seguía CORRIENDO tras los 90s que correrCiclo() sondea antes de
+  // seguir) -- el jobId del proveedor nunca se persiste, así que hay que
+  // pasarlo a mano (se guarda en la nota de la etapa EXPERIMENT de esa
+  // sesión). Repite exactamente la misma secuencia que ciclo.js corre
+  // para un job que sí terminó dentro de la ventana de sondeo:
+  // registrarResultado -> actualizarEstadoExperimento -> validarResultado
+  // (o, si falló/sin métricas, revertir a DESIGNED + registrar el
+  // intento fallido), para que este experimento termine exactamente en
+  // el mismo estado que si el job hubiera sido un poco más rápido.
+  if (body.cerrarJobPendienteId) {
+    const experimento = await obtenerExperimentoCompletoPorId(Number(body.cerrarJobPendienteId));
+    if (!experimento) {
+      return NextResponse.json({ error: `No existe el experimento ${body.cerrarJobPendienteId}.` }, { status: 404 });
+    }
+    if (!body.jobIdModal) {
+      return NextResponse.json({ error: "Falta jobIdModal (el jobId que Modal devolvió al enviar este backtest)." }, { status: 400 });
+    }
+    const hipotesis = await obtenerHipotesisPorId(experimento.hypothesis_id);
+    const provider = getComputeProvider();
+    const estado = await provider.getJobStatus(body.jobIdModal);
+    if (estado.estado === "CORRIENDO") {
+      return NextResponse.json({ ok: false, pendiente: true, nota: "El job sigue corriendo en Modal -- todavía no hay nada que cerrar." });
+    }
+    if (body.jobInternoId) {
+      await cerrarJobComputo(Number(body.jobInternoId), { estado: estado.estado, costoUsd: estado.costoUsd || 0, error: estado.error });
+    }
+    if (estado.estado !== "COMPLETADO") {
+      await actualizarEstadoExperimento(experimento.id, "PENDIENTE");
+      await actualizarEstadoHipotesis(hipotesis.id, "DESIGNED");
+      await registrarIntentoFallidoDevelop(experimento.id);
+      await actualizarCodigoSenal(experimento.id, { codigoSenal: null, desarrolloOk: false });
+      return NextResponse.json({ ok: true, clasificacion: null, razon: `El job de cómputo terminó en ERROR: ${estado.error || "sin detalle"} -- se reintentará con código regenerado.` });
+    }
+    const resultado = await registrarResultado({
+      experimentId: experimento.id,
+      metricas: estado.resultado?.metricas ?? null,
+      veredicto: estado.resultado?.nota || null,
+      proveedor: provider.nombre,
+    });
+    if (!resultado.metricas) {
+      await actualizarEstadoExperimento(experimento.id, "PENDIENTE");
+      await actualizarEstadoHipotesis(hipotesis.id, "DESIGNED");
+      await registrarIntentoFallidoDevelop(experimento.id);
+      await actualizarCodigoSenal(experimento.id, { codigoSenal: null, desarrolloOk: false });
+      return NextResponse.json({ ok: true, clasificacion: null, razon: `El backtest terminó sin métricas: ${resultado.veredicto || "sin detalle"} -- se reintentará con código regenerado.` });
+    }
+    await actualizarEstadoExperimento(experimento.id, "COMPLETADO");
+    const validacion = await validarResultado({ hipotesis, experimento, resultado });
+    return NextResponse.json({ ok: true, experimentoId: experimento.id, resultado, validacion });
   }
 
   // Fase 2 del roadmap de aplicación real: corre la confirmación
