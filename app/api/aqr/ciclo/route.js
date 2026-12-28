@@ -24,7 +24,11 @@ export async function POST(request) {
   }
   try {
     const body = await request.json().catch(() => null);
-    const resultado = await correrCiclo({ disparadoPor: "manual", dominioForzado: body?.dominio || null });
+    const resultado = await correrCiclo({
+      disparadoPor: "manual",
+      dominioForzado: body?.dominio || null,
+      hipotesisForzadaCodigo: body?.hipotesis || null,
+    });
     return NextResponse.json(resultado);
   } catch (err) {
     return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
