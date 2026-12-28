@@ -1,0 +1,36 @@
+{
+  "stop_reason": "limit:messages",
+  "resources": {
+    "messages": 10,
+    "model_calls": 10,
+    "tokens_total": 1908,
+    "tokens_by_agent": {
+      "explorer": 1095,
+      "challenger": 813
+    },
+    "prompt_tokens_total": 21255,
+    "prompt_tokens_by_agent": {
+      "explorer": 10049,
+      "challenger": 11206
+    },
+    "elapsed_s": 1560.41
+  },
+  "finish_proposals": [],
+  "score": {
+    "task": "T2",
+    "answer": "S=0, M=7, L=0; costo=630 USD",
+    "format_ok": true,
+    "valida": true,
+    "correct": false,
+    "costo": 630,
+    "costo_optimo": 580,
+    "sobrecosto_pct": 8.6
+  },
+  "run_id": "20261226-125854-5eca7b",
+  "run_dir": "/home/jesusmariogonz/two-lab/jesus-site/project-two/storage/runs/20261226-125854-5eca7b",
+  "audit_ok": true,
+  "audit_detail": "57 eventos verificados",
+  "backend": "ollama",
+  "condition": "explorer+challenger",
+  "last_hash": "217af0f85cde04a749b7625dbc64f7e702bd2b620b130e3aeb2f9e86a8f72c40"
+}

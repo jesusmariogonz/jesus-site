@@ -1,0 +1,33 @@
+{
+  "stop_reason": "finished:both_proposed",
+  "resources": {
+    "messages": 4,
+    "model_calls": 4,
+    "tokens_total": 1068,
+    "tokens_by_agent": {
+      "explorer": 1068
+    },
+    "prompt_tokens_total": 5612,
+    "prompt_tokens_by_agent": {
+      "explorer": 5612
+    },
+    "elapsed_s": 617.52
+  },
+  "finish_proposals": [
+    "explorer"
+  ],
+  "score": {
+    "task": "T2",
+    "answer": null,
+    "format_ok": false,
+    "correct": false,
+    "nota": "no hubo RESPUESTA FINAL"
+  },
+  "run_id": "20261226-133604-2f3f2a",
+  "run_dir": "/home/jesusmariogonz/two-lab/jesus-site/project-two/storage/runs/20261226-133604-2f3f2a",
+  "audit_ok": true,
+  "audit_detail": "31 eventos verificados",
+  "backend": "ollama",
+  "condition": "explorer",
+  "last_hash": "4d1d892a7378ac8f393dbb6d83169dba4ffa26cd69e90ceb7955a9526af2fbfc"
+}

@@ -1,0 +1,33 @@
+{
+  "stop_reason": "finished:both_proposed",
+  "resources": {
+    "messages": 4,
+    "model_calls": 4,
+    "tokens_total": 1114,
+    "tokens_by_agent": {
+      "explorer": 1114
+    },
+    "prompt_tokens_total": 6015,
+    "prompt_tokens_by_agent": {
+      "explorer": 6015
+    },
+    "elapsed_s": 669.08
+  },
+  "finish_proposals": [
+    "explorer"
+  ],
+  "score": {
+    "task": "T6",
+    "answer": "Ana: verde, perro; Beto: azul, pez; Carla: rojo, gato; Diego: amarillo, loro",
+    "format_ok": true,
+    "correct": true,
+    "personas_correctas": 4
+  },
+  "run_id": "20261226-132454-2c3274",
+  "run_dir": "/home/jesusmariogonz/two-lab/jesus-site/project-two/storage/runs/20261226-132454-2c3274",
+  "audit_ok": true,
+  "audit_detail": "33 eventos verificados",
+  "backend": "ollama",
+  "condition": "explorer",
+  "last_hash": "e007a01c8d140ea3740031e60e415f88db32e7ff497868c072120b26a9dcbda4"
+}

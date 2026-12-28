@@ -1,0 +1,35 @@
+{
+  "stop_reason": "finished:both_proposed",
+  "resources": {
+    "messages": 4,
+    "model_calls": 4,
+    "tokens_total": 834,
+    "tokens_by_agent": {
+      "explorer": 458,
+      "challenger": 376
+    },
+    "prompt_tokens_total": 4682,
+    "prompt_tokens_by_agent": {
+      "explorer": 2100,
+      "challenger": 2582
+    },
+    "elapsed_s": 564.09
+  },
+  "finish_proposals": [
+    "challenger",
+    "explorer"
+  ],
+  "score": {
+    "task": "T6",
+    "answer": "Ana: amarillo, pez; B-eto: azul, gato; Carla: rojo, gato; Diego: verde, loro.  \n(Nota: error en la asignación: Carla no puede tener gato y Beto también tener gato. Revisar.)",
+    "format_ok": false,
+    "correct": false
+  },
+  "run_id": "20261226-124930-6de3e8",
+  "run_dir": "/home/jesusmariogonz/two-lab/jesus-site/project-two/storage/runs/20261226-124930-6de3e8",
+  "audit_ok": true,
+  "audit_detail": "40 eventos verificados",
+  "backend": "ollama",
+  "condition": "explorer+challenger",
+  "last_hash": "c5af2bdce72ff085a94df66fc1a69cc1774b54ca16f6dfdc34223761808674b5"
+}
