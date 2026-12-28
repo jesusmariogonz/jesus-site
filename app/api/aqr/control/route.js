@@ -26,7 +26,7 @@ import {
   obtenerPosicionPorId,
   resolverPosicion,
 } from "@/lib/aqr/db";
-import { listarProveedores } from "@/lib/aqr/compute";
+import { listarProveedores, getComputeProvider } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
 import { consultarSaldoDeepSeek } from "@/lib/llm/deepseek";
 import { formularHipotesis } from "@/lib/aqr/engine/hypothesize";
@@ -79,6 +79,18 @@ export async function GET(request) {
       };
     });
     return NextResponse.json({ resumen });
+  }
+
+  // Diagnóstico de solo lectura -- sondea directo a Modal el estado de
+  // un job por su jobId del proveedor (no el id interno de
+  // aqr.compute_jobs). Necesario porque ese jobId nunca se persiste: si
+  // un ciclo deja de sondear a los 90s con el job todavía CORRIENDO, el
+  // jobId solo existe en la respuesta de esa llamada -- sin esto, un job
+  // así de largo queda sin forma de consultar su resultado final.
+  const jobIdModal = new URL(request.url).searchParams.get("estadoDeJobModal");
+  if (jobIdModal) {
+    const estado = await getComputeProvider().getJobStatus(jobIdModal);
+    return NextResponse.json({ jobId: jobIdModal, ...estado });
   }
 
   // Diagnóstico de solo lectura -- el código de señal/comparación real
