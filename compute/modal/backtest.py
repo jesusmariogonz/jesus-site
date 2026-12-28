@@ -67,6 +67,12 @@ _BUILTINS_SEGUROS = {
     # trae esa clave, eso truena con KeyError('__import__') en OPERACIONES
     # NUMÉRICAS NORMALES que no tienen nada que ver con importar código.
     "__import__": __import__,
+    # print es inofensivo de verdad (solo escribe a stdout, que Modal ya
+    # captura/descarta; no toca disco, red ni procesos) y DEVELOP lo usa
+    # por costumbre de depuración -- confirmado en vivo con AQR-021:
+    # "name 'print' is not defined" tumbó un backtest entero por algo
+    # que no es ni remotamente un riesgo de seguridad.
+    "print": print,
 }
 
 
