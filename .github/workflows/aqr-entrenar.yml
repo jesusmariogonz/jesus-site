@@ -1,4 +1,4 @@
-name: AQR — entrenamiento programado del Learning Engine
+name: AQR — entrenamiento del Learning Engine (disparo manual)
 
 # A diferencia de DISCOVER (aqr-ciclo.yml, 3x/día), la evidencia real
 # nueva se acumula lento (unos pocos backtests reales por semana, dado
@@ -7,9 +7,14 @@ name: AQR — entrenamiento programado del Learning Engine
 # solicitarEntrenamiento() además se niega solo si no hay evidencia
 # nueva desde la última corrida (ver lib/aqr/engine/learning.js), así
 # que correrlo de más no hace daño, solo no hace nada.
+#
+# El cron de GitHub Actions que vivía aquí (domingo 07:00 CDMX) nunca
+# disparó una sola vez por `schedule` (mismo problema que aqr-ciclo.yml,
+# confirmado el 28-dic-2026 vía la API de GitHub) -- se quitó a pedido
+# del usuario y la programación real ahora vive como scheduled task de
+# Claude Code Remote (mismo horario: domingo 7am CDMX). Este workflow se
+# deja solo como respaldo manual.
 on:
-  schedule:
-    - cron: "0 13 * * 0" # domingo 07:00 CST (13:00 UTC)
   workflow_dispatch: {}
 
 jobs:
