@@ -30,8 +30,15 @@ Autenticación: header "Authorization: Bearer <secreto>", el secreto vive
 en un modal.Secret (no en el código ni en el repo) — ver sección de
 activación en los docs.
 
-Recursos: CPU únicamente (cpu=1, memory=2048 MB, timeout=600s) — nunca
-GPU permanente, acorde al presupuesto del piloto (<= $50/mes).
+Recursos: CPU únicamente (cpu=1, memory=2048 MB, timeout=1500s para
+backtest) — nunca GPU permanente, acorde al presupuesto del piloto
+(<= $50/mes). El timeout subió de 900s a 1500s el 28-dic-2026: AQR-024
+(autoencoder entrenado a mano, 100 tickers, 4 bloques) agotó los 900s
+con el job todavía corriendo (no fallando), sin que la cuenta de Modal
+registrara costo (costo_usd=0 en todos los jobs reales corridos ese
+día) -- sigue siendo cpu=1, nunca GPU, así que no cambia el perfil de
+costo del piloto, solo le da más margen de reloj a una hipótesis
+computacionalmente pesada.
 """
 
 import time
@@ -80,7 +87,7 @@ def _autorizado(authorization: str | None) -> bool:
     return authorization.removeprefix("Bearer ").strip() == esperado
 
 
-@app.function(cpu=1, memory=2048, timeout=900, secrets=[FRED_SECRET])
+@app.function(cpu=1, memory=2048, timeout=1500, secrets=[FRED_SECRET])
 def run_backtest(payload: dict) -> dict:
     from backtest import ejecutar
     return ejecutar(payload)
