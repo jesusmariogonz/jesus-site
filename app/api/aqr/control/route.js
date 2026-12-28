@@ -35,6 +35,8 @@ import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
 import { activarPaperTrading, calcularPesosActuales, generarPropuestas } from "@/lib/aqr/engine/paperTrading";
 import { solicitarEntrenamiento } from "@/lib/aqr/engine/learning";
+import { listHipotesisSinPublicar, obtenerHipotesisParaPublicar, marcarHipotesisPublicada } from "@/lib/aqr/db";
+import { generarContenidoIngles, generarMarkdownHipotesis } from "@/lib/aqr/engine/publicarAbierto";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -336,6 +338,47 @@ export async function POST(request) {
     try {
       const resultado = await solicitarEntrenamiento();
       return NextResponse.json(resultado);
+    } catch (err) {
+      return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
+    }
+  }
+
+  // ========== Fase 5: Repositorio abierto (ver
+  // lib/aqr/engine/publicarAbierto.js) -- genera el contenido en
+  // inglés (markdown + traducción) de cada hipótesis con veredicto
+  // real todavía no publicada, SIN tocar la DB; quien llama decide
+  // si de verdad lo publica y recién entonces confirma con
+  // marcarPublicadasRepoAbierto. body: { generarContenidoRepoAbierto: true, limite? } ==========
+  if (body.generarContenidoRepoAbierto) {
+    try {
+      const pendientes = await listHipotesisSinPublicar(body.limite || 10);
+      const archivos = [];
+      let costoLlmAcumulado = 0;
+      for (const p of pendientes) {
+        const datos = await obtenerHipotesisParaPublicar(p.id);
+        if (!datos) continue;
+        const contenido = await generarContenidoIngles(datos);
+        if (!contenido.ok) {
+          archivos.push({ hipotesisId: p.id, codigo: p.codigo, error: contenido.error });
+          continue;
+        }
+        costoLlmAcumulado += contenido.costoUsd || 0;
+        const markdown = generarMarkdownHipotesis({ ...datos, finding: contenido.finding, traducciones: contenido.traducciones });
+        archivos.push({ hipotesisId: p.id, codigo: p.codigo, filename: `strategies/${p.codigo}.md`, markdown });
+      }
+      return NextResponse.json({ ok: true, total: pendientes.length, archivos, costoLlmAcumulado });
+    } catch (err) {
+      return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
+    }
+  }
+
+  // Confirma que una tanda de hipótesis ya se publicó de verdad en el
+  // repo (commit+push hechos fuera de esta API) -- recién entonces se
+  // marcan para no volver a publicarlas. body: { marcarPublicadasRepoAbierto: [1,2,3] } ==========
+  if (Array.isArray(body.marcarPublicadasRepoAbierto)) {
+    try {
+      for (const id of body.marcarPublicadasRepoAbierto) await marcarHipotesisPublicada(id);
+      return NextResponse.json({ ok: true, marcadas: body.marcarPublicadasRepoAbierto });
     } catch (err) {
       return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
     }
