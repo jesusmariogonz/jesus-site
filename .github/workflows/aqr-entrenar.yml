@@ -1,0 +1,27 @@
+name: AQR — entrenamiento programado del Learning Engine
+
+# A diferencia de DISCOVER (aqr-ciclo.yml, 3x/día), la evidencia real
+# nueva se acumula lento (unos pocos backtests reales por semana, dado
+# el presupuesto mensual de AQR) -- entrenar 3x/día repetiría el mismo
+# ajuste sobre los mismos datos una y otra vez. Una vez/semana alcanza;
+# solicitarEntrenamiento() además se niega solo si no hay evidencia
+# nueva desde la última corrida (ver lib/aqr/engine/learning.js), así
+# que correrlo de más no hace daño, solo no hace nada.
+on:
+  schedule:
+    - cron: "0 13 * * 0" # domingo 07:00 CST (13:00 UTC)
+  workflow_dispatch: {}
+
+jobs:
+  entrenar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Solicitar entrenamiento del Learning Engine
+        run: |
+          curl -sS -X POST "https://jgonzalez.app/api/aqr/control" \
+            -H "x-admin-secret: ${{ secrets.AQR_CONTROL_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d '{"entrenarModelo": true}' \
+            --max-time 180 \
+            -w "\nHTTP_STATUS:%{http_code}\n"
