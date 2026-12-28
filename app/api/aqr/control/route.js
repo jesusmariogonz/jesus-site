@@ -31,6 +31,7 @@ import {
   actualizarEstadoHipotesis,
   registrarIntentoFallidoDevelop,
   actualizarCodigoSenal,
+  listLearningRecords,
 } from "@/lib/aqr/db";
 import { listarProveedores, getComputeProvider } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
@@ -97,6 +98,15 @@ export async function GET(request) {
   if (jobIdModal) {
     const estado = await getComputeProvider().getJobStatus(jobIdModal);
     return NextResponse.json({ jobId: jobIdModal, ...estado });
+  }
+
+  // Diagnóstico de solo lectura -- aprendizajes registrados por
+  // registrarAprendizaje() (código rechazado al fallar EXPERIMENT, notas
+  // de diseño, etc.), los mismos que alimentan la bitácora pero que
+  // listBitacora() no trae (esa solo une sesiones/decisiones/jobs).
+  if (new URL(request.url).searchParams.get("aprendizajes")) {
+    const registros = await listLearningRecords(100);
+    return NextResponse.json({ registros });
   }
 
   // Diagnóstico de solo lectura -- el código de señal/comparación real
