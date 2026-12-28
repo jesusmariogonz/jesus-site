@@ -34,6 +34,7 @@ import { confirmarOutOfSample } from "@/lib/aqr/engine/confirmarOos";
 import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
 import { activarPaperTrading, calcularPesosActuales, generarPropuestas } from "@/lib/aqr/engine/paperTrading";
+import { solicitarEntrenamiento } from "@/lib/aqr/engine/learning";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -324,6 +325,19 @@ export async function POST(request) {
       return NextResponse.json({ ok: true, experimentoId: exp.id, hipotesisId: exp.hypothesis_id, evaluacion });
     } catch (err) {
       return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 400 });
+    }
+  }
+
+  // ========== Fase 4: Learning Engine (ver lib/aqr/engine/learning.js)
+  // -- entrena SOLO si hay evidencia real, informativa y balanceada
+  // suficiente; nunca promueve nada a ACTIVO sin aprobación humana
+  // aparte. body: { entrenarModelo: true } ==========
+  if (body.entrenarModelo) {
+    try {
+      const resultado = await solicitarEntrenamiento();
+      return NextResponse.json(resultado);
+    } catch (err) {
+      return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
     }
   }
 
