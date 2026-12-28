@@ -20,6 +20,8 @@ quede en aqr.training_runs) pero sin crear ningún model_version — "no
 promueve" es un resultado válido, no un error.
 """
 
+import re
+
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
@@ -50,9 +52,21 @@ def _construir_matriz(filas: list[dict]) -> pd.DataFrame:
         df[col] = df[col].fillna(df[col].median() if df[col].notna().any() else 0.0)
     # 'frecuencia' es la única feature categórica -- one-hot, nunca un
     # ordinal arbitrario (no hay un orden natural entre "diaria" y "mensual").
+    # El valor lo escribe DESIGN (vía un LLM), así que puede traer
+    # cualquier caracter -- LightGBM rechaza nombres de columna con
+    # caracteres "especiales de JSON" (coma, corchetes, comillas...),
+    # así que se sanean antes de que el nombre llegue a ser una columna.
     frecuencia = df.get("frecuencia", pd.Series(["desconocida"] * len(df)))
     dummies = pd.get_dummies(frecuencia.fillna("desconocida"), prefix="frecuencia")
-    return pd.concat([df[FEATURES_NUMERICAS], dummies], axis=1)
+    dummies.columns = [re.sub(r"[^A-Za-z0-9_]", "_", str(c)) for c in dummies.columns]
+    matriz = pd.concat([df[FEATURES_NUMERICAS], dummies], axis=1)
+    matriz.columns = [re.sub(r"[^A-Za-z0-9_]", "_", str(c)) for c in matriz.columns]
+    # Dos categorías crudas distintas pueden sanear al mismo nombre
+    # (ej. "mensual" y "mensual!" ambas -> "mensual_") -- fusionarlas en
+    # vez de dejar columnas duplicadas, que rompen a LightGBM distinto.
+    if matriz.columns.duplicated().any():
+        matriz = matriz.T.groupby(level=0).max().T
+    return matriz
 
 
 def ejecutar(payload: dict) -> dict:
