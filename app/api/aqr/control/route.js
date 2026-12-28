@@ -33,7 +33,7 @@ import { disenarExperimento } from "@/lib/aqr/engine/design";
 import { confirmarOutOfSample } from "@/lib/aqr/engine/confirmarOos";
 import { reevaluarConPolicy } from "@/lib/aqr/engine/validate";
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
-import { activarPaperTrading, calcularPesosActuales, generarPropuestas } from "@/lib/aqr/engine/paperTrading";
+import { activarPaperTrading, calcularPesosActuales, generarPropuestas, evaluarSalvaguardas } from "@/lib/aqr/engine/paperTrading";
 import { solicitarEntrenamiento } from "@/lib/aqr/engine/learning";
 import { listHipotesisSinPublicar, obtenerHipotesisParaPublicar, marcarHipotesisPublicada } from "@/lib/aqr/db";
 import { generarContenidoIngles, generarMarkdownHipotesis } from "@/lib/aqr/engine/publicarAbierto";
@@ -447,8 +447,28 @@ export async function POST(request) {
     }
     const resuelta = await resolverPosicion(posicion.id, {
       estado: body.estado, etoroOrderId: body.etoroOrderId, etoroPositionId: body.etoroPositionId, nota: body.nota,
+      precioEntrada: body.precioEntrada,
     });
     return NextResponse.json({ ok: true, posicion: resuelta });
+  }
+
+  // Capa de salvaguarda (stop-loss por posición en múltiplos de ATR +
+  // circuit breaker de portafolio por drawdown desde el máximo) -- ver
+  // lib/aqr/engine/paperTrading.js, evaluarSalvaguardas. Puro cálculo,
+  // solo crea propuestas de cierre (mismo mecanismo que
+  // generarPropuestas); correr antes de pedir nuevas propuestas.
+  // body: { evaluarSalvaguardasDeploymentId, stopLossAtrMultiplo?, drawdownPortafolioMaximo? }
+  if (body.evaluarSalvaguardasDeploymentId) {
+    const deployment = await obtenerPaperDeploymentPorId(Number(body.evaluarSalvaguardasDeploymentId));
+    if (!deployment) {
+      return NextResponse.json({ error: `No existe el deployment ${body.evaluarSalvaguardasDeploymentId}.` }, { status: 404 });
+    }
+    const resultado = await evaluarSalvaguardas({
+      deployment,
+      ...(body.stopLossAtrMultiplo ? { stopLossAtrMultiplo: Number(body.stopLossAtrMultiplo) } : {}),
+      ...(body.drawdownPortafolioMaximo ? { drawdownPortafolioMaximo: Number(body.drawdownPortafolioMaximo) } : {}),
+    });
+    return NextResponse.json(resultado);
   }
 
   // Pausa/reanuda/detiene un deployment -- nunca borra el historial.

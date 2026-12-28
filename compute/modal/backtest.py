@@ -104,10 +104,19 @@ def _compilar_funcion(codigo_fuente: str, nombre_funcion: str):
     # funcionando igual, Python solo deja ese nombre disponible sin tocarlo.
     #
     # Genérico desde que existe `comparar_pronostico` (ver design.js
-    # config.comparacion / develop.js): misma firma de 4 argumentos, mismo
-    # sandbox, solo cambia el nombre de la función que DEVELOP escribió.
+    # config.comparacion / develop.js): misma firma, mismo sandbox, solo
+    # cambia el nombre de la función que DEVELOP escribió.
+    #
+    # `precios_max`/`precios_min` (High/Low diario real, agregado
+    # 2026-12-28) van al FINAL de la firma a propósito: así todo el
+    # código de señal ya generado y congelado antes de este cambio
+    # sigue corriendo exactamente igual (nunca los nombra, Python no se
+    # queja de params extra que el cuerpo no usa) -- solo una hipótesis
+    # NUEVA puede optar por usarlos para aproximar un stop-loss diario
+    # real (¿el mínimo de hoy cruzó mi nivel?), algo que con solo el
+    # cierre es imposible de contestar.
     cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
-    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros):\n{cuerpo_indentado}\n"
+    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros, precios_max, precios_min):\n{cuerpo_indentado}\n"
     error = _validar_codigo_senal(fuente_completa)
     if error:
         raise ValueError(error)
@@ -307,7 +316,7 @@ def _diebold_mariano(error_tratamiento: pd.Series, error_base: pd.Series) -> dic
     }
 
 
-def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, evaluar_desde: str | None = None) -> dict:
+def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, evaluar_desde: str | None = None) -> dict:
     """Corre comparar_pronostico (ver develop.js) y mide con Diebold-Mariano
     si 'tratamiento' pronostica mejor que 'base' sobre la misma variable
     objetivo. No usa walk-forward por bloques como el backtest de pesos --
@@ -319,7 +328,7 @@ def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, e
     el resto de la muestra sigue estando disponible para `fn_comparacion`
     por si la necesita como contexto, pero no entra al DM test."""
     try:
-        resultado = fn_comparacion(precios, volumen, macro, parametros)
+        resultado = fn_comparacion(precios, volumen, macro, parametros, precios_max, precios_min)
     except Exception as e:
         return {"error": f"comparar_pronostico falló al ejecutarse: {e}"}
 
@@ -414,8 +423,36 @@ def ejecutar(payload: dict) -> dict:
     if isinstance(volumen, pd.Series):
         volumen = volumen.to_frame(name=precios.columns[0])
 
+    # OHLC completo (no solo Close) -- agregado 2026-12-28 a pedido del
+    # usuario para que una hipótesis pueda implementar un stop-loss
+    # diario real (confirmado en vivo por AQR-020: sin esto, DEVELOP se
+    # negó a simular uno porque solo con el cierre es imposible saber si
+    # el precio cruzó un nivel durante el día). Si Yahoo no trae
+    # High/Low para algún símbolo, se rellena con el propio Close -- un
+    # stop-loss que nunca se dispara en ese símbolo es más honesto que
+    # inventarle un rango.
+    precios_max = datos["High"] if "High" in datos else precios
+    precios_min = datos["Low"] if "Low" in datos else precios
+    if isinstance(precios_max, pd.Series):
+        precios_max = precios_max.to_frame(name=precios.columns[0])
+    if isinstance(precios_min, pd.Series):
+        precios_min = precios_min.to_frame(name=precios.columns[0])
+
     precios = precios.dropna(how="all")
+
+    # Forward-fill agregado 2026-12-28 al habilitar cripto en el universo:
+    # cripto opera 7 días/semana, acciones/ETFs solo 5 -- sin esto, un
+    # universo mixto deja NaN en las columnas de acciones cada fin de
+    # semana (el día sobrevive al dropna de arriba porque cripto sí tiene
+    # dato ese día), y eso corrompe cualquier pct_change/rolling que toque
+    # esas columnas. Esto es un no-op para cualquier universo que ya
+    # existía (solo acciones/ETFs): sin cripto, nunca hay un día donde
+    # unos activos tengan precio y otros no, así que no hay NaN que
+    # rellenar y el resultado es idéntico al de antes.
+    precios = precios.ffill()
     volumen = volumen.reindex(precios.index).fillna(0.0)
+    precios_max = precios_max.reindex(index=precios.index, columns=precios.columns).fillna(precios)
+    precios_min = precios_min.reindex(index=precios.index, columns=precios.columns).fillna(precios)
 
     if precios.empty or len(precios) < 60:
         return {"metricas": None, "nota": f"No hay suficientes datos reales de mercado para {universo} en [{inicio}, {fin}].", "costoUsd": 0}
@@ -435,13 +472,13 @@ def ejecutar(payload: dict) -> dict:
     # correr la comparación de pronósticos para un resultado que de
     # todas formas no se va a devolver.
     comparacion_resultado = (
-        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, evaluar_desde=evaluar_desde)
+        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, evaluar_desde=evaluar_desde)
         if fn_comparacion is not None and not payload.get("solo_pesos_actuales")
         else None
     )
 
     try:
-        pesos = fn_senal(precios, volumen, macro, parametros)
+        pesos = fn_senal(precios, volumen, macro, parametros, precios_max, precios_min)
     except Exception as e:
         return {"metricas": None, "nota": f"El código de señal generado falló al ejecutarse: {e}", "costoUsd": 0}
 
