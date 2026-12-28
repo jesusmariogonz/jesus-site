@@ -137,8 +137,8 @@ def _compilar_comparacion(codigo_fuente: str):
 
 # ---------- Métricas (todo determinista, nunca generado) ----------
 
-def _calcular_metricas(retorno_neto: pd.Series) -> dict:
-    dias_por_anio = 252
+def _calcular_metricas(retorno_neto: pd.Series, periodos_por_anio: float = 252) -> dict:
+    dias_por_anio = periodos_por_anio
     cagr = (1 + retorno_neto).prod() ** (dias_por_anio / len(retorno_neto)) - 1
     vol_anualizada = retorno_neto.std() * np.sqrt(dias_por_anio)
     sharpe = (retorno_neto.mean() * dias_por_anio) / vol_anualizada if vol_anualizada > 0 else 0.0
@@ -153,7 +153,7 @@ def _calcular_metricas(retorno_neto: pd.Series) -> dict:
     }
 
 
-def _walk_forward(retorno_neto: pd.Series, n_bloques_pedidos: int) -> list:
+def _walk_forward(retorno_neto: pd.Series, n_bloques_pedidos: int, periodos_por_anio: float = 252) -> list:
     n_bloques = max(2, min(int(n_bloques_pedidos or 4), len(retorno_neto) // 30))
     cortes = np.array_split(retorno_neto, n_bloques)
     bloques = []
@@ -161,14 +161,14 @@ def _walk_forward(retorno_neto: pd.Series, n_bloques_pedidos: int) -> list:
         if len(bloque) < 5 or bloque.std() == 0:
             bloques.append({"bloque": i + 1, "n_dias": int(len(bloque)), "sharpe": None})
             continue
-        sh = (bloque.mean() * 252) / (bloque.std() * np.sqrt(252))
+        sh = (bloque.mean() * periodos_por_anio) / (bloque.std() * np.sqrt(periodos_por_anio))
         bloques.append({"bloque": i + 1, "n_dias": int(len(bloque)), "sharpe": round(float(sh), 4)})
     return bloques
 
 
 def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
                    costo_pct: float, slippage_pct: float, sharpe_observado: float,
-                   n_simulaciones: int = 2000, semilla: int = 42) -> float:
+                   n_simulaciones: int = 2000, semilla: int = 42, periodos_por_anio: float = 252) -> float:
     """Corrimiento circular en el tiempo: desplaza toda la matriz de
     pesos un número aleatorio de días (con vuelta al principio), así
     que la cartera que se sostiene cada día -- cuántos activos, con qué
@@ -201,7 +201,7 @@ def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
         retorno_neto = (retorno_bruto - costo_total).dropna()
         if retorno_neto.empty or retorno_neto.std() == 0:
             continue
-        sh = (retorno_neto.mean() * 252) / (retorno_neto.std() * np.sqrt(252))
+        sh = (retorno_neto.mean() * periodos_por_anio) / (retorno_neto.std() * np.sqrt(periodos_por_anio))
         sharpes_placebo.append(sh)
 
     if not sharpes_placebo:
@@ -244,11 +244,36 @@ def _trades_y_profit_factor(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
     return {"n_trades": len(pnl_trades), "profit_factor": profit_factor}
 
 
+def _n_efectiva(retorno_neto: pd.Series) -> int:
+    """Tamaño de muestra EFECTIVO, corregido por autocorrelación de orden 1
+    -- fórmula estándar para series AR(1): n_eff = n*(1-rho)/(1+rho).
+    Agregado 2026-12-28 al habilitar frecuencia horaria: los retornos de
+    mayor frecuencia que diaria están mucho más autocorrelacionados, y el
+    DSR estándar asume retornos ~independientes -- sin esto, una hipótesis
+    horaria se vería artificialmente MÁS significativa solo por tener más
+    observaciones no independientes (n más grande, sigma_sr más chico).
+    Para retornos diarios normales rho suele ser chico y esto casi no
+    cambia nada -- el ajuste es automático, no depende de la frecuencia
+    explícitamente."""
+    n = len(retorno_neto)
+    if n < 10:
+        return n
+    rho = retorno_neto.autocorr(lag=1)
+    if rho is None or not np.isfinite(rho) or abs(rho) >= 0.999:
+        return n
+    # Con rho negativo la fórmula puede dar n_eff > n -- correcto en teoría
+    # (observaciones que se alternan dan más información que i.i.d.), pero
+    # el propósito de este ajuste es SOLO conservador: corregir cuando se
+    # sobrecuenta independencia (rho positivo), nunca volverse más
+    # indulgente que el conteo crudo. Por eso el tope en n.
+    return max(min(int(n * (1 - rho) / (1 + rho)), n), 10)
+
+
 def _deflated_sharpe_ratio(retorno_neto: pd.Series, sharpe_observado: float, n_pruebas: int) -> float:
     """Bailey & López de Prado (2014), 'The Deflated Sharpe Ratio'.
     n_pruebas es el número de hipótesis ya probadas en el laboratorio
     (lib/aqr/db.js: contarPruebasParaDsr), no solo variantes de esta."""
-    n = len(retorno_neto)
+    n = _n_efectiva(retorno_neto)
     if n < 10:
         return 0.0
     skew = float(stats.skew(retorno_neto))
@@ -364,6 +389,12 @@ def ejecutar(payload: dict) -> dict:
     universo = payload.get("universo") or []
     inicio = payload.get("periodo_inicio")
     fin = payload.get("periodo_fin")
+    # Agregado 2026-12-28: "horaria" además de diaria/semanal/etc. -- ver
+    # DESIGN (lib/aqr/engine/design.js). Yahoo solo da barras de 60m hasta
+    # ~730 días atrás (su propio límite, no uno nuestro); se valida abajo
+    # en vez de dejar que Yahoo devuelva menos datos de los pedidos en
+    # silencio.
+    frecuencia = payload.get("frecuencia") or "diaria"
     parametros = payload.get("parametros") or {}
     costo_pct = float(payload.get("costo_transaccion_pct", 0.1)) / 100
     slippage_pct = float(payload.get("slippage_pct", 0.05)) / 100
@@ -393,6 +424,11 @@ def ejecutar(payload: dict) -> dict:
     if not universo or not inicio or not fin:
         return {"metricas": None, "nota": "Config incompleta (falta universo/periodo) -- no se corrió ningún backtest.", "costoUsd": 0}
 
+    if frecuencia == "horaria":
+        dias_pedidos = (pd.Timestamp(fin) - pd.Timestamp(inicio)).days
+        if dias_pedidos > 729:
+            return {"metricas": None, "nota": f"frecuencia 'horaria' pidió {dias_pedidos} días de historia, pero Yahoo Finance solo da barras de 60m hasta 729 días atrás -- acorta periodo_inicio/periodo_fin o usa frecuencia diaria.", "costoUsd": 0}
+
     try:
         fn_senal = _compilar_senal(codigo_senal)
     except Exception as e:
@@ -412,9 +448,13 @@ def ejecutar(payload: dict) -> dict:
         except Exception as e:
             return {"metricas": None, "nota": f"Código de comparación rechazado por el sandbox: {e}", "costoUsd": 0}
 
-    datos = yf.download(universo, start=inicio, end=fin, progress=False)
+    datos = (
+        yf.download(universo, start=inicio, end=fin, interval="60m", progress=False)
+        if frecuencia == "horaria"
+        else yf.download(universo, start=inicio, end=fin, progress=False)
+    )
     if datos.empty:
-        return {"metricas": None, "nota": f"Yahoo Finance no devolvió datos para {universo} en [{inicio}, {fin}].", "costoUsd": 0}
+        return {"metricas": None, "nota": f"Yahoo Finance no devolvió datos para {universo} en [{inicio}, {fin}] (frecuencia {frecuencia}).", "costoUsd": 0}
 
     precios = datos["Close"] if "Close" in datos else datos
     volumen = datos["Volume"] if "Volume" in datos else pd.DataFrame(0.0, index=precios.index, columns=precios.columns if isinstance(precios, pd.DataFrame) else [universo[0]])
@@ -454,8 +494,19 @@ def ejecutar(payload: dict) -> dict:
     precios_max = precios_max.reindex(index=precios.index, columns=precios.columns).fillna(precios)
     precios_min = precios_min.reindex(index=precios.index, columns=precios.columns).fillna(precios)
 
-    if precios.empty or len(precios) < 60:
-        return {"metricas": None, "nota": f"No hay suficientes datos reales de mercado para {universo} en [{inicio}, {fin}].", "costoUsd": 0}
+    # periodos_por_anio ya no es un 252 fijo -- se infiere de los datos
+    # reales (cuántas barras hay por día en promedio), así que funciona
+    # igual para acciones (horario de mercado, ~6-7 barras/día en
+    # horaria) que para cripto/FX (~24 barras/día) sin tener que
+    # hardcodear el calendario de cada tipo de activo. Para diaria sigue
+    # dando exactamente 252 -- cero cambio para cualquier hipótesis ya
+    # congelada.
+    dias_unicos = pd.Series(precios.index).dt.normalize().nunique()
+    barras_por_dia = len(precios) / max(dias_unicos, 1)
+    periodos_por_anio = barras_por_dia * 252
+
+    if precios.empty or dias_unicos < 60:
+        return {"metricas": None, "nota": f"No hay suficientes datos reales de mercado para {universo} en [{inicio}, {fin}] (frecuencia {frecuencia}).", "costoUsd": 0}
 
     # Solo llama a FRED si la hipótesis de verdad pidió alguna serie macro
     # (la mayoría no) -- sin eso, cero llamadas de red adicionales, cero
@@ -548,7 +599,11 @@ def ejecutar(payload: dict) -> dict:
     costo_total = cambio_posicion * (costo_pct + slippage_pct)
     retorno_neto = (retorno_bruto - costo_total).dropna()
 
-    if retorno_neto.empty or retorno_neto.std() == 0 or len(retorno_neto) < 60:
+    # Los mínimos de abajo están en "días de cobertura", no en barras --
+    # escalados por barras_por_dia para que signifiquen lo mismo en
+    # horaria (varias barras por día) que en diaria (una barra por día,
+    # donde esto no cambia nada: barras_por_dia == 1).
+    if retorno_neto.empty or retorno_neto.std() == 0 or len(retorno_neto) < 60 * barras_por_dia:
         return {"metricas": None, "nota": "La serie de retornos resultó vacía, sin varianza o demasiado corta para medir nada.", "costoUsd": 0}
 
     # Fase 2: si viene evaluar_desde, cambio_posicion/retorno_neto de arriba
@@ -562,19 +617,19 @@ def ejecutar(payload: dict) -> dict:
         pesos_eval = pesos.loc[evaluar_desde:]
         retornos_diarios_eval = retornos_diarios.loc[evaluar_desde:]
         retorno_neto_eval = retorno_neto.loc[evaluar_desde:]
-        minimo_dias_eval = 40
+        minimo_dias_eval = 40 * barras_por_dia
     else:
         pesos_eval = pesos
         retornos_diarios_eval = retornos_diarios
         retorno_neto_eval = retorno_neto
-        minimo_dias_eval = 60
+        minimo_dias_eval = 60 * barras_por_dia
 
     if retorno_neto_eval.empty or retorno_neto_eval.std() == 0 or len(retorno_neto_eval) < minimo_dias_eval:
         return {"metricas": None, "nota": "La ventana a evaluar (evaluar_desde) resultó vacía, sin varianza o demasiado corta para medir nada.", "costoUsd": 0}
 
-    metricas_base = _calcular_metricas(retorno_neto_eval)
-    bloques = _walk_forward(retorno_neto_eval, n_bloques_wf)
-    placebo_p = _placebo_test(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"])
+    metricas_base = _calcular_metricas(retorno_neto_eval, periodos_por_anio)
+    bloques = _walk_forward(retorno_neto_eval, n_bloques_wf, periodos_por_anio)
+    placebo_p = _placebo_test(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"], periodos_por_anio=periodos_por_anio)
     dsr = _deflated_sharpe_ratio(retorno_neto_eval, metricas_base["sharpe_sin_ajustar"], n_pruebas_dsr)
     signo_observado = "positiva" if metricas_base["sharpe_sin_ajustar"] > 0 else "negativa"
     trades = _trades_y_profit_factor(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct)
