@@ -127,15 +127,17 @@ def _compilar_funcion(codigo_fuente: str, nombre_funcion: str):
     # cambia el nombre de la función que DEVELOP escribió.
     #
     # `precios_max`/`precios_min` (High/Low diario real, agregado
-    # 2026-12-28) van al FINAL de la firma a propósito: así todo el
-    # código de señal ya generado y congelado antes de este cambio
-    # sigue corriendo exactamente igual (nunca los nombra, Python no se
-    # queja de params extra que el cuerpo no usa) -- solo una hipótesis
-    # NUEVA puede optar por usarlos para aproximar un stop-loss diario
-    # real (¿el mínimo de hoy cruzó mi nivel?), algo que con solo el
-    # cierre es imposible de contestar.
+    # 2026-12-28) y `dividendos` (monto real pagado por fecha ex-
+    # dividendo, agregado 2026-12-29) van al FINAL de la firma a
+    # propósito: así todo el código de señal ya generado y congelado
+    # antes de cada uno de estos cambios sigue corriendo exactamente
+    # igual (nunca los nombra, Python no se queja de params extra que el
+    # cuerpo no usa) -- solo una hipótesis NUEVA puede optar por usarlos
+    # (ej. aproximar un stop-loss diario real con precios_max/min, o una
+    # señal de yield con dividendos), algo que antes era imposible de
+    # contestar con solo el cierre.
     cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
-    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros, precios_max, precios_min):\n{cuerpo_indentado}\n"
+    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros, precios_max, precios_min, dividendos):\n{cuerpo_indentado}\n"
     error = _validar_codigo_senal(fuente_completa)
     if error:
         raise ValueError(error)
@@ -360,7 +362,7 @@ def _diebold_mariano(error_tratamiento: pd.Series, error_base: pd.Series) -> dic
     }
 
 
-def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, evaluar_desde: str | None = None) -> dict:
+def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, evaluar_desde: str | None = None) -> dict:
     """Corre comparar_pronostico (ver develop.js) y mide con Diebold-Mariano
     si 'tratamiento' pronostica mejor que 'base' sobre la misma variable
     objetivo. No usa walk-forward por bloques como el backtest de pesos --
@@ -372,7 +374,7 @@ def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, p
     el resto de la muestra sigue estando disponible para `fn_comparacion`
     por si la necesita como contexto, pero no entra al DM test."""
     try:
-        resultado = fn_comparacion(precios, volumen, macro, parametros, precios_max, precios_min)
+        resultado = fn_comparacion(precios, volumen, macro, parametros, precios_max, precios_min, dividendos)
     except Exception as e:
         return {"error": f"comparar_pronostico falló al ejecutarse: {e}"}
 
@@ -467,10 +469,18 @@ def ejecutar(payload: dict) -> dict:
         except Exception as e:
             return {"metricas": None, "nota": f"Código de comparación rechazado por el sandbox: {e}", "costoUsd": 0}
 
+    # actions=True agregado 2026-12-29 a pedido del usuario, para exponer
+    # dividendos reales por fecha/activo (ver `dividendos` más abajo) --
+    # Yahoo no los trae por default en yf.download(); con actions=True
+    # suma las columnas "Dividends"/"Stock Splits" al mismo objeto
+    # multi-nivel que ya da "Close"/"Volume". No cambia Close/Volume/
+    # High/Low en absoluto (son splits-ajustados igual que antes), así
+    # que es un no-op para cualquier hipótesis congelada que no mire
+    # dividendos.
     datos = (
-        yf.download(universo, start=inicio, end=fin, interval="60m", progress=False)
+        yf.download(universo, start=inicio, end=fin, interval="60m", progress=False, actions=True)
         if frecuencia == "horaria"
-        else yf.download(universo, start=inicio, end=fin, progress=False)
+        else yf.download(universo, start=inicio, end=fin, progress=False, actions=True)
     )
     if datos.empty:
         return {"metricas": None, "nota": f"Yahoo Finance no devolvió datos para {universo} en [{inicio}, {fin}] (frecuencia {frecuencia}).", "costoUsd": 0}
@@ -513,6 +523,19 @@ def ejecutar(payload: dict) -> dict:
     precios_max = precios_max.reindex(index=precios.index, columns=precios.columns).fillna(precios)
     precios_min = precios_min.reindex(index=precios.index, columns=precios.columns).fillna(precios)
 
+    # Dividendos -- agregado 2026-12-29 a pedido del usuario (ver
+    # actions=True arriba): monto REAL pagado por acción en cada fecha
+    # ex-dividendo, 0.0 cualquier otro día. Es la misma unidad que Close
+    # (dólares por acción, no ajustada retroactivamente), así que una
+    # hipótesis que quiera yield anualizado la divide entre `precios`.
+    # Si Yahoo no trae "Dividends" para el universo (ej. cripto/FX, que
+    # no pagan dividendo), se rellena con puro 0.0 -- nunca se inventa un
+    # pago que no ocurrió.
+    dividendos = datos["Dividends"] if "Dividends" in datos else pd.DataFrame(0.0, index=precios.index, columns=precios.columns)
+    if isinstance(dividendos, pd.Series):
+        dividendos = dividendos.to_frame(name=precios.columns[0])
+    dividendos = dividendos.reindex(index=precios.index, columns=precios.columns).fillna(0.0)
+
     # periodos_por_anio ya no es un 252 fijo -- se infiere de los datos
     # reales (cuántas barras hay por día en promedio), así que funciona
     # igual para acciones (horario de mercado, ~6-7 barras/día en
@@ -542,13 +565,13 @@ def ejecutar(payload: dict) -> dict:
     # correr la comparación de pronósticos para un resultado que de
     # todas formas no se va a devolver.
     comparacion_resultado = (
-        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, evaluar_desde=evaluar_desde)
+        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, evaluar_desde=evaluar_desde)
         if fn_comparacion is not None and not payload.get("solo_pesos_actuales")
         else None
     )
 
     try:
-        pesos = fn_senal(precios, volumen, macro, parametros, precios_max, precios_min)
+        pesos = fn_senal(precios, volumen, macro, parametros, precios_max, precios_min, dividendos)
     except Exception as e:
         return {"metricas": None, "nota": f"El código de señal generado falló al ejecutarse: {e}", "costoUsd": 0}
 

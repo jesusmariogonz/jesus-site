@@ -205,6 +205,34 @@ export async function POST(request) {
     return NextResponse.json({ ok: true, reabierta: Number(body.reabrirHipotesisId), regenerarCodigo: Boolean(body.regenerarCodigo) });
   }
 
+  // Acción administrativa puntual: abandonar una hipótesis que sigue en
+  // DESIGNED/EXPERIMENTAL tras agotar reintentos técnicos razonables, sin
+  // llegar NUNCA a un resultado real (ej. AQR-027, 4 fallos técnicos
+  // distintos en su regresión ADF/Hurst manual -- 2026-12-29). Distinto de
+  // REJECTED (exige haber corrido y medido algo real) -- se reusa
+  // INCONCLUSIVE del esquema existente (sin migrar el CHECK constraint)
+  // porque ambos comparten el significado real: "no se pudo determinar si
+  // la hipótesis es válida", solo que aquí la razón es nunca haber
+  // conseguido código funcional, no falta de poder estadístico. Lo
+  // importante es sacarla del backlog automático (obtenerHipotesisDesigned
+  // Pendiente solo mira estado='DESIGNED'), para que la próxima corrida
+  // programada no la vuelva a intentar sola.
+  if (body.abandonarHipotesisId) {
+    const hipotesis = await obtenerHipotesisPorId(Number(body.abandonarHipotesisId));
+    if (!hipotesis) {
+      return NextResponse.json({ error: `No existe la hipótesis ${body.abandonarHipotesisId}.` }, { status: 404 });
+    }
+    if (hipotesis.estado !== "DESIGNED" && hipotesis.estado !== "EXPERIMENTAL") {
+      return NextResponse.json({ error: `${hipotesis.codigo} está en estado ${hipotesis.estado}, no DESIGNED/EXPERIMENTAL -- no tiene sentido abandonarla (ya tiene un resultado real, o ya está fuera del backlog).` }, { status: 400 });
+    }
+    await actualizarEstadoHipotesis(hipotesis.id, "INCONCLUSIVE");
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
+      contenido: `${hipotesis.codigo}: abandonada a petición del usuario -- ${body.razon || "agotó reintentos técnicos razonables sin llegar nunca a un resultado real"}. Clasificada INCONCLUSIVE (no REJECTED: nunca corrió con métricas reales) -- sale del backlog automático.`,
+    });
+    return NextResponse.json({ ok: true, abandonada: { id: hipotesis.id, codigo: hipotesis.codigo, estadoAnterior: hipotesis.estado } });
+  }
+
   // Acción administrativa puntual: re-correr HYPOTHESIZE sobre una fuente
   // ya descubierta que antes se descartó por "no viable" -- útil cuando
   // la razón del rechazo (ej. le faltaba un tipo de dato) ya no aplica.
