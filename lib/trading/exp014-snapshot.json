@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-29T18:34:32.159690+00:00",
+  "generatedAt": "2026-12-29T20:53:24.827461+00:00",
   "cuenta": "eToro demo",
   "resumen": {
     "capitalInicialTotalUSD": 1494.75,
-    "equityActualTotalUSD": 1463.38,
-    "retornoTotalPct": -2.1,
+    "equityActualTotalUSD": 1466.26,
+    "retornoTotalPct": -1.91,
     "totalAbiertas": 14,
     "totalCerradas": 11,
     "fxMXNPorUSD": 20.07,
-    "equityActualTotalMXN": 29370,
+    "equityActualTotalMXN": 29428,
     "capitalInicialTotalMXN": 30000,
-    "pnlTotalUSD": -31.37,
-    "pnlTotalMXN": -630,
-    "pnlDiaUSD": 13.64,
-    "pnlDiaMXN": 274,
+    "pnlTotalUSD": -28.49,
+    "pnlTotalMXN": -572,
+    "pnlDiaUSD": 16.52,
+    "pnlDiaMXN": 332,
     "cierreAnteriorUSD": 1449.74,
     "invertidoUSD": 966.48,
     "invertidoMXN": 19397,
     "pnlRealizadoUSD": -6.45,
     "pnlRealizadoMXN": -129,
-    "pnlNoRealizadoUSD": -4.38,
+    "pnlNoRealizadoUSD": -1.5,
     "efectivoUSD": 501.28,
     "historial": [
       {
@@ -48,7 +48,7 @@
       },
       {
         "fecha": "2026-12-29",
-        "equityUSD": 1463.38
+        "equityUSD": 1466.26
       }
     ]
   },
@@ -59,11 +59,11 @@
       "descripcion": "Cartera diaria: compra al cierre con todo el efectivo disponible repartido entre las señales del día; recálculo y venta de lo que ya no califica cada viernes al cierre. Stop ATR(14)×2 que nunca retrocede, recalculado 3 veces al día.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 483.48,
-      "retornoPct": -2.96,
+      "equityActualUSD": 485.42,
+      "retornoPct": -2.58,
       "cash": 265.95,
       "invertidoUSD": 232.05,
-      "pnlNoRealizadoUSD": -14.52,
+      "pnlNoRealizadoUSD": -12.58,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 7,
       "posiciones": [
@@ -72,10 +72,10 @@
           "nombre": "Arbor Realty Trust Inc",
           "units": 40.286199,
           "openRate": 0.8243,
-          "currentRate": 0.745,
+          "currentRate": 0.7839,
           "invertido": 33.21,
-          "pnl": -3.19,
-          "pnlPct": -9.6,
+          "pnl": -1.63,
+          "pnlPct": -4.9,
           "stopLossRate": 0.6875
         },
         {
@@ -83,10 +83,10 @@
           "nombre": "RH",
           "units": 0.553574,
           "openRate": 59.97,
-          "currentRate": 54.01,
+          "currentRate": 54.32,
           "invertido": 33.2,
-          "pnl": -3.3,
-          "pnlPct": -9.93,
+          "pnl": -3.13,
+          "pnlPct": -9.42,
           "stopLossRate": 49.78
         },
         {
@@ -94,10 +94,10 @@
           "nombre": "Whirlpool Corp",
           "units": 1.485024,
           "openRate": 22.35,
-          "currentRate": 20.78,
+          "currentRate": 20.4,
           "invertido": 33.19,
-          "pnl": -2.33,
-          "pnlPct": -7.02,
+          "pnl": -2.9,
+          "pnlPct": -8.73,
           "stopLossRate": 19.9
         },
         {
@@ -105,10 +105,10 @@
           "nombre": "Gibraltar Industries Inc",
           "units": 1.280154,
           "openRate": 25.91,
-          "currentRate": 24.07,
+          "currentRate": 24.16,
           "invertido": 33.17,
-          "pnl": -2.36,
-          "pnlPct": -7.11,
+          "pnl": -2.24,
+          "pnlPct": -6.75,
           "stopLossRate": 22.03
         },
         {
@@ -116,10 +116,10 @@
           "nombre": "Photronics Inc",
           "units": 1.68715,
           "openRate": 19.65,
-          "currentRate": 19.6,
+          "currentRate": 19.63,
           "invertido": 33.15,
-          "pnl": -0.08,
-          "pnlPct": -0.24,
+          "pnl": -0.03,
+          "pnlPct": -0.09,
           "stopLossRate": 17.49
         },
         {
@@ -127,10 +127,10 @@
           "nombre": "Dream Finders Homes Inc",
           "units": 4.807525,
           "openRate": 6.89,
-          "currentRate": 6.24,
+          "currentRate": 6.44,
           "invertido": 33.12,
-          "pnl": -3.12,
-          "pnlPct": -9.42,
+          "pnl": -2.16,
+          "pnlPct": -6.52,
           "stopLossRate": 5.3
         },
         {
@@ -138,10 +138,10 @@
           "nombre": "Marathon Digital Holdings Inc.",
           "units": 6.935281,
           "openRate": 4.76,
-          "currentRate": 4.74,
+          "currentRate": 4.69,
           "invertido": 33.01,
-          "pnl": -0.14,
-          "pnlPct": -0.42,
+          "pnl": -0.49,
+          "pnlPct": -1.48,
           "stopLossRate": 4.09
         }
       ]
@@ -152,11 +152,11 @@
       "descripcion": "Cohorte semanal de 3 ventas en corto (4 filtros mecánicos, peor rendimiento a 126 sesiones vs. SPY). Entra el lunes, sale el viernes al cierre (jueves si es feriado). Stop del lado alcista que solo baja.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 485.66,
-      "retornoPct": -2.53,
+      "equityActualUSD": 485.7,
+      "retornoPct": -2.52,
       "cash": 0.01,
       "invertidoUSD": 479.98,
-      "pnlNoRealizadoUSD": 5.67,
+      "pnlNoRealizadoUSD": 5.71,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 3,
       "posiciones": [
@@ -165,10 +165,10 @@
           "nombre": "Green Brick Partners Inc",
           "units": 3.283398,
           "openRate": 48.73,
-          "currentRate": 48.04,
+          "currentRate": 48.13,
           "invertido": 160.0,
-          "pnl": 2.27,
-          "pnlPct": 1.42,
+          "pnl": 1.97,
+          "pnlPct": 1.24,
           "stopLossRate": 51.45,
           "direccion": "corto"
         },
@@ -177,10 +177,10 @@
           "nombre": "Hub Group Inc",
           "units": 8.606777,
           "openRate": 18.59,
-          "currentRate": 18.2,
+          "currentRate": 18.1,
           "invertido": 159.99,
-          "pnl": 3.36,
-          "pnlPct": 2.11,
+          "pnl": 4.22,
+          "pnlPct": 2.64,
           "stopLossRate": 19.68,
           "direccion": "corto"
         },
@@ -189,10 +189,10 @@
           "nombre": "KB Home",
           "units": 4.039383,
           "openRate": 39.61,
-          "currentRate": 39.6,
+          "currentRate": 39.73,
           "invertido": 159.99,
-          "pnl": 0.04,
-          "pnlPct": 0.03,
+          "pnl": -0.48,
+          "pnlPct": -0.3,
           "stopLossRate": 41.9,
           "direccion": "corto"
         }
@@ -204,11 +204,11 @@
       "descripcion": "Tres sub-estrategias: B Trend Following 40%, C Momentum Breakout 20%, D Mean Reversion RSI(2) 40%. Entradas y salidas diarias por señal; stops trailing que solo suben.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 494.24,
-      "retornoPct": -0.8,
+      "equityActualUSD": 495.14,
+      "retornoPct": -0.62,
       "cash": 235.32,
       "invertidoUSD": 254.45,
-      "pnlNoRealizadoUSD": 4.47,
+      "pnlNoRealizadoUSD": 5.37,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 4,
       "posiciones": [
@@ -217,10 +217,10 @@
           "nombre": "Walt Disney",
           "units": 0.581093,
           "openRate": 129.44,
-          "currentRate": 135.1,
+          "currentRate": 135.57,
           "invertido": 75.22,
-          "pnl": 3.29,
-          "pnlPct": 4.38,
+          "pnl": 3.56,
+          "pnlPct": 4.74,
           "stopLossRate": 129.56
         },
         {
@@ -228,10 +228,10 @@
           "nombre": "Palantir Technologies Inc.",
           "units": 0.326641,
           "openRate": 208.4,
-          "currentRate": 207.71,
+          "currentRate": 207.93,
           "invertido": 68.07,
-          "pnl": -0.23,
-          "pnlPct": -0.33,
+          "pnl": -0.15,
+          "pnlPct": -0.22,
           "stopLossRate": 194.53
         },
         {
@@ -239,10 +239,10 @@
           "nombre": "Amazon.com Inc",
           "units": 0.213718,
           "openRate": 268.08,
-          "currentRate": 272.55,
+          "currentRate": 273.93,
           "invertido": 57.29,
-          "pnl": 0.96,
-          "pnlPct": 1.68,
+          "pnl": 1.25,
+          "pnlPct": 2.19,
           "stopLossRate": 258.9
         },
         {
@@ -250,10 +250,10 @@
           "nombre": "Emerson Electric Co",
           "units": 0.330717,
           "openRate": 162.9,
-          "currentRate": 164.27,
+          "currentRate": 165.04,
           "invertido": 53.87,
-          "pnl": 0.45,
-          "pnlPct": 0.84,
+          "pnl": 0.71,
+          "pnlPct": 1.32,
           "stopLossRate": 154.89
         }
       ]
