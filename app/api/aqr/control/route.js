@@ -12,6 +12,7 @@ import {
   crearSesion,
   actualizarSesion,
   contarHipotesisPorEstado,
+  contarHipotesisSyn,
   registrarAprendizaje,
   listExperimentsConResultados,
   listEvaluacionesPolicy,
@@ -206,24 +207,30 @@ export async function POST(request) {
   }
 
   // Acción administrativa puntual: abandonar una hipótesis que sigue en
-  // DESIGNED/EXPERIMENTAL tras agotar reintentos técnicos razonables, sin
-  // llegar NUNCA a un resultado real (ej. AQR-027, 4 fallos técnicos
-  // distintos en su regresión ADF/Hurst manual -- 2026-12-29). Distinto de
-  // REJECTED (exige haber corrido y medido algo real) -- se reusa
-  // INCONCLUSIVE del esquema existente (sin migrar el CHECK constraint)
-  // porque ambos comparten el significado real: "no se pudo determinar si
-  // la hipótesis es válida", solo que aquí la razón es nunca haber
-  // conseguido código funcional, no falta de poder estadístico. Lo
-  // importante es sacarla del backlog automático (obtenerHipotesisDesigned
-  // Pendiente solo mira estado='DESIGNED'), para que la próxima corrida
+  // PROPOSED/DESIGNED/EXPERIMENTAL tras agotar reintentos técnicos
+  // razonables, sin llegar NUNCA a un resultado real (ej. AQR-027, 4
+  // fallos técnicos distintos en su regresión ADF/Hurst manual --
+  // 2026-12-29). Se agregó PROPOSED el 2026-12-29: antes solo se podía
+  // abandonar una vez que DESIGN ya la había tomado, sin forma de retirar
+  // una hipótesis recién propuesta (manual o de síntesis) antes de eso.
+  // Distinto de REJECTED (exige haber corrido y medido algo real) -- se
+  // reusa INCONCLUSIVE del esquema existente (sin migrar el CHECK
+  // constraint) porque ambos comparten el significado real: "no se pudo
+  // determinar si la hipótesis es válida", solo que aquí la razón es
+  // nunca haber conseguido código funcional (o nunca haber llegado a
+  // intentarlo), no falta de poder estadístico. Lo importante es sacarla
+  // del backlog automático (obtenerHipotesisDesignedPendiente solo mira
+  // estado='DESIGNED'; el backlog de HYPOTHESIZE/DESIGN tampoco retoma
+  // PROPOSED una vez marcada INCONCLUSIVE), para que la próxima corrida
   // programada no la vuelva a intentar sola.
   if (body.abandonarHipotesisId) {
     const hipotesis = await obtenerHipotesisPorId(Number(body.abandonarHipotesisId));
     if (!hipotesis) {
       return NextResponse.json({ error: `No existe la hipótesis ${body.abandonarHipotesisId}.` }, { status: 404 });
     }
-    if (hipotesis.estado !== "DESIGNED" && hipotesis.estado !== "EXPERIMENTAL") {
-      return NextResponse.json({ error: `${hipotesis.codigo} está en estado ${hipotesis.estado}, no DESIGNED/EXPERIMENTAL -- no tiene sentido abandonarla (ya tiene un resultado real, o ya está fuera del backlog).` }, { status: 400 });
+    const ESTADOS_ABANDONABLES = new Set(["PROPOSED", "DESIGNED", "EXPERIMENTAL"]);
+    if (!ESTADOS_ABANDONABLES.has(hipotesis.estado)) {
+      return NextResponse.json({ error: `${hipotesis.codigo} está en estado ${hipotesis.estado}, no PROPOSED/DESIGNED/EXPERIMENTAL -- no tiene sentido abandonarla (ya tiene un resultado real, o ya está fuera del backlog).` }, { status: 400 });
     }
     await actualizarEstadoHipotesis(hipotesis.id, "INCONCLUSIVE");
     await registrarAprendizaje({
@@ -326,14 +333,34 @@ export async function POST(request) {
   // evidencia académica real y ya asentada (no inventada) -- queda en
   // PROPOSED igual que cualquier otra, así que el próximo /api/aqr/ciclo
   // la retoma del backlog y corre DESIGN con el mismo rigor de siempre.
+  //
+  // body.proponerHipotesisManual.esSintesis === true (agregado 2026-12-29,
+  // a pedido del usuario): marca que la hipótesis NO viene de un paper
+  // externo vía DISCOVER/HYPOTHESIZE, sino de la síntesis interpretativa
+  // semanal que lee el propio historial de fallos/aciertos de AQR
+  // (aqr-open-research/research-notes/) y de ahí deriva un patrón propio
+  // -- un hallazgo candidato a ser de este proyecto, no una réplica. Esa
+  // distinción de estatus debe sobrevivir en el dato (columna `codigo`),
+  // no solo en `fundamento`: con esSintesis=true el código sale con
+  // prefijo SYN- y numeración propia (contarHipotesisSyn, independiente
+  // del total AQR-NNN) en vez de AQR-. Se exige el booleano estricto
+  // `=== true` -- no la sola presencia del campo -- para que no se pueda
+  // activar por accidente con un body mal armado.
   if (body.proponerHipotesisManual) {
     const h = body.proponerHipotesisManual;
     if (!h.nombre || !h.descripcion || !h.fundamento || !h.universo || !h.horizonte || !h.metricaExito) {
       return NextResponse.json({ error: "Faltan campos obligatorios (nombre, descripcion, fundamento, universo, horizonte, metricaExito)." }, { status: 400 });
     }
-    const conteoHipotesis = await contarHipotesisPorEstado();
-    const totalHipotesis = Object.values(conteoHipotesis).reduce((a, b) => a + b, 0);
-    const codigo = `AQR-${String(totalHipotesis + 1).padStart(3, "0")}`;
+    const esSintesis = h.esSintesis === true;
+    let codigo;
+    if (esSintesis) {
+      const totalSyn = await contarHipotesisSyn();
+      codigo = `SYN-${String(totalSyn + 1).padStart(3, "0")}`;
+    } else {
+      const conteoHipotesis = await contarHipotesisPorEstado();
+      const totalHipotesis = Object.values(conteoHipotesis).reduce((a, b) => a + b, 0);
+      codigo = `AQR-${String(totalHipotesis + 1).padStart(3, "0")}`;
+    }
     const hipotesis = await crearHipotesis({
       sessionId: null, sourceId: null, codigo,
       nombre: h.nombre, descripcion: h.descripcion, fundamento: h.fundamento,
@@ -341,7 +368,9 @@ export async function POST(request) {
     });
     await registrarAprendizaje({
       sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
-      contenido: `${codigo}: propuesta manualmente (sin pasar por DISCOVER/HYPOTHESIZE) tras varios intentos de dominio sin fuente viable -- fundamentada en literatura académica ya asentada, no en un paper nuevo descubierto. Queda en PROPOSED para que DESIGN la tome del backlog normal.`,
+      contenido: esSintesis
+        ? `${codigo}: propuesta desde la síntesis interpretativa semanal (namespace SYN-, no AQR-) -- patrón derivado del propio historial de AQR, no de un paper externo vía DISCOVER/HYPOTHESIZE. Queda en PROPOSED para que DESIGN la tome del backlog normal, con el mismo rigor que cualquier otra.`
+        : `${codigo}: propuesta manualmente (sin pasar por DISCOVER/HYPOTHESIZE) tras varios intentos de dominio sin fuente viable -- fundamentada en literatura académica ya asentada, no en un paper nuevo descubierto. Queda en PROPOSED para que DESIGN la tome del backlog normal.`,
     });
     return NextResponse.json({ ok: true, hipotesis });
   }
