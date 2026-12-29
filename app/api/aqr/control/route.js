@@ -43,8 +43,8 @@ import { reevaluarConPolicy, validarResultado } from "@/lib/aqr/engine/validate"
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
 import { activarPaperTrading, calcularPesosActuales, generarPropuestas, evaluarSalvaguardas } from "@/lib/aqr/engine/paperTrading";
 import { solicitarEntrenamiento } from "@/lib/aqr/engine/learning";
-import { listHipotesisSinPublicar, obtenerHipotesisParaPublicar, marcarHipotesisPublicada } from "@/lib/aqr/db";
-import { generarContenidoIngles, generarMarkdownHipotesis } from "@/lib/aqr/engine/publicarAbierto";
+import { listHipotesisSinPublicar, obtenerHipotesisParaPublicar, marcarHipotesisPublicada, listFuentesRechazadasSinPublicar, obtenerFuenteParaPublicar, marcarFuentePublicada } from "@/lib/aqr/db";
+import { generarContenidoIngles, generarMarkdownHipotesis, generarContenidoInglesFuente, generarMarkdownFuenteRechazada } from "@/lib/aqr/engine/publicarAbierto";
 
 /* Control Center de AQR — /pulso-mercado/aqr/control. Mismo patrón que
    /api/admin/llm y /api/trading: una clave simple en AQR_CONTROL_SECRET,
@@ -492,6 +492,49 @@ export async function POST(request) {
     try {
       for (const id of body.marcarPublicadasRepoAbierto) await marcarHipotesisPublicada(id);
       return NextResponse.json({ ok: true, marcadas: body.marcarPublicadasRepoAbierto });
+    } catch (err) {
+      return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
+    }
+  }
+
+  // ========== Fase 5b (2026-12-29, a pedido del usuario): papers que
+  // DISCOVER encontró y HYPOTHESIZE rechazó (nunca llegaron a ser una
+  // hipótesis, nunca corrió un backtest) -- se publican igual, con la
+  // razón del rechazo, porque un dato que a AQR le falta puede estar
+  // disponible para otro proyecto. Mismo patrón que generarContenidoRepoAbierto:
+  // no toca la DB, quien llama decide si de verdad lo publica.
+  // body: { generarContenidoFuentesRechazadas: true, limite? } ==========
+  if (body.generarContenidoFuentesRechazadas) {
+    try {
+      const pendientes = await listFuentesRechazadasSinPublicar(body.limite || 10);
+      const archivos = [];
+      let costoLlmAcumulado = 0;
+      for (const p of pendientes) {
+        const fuente = await obtenerFuenteParaPublicar(p.id);
+        if (!fuente) continue;
+        const contenido = await generarContenidoInglesFuente({ fuente });
+        if (!contenido.ok) {
+          archivos.push({ fuenteId: p.id, titulo: p.titulo, error: contenido.error });
+          continue;
+        }
+        costoLlmAcumulado += contenido.costoUsd || 0;
+        const markdown = generarMarkdownFuenteRechazada({ fuente, razonEn: contenido.razonEn, resumenEn: contenido.resumenEn });
+        archivos.push({ fuenteId: p.id, titulo: p.titulo, filename: `papers-reviewed/PAPER-${p.id}.md`, markdown });
+      }
+      return NextResponse.json({ ok: true, total: pendientes.length, archivos, costoLlmAcumulado });
+    } catch (err) {
+      return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
+    }
+  }
+
+  // Confirma que una tanda de fuentes rechazadas ya se publicó de
+  // verdad (commit+push hechos fuera de esta API) -- recién entonces
+  // se marcan para no volver a publicarlas.
+  // body: { marcarFuentesRechazadasPublicadas: [1,2,3] } ==========
+  if (Array.isArray(body.marcarFuentesRechazadasPublicadas)) {
+    try {
+      for (const id of body.marcarFuentesRechazadasPublicadas) await marcarFuentePublicada(id);
+      return NextResponse.json({ ok: true, marcadas: body.marcarFuentesRechazadasPublicadas });
     } catch (err) {
       return NextResponse.json({ ok: false, error: err.message || String(err) }, { status: 500 });
     }
