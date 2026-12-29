@@ -73,6 +73,19 @@ _BUILTINS_SEGUROS = {
     # "name 'print' is not defined" tumbó un backtest entero por algo
     # que no es ni remotamente un riesgo de seguridad.
     "print": print,
+    # slice es un tipo del lenguaje (slice(1,5) == el objeto que arr[1:5]
+    # usa por dentro), puro cómputo, cero riesgo -- confirmado en vivo con
+    # AQR-024 (6to intento, tras arreglar el filtro de patrones y el
+    # timeout): "name 'slice' is not defined". Se agregan junto con otros
+    # builtins del mismo tipo (puro cómputo, sin I/O/reflexión/proceso) en
+    # vez de esperar a que cada uno tumbe un backtest por separado.
+    "slice": slice, "map": map, "filter": filter, "pow": pow,
+    "divmod": divmod, "frozenset": frozenset, "complex": complex,
+    "Exception": Exception, "StopIteration": StopIteration,
+    "RuntimeError": RuntimeError, "AttributeError": AttributeError,
+    "NotImplementedError": NotImplementedError, "OverflowError": OverflowError,
+    "ArithmeticError": ArithmeticError, "FloatingPointError": FloatingPointError,
+    "NameError": NameError,
 }
 
 
