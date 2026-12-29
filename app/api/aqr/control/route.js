@@ -461,23 +461,29 @@ export async function POST(request) {
   // inglés (markdown + traducción) de cada hipótesis con veredicto
   // real todavía no publicada, SIN tocar la DB; quien llama decide
   // si de verdad lo publica y recién entonces confirma con
-  // marcarPublicadasRepoAbierto. body: { generarContenidoRepoAbierto: true, limite? } ==========
+  // marcarPublicadasRepoAbierto. body: { generarContenidoRepoAbierto: true, limite? }
+  // body: { generarContenidoRepoAbierto: true, ids: [1,2,3] } -- regenera esos
+  // IDs puntuales sin importar si ya se publicaron antes (backfill, ej. agregar
+  // la sección "Source paper" a hipótesis publicadas antes de que existiera) ==========
   if (body.generarContenidoRepoAbierto) {
     try {
-      const pendientes = await listHipotesisSinPublicar(body.limite || 10);
+      const pendientes = Array.isArray(body.ids)
+        ? body.ids.map((id) => ({ id }))
+        : await listHipotesisSinPublicar(body.limite || 10);
       const archivos = [];
       let costoLlmAcumulado = 0;
       for (const p of pendientes) {
         const datos = await obtenerHipotesisParaPublicar(p.id);
         if (!datos) continue;
+        const codigo = p.codigo || datos.hipotesis.codigo;
         const contenido = await generarContenidoIngles(datos);
         if (!contenido.ok) {
-          archivos.push({ hipotesisId: p.id, codigo: p.codigo, error: contenido.error });
+          archivos.push({ hipotesisId: p.id, codigo, error: contenido.error });
           continue;
         }
         costoLlmAcumulado += contenido.costoUsd || 0;
         const markdown = generarMarkdownHipotesis({ ...datos, finding: contenido.finding, traducciones: contenido.traducciones });
-        archivos.push({ hipotesisId: p.id, codigo: p.codigo, filename: `strategies/${p.codigo}.md`, markdown });
+        archivos.push({ hipotesisId: p.id, codigo, filename: `strategies/${codigo}.md`, markdown });
       }
       return NextResponse.json({ ok: true, total: pendientes.length, archivos, costoLlmAcumulado });
     } catch (err) {
