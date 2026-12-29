@@ -6907,3 +6907,68 @@ html:not(.dark) .pglobe-land {
 .rr-resumen, .rr-veredicto { margin: 0 0 6px; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
 .rr-veredicto strong { color: var(--text); }
 .rr-enlaces { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; font-size: 0.85rem; }
+
+/* ============================================
+   Papers de AQR (/pulso-mercado/aqr/papers) — tarjetas de listado y
+   encabezado de detalle. El cuerpo largo (texto + tabla de 7 columnas)
+   necesita más ancho que el max-width:640px de .activo-bloque normal,
+   por eso .aqr-paper-prose lo sobreescribe en vez de reusarlo tal cual.
+   ============================================ */
+.aqr-paper-card {
+  max-width: 720px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+.aqr-paper-card:first-child {
+  padding-top: 0;
+}
+.aqr-paper-card:last-child {
+  border-bottom: none;
+}
+.aqr-paper-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--muted, #6b7280);
+  margin-bottom: 6px;
+}
+.aqr-paper-card-estado {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.aqr-paper-card-titulo {
+  font-size: 1.15rem;
+  margin: 0 0 4px;
+}
+.aqr-paper-card-titulo a {
+  color: inherit;
+}
+.aqr-paper-card-titulo-original {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted, #6b7280);
+  margin: 0 0 10px;
+}
+.aqr-paper-card-acciones {
+  margin-top: 12px !important;
+}
+.aqr-paper-header {
+  max-width: 820px;
+  margin-top: 10px;
+}
+.aqr-paper-header h1 {
+  margin: 4px 0 6px;
+}
+.aqr-paper-prose {
+  max-width: 820px;
+}
+.aqr-paper-prose .prose table {
+  font-size: 0.88rem;
+}
