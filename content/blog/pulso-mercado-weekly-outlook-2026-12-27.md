@@ -23,7 +23,7 @@ El mercado reabre el lunes 28 de diciembre después de cerrar la semana pasada c
 
 | Fecha | Evento | País | Importancia | Qué puede afectar |
 |---|---|---|---|---|
-| Lunes 28 de diciembre | Reporte Avanzado de Comercio Internacional, Ventas al Mayoreo y al Menudeo (noviembre) | Estados Unidos | Media | Se publica a las 8:30am ET según el calendario oficial del Buró del Censo; es un adelanto parcial de los datos de comercio exterior de noviembre |
+| Lunes 28 de diciembre | [Reporte Avanzado de Comercio Internacional, Ventas al Mayoreo y al Menudeo (noviembre)](/blog/deficit-comercial-eu-noviembre-162700-millones) | Estados Unidos | Media | Se publica a las 8:30am ET según el calendario oficial del Buró del Censo; es un adelanto parcial de los datos de comercio exterior de noviembre |
 | Miércoles 30 de diciembre | Empleo y desempleo por área metropolitana (noviembre) | Estados Unidos | Baja | Se publica a las 10:00am ET según el calendario oficial del BLS; es un dato regional, no la cifra nacional de empleo |
 | Viernes 1 de enero | Mercados cerrados (Año Nuevo) | Estados Unidos | — | Sin operación |
 
