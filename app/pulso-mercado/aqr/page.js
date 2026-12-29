@@ -122,6 +122,8 @@ export default async function AqrDashboardPage() {
                 <Link href="/pulso-mercado/aqr/modelos">Model Intelligence</Link> (modelos propios) ·{" "}
                 <Link href="/pulso-mercado/aqr/conocimiento">Knowledge Base</Link> (conocimiento acumulado) ·{" "}
                 <Link href="/pulso-mercado/aqr/bitacora">Research Log</Link> (bitácora completa) ·{" "}
+                <Link href="/pulso-mercado/aqr/papers">Papers</Link> (preprints de métodos generados por AQR,
+                con descripción completa y descarga en PDF) ·{" "}
                 <Link href="/pulso-mercado/aqr/control">Control Center</Link> (pausar, presupuesto, límites).
               </p>
             </div>

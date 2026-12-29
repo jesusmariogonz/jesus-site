@@ -11,6 +11,7 @@ const MODULOS = [
   { href: "/pulso-mercado/aqr/modelos", etiqueta: "Model Intelligence" },
   { href: "/pulso-mercado/aqr/conocimiento", etiqueta: "Knowledge Base" },
   { href: "/pulso-mercado/aqr/bitacora", etiqueta: "Research Log" },
+  { href: "/pulso-mercado/aqr/papers", etiqueta: "Papers" },
   { href: "/pulso-mercado/aqr/paper-trading", etiqueta: "Paper Trading" },
   { href: "/pulso-mercado/aqr/control", etiqueta: "Control Center" },
 ];
