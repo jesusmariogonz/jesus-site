@@ -303,13 +303,22 @@ export async function POST(request) {
     if (!hipotesis) {
       return NextResponse.json({ error: `No existe la hipótesis ${body.redisenarHipotesisId}.` }, { status: 404 });
     }
-    const design = await disenarExperimento({ hipotesis });
+    // notaDiseno (opcional): misma mecánica que ampliarDisenoHipotesisId
+    // (se adjunta a hipotesis.universo antes de llamar a DESIGN), pero con
+    // texto libre en vez de un hint fijo -- para decisiones de diseño
+    // genuinas tomadas ANTES de ver el nuevo resultado (ej. reducir
+    // universo/periodo por costo computacional), nunca para ajustar
+    // después de ver un veredicto.
+    const hipotesisParaDiseno = body.notaDiseno
+      ? { ...hipotesis, universo: `${hipotesis.universo || ""} -- ${String(body.notaDiseno)}` }
+      : hipotesis;
+    const design = await disenarExperimento({ hipotesis: hipotesisParaDiseno });
     if (!design.ok) {
       return NextResponse.json({ ok: false, error: design.error, costoUsd: design.costoUsd || 0 });
     }
     await registrarAprendizaje({
       sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
-      contenido: `${hipotesis.codigo}: re-diseñada desde cero (nuevo experimento #${design.experimento.id}) tras resultado ${hipotesis.estado} -- comparacion.requerida=${design.experimento.config?.comparacion?.requerida ?? "?"}.`,
+      contenido: `${hipotesis.codigo}: re-diseñada desde cero (nuevo experimento #${design.experimento.id}) tras resultado ${hipotesis.estado} -- comparacion.requerida=${design.experimento.config?.comparacion?.requerida ?? "?"}${body.notaDiseno ? ` -- notaDiseno: ${body.notaDiseno}` : ""}.`,
     });
     return NextResponse.json({ ok: true, hipotesis: { id: hipotesis.id, codigo: hipotesis.codigo }, experimento: design.experimento, costoUsd: design.costoUsd || 0 });
   }
