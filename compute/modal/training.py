@@ -37,6 +37,13 @@ FEATURES_NUMERICAS = [
     "slippage_pct",
     "n_trades",
     "vol_anualizada",
+    # Agregadas 2026-12-30: el análisis de research-notes/2026-12-29.md
+    # encontró que la complejidad de modelo correlaciona con peores
+    # resultados, y que las estrategias por-trade tienen su propio modo
+    # de falla en DEVELOP -- pero el modelo no tenía cómo aprender
+    # ninguno de los dos patrones sin estas dos columnas.
+    "usa_ml_complejo",
+    "es_trade_level",
 ]
 
 MINIMO_FILAS = 15
@@ -50,16 +57,20 @@ def _construir_matriz(filas: list[dict]) -> pd.DataFrame:
             df[col] = np.nan
         df[col] = pd.to_numeric(df[col], errors="coerce")
         df[col] = df[col].fillna(df[col].median() if df[col].notna().any() else 0.0)
-    # 'frecuencia' es la única feature categórica -- one-hot, nunca un
-    # ordinal arbitrario (no hay un orden natural entre "diaria" y "mensual").
-    # El valor lo escribe DESIGN (vía un LLM), así que puede traer
-    # cualquier caracter -- LightGBM rechaza nombres de columna con
-    # caracteres "especiales de JSON" (coma, corchetes, comillas...),
-    # así que se sanean antes de que el nombre llegue a ser una columna.
-    frecuencia = df.get("frecuencia", pd.Series(["desconocida"] * len(df)))
-    dummies = pd.get_dummies(frecuencia.fillna("desconocida"), prefix="frecuencia")
-    dummies.columns = [re.sub(r"[^A-Za-z0-9_]", "_", str(c)) for c in dummies.columns]
-    matriz = pd.concat([df[FEATURES_NUMERICAS], dummies], axis=1)
+    # 'frecuencia' y 'dominio_activo' son las features categóricas --
+    # one-hot, nunca un ordinal arbitrario (no hay un orden natural entre
+    # "diaria" y "mensual", ni entre "fx" y "cripto"). Ya llegan
+    # normalizadas/derivadas desde learning.js (heuristicasFeatures.js),
+    # así que no deberían traer texto libre -- pero igual se sanean los
+    # nombres de columna resultantes, porque LightGBM rechaza caracteres
+    # "especiales de JSON" (coma, corchetes, comillas...) en ellos.
+    categoricas = []
+    for columna, valor_default in (("frecuencia", "desconocida"), ("dominio_activo", "desconocido")):
+        serie = df.get(columna, pd.Series([valor_default] * len(df)))
+        dummies = pd.get_dummies(serie.fillna(valor_default), prefix=columna)
+        dummies.columns = [re.sub(r"[^A-Za-z0-9_]", "_", str(c)) for c in dummies.columns]
+        categoricas.append(dummies)
+    matriz = pd.concat([df[FEATURES_NUMERICAS]] + categoricas, axis=1)
     matriz.columns = [re.sub(r"[^A-Za-z0-9_]", "_", str(c)) for c in matriz.columns]
     # Dos categorías crudas distintas pueden sanear al mismo nombre
     # (ej. "mensual" y "mensual!" ambas -> "mensual_") -- fusionarlas en
