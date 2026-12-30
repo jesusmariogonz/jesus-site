@@ -18,6 +18,7 @@ import gzip
 import hashlib
 import json
 import math
+import time
 
 import numpy as np
 import pandas as pd
@@ -29,6 +30,12 @@ VERSION_BACKTEST = "2.1"
 # activos puede pesar varios MB; se omiten las posiciones antes que
 # arriesgar la escritura del resultado completo.
 MAX_BYTES_COMPRIMIDOS = 3_000_000
+# Prueba de mirar al futuro: a partir de cuántos segundos por corrida se usa
+# una muestra, su tamaño y el máximo que puede tardar antes de desistir.
+SEGUNDOS_SENAL_LENTA = 60
+FRACCION_MUESTRA = 0.35
+MINIMO_FILAS_MUESTRA = 750
+SEGUNDOS_MAXIMOS_MUESTRA = 150
 
 
 def _resumen(retornos: pd.Series, periodos_por_anio: float) -> dict:
@@ -151,9 +158,31 @@ def prueba_mirar_al_futuro(generar, insumos: tuple, pesos: pd.DataFrame, toleran
     Veredictos:
       "sin_diferencias"  pasó (en los cortes probados, no es una garantía)
       "mira_al_futuro"   los pesos pasados dependen de datos posteriores
-      "no_concluyente"   la señal no es determinista o falla con datos alterados"""
+      "no_concluyente"   la señal no es determinista o falla con datos alterados
+    Las señales lentas se prueban sobre una muestra: las primeras filas de la
+    historia, corridas primero sin alterar para tener con qué comparar."""
     def correr(datos):
-        return generar(datos).reindex(index=pesos.index, columns=pesos.columns).fillna(0.0).clip(-1, 1)
+        filas = datos[0].index
+        return generar(datos).reindex(index=filas, columns=pesos.columns).fillna(0.0).clip(-1, 1)
+
+    muestra = None
+    if segundos_una_corrida > SEGUNDOS_SENAL_LENTA and len(pesos) > 2 * MINIMO_FILAS_MUESTRA:
+        # Muchas señales lentas crecen con el cuadrado del largo: un 35% de la
+        # historia cuesta cerca de una octava parte.
+        # Con señales extremas (cerca del límite del job) la muestra es mínima.
+        muestra = 1000 if segundos_una_corrida > 400 else max(MINIMO_FILAS_MUESTRA, int(len(insumos[0]) * FRACCION_MUESTRA))
+        insumos = tuple(x.iloc[:muestra] for x in insumos)
+        inicio = time.monotonic()
+        try:
+            base = correr(insumos)
+        except Exception as e:
+            return {"veredicto": "no_concluyente", "razon": f"la señal falló con una muestra: {e}"}
+        segundos_una_corrida = time.monotonic() - inicio
+        # La historia evaluada puede empezar después de la primera fila de
+        # datos; se compara desde donde empieza `pesos`.
+        pesos = base.loc[base.index >= pesos.index[0]]
+        if segundos_una_corrida > SEGUNDOS_MAXIMOS_MUESTRA or pesos.empty:
+            return {"veredicto": "no_concluyente", "razon": "la señal es demasiado lenta para probarla", "filas_muestra": muestra}
 
     n = len(pesos)
     rng = np.random.default_rng(semilla)
@@ -180,22 +209,23 @@ def prueba_mirar_al_futuro(generar, insumos: tuple, pesos: pd.DataFrame, toleran
             for x in insumos:
                 y = x.astype(float).copy()
                 if y.shape[1]:
-                    forma = (n - corte, y.shape[1])
+                    desde = y.index.searchsorted(pesos.index[corte - 1], side="right")
+                    forma = (len(y) - desde, y.shape[1])
                     if direccion is None:
                         factor = np.exp(np.cumsum(rng.normal(0.0, 0.04, forma), axis=0))
                     else:
                         factor = direccion * np.exp(rng.normal(0.0, 0.05, forma))
-                    y.iloc[corte:] = y.iloc[corte:].to_numpy() * factor
+                    y.iloc[desde:] = y.iloc[desde:].to_numpy() * factor
                 alterados.append(y)
             try:
-                diferencia = (correr(tuple(alterados)) - pesos).iloc[:corte].abs().max(axis=1)
+                diferencia = (correr(tuple(alterados)).loc[pesos.index[:corte]] - pesos.iloc[:corte]).abs().max(axis=1)
             except Exception as e:
                 return {"veredicto": "no_concluyente", "razon": f"la señal falló con datos alterados: {e}"}
             distintos = diferencia[diferencia > tolerancia]
             if distintos.empty:
                 continue
             try:
-                repetida = (correr(insumos) - pesos).abs().to_numpy().max()
+                repetida = (correr(insumos).loc[pesos.index] - pesos).abs().to_numpy().max()
             except Exception as e:
                 return {"veredicto": "no_concluyente", "razon": f"la señal falló al repetirse: {e}"}
             if repetida > tolerancia:
@@ -205,4 +235,7 @@ def prueba_mirar_al_futuro(generar, insumos: tuple, pesos: pd.DataFrame, toleran
                 "razon": f"al cambiar los datos posteriores al {pesos.index[corte - 1].date()} cambiaron los pesos de {len(distintos)} fechas anteriores (la primera, {distintos.index[0].date()})",
             }
         cortes += 1
-    return {"veredicto": "sin_diferencias" if cortes else "no_concluyente", "cortes": cortes}
+    resultado = {"veredicto": "sin_diferencias" if cortes else "no_concluyente", "cortes": cortes}
+    if muestra:
+        resultado["filas_muestra"] = muestra
+    return resultado
