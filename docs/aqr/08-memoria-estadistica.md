@@ -17,15 +17,19 @@ el tipo de falla son heurísticas de texto.
 `aqr.intentos` guarda, por intento, lo conocido antes del backtest, las huellas
 de la variante y el tipo de falla.
 
+## Paso LEARN
+Última etapa de cada ciclo: resume la memoria y, si los mínimos se cumplen y
+queda tiempo, pide un entrenamiento en sombra. Reemplaza a la tarea semanal.
+
 ## Validación y promoción (`compute/modal/validacion.py`)
 Una fila por hipótesis; walk-forward por fecha con purga y embargo; línea base
-= tasa de éxito pasada; prueba de permutación; las hipótesis probadas desde
-2027-01-01 quedan intocadas. Mínimos: 60 filas, 20 positivas y 20 negativas.
+= tasa de éxito pasada; prueba de permutación; las hipótesis probadas entre
+2027-04-01 y 2027-06-30 quedan intocadas. Mínimos: 60 filas, 20 positivas y 20 negativas.
 Con mejora ≥5% en Brier y p ≤0.05 el modelo se registra en SOMBRA, nunca ACTIVO.
 
 ## Límites
 - La purga es por hipótesis y días de registro; no elimina que distintas
   hipótesis compartan años de mercado y activos.
-- El periodo intocable solo sirve si nadie lo usa para ajustar nada. Cambiar la
-  fecha de corte lo invalida.
+- El periodo intocable solo sirve si nadie lo usa para ajustar nada. Mover la
+  ventana cuando ya tiene datos lo invalida.
 - Las confirmaciones fuera de muestra (`aqr.oos_confirmations`) no entran aún.

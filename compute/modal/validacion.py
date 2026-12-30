@@ -3,8 +3,10 @@ Protocolo de validación del Learning Engine -- compute/modal/validacion.py
 ===================================================================
 Reglas, en este orden:
 
-1. Periodo final intocable: las hipótesis probadas por primera vez desde
-   FECHA_CORTE_HOLDOUT no entran al entrenamiento ni a la validación.
+1. Periodo intocable: las hipótesis probadas por primera vez entre
+   HOLDOUT_DESDE y HOLDOUT_HASTA no entran al entrenamiento ni a la
+   validación. Es una ventana cerrada: lo anterior y lo posterior sí
+   entran, para que la muestra pueda seguir creciendo.
 2. Una fila por hipótesis (llega así desde Node).
 3. Walk-forward por fecha: cada bloque se predice solo con filas
    anteriores, con purga de la misma hipótesis y un embargo de días.
@@ -23,7 +25,8 @@ from datetime import datetime, timedelta
 
 import numpy as np
 
-FECHA_CORTE_HOLDOUT = "2027-01-01"
+HOLDOUT_DESDE = "2027-04-01"
+HOLDOUT_HASTA = "2027-07-01"  # exclusivo
 # Solo variables que existen antes de correr el backtest.
 FEATURES = ["n_universo", "n_parametros", "usa_ml_complejo", "es_trade_level", "tiene_macro", "comparacion_requerida"]
 MINIMO_FILAS = 60
@@ -43,8 +46,8 @@ def _fecha(texto: str) -> datetime:
 
 
 def separar_holdout(filas: list[dict]) -> tuple[list[dict], int]:
-    corte = _fecha(FECHA_CORTE_HOLDOUT)
-    desarrollo = [f for f in filas if _fecha(f["fecha"]) < corte]
+    desde, hasta = _fecha(HOLDOUT_DESDE), _fecha(HOLDOUT_HASTA)
+    desarrollo = [f for f in filas if not desde <= _fecha(f["fecha"]) < hasta]
     return sorted(desarrollo, key=lambda f: (_fecha(f["fecha"]), str(f["grupo"]))), len(filas) - len(desarrollo)
 
 
@@ -150,7 +153,7 @@ def ejecutar(payload: dict, n_permutaciones: int = N_PERMUTACIONES, semilla: int
         "modelo_texto": modelo_texto,
         "columnas_modelo": FEATURES if supera else None,
         "hiperparametros": {"penalizacion_l2": PENALIZACION, "bloques": BLOQUES, "embargo_dias": EMBARGO_DIAS,
-                            "fecha_corte_holdout": FECHA_CORTE_HOLDOUT},
+                            "holdout_desde": HOLDOUT_DESDE, "holdout_hasta": HOLDOUT_HASTA},
         "metricas_val": {"brier": round(brier, 4), "brier_base": round(brier_base, 4),
                          "mejora_relativa": round(mejora, 4), "p_permutacion": round(p_perm, 4), "n_evaluadas": n_eval},
         "nota": ("Supera a la línea base con margen: se registra en SOMBRA." if supera
