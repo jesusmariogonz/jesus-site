@@ -22,7 +22,9 @@ import math
 import numpy as np
 import pandas as pd
 
-VERSION_BACKTEST = "2.0"
+# 2.1: trades/profit factor alineados con el retorno de cartera y prueba de
+# mirar al futuro.
+VERSION_BACKTEST = "2.1"
 # Tope por serie comprimida: una señal que cambia a diario sobre 100
 # activos puede pesar varios MB; se omiten las posiciones antes que
 # arriesgar la escritura del resultado completo.
@@ -137,3 +139,70 @@ def empaquetar_series(retorno_neto: pd.Series, precios: pd.DataFrame, pesos: pd.
         "posiciones": posiciones if len(posiciones) <= MAX_BYTES_COMPRIMIDOS else None,
         "posiciones_omitidas_por_tamano": len(posiciones) > MAX_BYTES_COMPRIMIDOS,
     }
+
+
+def prueba_mirar_al_futuro(generar, insumos: tuple, pesos: pd.DataFrame, tolerancia: float = 1e-6,
+                           segundos_una_corrida: float = 0.0, semilla: int = 7) -> dict:
+    """Un peso de un día no puede cambiar porque cambien los datos
+    POSTERIORES. Se alteran los datos a partir de un corte (sin cambiar el
+    largo ni las fechas, para no confundir bordes de la serie con fugas), una
+    vez hacia arriba y otra hacia abajo, y se compara todo lo anterior.
+    `generar(insumos)` corre la señal; `pesos` es la corrida original.
+    Veredictos:
+      "sin_diferencias"  pasó (en los cortes probados, no es una garantía)
+      "mira_al_futuro"   los pesos pasados dependen de datos posteriores
+      "no_concluyente"   la señal no es determinista o falla con datos alterados"""
+    def correr(datos):
+        return generar(datos).reindex(index=pesos.index, columns=pesos.columns).fillna(0.0).clip(-1, 1)
+
+    n = len(pesos)
+    rng = np.random.default_rng(semilla)
+    # Una fuga poco frecuente solo se ve si el corte cae cerca de ella: se
+    # prueban tantos cortes como permita la velocidad de la señal, sin
+    # agotar el tiempo del job.
+    if segundos_una_corrida <= 1.5:
+        fracciones = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
+    elif segundos_una_corrida <= 6:
+        fracciones = (0.45, 0.65, 0.8, 0.9)
+    elif segundos_una_corrida <= 30:
+        fracciones = (0.65, 0.9)
+    else:
+        fracciones = (0.8,)
+    cortes = 0
+    for fraccion in fracciones:
+        corte = int(n * fraccion)
+        if corte < 1 or corte >= n:
+            continue
+        # Todo hacia arriba, todo hacia abajo y, si hay tiempo, un camino
+        # aleatorio (cambia también qué operaciones ganan y cuándo cierran).
+        for direccion in (5.0, 0.2, None) if segundos_una_corrida <= 6 else (5.0, 0.2):
+            alterados = []
+            for x in insumos:
+                y = x.astype(float).copy()
+                if y.shape[1]:
+                    forma = (n - corte, y.shape[1])
+                    if direccion is None:
+                        factor = np.exp(np.cumsum(rng.normal(0.0, 0.04, forma), axis=0))
+                    else:
+                        factor = direccion * np.exp(rng.normal(0.0, 0.05, forma))
+                    y.iloc[corte:] = y.iloc[corte:].to_numpy() * factor
+                alterados.append(y)
+            try:
+                diferencia = (correr(tuple(alterados)) - pesos).iloc[:corte].abs().max(axis=1)
+            except Exception as e:
+                return {"veredicto": "no_concluyente", "razon": f"la señal falló con datos alterados: {e}"}
+            distintos = diferencia[diferencia > tolerancia]
+            if distintos.empty:
+                continue
+            try:
+                repetida = (correr(insumos) - pesos).abs().to_numpy().max()
+            except Exception as e:
+                return {"veredicto": "no_concluyente", "razon": f"la señal falló al repetirse: {e}"}
+            if repetida > tolerancia:
+                return {"veredicto": "no_concluyente", "razon": "la señal no es determinista: dos corridas con los mismos datos dan pesos distintos"}
+            return {
+                "veredicto": "mira_al_futuro",
+                "razon": f"al cambiar los datos posteriores al {pesos.index[corte - 1].date()} cambiaron los pesos de {len(distintos)} fechas anteriores (la primera, {distintos.index[0].date()})",
+            }
+        cortes += 1
+    return {"veredicto": "sin_diferencias" if cortes else "no_concluyente", "cortes": cortes}

@@ -30,7 +30,9 @@ pre-registró -- este archivo solo mide, nunca declara "validado".
 """
 
 import ast
+import copy
 import math
+import time
 
 import numpy as np
 import pandas as pd
@@ -236,29 +238,37 @@ def _trades_y_profit_factor(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
                              costo_pct: float, slippage_pct: float) -> dict:
     """No hay un blotter de operaciones discretas -- este backtest es de
     pesos de portafolio rebalanceados, no de entradas/salidas con ticket.
-    Se reconstruye el "trade" más parecido: un tramo contiguo donde un
-    activo sostiene una posición del mismo signo sin interrupción (abre al
-    pasar de 0/signo contrario a un signo nuevo, cierra al volver a 0 o
-    cambiar de signo). El P&L de cada trade es la suma de su contribución
-    neta de costos durante ese tramo -- ya neto, como pide la metodología.
+    Se reconstruye el "trade" más parecido: un tramo contiguo en el que el
+    peso objetivo de un activo mantiene el mismo signo.
+
+    Alineado con el retorno de cartera (retorno_t = peso_{t-1} * r_t - costo
+    del cambio en t): un tramo con pesos en los días a..b gana los retornos
+    a+1..b+1 y paga la entrada en a, los ajustes intermedios y la salida en
+    b+1. Antes se agrupaba por el signo del día, lo que dejaba fuera el
+    último retorno y la salida (una posición de un día aparecía siempre como
+    pérdida).
     profit_factor = ganancias brutas / |pérdidas brutas|; si no hay ningún
     trade perdedor se reporta None (no infinito: JSON no lo representa, y
     "sin pérdidas todavía" no es lo mismo que "ventaja infinita")."""
-    contribucion_bruta = pesos.shift(1).fillna(0) * retornos_diarios
-    cambio_posicion = pesos.diff()
-    cambio_posicion.iloc[0] = pesos.iloc[0]
-    costo_diario = cambio_posicion.abs() * (costo_pct + slippage_pct)
-    contribucion_neta = contribucion_bruta - costo_diario
+    costo = costo_pct + slippage_pct
+    matriz_pesos = pesos.fillna(0).to_numpy(dtype=float)
+    matriz_retornos = np.nan_to_num(retornos_diarios.reindex(index=pesos.index, columns=pesos.columns).to_numpy(dtype=float))
+    n = len(matriz_pesos)
 
-    signos = np.sign(pesos.fillna(0))
     pnl_trades = []
-    for col in pesos.columns:
-        s = signos[col]
-        id_tramo = (s != s.shift(1).fillna(0)).cumsum()
-        for _, grupo in contribucion_neta[col].groupby(id_tramo):
-            if (s.loc[grupo.index] == 0).all():
+    for j in range(matriz_pesos.shape[1]):
+        w, r = matriz_pesos[:, j], matriz_retornos[:, j]
+        signo = np.sign(w)
+        inicios = np.flatnonzero(np.diff(signo, prepend=0.0) != 0)
+        for k, a in enumerate(inicios):
+            if signo[a] == 0:
                 continue  # tramo plano, sin posición -- no es un trade
-            pnl_trades.append(float(grupo.sum()))
+            fin = inicios[k + 1] if k + 1 < len(inicios) else n  # primer día fuera
+            pnl = float(np.sum(w[a:min(fin, n - 1)] * r[a + 1:min(fin, n - 1) + 1]))
+            pnl -= costo * (abs(w[a]) + float(np.sum(np.abs(np.diff(w[a:fin])))))
+            if fin < n:
+                pnl -= costo * abs(w[fin - 1])
+            pnl_trades.append(float(pnl))
 
     ganancias = sum(p for p in pnl_trades if p > 0)
     perdidas = sum(p for p in pnl_trades if p < 0)
@@ -571,8 +581,17 @@ def ejecutar(payload: dict) -> dict:
         else None
     )
 
+    insumos = (precios, volumen, macro, precios_max, precios_min, dividendos)
+
+    def generar(datos):
+        # Copias: la señal no puede alterar los datos que usa el resto.
+        p_, v_, m_, mx_, mn_, d_ = (x.copy() for x in datos)
+        return fn_senal(p_, v_, m_, copy.deepcopy(parametros), mx_, mn_, d_)
+
     try:
-        pesos = fn_senal(precios, volumen, macro, parametros, precios_max, precios_min, dividendos)
+        inicio_senal = time.monotonic()
+        pesos = generar(insumos)
+        segundos_senal = time.monotonic() - inicio_senal
     except Exception as e:
         return {"metricas": None, "nota": f"El código de señal generado falló al ejecutarse: {e}", "costoUsd": 0}
 
@@ -580,6 +599,14 @@ def ejecutar(payload: dict) -> dict:
         return {"metricas": None, "nota": "El código de señal no devolvió un DataFrame de pesos.", "costoUsd": 0}
 
     pesos = pesos.reindex(index=precios.index, columns=precios.columns).fillna(0.0).clip(-1, 1)
+
+    # Control de validez, no un criterio: si la señal usa datos posteriores,
+    # sus métricas no significan nada y se descarta como fallo técnico.
+    prueba_futuro = None
+    if not payload.get("solo_pesos_actuales"):
+        prueba_futuro = extras.prueba_mirar_al_futuro(generar, insumos, pesos, segundos_una_corrida=segundos_senal)
+        if prueba_futuro["veredicto"] == "mira_al_futuro":
+            return {"metricas": None, "nota": f"El código de señal mira al futuro: {prueba_futuro['razon']}. Cada peso debe poder calcularse solo con datos hasta esa fecha (sin shift negativo, sin estadísticos de la muestra completa y sin decidir una entrada con lo que pasa después de ella).", "costoUsd": 0}
 
     # Red de seguridad de exposición de portafolio: el clip de arriba solo
     # acota cada peso POR ACTIVO a [-1, 1] -- con un universo de N activos,
@@ -697,6 +724,7 @@ def ejecutar(payload: dict) -> dict:
             "referencia": extras.comparar_con_referencia(retorno_neto_eval, precios_eval, costo_entrada, periodos_por_anio),
             "regimen": extras.describir_regimen(precios_eval, periodos_por_anio),
             "version_backtest": extras.VERSION_BACKTEST,
+            "prueba_futuro": prueba_futuro,
             "huella_datos": extras.huella_datos(precios_eval),
             "huella_codigo": extras.huella_codigo(codigo_senal, codigo_comparacion),
         }
