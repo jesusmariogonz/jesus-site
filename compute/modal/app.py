@@ -57,7 +57,7 @@ image = (
         "scikit-learn",
         "lightgbm",
     )
-    .add_local_python_source("backtest", "training", "macro_data")
+    .add_local_python_source("backtest", "training", "macro_data", "extras", "validacion")
 )
 
 app = modal.App("aqr-compute", image=image)
