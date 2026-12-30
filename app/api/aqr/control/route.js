@@ -32,7 +32,10 @@ import {
   registrarIntentoFallidoDevelop,
   actualizarCodigoSenal,
   listLearningRecords,
+  listFilasMemoria,
 } from "@/lib/aqr/db";
+import { construirMemoria } from "@/lib/aqr/engine/memoria";
+import { anotarFinDeIntento } from "@/lib/aqr/engine/intentos";
 import { listarProveedores, getComputeProvider } from "@/lib/aqr/compute";
 import { listarProveedoresLlm } from "@/lib/aqr/llm";
 import { consultarSaldoDeepSeek } from "@/lib/llm/deepseek";
@@ -86,6 +89,12 @@ export async function GET(request) {
       };
     });
     return NextResponse.json({ resumen });
+  }
+
+  // Memoria estadística (una fila por hipótesis, tasas por familia,
+  // fallas por tipo). Solo lectura.
+  if (new URL(request.url).searchParams.get("memoriaEstadistica")) {
+    return NextResponse.json(construirMemoria(await listFilasMemoria()));
   }
 
   // Diagnóstico de solo lectura -- sondea directo a Modal el estado de
@@ -383,6 +392,7 @@ export async function POST(request) {
       await cerrarJobComputo(Number(body.jobInternoId), { estado: estado.estado, costoUsd: estado.costoUsd || 0, error: estado.error });
     }
     if (estado.estado !== "COMPLETADO") {
+      await anotarFinDeIntento({ experimentId: experimento.id, error: estado.error || "El job de cómputo terminó en ERROR." });
       await actualizarEstadoExperimento(experimento.id, "PENDIENTE");
       await actualizarEstadoHipotesis(hipotesis.id, "DESIGNED");
       await registrarIntentoFallidoDevelop(experimento.id);
@@ -392,9 +402,11 @@ export async function POST(request) {
     const resultado = await registrarResultado({
       experimentId: experimento.id,
       metricas: estado.resultado?.metricas ?? null,
+      series: estado.resultado?.series,
       veredicto: estado.resultado?.nota || null,
       proveedor: provider.nombre,
     });
+    await anotarFinDeIntento({ experimentId: experimento.id, resultado });
     if (!resultado.metricas) {
       await actualizarEstadoExperimento(experimento.id, "PENDIENTE");
       await actualizarEstadoHipotesis(hipotesis.id, "DESIGNED");

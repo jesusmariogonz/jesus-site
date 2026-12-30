@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { absUrl } from "@/lib/site";
 import AqrSubnav from "@/components/AqrSubnav";
-import { listModelVersions, listTrainingRuns } from "@/lib/aqr/db";
+import { listModelVersions, listTrainingRuns, listFilasMemoria } from "@/lib/aqr/db";
+import { construirMemoria } from "@/lib/aqr/engine/memoria";
 import { progresoHaciaEntrenamiento } from "@/lib/aqr/engine/learning";
 
 export const dynamic = "force-dynamic";
@@ -13,12 +14,59 @@ export const metadata = {
   openGraph: { type: "website", url: absUrl("/pulso-mercado/aqr/modelos"), title: "Model Intelligence — AQR" },
 };
 
+const pct = (x) => (x === null || x === undefined ? "—" : `${Math.round(x * 100)}%`);
+const num = (x) => (x === null || x === undefined ? "—" : Number(x).toFixed(2));
+
+function MemoriaEstadistica({ memoria }) {
+  const { global, familias, fallas, hipotesis } = memoria;
+  return (
+    <div className="activo-bloque">
+      <h2>Memoria estadística</h2>
+      <p className="activo-descripcion">
+        Una fila por hipótesis. Es una medición <strong>en paralelo</strong>: usa el DSR con unidades
+        consistentes y no cambia ningún veredicto. Los valores con ≈ son aproximaciones de corridas
+        anteriores. Éxito en paralelo: {global.exitos} de {global.n} hipótesis ({pct(global.tasa)},
+        intervalo 95% {pct(global.bajo)}–{pct(global.alto)}). El intervalo trata las hipótesis como
+        independientes, así que es optimista.
+      </p>
+      <table className="admin-llm-tabla">
+        <thead><tr><th>Familia</th><th>Éxitos / n</th><th>Intervalo 95%</th><th>Tasa ajustada</th></tr></thead>
+        <tbody>
+          {familias.map((f) => (
+            <tr key={f.familia}>
+              <td>{f.familia}</td><td>{f.exitos} / {f.n}</td><td>{pct(f.bajo)}–{pct(f.alto)}</td><td>{pct(f.tasaAjustada)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="activo-descripcion">
+        Corridas sin resultado, por tipo de falla:{" "}
+        {Object.entries(fallas).map(([tipo, n]) => `${tipo.replaceAll("_", " ")} ${n}`).join(" · ") || "ninguna"}.
+      </p>
+      <table className="admin-llm-tabla">
+        <thead><tr><th>Hipótesis</th><th>Veredicto</th><th>DSR guardado</th><th>DSR corregido</th><th>Placebo</th><th>Sharpe vs. comprar y mantener</th></tr></thead>
+        <tbody>
+          {hipotesis.filter((h) => h.etiquetaParalela !== null).map((h) => (
+            <tr key={h.hipotesisId}>
+              <td>{h.codigo}</td><td>{h.estado}</td><td>{num(h.dsrGuardado)}</td>
+              <td>{h.dsrAproximado ? "≈ " : ""}{num(h.dsrCorregido)}</td>
+              <td>{num(h.placebo)}</td><td>{num(h.excesoSharpe)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function AqrModelosPage() {
-  let progreso = null, versiones = [], corridas = [], errorCarga = null;
+  let progreso = null, versiones = [], corridas = [], memoria = null, errorCarga = null;
   try {
-    [progreso, versiones, corridas] = await Promise.all([
-      progresoHaciaEntrenamiento(), listModelVersions(20), listTrainingRuns(20),
+    let filas;
+    [progreso, versiones, corridas, filas] = await Promise.all([
+      progresoHaciaEntrenamiento(), listModelVersions(20), listTrainingRuns(20), listFilasMemoria(),
     ]);
+    memoria = construirMemoria(filas);
   } catch (err) {
     errorCarga = err.message || String(err);
   }
@@ -45,16 +93,13 @@ export default async function AqrModelosPage() {
         {!errorCarga && (
           <>
             <div className="rr-callout">
-              <strong>Arquitectura lista, esperando evidencia real.</strong> El esquema de{" "}
-              <code>model_versions</code>/<code>training_runs</code> y el pipeline de dataset
-              (<code>lib/aqr/engine/learning.js</code>) ya corren — solo exigen evidencia{" "}
-              <strong>real</strong> (proveedor de cómputo ≠ mock) antes de entrenar nada, para no llamar
-              &ldquo;modelo&rdquo; a algo entrenado con ruido simulado. Progreso:{" "}
-              <strong>{progreso?.nReales || 0} / {progreso?.minimo}</strong> experimentos reales
-              acumulados. {progreso?.listo
-                ? "Ya hay evidencia suficiente para intentar un primer entrenamiento."
-                : "Activa Modal (ver docs/aqr/04-compute-provider.md) y corre ciclos para acumular los que faltan."}
+              <strong>Entrenamiento en sombra.</strong> Solo se ajusta un modelo con al menos 60 hipótesis
+              informativas (20 positivas y 20 negativas), se valida hacia adelante en el tiempo contra una
+              línea base y nunca interviene en un veredicto. Corridas reales acumuladas:{" "}
+              <strong>{progreso?.nReales || 0}</strong>.
             </div>
+
+            {memoria && <MemoriaEstadistica memoria={memoria} />}
 
             <div className="activo-bloque">
               <h2>Model Learning History</h2>

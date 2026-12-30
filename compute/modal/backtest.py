@@ -37,6 +37,7 @@ import pandas as pd
 import yfinance as yf
 from scipy import stats
 
+import extras
 from macro_data import construir_macro
 
 # ---------- Sandbox para el código de señal generado por DEVELOP ----------
@@ -676,8 +677,37 @@ def ejecutar(payload: dict) -> dict:
     signo_observado = "positiva" if metricas_base["sharpe_sin_ajustar"] > 0 else "negativa"
     trades = _trades_y_profit_factor(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct)
 
+    # ---------- Mediciones en paralelo (ver extras.py) ----------
+    # Ninguna sustituye a las de arriba ni la lee VALIDATE. Si algo aquí
+    # fallara, el backtest real se devuelve igual, con el error anotado.
+    paralelas, series = {}, None
+    try:
+        # DSR con unidades consistentes: la fórmula pide el Sharpe POR
+        # PERIODO porque `n` cuenta periodos; `dsr` (arriba) le pasa el
+        # anualizado. Se publica al lado, sin reemplazarlo.
+        sharpe_por_periodo = metricas_base["sharpe_sin_ajustar"] / math.sqrt(periodos_por_anio)
+        costo_entrada = costo_pct + slippage_pct
+        precios_eval = precios.loc[evaluar_desde:] if evaluar_desde else precios
+        paralelas = {
+            "dsr_v2": round(_deflated_sharpe_ratio(retorno_neto_eval, sharpe_por_periodo, n_pruebas_dsr), 4),
+            "n_efectiva": int(_n_efectiva(retorno_neto_eval)),
+            "asimetria": round(float(stats.skew(retorno_neto_eval)), 4),
+            "curtosis": round(float(stats.kurtosis(retorno_neto_eval, fisher=False)), 4),
+            "periodos_por_anio": round(float(periodos_por_anio), 2),
+            "referencia": extras.comparar_con_referencia(retorno_neto_eval, precios_eval, costo_entrada, periodos_por_anio),
+            "regimen": extras.describir_regimen(precios_eval, periodos_por_anio),
+            "version_backtest": extras.VERSION_BACKTEST,
+            "huella_datos": extras.huella_datos(precios_eval),
+            "huella_codigo": extras.huella_codigo(codigo_senal, codigo_comparacion),
+        }
+        series = extras.empaquetar_series(retorno_neto_eval, precios_eval, pesos_eval.reindex(retorno_neto_eval.index), costo_entrada)
+    except Exception as e:
+        paralelas["error_mediciones_paralelas"] = str(e)
+
     return {
+        "series": series,
         "metricas": {
+            **paralelas,
             **metricas_base,
             "dsr": round(float(dsr), 4),
             "placebo_p_valor": round(float(placebo_p), 4),
