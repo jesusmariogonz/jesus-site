@@ -137,10 +137,21 @@ def ejecutar(payload: dict) -> dict:
 
     supera_baseline = acc_val > acc_baseline
 
+    # Guardado SOLO si supera baseline (nunca se persiste un modelo que no
+    # llegó a CANDIDATO -- no hay nada que predecir con él). model_to_string()
+    # es el dump nativo de texto de LightGBM (no pickle/joblib): portable,
+    # legible, y lib/aqr/engine/predecirModelo.js lo reinterpreta en JS puro
+    # para no depender de un runtime Python en el momento de predecir (ver
+    # 2026-12-30, cierre del gap "se entrena un modelo real y nadie lo usa").
+    modelo_texto = modelo.booster_.model_to_string() if supera_baseline else None
+    columnas_modelo = X.columns.tolist() if supera_baseline else None
+
     return {
         "arquitectura": "lightgbm",
         "hiperparametros": hiperparametros,
         "supera_baseline": supera_baseline,
+        "modelo_texto": modelo_texto,
+        "columnas_modelo": columnas_modelo,
         "metricas_val": {
             "n_train": int(len(y_train)),
             "n_val": int(len(y_val)),
