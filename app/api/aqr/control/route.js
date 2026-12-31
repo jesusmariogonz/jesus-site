@@ -359,7 +359,7 @@ export async function POST(request) {
   // diseño y su código, sin que DESIGN ni DEVELOP la reinterpreten. El ciclo la
   // toma como cualquier hipótesis DESIGNED, y DECIDE puede continuar su línea.
   if (body.registrarEstrategiaFija) {
-    const { hipotesis: h, config, codigo } = body.registrarEstrategiaFija;
+    const { hipotesis: h, config, codigo, invalida } = body.registrarEstrategiaFija;
     if (!h?.nombre || !h.descripcion || !h.fundamento || !h.universo || !h.horizonte || !h.metricaExito
       || !Array.isArray(config?.universo) || !config.periodo_inicio || !config.periodo_fin || !codigo) {
       return NextResponse.json({ error: "Faltan campos de la hipótesis, del diseño o el código." }, { status: 400 });
@@ -377,6 +377,13 @@ export async function POST(request) {
       sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
       contenido: `${hipotesis.codigo}: registrada con reglas y código fijos (sin DESIGN ni DEVELOP).`,
     });
+    // Deja anotado, en la hipótesis anterior, por qué su veredicto ya no cuenta.
+    if (invalida?.hypothesisId && invalida.motivo) {
+      await registrarAprendizaje({
+        sessionId: null, hypothesisId: invalida.hypothesisId, tipo: "nota",
+        contenido: `El veredicto anterior no es válido: ${invalida.motivo} Reemplazada por ${hipotesis.codigo}.`,
+      });
+    }
     return NextResponse.json({ ok: true, hipotesis: hipotesis.codigo, experimentoId: experimento.id });
   }
 
