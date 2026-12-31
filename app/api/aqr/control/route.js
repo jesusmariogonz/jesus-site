@@ -16,6 +16,7 @@ import {
   listExperimentsConResultados,
   listEvaluacionesPolicy,
   crearHipotesis,
+  crearExperimento,
   obtenerExperimentoCompletoPorId,
   listConfirmacionesOos,
   obtenerPaperDeploymentPorId,
@@ -354,6 +355,31 @@ export async function POST(request) {
   // Corrige un error en el código de señal de un experimento sin regenerarlo
   // (mismas reglas, solo el arreglo) y devuelve la hipótesis al backlog. Los
   // resultados anteriores se conservan; el ciclo agrega uno nuevo.
+  // Estrategia con reglas ya fijas (p.ej. una del usuario): se registra con su
+  // diseño y su código, sin que DESIGN ni DEVELOP la reinterpreten. El ciclo la
+  // toma como cualquier hipótesis DESIGNED, y DECIDE puede continuar su línea.
+  if (body.registrarEstrategiaFija) {
+    const { hipotesis: h, config, codigo } = body.registrarEstrategiaFija;
+    if (!h?.nombre || !h.descripcion || !h.fundamento || !h.universo || !h.horizonte || !h.metricaExito
+      || !Array.isArray(config?.universo) || !config.periodo_inicio || !config.periodo_fin || !codigo) {
+      return NextResponse.json({ error: "Faltan campos de la hipótesis, del diseño o el código." }, { status: 400 });
+    }
+    const total = Object.values(await contarHipotesisPorEstado()).reduce((a, b) => a + b, 0);
+    const hipotesis = await crearHipotesis({
+      sessionId: null, sourceId: null, codigo: `AQR-${String(total + 1).padStart(3, "0")}`,
+      nombre: h.nombre, descripcion: h.descripcion, fundamento: h.fundamento,
+      universo: h.universo, horizonte: h.horizonte, metricaExito: h.metricaExito, riesgos: h.riesgos || null,
+    });
+    const experimento = await crearExperimento({ hypothesisId: hipotesis.id, config, datasetHash: null });
+    await actualizarCodigoSenal(experimento.id, { codigoSenal: codigo, codigoComparacion: null, desarrolloOk: true });
+    await actualizarEstadoHipotesis(hipotesis.id, "DESIGNED");
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
+      contenido: `${hipotesis.codigo}: registrada con reglas y código fijos (sin DESIGN ni DEVELOP).`,
+    });
+    return NextResponse.json({ ok: true, hipotesis: hipotesis.codigo, experimentoId: experimento.id });
+  }
+
   if (body.corregirCodigo) {
     const { experimentoId, codigo, motivo } = body.corregirCodigo;
     const experimento = await obtenerExperimentoCompletoPorId(Number(experimentoId));
