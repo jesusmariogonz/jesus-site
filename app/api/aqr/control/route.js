@@ -17,6 +17,7 @@ import {
   listEvaluacionesPolicy,
   crearHipotesis,
   crearExperimento,
+  listObservaciones,
   obtenerExperimentoCompletoPorId,
   listConfirmacionesOos,
   obtenerPaperDeploymentPorId,
@@ -107,6 +108,10 @@ export async function GET(request) {
   // un ciclo deja de sondear a los 90s con el job todavía CORRIENDO, el
   // jobId solo existe en la respuesta de esa llamada -- sin esto, un job
   // así de largo queda sin forma de consultar su resultado final.
+  if (new URL(request.url).searchParams.get("observaciones")) {
+    return NextResponse.json({ observaciones: await listObservaciones() });
+  }
+
   const jobIdModal = new URL(request.url).searchParams.get("estadoDeJobModal");
   if (jobIdModal) {
     const estado = await getComputeProvider().getJobStatus(jobIdModal);

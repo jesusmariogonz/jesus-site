@@ -676,6 +676,8 @@ def ejecutar(payload: dict) -> dict:
             "metricas": None,
             "pesos_actuales": {col: round(float(v), 6) for col, v in ultima_fila.items()},
             "fecha_pesos": str(pesos.index[-1].date()),
+            # Las últimas sesiones, para anotar también las que no tuvieron corrida.
+            "pesos_recientes": {str(f.date()): {col: round(float(v), 6) for col, v in fila.items()} for f, fila in pesos.tail(10).iterrows()},
             "nota": "Pesos objetivo del día más reciente con datos reales -- no se corrió ningún backtest ni se ejecutó ninguna operación.",
             "costoUsd": 0,
         }
