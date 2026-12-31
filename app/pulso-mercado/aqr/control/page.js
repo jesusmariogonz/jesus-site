@@ -23,6 +23,30 @@ export default function AqrControlPage() {
   const [corriendoCiclo, setCorriendoCiclo] = useState(false);
   const [resultadoCiclo, setResultadoCiclo] = useState(null);
 
+  const [post, setPost] = useState({ texto: "", url: "" });
+  const [evaluando, setEvaluando] = useState(false);
+  const [veredicto, setVeredicto] = useState(null);
+
+  async function enviarAlBuzon(e) {
+    e.preventDefault();
+    setEvaluando(true);
+    setVeredicto(null);
+    try {
+      const res = await fetch("/api/aqr/control", {
+        method: "POST",
+        headers: { "x-admin-secret": secret, "Content-Type": "application/json" },
+        body: JSON.stringify({ buzon: post }),
+      });
+      const json = await res.json().catch(() => null);
+      setVeredicto(json || { ok: false, error: `La API respondió ${res.status}.` });
+      if (json?.ok) setPost({ texto: "", url: "" });
+    } catch (err) {
+      setVeredicto({ ok: false, error: err.message || "No se pudo enviar." });
+    } finally {
+      setEvaluando(false);
+    }
+  }
+
   useEffect(() => {
     const g = sessionStorage.getItem(CLAVE_STORAGE);
     if (g) { setSecret(g); setListo(true); }
@@ -236,6 +260,28 @@ export default function AqrControlPage() {
                   ))}
                 </ul>
               )}
+            </div>
+          )}
+
+          <h2 className="admin-moderacion-seccion">Buzón de ideas</h2>
+          <p className="admin-moderacion-sub">
+            Pega el texto de una publicación. Si trae una regla que se pueda probar, queda como hipótesis y el
+            siguiente ciclo la corre. El texto no se publica.
+          </p>
+          <form onSubmit={enviarAlBuzon}>
+            <textarea rows={8} style={{ width: "100%" }} placeholder="Texto de la publicación" value={post.texto}
+              onChange={(e) => setPost({ ...post, texto: e.target.value })} />
+            <input type="url" style={{ width: "100%", margin: "0.5rem 0" }} placeholder="Enlace (opcional)"
+              value={post.url} onChange={(e) => setPost({ ...post, url: e.target.value })} />
+            <button type="submit" disabled={evaluando || !post.texto.trim()}>
+              {evaluando ? "Evaluando…" : "Evaluar"}
+            </button>
+          </form>
+          {veredicto && (
+            <div className="rr-callout" style={{ marginTop: "1rem" }}>
+              {!veredicto.ok && <p className="postura-aviso error">Error: {veredicto.error}</p>}
+              {veredicto.ok && veredicto.viable && <p>Registrada: <strong>{veredicto.hipotesis.codigo}</strong> — {veredicto.hipotesis.nombre}</p>}
+              {veredicto.ok && !veredicto.viable && <p>No se puede probar: {veredicto.razon}</p>}
             </div>
           )}
 

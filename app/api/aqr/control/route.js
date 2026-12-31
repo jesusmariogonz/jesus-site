@@ -46,6 +46,7 @@ import { reevaluarConPolicy, validarResultado } from "@/lib/aqr/engine/validate"
 import { PERFILES } from "@/lib/aqr/engine/policyEngine";
 import { activarPaperTrading, calcularPesosActuales, generarPropuestas, evaluarSalvaguardas } from "@/lib/aqr/engine/paperTrading";
 import { solicitarEntrenamiento } from "@/lib/aqr/engine/learning";
+import { evaluarPublicacion } from "@/lib/aqr/engine/buzon";
 import { listHipotesisSinPublicar, obtenerHipotesisParaPublicar, marcarHipotesisPublicada, listFuentesRechazadasSinPublicar, obtenerFuenteParaPublicar, marcarFuentePublicada } from "@/lib/aqr/db";
 import { generarContenidoIngles, generarMarkdownHipotesis, generarContenidoInglesFuente, generarMarkdownFuenteRechazada } from "@/lib/aqr/engine/publicarAbierto";
 
@@ -60,6 +61,8 @@ function autorizado(request) {
   const expected = process.env.AQR_CONTROL_SECRET;
   return Boolean(expected) && secret === expected;
 }
+
+export const maxDuration = 120;
 
 export async function GET(request) {
   if (!autorizado(request)) {
@@ -344,6 +347,10 @@ export async function POST(request) {
   // evidencia académica real y ya asentada (no inventada) -- queda en
   // PROPOSED igual que cualquier otra, así que el próximo /api/aqr/ciclo
   // la retoma del backlog y corre DESIGN con el mismo rigor de siempre.
+  if (body.buzon) {
+    return NextResponse.json(await evaluarPublicacion(body.buzon));
+  }
+
   if (body.proponerHipotesisManual) {
     const h = body.proponerHipotesisManual;
     if (!h.nombre || !h.descripcion || !h.fundamento || !h.universo || !h.horizonte || !h.metricaExito) {
