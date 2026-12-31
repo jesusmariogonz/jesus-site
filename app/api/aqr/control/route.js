@@ -351,6 +351,25 @@ export async function POST(request) {
     return NextResponse.json(await evaluarPublicacion(body.buzon));
   }
 
+  // Corrige un error en el código de señal de un experimento sin regenerarlo
+  // (mismas reglas, solo el arreglo) y devuelve la hipótesis al backlog. Los
+  // resultados anteriores se conservan; el ciclo agrega uno nuevo.
+  if (body.corregirCodigo) {
+    const { experimentoId, codigo, motivo } = body.corregirCodigo;
+    const experimento = await obtenerExperimentoCompletoPorId(Number(experimentoId));
+    if (!experimento || !codigo || !motivo) {
+      return NextResponse.json({ error: "Faltan experimentoId válido, codigo o motivo." }, { status: 400 });
+    }
+    const hipotesis = await obtenerHipotesisPorId(experimento.hypothesis_id);
+    await actualizarCodigoSenal(experimento.id, { codigoSenal: codigo, codigoComparacion: experimento.codigo_comparacion, desarrolloOk: true });
+    await reabrirHipotesisParaReintento(hipotesis.id);
+    await registrarAprendizaje({
+      sessionId: null, hypothesisId: hipotesis.id, tipo: "nota",
+      contenido: `${hipotesis.codigo}: código de señal corregido a mano (experimento #${experimento.id}) y reabierta. Motivo: ${motivo}. El veredicto anterior no es válido.`,
+    });
+    return NextResponse.json({ ok: true, hipotesis: hipotesis.codigo });
+  }
+
   if (body.proponerHipotesisManual) {
     const h = body.proponerHipotesisManual;
     if (!h.nombre || !h.descripcion || !h.fundamento || !h.universo || !h.horizonte || !h.metricaExito) {

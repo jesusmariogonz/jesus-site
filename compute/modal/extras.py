@@ -25,7 +25,7 @@ import pandas as pd
 
 # 2.1: trades/profit factor alineados con el retorno de cartera y prueba de
 # mirar al futuro.
-VERSION_BACKTEST = "2.2"
+VERSION_BACKTEST = "2.3"
 # Costo total por operación (comisión + deslizamiento) para la sensibilidad.
 COSTOS_SENSIBILIDAD = (0.0005, 0.0015, 0.0025)
 # Tope por serie comprimida: una señal que cambia a diario sobre 100
@@ -231,9 +231,19 @@ def prueba_mirar_al_futuro(generar, insumos: tuple, pesos: pd.DataFrame, toleran
         fracciones = (0.65, 0.9)
     else:
         fracciones = (0.8,)
+    # Además, cortes justo después de abrir posiciones: una regla que decide el
+    # tamaño de una operación con cómo termina solo se delata cortando mientras
+    # sigue abierta (AQR-035 pasó la prueba sin estos cortes).
+    posiciones = [int(n * f) for f in fracciones]
+    if segundos_una_corrida <= 30:
+        abierta = pesos.to_numpy() != 0
+        aperturas = np.flatnonzero((abierta[1:] & ~abierta[:-1]).any(axis=1)) + 1
+        cuantas = 6 if segundos_una_corrida <= 6 else 2
+        if len(aperturas):
+            elegidas = np.unique(np.linspace(0, len(aperturas) - 1, cuantas).astype(int))
+            posiciones += [int(aperturas[i]) + 3 for i in elegidas]
     cortes = 0
-    for fraccion in fracciones:
-        corte = int(n * fraccion)
+    for corte in posiciones:
         if corte < 1 or corte >= n:
             continue
         # Todo hacia arriba, todo hacia abajo y, si hay tiempo, un camino
