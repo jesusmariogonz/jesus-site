@@ -24,7 +24,7 @@ El mercado reabre el lunes 28 de diciembre después de cerrar la semana pasada c
 | Fecha | Evento | País | Importancia | Qué puede afectar |
 |---|---|---|---|---|
 | Lunes 28 de diciembre | [Reporte Avanzado de Comercio Internacional, Ventas al Mayoreo y al Menudeo (noviembre)](/blog/deficit-comercial-eu-noviembre-162700-millones) | Estados Unidos | Media | Se publica a las 8:30am ET según el calendario oficial del Buró del Censo; es un adelanto parcial de los datos de comercio exterior de noviembre |
-| Miércoles 30 de diciembre | Empleo y desempleo por área metropolitana (noviembre) | Estados Unidos | Baja | Se publica a las 10:00am ET según el calendario oficial del BLS; es un dato regional, no la cifra nacional de empleo |
+| Miércoles 30 de diciembre | [Empleo y desempleo por área metropolitana (noviembre)](/blog/desempleo-metropolitano-noviembre-sioux-falls-el-centro) | Estados Unidos | Baja | Se publica a las 10:00am ET según el calendario oficial del BLS; es un dato regional, no la cifra nacional de empleo |
 | Viernes 1 de enero | Mercados cerrados (Año Nuevo) | Estados Unidos | — | Sin operación |
 
 No encontramos confirmada, con una fuente primaria, ninguna decisión de banco central ni ninguna publicación de INEGI o Banxico dentro de esta semana —las páginas de calendario de ambas instituciones no mostraron fechas al momento de esta consulta; si existe una publicación de INPC de diciembre completo o de remesas de noviembre esta semana, recomendamos confirmarla directamente contra el calendario oficial antes de operar con base en ella—. Tampoco logramos confirmar si el jueves 31 de diciembre el mercado estadounidense cierra de forma anticipada.
