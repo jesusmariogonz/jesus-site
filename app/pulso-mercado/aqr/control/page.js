@@ -292,10 +292,11 @@ export default function AqrControlPage() {
                 <td>Experimentos máx. por mes</td>
                 <td>
                   <input
-                    type="number" min="0" step="1" defaultValue={c.limite_experimentos_mes}
+                    type="number" min="0" step="1" defaultValue={c.limite_experimentos_mes ?? ""} placeholder="Sin límite"
                     onBlur={(e) => {
-                      const v = Number(e.target.value);
-                      if (v !== c.limite_experimentos_mes) actualizar({ limite_experimentos_mes: v });
+                      // Vacío = sin límite (null), no cero.
+                      const v = e.target.value.trim() === "" ? null : Number(e.target.value);
+                      if (v !== (c.limite_experimentos_mes ?? null)) actualizar({ limite_experimentos_mes: v });
                     }}
                   />
                 </td>
