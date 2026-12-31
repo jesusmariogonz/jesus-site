@@ -194,7 +194,7 @@ def _walk_forward(retorno_neto: pd.Series, n_bloques_pedidos: int, periodos_por_
 def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
                    costo_pct: float, slippage_pct: float, sharpe_observado: float,
                    n_simulaciones: int = 2000, semilla: int = 42, periodos_por_anio: float = 252,
-                   simular=None) -> float:
+                   simular=None, nocturna: bool = False) -> float:
     """Corrimiento circular en el tiempo: desplaza toda la matriz de
     pesos un número aleatorio de días (con vuelta al principio), así
     que la cartera que se sostiene cada día -- cuántos activos, con qué
@@ -225,7 +225,7 @@ def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
         else:
             pesos_placebo = pd.DataFrame(np.roll(valores_pesos, offset, axis=0), index=pesos.index, columns=pesos.columns)
             retorno_bruto = (pesos_placebo.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
-            cambio_posicion = pesos_placebo.diff().abs().sum(axis=1).fillna(0)
+            cambio_posicion = extras.cambios_de_posicion(pesos_placebo, nocturna)
         costo_total = cambio_posicion * (costo_pct + slippage_pct)
         retorno_neto = (retorno_bruto - costo_total).dropna()
         if retorno_neto.empty or retorno_neto.std() == 0:
@@ -240,7 +240,7 @@ def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
 
 
 def _trades_y_profit_factor(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
-                             costo_pct: float, slippage_pct: float) -> dict:
+                             costo_pct: float, slippage_pct: float, nocturna: bool = False) -> dict:
     """No hay un blotter de operaciones discretas -- este backtest es de
     pesos de portafolio rebalanceados, no de entradas/salidas con ticket.
     Se reconstruye el "trade" más parecido: un tramo contiguo en el que el
@@ -261,7 +261,11 @@ def _trades_y_profit_factor(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
     n = len(matriz_pesos)
 
     pnl_trades = []
-    for j in range(matriz_pesos.shape[1]):
+    if nocturna:
+        # Cada noche en posición es una operación completa.
+        ganancia = matriz_pesos[:-1] * matriz_retornos[1:] - 2 * costo * np.abs(matriz_pesos[:-1])
+        pnl_trades = [float(p) for p in ganancia[matriz_pesos[:-1] != 0]]
+    for j in range(0 if nocturna else matriz_pesos.shape[1]):
         w, r = matriz_pesos[:, j], matriz_retornos[:, j]
         signo = np.sign(w)
         inicios = np.flatnonzero(np.diff(signo, prepend=0.0) != 0)
@@ -701,6 +705,10 @@ def ejecutar(payload: dict) -> dict:
     # Entrada a la apertura y/o stop durante el día (extras.aplicar_ejecucion).
     # Sin ninguno de los dos, nada cambia respecto a la medición de siempre.
     al_abrir = isinstance(parametros, dict) and parametros.get("ejecucion") == "apertura"
+    # "nocturna": comprar al cierre y vender en la siguiente apertura.
+    nocturna = isinstance(parametros, dict) and parametros.get("ejecucion") == "nocturna"
+    if nocturna and stops is not None:
+        return {"metricas": None, "nota": "La ejecución nocturna no admite stops: la posición solo dura de un cierre a la siguiente apertura.", "costoUsd": 0}
     pesos_pedidos, ohlc = None, None
     if al_abrir or stops is not None:
         ohlc = [x.reindex(precios.index) for x in (precios_apertura, precios_max, precios_min, precios)]
@@ -711,9 +719,11 @@ def ejecutar(payload: dict) -> dict:
             None if stops is None else stops.to_numpy(dtype=float), al_abrir)
         pesos = pd.DataFrame(efectivos, index=precios.index, columns=precios.columns)
         retornos_diarios = pd.DataFrame(propios, index=precios.index, columns=precios.columns)
+    elif nocturna:
+        retornos_diarios = precios_apertura.reindex(precios.index) / precios.shift(1) - 1
 
     retorno_bruto = (pesos.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
-    cambio_posicion = pesos.diff().abs().sum(axis=1).fillna(0)
+    cambio_posicion = extras.cambios_de_posicion(pesos, nocturna)
     costo_total = cambio_posicion * (costo_pct + slippage_pct)
     retorno_neto = (retorno_bruto - costo_total).dropna()
 
@@ -769,10 +779,10 @@ def ejecutar(payload: dict) -> dict:
             cambio[1:] = np.abs(np.diff(efectivos, axis=0)).sum(axis=1)
             return pd.Series(bruto, index=pesos_eval.index), pd.Series(cambio, index=pesos_eval.index)
 
-    placebo_p = _placebo_test(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"], n_simulaciones=n_placebo, periodos_por_anio=periodos_por_anio, simular=simular)
+    placebo_p = _placebo_test(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"], n_simulaciones=n_placebo, periodos_por_anio=periodos_por_anio, simular=simular, nocturna=nocturna)
     dsr = _deflated_sharpe_ratio(retorno_neto_eval, metricas_base["sharpe_sin_ajustar"], n_pruebas_dsr)
     signo_observado = "positiva" if metricas_base["sharpe_sin_ajustar"] > 0 else "negativa"
-    trades = _trades_y_profit_factor(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct)
+    trades = _trades_y_profit_factor(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, nocturna=nocturna)
 
     # ---------- Mediciones en paralelo (ver extras.py) ----------
     # Ninguna sustituye a las de arriba ni la lee VALIDATE. Si algo aquí
@@ -793,8 +803,8 @@ def ejecutar(payload: dict) -> dict:
             "periodos_por_anio": round(float(periodos_por_anio), 2),
             "referencia": extras.comparar_con_referencia(retorno_neto_eval, precios_eval, costo_entrada, periodos_por_anio),
             "regimen": extras.describir_regimen(precios_eval, periodos_por_anio),
-            "sensibilidad_costos": extras.sensibilidad_costos(retorno_neto_eval, pesos_eval, costo_pct + slippage_pct, periodos_por_anio),
-            "misma_exposicion": extras.comparar_misma_exposicion(retorno_neto_eval, precios_eval, pesos_eval, periodos_por_anio),
+            "sensibilidad_costos": extras.sensibilidad_costos(retorno_neto_eval, pesos_eval, costo_pct + slippage_pct, periodos_por_anio, nocturna=nocturna),
+            "misma_exposicion": extras.comparar_misma_exposicion(retorno_neto_eval, precios_eval, pesos_eval, periodos_por_anio, retornos_propios=retornos_diarios_eval if nocturna else None),
             "version_backtest": extras.VERSION_BACKTEST,
             "prueba_futuro": prueba_futuro,
             "huella_datos": extras.huella_datos(precios_eval),

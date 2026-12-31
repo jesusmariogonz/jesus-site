@@ -25,7 +25,7 @@ import pandas as pd
 
 # 2.1: trades/profit factor alineados con el retorno de cartera y prueba de
 # mirar al futuro.
-VERSION_BACKTEST = "2.4"
+VERSION_BACKTEST = "2.5"
 # Costo total por operación (comisión + deslizamiento) para la sensibilidad.
 COSTOS_SENSIBILIDAD = (0.0005, 0.0015, 0.0025)
 # Tope por serie comprimida: una señal que cambia a diario sobre 100
@@ -88,11 +88,20 @@ def comparar_con_referencia(estrategia: pd.Series, precios: pd.DataFrame, costo:
     }
 
 
+def cambios_de_posicion(pesos: pd.DataFrame, nocturna: bool = False) -> pd.Series:
+    """Cuánto se compra y vende cada día. En la ejecución nocturna cada posición
+    se abre al cierre y se cierra en la siguiente apertura: dos operaciones por
+    día en posición, aunque el peso no cambie."""
+    if nocturna:
+        return 2 * pesos.shift(1).abs().sum(axis=1).fillna(0.0)
+    return pesos.diff().abs().sum(axis=1).fillna(0.0)
+
+
 def sensibilidad_costos(retorno_neto: pd.Series, pesos: pd.DataFrame, costo_usado: float,
-                        periodos_por_anio: float) -> list:
+                        periodos_por_anio: float, nocturna: bool = False) -> list:
     """La misma estrategia con otros costos: mismos pesos, solo cambia lo que
     se paga por cada cambio de posición."""
-    cambio = pesos.diff().abs().sum(axis=1).reindex(retorno_neto.index).fillna(0.0)
+    cambio = cambios_de_posicion(pesos, nocturna).reindex(retorno_neto.index).fillna(0.0)
     return [
         {"costo": c, **_resumen(retorno_neto + cambio * (costo_usado - c), periodos_por_anio)}
         for c in COSTOS_SENSIBILIDAD
@@ -100,7 +109,7 @@ def sensibilidad_costos(retorno_neto: pd.Series, pesos: pd.DataFrame, costo_usad
 
 
 def comparar_misma_exposicion(estrategia: pd.Series, precios: pd.DataFrame, pesos: pd.DataFrame,
-                              periodos_por_anio: float) -> dict | None:
+                              periodos_por_anio: float, retornos_propios: pd.DataFrame | None = None) -> dict | None:
     """El mercado (el universo, equiponderado) solo cuando la estrategia está
     invertida y en la misma proporción, sin costos. Separa lo que aporta
     elegir activos y posiciones de lo que aporta simplemente estar dentro."""
@@ -108,6 +117,9 @@ def comparar_misma_exposicion(estrategia: pd.Series, precios: pd.DataFrame, peso
     if n == 0:
         return None
     expuesto = pesos.sum(axis=1).shift(1).reindex(estrategia.index).fillna(0.0)
+    # Ejecución nocturna: el mercado comparable es el del mismo tramo (noche).
+    if retornos_propios is not None:
+        mercado = retornos_propios.mean(axis=1)
     igualado = mercado.reindex(estrategia.index).fillna(0.0) * expuesto
     ref = _resumen(igualado, periodos_por_anio)
     mia = _resumen(estrategia, periodos_por_anio)
