@@ -25,7 +25,7 @@ import pandas as pd
 
 # 2.1: trades/profit factor alineados con el retorno de cartera y prueba de
 # mirar al futuro.
-VERSION_BACKTEST = "2.3"
+VERSION_BACKTEST = "2.5"
 # Costo total por operación (comisión + deslizamiento) para la sensibilidad.
 COSTOS_SENSIBILIDAD = (0.0005, 0.0015, 0.0025)
 # Tope por serie comprimida: una señal que cambia a diario sobre 100
@@ -88,11 +88,20 @@ def comparar_con_referencia(estrategia: pd.Series, precios: pd.DataFrame, costo:
     }
 
 
+def cambios_de_posicion(pesos: pd.DataFrame, nocturna: bool = False) -> pd.Series:
+    """Cuánto se compra y vende cada día. En la ejecución nocturna cada posición
+    se abre al cierre y se cierra en la siguiente apertura: dos operaciones por
+    día en posición, aunque el peso no cambie."""
+    if nocturna:
+        return 2 * pesos.shift(1).abs().sum(axis=1).fillna(0.0)
+    return pesos.diff().abs().sum(axis=1).fillna(0.0)
+
+
 def sensibilidad_costos(retorno_neto: pd.Series, pesos: pd.DataFrame, costo_usado: float,
-                        periodos_por_anio: float) -> list:
+                        periodos_por_anio: float, nocturna: bool = False) -> list:
     """La misma estrategia con otros costos: mismos pesos, solo cambia lo que
     se paga por cada cambio de posición."""
-    cambio = pesos.diff().abs().sum(axis=1).reindex(retorno_neto.index).fillna(0.0)
+    cambio = cambios_de_posicion(pesos, nocturna).reindex(retorno_neto.index).fillna(0.0)
     return [
         {"costo": c, **_resumen(retorno_neto + cambio * (costo_usado - c), periodos_por_anio)}
         for c in COSTOS_SENSIBILIDAD
@@ -100,7 +109,7 @@ def sensibilidad_costos(retorno_neto: pd.Series, pesos: pd.DataFrame, costo_usad
 
 
 def comparar_misma_exposicion(estrategia: pd.Series, precios: pd.DataFrame, pesos: pd.DataFrame,
-                              periodos_por_anio: float) -> dict | None:
+                              periodos_por_anio: float, retornos_propios: pd.DataFrame | None = None) -> dict | None:
     """El mercado (el universo, equiponderado) solo cuando la estrategia está
     invertida y en la misma proporción, sin costos. Separa lo que aporta
     elegir activos y posiciones de lo que aporta simplemente estar dentro."""
@@ -108,6 +117,9 @@ def comparar_misma_exposicion(estrategia: pd.Series, precios: pd.DataFrame, peso
     if n == 0:
         return None
     expuesto = pesos.sum(axis=1).shift(1).reindex(estrategia.index).fillna(0.0)
+    # Ejecución nocturna: el mercado comparable es el del mismo tramo (noche).
+    if retornos_propios is not None:
+        mercado = retornos_propios.mean(axis=1)
     igualado = mercado.reindex(estrategia.index).fillna(0.0) * expuesto
     ref = _resumen(igualado, periodos_por_anio)
     mia = _resumen(estrategia, periodos_por_anio)
@@ -283,3 +295,53 @@ def prueba_mirar_al_futuro(generar, insumos: tuple, pesos: pd.DataFrame, toleran
     if muestra:
         resultado["filas_muestra"] = muestra
     return resultado
+
+
+def aplicar_ejecucion(pesos: np.ndarray, apertura: np.ndarray, maximo: np.ndarray, minimo: np.ndarray,
+                      cierre: np.ndarray, stops: np.ndarray | None, al_abrir: bool):
+    """Traduce los pesos a lo que de verdad se habría ganado cuando la entrada
+    es a la apertura y/o hay stop durante el día. Devuelve (pesos efectivos,
+    retornos por activo) con la misma convención del resto del backtest
+    (ganancia_t = pesos_{t-1} * retorno_t), así que todo lo demás se mide igual.
+
+    - La fila t de `pesos` se decide con datos hasta el cierre de t y se tiene
+      el día t+1. Con `al_abrir`, una posición nueva entra a la apertura de
+      t+1; las salidas son siempre al cierre.
+    - La fila t de `stops` es la distancia del stop respecto al cierre de t,
+      válida el día t+1: en un corto el nivel es cierre*(1+d), en un largo
+      cierre*(1-d); NaN = sin stop. Si la apertura ya lo rebasa se llena a la
+      apertura. Una vez detenida, la posición queda fuera hasta que su peso
+      vuelva a cero."""
+    n_dias = len(pesos)
+    tenido = np.zeros_like(pesos, dtype=float)
+    tenido[1:] = pesos[:-1]
+    signo = np.sign(tenido)
+    antes = np.zeros_like(signo)
+    antes[1:] = signo[:-1]
+    nuevo = (signo != 0) & (signo != antes)
+
+    previo = np.full_like(cierre, np.nan, dtype=float)
+    previo[1:] = cierre[:-1]
+    referencia = np.where(nuevo, apertura, previo) if al_abrir else previo
+    with np.errstate(invalid="ignore", divide="ignore"):
+        retornos = cierre / referencia - 1
+
+    if stops is not None:
+        distancia = np.full_like(cierre, np.nan, dtype=float)
+        distancia[1:] = stops[:-1]
+        nivel = previo * (1 - signo * distancia)
+        with np.errstate(invalid="ignore"):
+            toca = ((signo < 0) & (maximo >= nivel)) | ((signo > 0) & (minimo <= nivel))
+            llenado = np.where(signo < 0, np.maximum(apertura, nivel), np.minimum(apertura, nivel))
+        cuenta = np.cumsum(toca, axis=0)
+        base = np.maximum.accumulate(np.where(nuevo, cuenta - toca, 0), axis=0)
+        detenido = (cuenta - toca - base) > 0
+        golpe = toca & ~detenido
+        with np.errstate(invalid="ignore", divide="ignore"):
+            retornos = np.where(golpe, llenado / referencia - 1, retornos)
+        tenido = np.where(detenido, 0.0, tenido)
+
+    efectivos = np.zeros((n_dias, pesos.shape[1]))
+    efectivos[:-1] = tenido[1:]
+    efectivos[-1] = pesos[-1]
+    return efectivos, np.nan_to_num(retornos, posinf=0.0, neginf=0.0)

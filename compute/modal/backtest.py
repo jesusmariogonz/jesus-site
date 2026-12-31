@@ -40,6 +40,7 @@ import yfinance as yf
 from scipy import stats
 
 import extras
+import sp1500
 from macro_data import construir_macro
 
 # ---------- Sandbox para el código de señal generado por DEVELOP ----------
@@ -140,7 +141,7 @@ def _compilar_funcion(codigo_fuente: str, nombre_funcion: str):
     # señal de yield con dividendos), algo que antes era imposible de
     # contestar con solo el cierre.
     cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
-    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros, precios_max, precios_min, dividendos):\n{cuerpo_indentado}\n"
+    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura):\n{cuerpo_indentado}\n"
     error = _validar_codigo_senal(fuente_completa)
     if error:
         raise ValueError(error)
@@ -192,7 +193,8 @@ def _walk_forward(retorno_neto: pd.Series, n_bloques_pedidos: int, periodos_por_
 
 def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
                    costo_pct: float, slippage_pct: float, sharpe_observado: float,
-                   n_simulaciones: int = 2000, semilla: int = 42, periodos_por_anio: float = 252) -> float:
+                   n_simulaciones: int = 2000, semilla: int = 42, periodos_por_anio: float = 252,
+                   simular=None, nocturna: bool = False) -> float:
     """Corrimiento circular en el tiempo: desplaza toda la matriz de
     pesos un número aleatorio de días (con vuelta al principio), así
     que la cartera que se sostiene cada día -- cuántos activos, con qué
@@ -218,9 +220,12 @@ def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
 
     sharpes_placebo = []
     for offset in offsets:
-        pesos_placebo = pd.DataFrame(np.roll(valores_pesos, offset, axis=0), index=pesos.index, columns=pesos.columns)
-        retorno_bruto = (pesos_placebo.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
-        cambio_posicion = pesos_placebo.diff().abs().sum(axis=1).fillna(0)
+        if simular is not None:
+            retorno_bruto, cambio_posicion = simular(offset)
+        else:
+            pesos_placebo = pd.DataFrame(np.roll(valores_pesos, offset, axis=0), index=pesos.index, columns=pesos.columns)
+            retorno_bruto = (pesos_placebo.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
+            cambio_posicion = extras.cambios_de_posicion(pesos_placebo, nocturna)
         costo_total = cambio_posicion * (costo_pct + slippage_pct)
         retorno_neto = (retorno_bruto - costo_total).dropna()
         if retorno_neto.empty or retorno_neto.std() == 0:
@@ -235,7 +240,7 @@ def _placebo_test(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
 
 
 def _trades_y_profit_factor(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
-                             costo_pct: float, slippage_pct: float) -> dict:
+                             costo_pct: float, slippage_pct: float, nocturna: bool = False) -> dict:
     """No hay un blotter de operaciones discretas -- este backtest es de
     pesos de portafolio rebalanceados, no de entradas/salidas con ticket.
     Se reconstruye el "trade" más parecido: un tramo contiguo en el que el
@@ -256,7 +261,11 @@ def _trades_y_profit_factor(pesos: pd.DataFrame, retornos_diarios: pd.DataFrame,
     n = len(matriz_pesos)
 
     pnl_trades = []
-    for j in range(matriz_pesos.shape[1]):
+    if nocturna:
+        # Cada noche en posición es una operación completa.
+        ganancia = matriz_pesos[:-1] * matriz_retornos[1:] - 2 * costo * np.abs(matriz_pesos[:-1])
+        pnl_trades = [float(p) for p in ganancia[matriz_pesos[:-1] != 0]]
+    for j in range(0 if nocturna else matriz_pesos.shape[1]):
         w, r = matriz_pesos[:, j], matriz_retornos[:, j]
         signo = np.sign(w)
         inicios = np.flatnonzero(np.diff(signo, prepend=0.0) != 0)
@@ -419,6 +428,9 @@ def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, p
 
 def ejecutar(payload: dict) -> dict:
     universo = payload.get("universo") or []
+    pidio_sp1500 = "SP1500" in universo
+    if pidio_sp1500:
+        universo = list(dict.fromkeys([*sp1500.TICKERS, *(t for t in universo if t != "SP1500")]))
     inicio = payload.get("periodo_inicio")
     fin = payload.get("periodo_fin")
     # Agregado 2026-12-28: "horaria" además de diaria/semanal/etc. -- ver
@@ -529,10 +541,19 @@ def ejecutar(payload: dict) -> dict:
     # existía (solo acciones/ETFs): sin cripto, nunca hay un día donde
     # unos activos tengan precio y otros no, así que no hay NaN que
     # rellenar y el resultado es idéntico al de antes.
+    # Lista grande: si Yahoo no entregó la mayoría, es un fallo de descarga.
+    if pidio_sp1500 and precios.iloc[-1].notna().mean() < 0.8:
+        return {"metricas": None, "nota": f"Yahoo Finance solo devolvió {int(precios.iloc[-1].notna().sum())} de {precios.shape[1]} activos del S&P 1500.", "costoUsd": 0}
+
     precios = precios.ffill()
     volumen = volumen.reindex(precios.index).fillna(0.0)
     precios_max = precios_max.reindex(index=precios.index, columns=precios.columns).fillna(precios)
     precios_min = precios_min.reindex(index=precios.index, columns=precios.columns).fillna(precios)
+
+    precios_apertura = datos["Open"] if "Open" in datos else precios
+    if isinstance(precios_apertura, pd.Series):
+        precios_apertura = precios_apertura.to_frame(name=precios.columns[0])
+    precios_apertura = precios_apertura.reindex(index=precios.index, columns=precios.columns).fillna(precios)
 
     # Dividendos -- agregado 2026-12-29 a pedido del usuario (ver
     # actions=True arriba): monto REAL pagado por acción en cada fecha
@@ -581,16 +602,21 @@ def ejecutar(payload: dict) -> dict:
         else None
     )
 
-    insumos = (precios, volumen, macro, precios_max, precios_min, dividendos)
+    insumos = (precios, volumen, macro, precios_max, precios_min, dividendos, precios_apertura)
+
+    def correr(datos):
+        # Copias: la señal no puede alterar los datos que usa el resto.
+        p_, v_, m_, mx_, mn_, d_, a_ = (x.copy() for x in datos)
+        salida = fn_senal(p_, v_, m_, copy.deepcopy(parametros), mx_, mn_, d_, a_)
+        # La señal devuelve pesos, o (pesos, distancias de stop).
+        return salida if isinstance(salida, tuple) and len(salida) == 2 else (salida, None)
 
     def generar(datos):
-        # Copias: la señal no puede alterar los datos que usa el resto.
-        p_, v_, m_, mx_, mn_, d_ = (x.copy() for x in datos)
-        return fn_senal(p_, v_, m_, copy.deepcopy(parametros), mx_, mn_, d_)
+        return correr(datos)[0]
 
     try:
         inicio_senal = time.monotonic()
-        pesos = generar(insumos)
+        pesos, stops = correr(insumos)
         segundos_senal = time.monotonic() - inicio_senal
     except Exception as e:
         return {"metricas": None, "nota": f"El código de señal generado falló al ejecutarse: {e}", "costoUsd": 0}
@@ -599,6 +625,10 @@ def ejecutar(payload: dict) -> dict:
         return {"metricas": None, "nota": "El código de señal no devolvió un DataFrame de pesos.", "costoUsd": 0}
 
     pesos = pesos.reindex(index=precios.index, columns=precios.columns).fillna(0.0).clip(-1, 1)
+    if stops is not None:
+        if not isinstance(stops, pd.DataFrame):
+            return {"metricas": None, "nota": "El código de señal devolvió stops que no son un DataFrame.", "costoUsd": 0}
+        stops = stops.reindex(index=precios.index, columns=precios.columns).astype(float)
 
     # Control de validez, no un criterio: si la señal usa datos posteriores,
     # sus métricas no significan nada y se descarta como fallo técnico.
@@ -607,6 +637,13 @@ def ejecutar(payload: dict) -> dict:
         prueba_futuro = extras.prueba_mirar_al_futuro(generar, insumos, pesos, segundos_una_corrida=segundos_senal)
         if prueba_futuro["veredicto"] == "mira_al_futuro":
             return {"metricas": None, "nota": f"El código de señal mira al futuro: {prueba_futuro['razon']}. Cada peso debe poder calcularse solo con datos hasta esa fecha (sin shift negativo, sin estadísticos de la muestra completa y sin decidir una entrada con lo que pasa después de ella).", "costoUsd": 0}
+        if stops is not None:
+            def generar_stops(datos):
+                return correr(datos)[1].reindex(index=datos[0].index, columns=precios.columns).astype(float).fillna(0.987)
+
+            prueba_stops = extras.prueba_mirar_al_futuro(generar_stops, insumos, stops.fillna(0.987).clip(-1, 1), segundos_una_corrida=segundos_senal)
+            if prueba_stops["veredicto"] == "mira_al_futuro":
+                return {"metricas": None, "nota": f"El código de señal mira al futuro en los stops: {prueba_stops['razon']}.", "costoUsd": 0}
 
     # Red de seguridad de exposición de portafolio: el clip de arriba solo
     # acota cada peso POR ACTIVO a [-1, 1] -- con un universo de N activos,
@@ -664,8 +701,29 @@ def ejecutar(payload: dict) -> dict:
         precios = precios.loc[primer_dia_activo:]
 
     retornos_diarios = precios.pct_change()
+
+    # Entrada a la apertura y/o stop durante el día (extras.aplicar_ejecucion).
+    # Sin ninguno de los dos, nada cambia respecto a la medición de siempre.
+    al_abrir = isinstance(parametros, dict) and parametros.get("ejecucion") == "apertura"
+    # "nocturna": comprar al cierre y vender en la siguiente apertura.
+    nocturna = isinstance(parametros, dict) and parametros.get("ejecucion") == "nocturna"
+    if nocturna and stops is not None:
+        return {"metricas": None, "nota": "La ejecución nocturna no admite stops: la posición solo dura de un cierre a la siguiente apertura.", "costoUsd": 0}
+    pesos_pedidos, ohlc = None, None
+    if al_abrir or stops is not None:
+        ohlc = [x.reindex(precios.index) for x in (precios_apertura, precios_max, precios_min, precios)]
+        stops = None if stops is None else stops.reindex(precios.index)
+        pesos_pedidos = pesos
+        efectivos, propios = extras.aplicar_ejecucion(
+            pesos.to_numpy(dtype=float), *(x.to_numpy(dtype=float) for x in ohlc),
+            None if stops is None else stops.to_numpy(dtype=float), al_abrir)
+        pesos = pd.DataFrame(efectivos, index=precios.index, columns=precios.columns)
+        retornos_diarios = pd.DataFrame(propios, index=precios.index, columns=precios.columns)
+    elif nocturna:
+        retornos_diarios = precios_apertura.reindex(precios.index) / precios.shift(1) - 1
+
     retorno_bruto = (pesos.shift(1).fillna(0) * retornos_diarios).sum(axis=1)
-    cambio_posicion = pesos.diff().abs().sum(axis=1).fillna(0)
+    cambio_posicion = extras.cambios_de_posicion(pesos, nocturna)
     costo_total = cambio_posicion * (costo_pct + slippage_pct)
     retorno_neto = (retorno_bruto - costo_total).dropna()
 
@@ -699,10 +757,32 @@ def ejecutar(payload: dict) -> dict:
 
     metricas_base = _calcular_metricas(retorno_neto_eval, periodos_por_anio)
     bloques = _walk_forward(retorno_neto_eval, n_bloques_wf, periodos_por_anio)
-    placebo_p = _placebo_test(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"], periodos_por_anio=periodos_por_anio)
+    simular, n_placebo = None, 2000
+    if pesos_pedidos is not None:
+        # El placebo desplaza las órdenes (pesos y stops) y las vuelve a
+        # ejecutar contra los precios de esas otras fechas.
+        desde = pesos_eval.index[0]
+        usados = pesos_pedidos.loc[desde:].columns[(pesos_pedidos.loc[desde:] != 0).any()]
+        w_ = pesos_pedidos.loc[desde:, usados].to_numpy(dtype=float)
+        s_ = None if stops is None else stops.loc[desde:, usados].to_numpy(dtype=float)
+        precios_ = [x.loc[desde:, usados].to_numpy(dtype=float) for x in ohlc]
+        if w_.size > 500_000:
+            n_placebo = 1000
+
+        def simular(offset):
+            efectivos, propios = extras.aplicar_ejecucion(
+                np.roll(w_, offset, axis=0), *precios_,
+                None if s_ is None else np.roll(s_, offset, axis=0), al_abrir)
+            bruto = np.zeros(len(w_))
+            bruto[1:] = (efectivos[:-1] * propios[1:]).sum(axis=1)
+            cambio = np.zeros(len(w_))
+            cambio[1:] = np.abs(np.diff(efectivos, axis=0)).sum(axis=1)
+            return pd.Series(bruto, index=pesos_eval.index), pd.Series(cambio, index=pesos_eval.index)
+
+    placebo_p = _placebo_test(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, metricas_base["sharpe_sin_ajustar"], n_simulaciones=n_placebo, periodos_por_anio=periodos_por_anio, simular=simular, nocturna=nocturna)
     dsr = _deflated_sharpe_ratio(retorno_neto_eval, metricas_base["sharpe_sin_ajustar"], n_pruebas_dsr)
     signo_observado = "positiva" if metricas_base["sharpe_sin_ajustar"] > 0 else "negativa"
-    trades = _trades_y_profit_factor(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct)
+    trades = _trades_y_profit_factor(pesos_eval, retornos_diarios_eval, costo_pct, slippage_pct, nocturna=nocturna)
 
     # ---------- Mediciones en paralelo (ver extras.py) ----------
     # Ninguna sustituye a las de arriba ni la lee VALIDATE. Si algo aquí
@@ -723,14 +803,17 @@ def ejecutar(payload: dict) -> dict:
             "periodos_por_anio": round(float(periodos_por_anio), 2),
             "referencia": extras.comparar_con_referencia(retorno_neto_eval, precios_eval, costo_entrada, periodos_por_anio),
             "regimen": extras.describir_regimen(precios_eval, periodos_por_anio),
-            "sensibilidad_costos": extras.sensibilidad_costos(retorno_neto_eval, pesos_eval, costo_pct + slippage_pct, periodos_por_anio),
-            "misma_exposicion": extras.comparar_misma_exposicion(retorno_neto_eval, precios_eval, pesos_eval, periodos_por_anio),
+            "sensibilidad_costos": extras.sensibilidad_costos(retorno_neto_eval, pesos_eval, costo_pct + slippage_pct, periodos_por_anio, nocturna=nocturna),
+            "misma_exposicion": extras.comparar_misma_exposicion(retorno_neto_eval, precios_eval, pesos_eval, periodos_por_anio, retornos_propios=retornos_diarios_eval if nocturna else None),
             "version_backtest": extras.VERSION_BACKTEST,
             "prueba_futuro": prueba_futuro,
             "huella_datos": extras.huella_datos(precios_eval),
             "huella_codigo": extras.huella_codigo(codigo_senal, codigo_comparacion),
         }
-        series = extras.empaquetar_series(retorno_neto_eval, precios_eval, pesos_eval.reindex(retorno_neto_eval.index), costo_entrada)
+        pesos_serie = pesos_eval.reindex(retorno_neto_eval.index)
+        if pesos_serie.shape[1] > 300:
+            pesos_serie = pesos_serie.loc[:, (pesos_serie != 0).any()]
+        series = extras.empaquetar_series(retorno_neto_eval, precios_eval, pesos_serie, costo_entrada)
     except Exception as e:
         paralelas["error_mediciones_paralelas"] = str(e)
 
