@@ -18,6 +18,7 @@ import {
   crearHipotesis,
   crearExperimento,
   listObservaciones,
+  anularObservacion,
   obtenerExperimentoCompletoPorId,
   listConfirmacionesOos,
   obtenerPaperDeploymentPorId,
@@ -390,6 +391,14 @@ export async function POST(request) {
       });
     }
     return NextResponse.json({ ok: true, hipotesis: hipotesis.codigo, experimentoId: experimento.id });
+  }
+
+  if (body.anularObservacion) {
+    const { id, motivo } = body.anularObservacion;
+    const anulada = motivo ? await anularObservacion(Number(id)) : null;
+    if (!anulada) return NextResponse.json({ error: "Falta el motivo, o no hay una observación activa con ese id." }, { status: 400 });
+    await registrarAprendizaje({ sessionId: null, hypothesisId: anulada.hypothesis_id, tipo: "nota", contenido: `Observación anulada: ${motivo}` });
+    return NextResponse.json({ ok: true });
   }
 
   if (body.corregirCodigo) {
