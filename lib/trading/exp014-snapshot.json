@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-31T14:50:08.968830+00:00",
+  "generatedAt": "2026-12-31T17:24:25.668512+00:00",
   "cuenta": "eToro demo",
   "resumen": {
     "capitalInicialTotalUSD": 1494.75,
-    "equityActualTotalUSD": 1424.3,
-    "retornoTotalPct": -4.71,
+    "equityActualTotalUSD": 1416.36,
+    "retornoTotalPct": -5.24,
     "totalAbiertas": 39,
     "totalCerradas": 13,
     "fxMXNPorUSD": 20.07,
-    "equityActualTotalMXN": 28586,
+    "equityActualTotalMXN": 28427,
     "capitalInicialTotalMXN": 30000,
-    "pnlTotalUSD": -70.45,
-    "pnlTotalMXN": -1414,
-    "pnlDiaUSD": 17.37,
-    "pnlDiaMXN": 349,
+    "pnlTotalUSD": -78.39,
+    "pnlTotalMXN": -1573,
+    "pnlDiaUSD": 9.43,
+    "pnlDiaMXN": 189,
     "cierreAnteriorUSD": 1406.93,
     "invertidoUSD": 1193.41,
     "invertidoMXN": 23952,
     "pnlRealizadoUSD": -15.31,
     "pnlRealizadoMXN": -307,
-    "pnlNoRealizadoUSD": -6.58,
+    "pnlNoRealizadoUSD": -14.52,
     "efectivoUSD": 237.47,
     "historial": [
       {
@@ -56,7 +56,7 @@
       },
       {
         "fecha": "2026-12-31",
-        "equityUSD": 1424.3
+        "equityUSD": 1416.36
       }
     ]
   },
@@ -67,11 +67,11 @@
       "descripcion": "Cartera diaria: compra al cierre con todo el efectivo disponible repartido entre las señales del día; recálculo y venta de lo que ya no califica cada viernes al cierre. Stop ATR(14)×2 que nunca retrocede, recalculado 3 veces al día.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 436.94,
-      "retornoPct": -12.31,
+      "equityActualUSD": 433.72,
+      "retornoPct": -12.95,
       "cash": 28.24,
       "invertidoUSD": 433.88,
-      "pnlNoRealizadoUSD": -25.18,
+      "pnlNoRealizadoUSD": -28.4,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 31,
       "posiciones": [
@@ -80,10 +80,10 @@
           "nombre": "Arbor Realty Trust Inc",
           "units": 40.286199,
           "openRate": 0.8243,
-          "currentRate": 0.7493,
+          "currentRate": 0.7309,
           "invertido": 33.21,
-          "pnl": -3.02,
-          "pnlPct": -9.09,
+          "pnl": -3.76,
+          "pnlPct": -11.32,
           "stopLossRate": 0.6975
         },
         {
@@ -91,10 +91,10 @@
           "nombre": "Gibraltar Industries Inc",
           "units": 1.280154,
           "openRate": 25.91,
-          "currentRate": 22.6,
+          "currentRate": 22.9,
           "invertido": 33.17,
-          "pnl": -4.24,
-          "pnlPct": -12.78,
+          "pnl": -3.85,
+          "pnlPct": -11.6,
           "stopLossRate": 22.5307
         },
         {
@@ -102,10 +102,10 @@
           "nombre": "Photronics Inc",
           "units": 1.68715,
           "openRate": 19.65,
-          "currentRate": 19.18,
+          "currentRate": 18.85,
           "invertido": 33.15,
-          "pnl": -0.79,
-          "pnlPct": -2.38,
+          "pnl": -1.35,
+          "pnlPct": -4.07,
           "stopLossRate": 18.446
         },
         {
@@ -113,10 +113,10 @@
           "nombre": "Dream Finders Homes Inc",
           "units": 4.807525,
           "openRate": 6.89,
-          "currentRate": 5.62,
+          "currentRate": 5.68,
           "invertido": 33.12,
-          "pnl": -6.11,
-          "pnlPct": -18.44,
+          "pnl": -5.82,
+          "pnlPct": -17.57,
           "stopLossRate": 5.4329
         },
         {
@@ -124,10 +124,10 @@
           "nombre": "Marathon Digital Holdings Inc.",
           "units": 6.935281,
           "openRate": 4.76,
-          "currentRate": 4.52,
+          "currentRate": 4.37,
           "invertido": 33.01,
-          "pnl": -1.66,
-          "pnlPct": -5.02,
+          "pnl": -2.7,
+          "pnlPct": -8.17,
           "stopLossRate": 4.18
         },
         {
@@ -135,10 +135,10 @@
           "nombre": "Applied Materials Inc",
           "units": 0.033865,
           "openRate": 297.61,
-          "currentRate": 287.6,
+          "currentRate": 284.68,
           "invertido": 10.08,
-          "pnl": -0.34,
-          "pnlPct": -3.37,
+          "pnl": -0.44,
+          "pnlPct": -4.36,
           "stopLossRate": 264.866
         },
         {
@@ -146,10 +146,10 @@
           "nombre": "Lam Research Corp",
           "units": 0.05561,
           "openRate": 181.25,
-          "currentRate": 173.7,
+          "currentRate": 171.57,
           "invertido": 10.08,
-          "pnl": -0.42,
-          "pnlPct": -4.16,
+          "pnl": -0.54,
+          "pnlPct": -5.35,
           "stopLossRate": 160.698
         },
         {
@@ -157,10 +157,10 @@
           "nombre": "Micron Technology, Inc.",
           "units": 0.01417,
           "openRate": 711.34,
-          "currentRate": 688.38,
+          "currentRate": 682.2,
           "invertido": 10.08,
-          "pnl": -0.33,
-          "pnlPct": -3.27,
+          "pnl": -0.41,
+          "pnlPct": -4.06,
           "stopLossRate": 614.63
         },
         {
@@ -168,10 +168,10 @@
           "nombre": "Sandisk Corp/DE",
           "units": 0.117086,
           "openRate": 86.05,
-          "currentRate": 85.51,
+          "currentRate": 84.02,
           "invertido": 10.08,
-          "pnl": -0.06,
-          "pnlPct": -0.59,
+          "pnl": -0.24,
+          "pnlPct": -2.38,
           "stopLossRate": 74.0567
         },
         {
@@ -179,10 +179,10 @@
           "nombre": "Teradyne Inc",
           "units": 0.045753,
           "openRate": 220.3,
-          "currentRate": 215.57,
+          "currentRate": 213.43,
           "invertido": 10.08,
-          "pnl": -0.22,
-          "pnlPct": -2.18,
+          "pnl": -0.31,
+          "pnlPct": -3.07,
           "stopLossRate": 191.94
         },
         {
@@ -190,10 +190,10 @@
           "nombre": "Formfactor Inc",
           "units": 0.137686,
           "openRate": 73.18,
-          "currentRate": 69.67,
+          "currentRate": 69.27,
           "invertido": 10.08,
-          "pnl": -0.48,
-          "pnlPct": -4.76,
+          "pnl": -0.54,
+          "pnlPct": -5.35,
           "stopLossRate": 63.01
         },
         {
@@ -201,10 +201,10 @@
           "nombre": "MaxLinear Inc",
           "units": 0.222565,
           "openRate": 45.27,
-          "currentRate": 43.32,
+          "currentRate": 43.22,
           "invertido": 10.08,
-          "pnl": -0.43,
-          "pnlPct": -4.26,
+          "pnl": -0.46,
+          "pnlPct": -4.56,
           "stopLossRate": 37.9929
         },
         {
@@ -212,10 +212,10 @@
           "nombre": "Onto Innovation Inc",
           "units": 0.060943,
           "openRate": 165.3,
-          "currentRate": 165.58,
+          "currentRate": 162.86,
           "invertido": 10.07,
-          "pnl": 0.02,
-          "pnlPct": 0.2,
+          "pnl": -0.15,
+          "pnlPct": -1.48,
           "stopLossRate": 148.3702
         },
         {
@@ -223,10 +223,10 @@
           "nombre": "Penguin Solutions Inc",
           "units": 0.265402,
           "openRate": 37.95,
-          "currentRate": 36.56,
+          "currentRate": 35.99,
           "invertido": 10.07,
-          "pnl": -0.37,
-          "pnlPct": -3.67,
+          "pnl": -0.52,
+          "pnlPct": -5.16,
           "stopLossRate": 32.9359
         },
         {
@@ -234,10 +234,10 @@
           "nombre": "Amkor Technology Inc",
           "units": 0.333885,
           "openRate": 30.15,
-          "currentRate": 29.34,
+          "currentRate": 29.08,
           "invertido": 10.07,
-          "pnl": -0.27,
-          "pnlPct": -2.68,
+          "pnl": -0.36,
+          "pnlPct": -3.57,
           "stopLossRate": 26.9893
         },
         {
@@ -245,10 +245,10 @@
           "nombre": "Ichor Holdings Ltd",
           "units": 0.37127,
           "openRate": 27.13,
-          "currentRate": 25.89,
+          "currentRate": 26.0,
           "invertido": 10.07,
-          "pnl": -0.46,
-          "pnlPct": -4.56,
+          "pnl": -0.42,
+          "pnlPct": -4.17,
           "stopLossRate": 23.0871
         },
         {
@@ -256,10 +256,10 @@
           "nombre": "ACM Research Inc",
           "units": 0.273689,
           "openRate": 36.81,
-          "currentRate": 34.61,
+          "currentRate": 34.17,
           "invertido": 10.07,
-          "pnl": -0.6,
-          "pnlPct": -5.95,
+          "pnl": -0.72,
+          "pnlPct": -7.14,
           "stopLossRate": 31.8389
         },
         {
@@ -267,10 +267,10 @@
           "nombre": "SiTime Corporation",
           "units": 0.066446,
           "openRate": 151.5,
-          "currentRate": 148.8,
+          "currentRate": 148.23,
           "invertido": 10.07,
-          "pnl": -0.18,
-          "pnlPct": -1.78,
+          "pnl": -0.22,
+          "pnlPct": -2.18,
           "stopLossRate": 131.1736
         },
         {
@@ -278,10 +278,10 @@
           "nombre": "Semtech Corp.",
           "units": 0.093506,
           "openRate": 107.7,
-          "currentRate": 105.43,
+          "currentRate": 105.65,
           "invertido": 10.07,
-          "pnl": -0.21,
-          "pnlPct": -2.08,
+          "pnl": -0.19,
+          "pnlPct": -1.88,
           "stopLossRate": 93.185
         },
         {
@@ -289,10 +289,10 @@
           "nombre": "Cohu Inc",
           "units": 0.258594,
           "openRate": 38.94,
-          "currentRate": 37.03,
+          "currentRate": 36.91,
           "invertido": 10.07,
-          "pnl": -0.49,
-          "pnlPct": -4.86,
+          "pnl": -0.52,
+          "pnlPct": -5.16,
           "stopLossRate": 33.8279
         },
         {
@@ -300,10 +300,10 @@
           "nombre": "Centrus Energy Corp",
           "units": 0.129896,
           "openRate": 77.3,
-          "currentRate": 75.25,
+          "currentRate": 74.27,
           "invertido": 10.04,
-          "pnl": -0.27,
-          "pnlPct": -2.68,
+          "pnl": -0.39,
+          "pnlPct": -3.88,
           "stopLossRate": 68.3514
         },
         {
@@ -311,10 +311,10 @@
           "nombre": "Axcelis Technologies Inc.",
           "units": 0.1009,
           "openRate": 99.5,
-          "currentRate": 93.05,
+          "currentRate": 93.28,
           "invertido": 10.04,
-          "pnl": -0.65,
-          "pnlPct": -6.47,
+          "pnl": -0.63,
+          "pnlPct": -6.27,
           "stopLossRate": 84.6757
         },
         {
@@ -322,10 +322,10 @@
           "nombre": "Quidel Corp",
           "units": 1.247524,
           "openRate": 8.05,
-          "currentRate": 7.55,
+          "currentRate": 7.66,
           "invertido": 10.04,
-          "pnl": -0.62,
-          "pnlPct": -6.17,
+          "pnl": -0.49,
+          "pnlPct": -4.88,
           "stopLossRate": 6.4148
         },
         {
@@ -333,10 +333,10 @@
           "nombre": "MKS Instruments Inc",
           "units": 0.053333,
           "openRate": 188.0,
-          "currentRate": 185.15,
+          "currentRate": 183.83,
           "invertido": 10.03,
-          "pnl": -0.15,
-          "pnlPct": -1.49,
+          "pnl": -0.22,
+          "pnlPct": -2.19,
           "stopLossRate": 169.7057
         },
         {
@@ -344,10 +344,10 @@
           "nombre": "Ultra Clean Holdings Inc.",
           "units": 0.275409,
           "openRate": 36.4,
-          "currentRate": 34.13,
+          "currentRate": 33.97,
           "invertido": 10.02,
-          "pnl": -0.63,
-          "pnlPct": -6.28,
+          "pnl": -0.67,
+          "pnlPct": -6.68,
           "stopLossRate": 30.7729
         },
         {
@@ -355,10 +355,10 @@
           "nombre": "Kulicke and Soffa Industries Inc.",
           "units": 0.172898,
           "openRate": 57.9,
-          "currentRate": 53.84,
+          "currentRate": 53.73,
           "invertido": 10.01,
-          "pnl": -0.7,
-          "pnlPct": -6.99,
+          "pnl": -0.72,
+          "pnlPct": -7.19,
           "stopLossRate": 49.7986
         },
         {
@@ -366,10 +366,10 @@
           "nombre": "ZoomInfo Technologies Inc",
           "units": 3.952941,
           "openRate": 2.53,
-          "currentRate": 2.42,
+          "currentRate": 2.43,
           "invertido": 10.0,
-          "pnl": -0.43,
-          "pnlPct": -4.3,
+          "pnl": -0.4,
+          "pnlPct": -4.0,
           "stopLossRate": 2.19
         },
         {
@@ -377,10 +377,10 @@
           "nombre": "Macom Technology Solutions",
           "units": 0.042893,
           "openRate": 231.0,
-          "currentRate": 224.72,
+          "currentRate": 224.37,
           "invertido": 9.91,
-          "pnl": -0.27,
-          "pnlPct": -2.72,
+          "pnl": -0.28,
+          "pnlPct": -2.82,
           "stopLossRate": 203.0471
         },
         {
@@ -399,10 +399,10 @@
           "nombre": "Quanex Building Products Corporation",
           "units": 0.886437,
           "openRate": 15.38,
-          "currentRate": 14.9,
+          "currentRate": 14.84,
           "invertido": 13.63,
-          "pnl": -0.43,
-          "pnlPct": -3.15,
+          "pnl": -0.48,
+          "pnlPct": -3.52,
           "stopLossRate": 13.24
         },
         {
@@ -410,10 +410,10 @@
           "nombre": "Whirlpool Corp",
           "units": 0.687814,
           "openRate": 19.84,
-          "currentRate": 19.55,
+          "currentRate": 19.21,
           "invertido": 13.65,
-          "pnl": -0.2,
-          "pnlPct": -1.46,
+          "pnl": -0.43,
+          "pnlPct": -3.15,
           "stopLossRate": 16.98
         }
       ]
@@ -424,11 +424,11 @@
       "descripcion": "Cohorte semanal de 3 ventas en corto (4 filtros mecánicos, peor rendimiento a 126 sesiones vs. SPY). Entra el lunes, sale el viernes al cierre (jueves si es feriado). Stop del lado alcista que solo baja.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 494.91,
-      "retornoPct": -0.67,
+      "equityActualUSD": 494.38,
+      "retornoPct": -0.78,
       "cash": 0.01,
       "invertidoUSD": 479.98,
-      "pnlNoRealizadoUSD": 14.92,
+      "pnlNoRealizadoUSD": 14.39,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 3,
       "posiciones": [
@@ -437,10 +437,10 @@
           "nombre": "Green Brick Partners Inc",
           "units": 3.283398,
           "openRate": 48.73,
-          "currentRate": 45.96,
+          "currentRate": 46.11,
           "invertido": 160.0,
-          "pnl": 9.1,
-          "pnlPct": 5.69,
+          "pnl": 8.6,
+          "pnlPct": 5.38,
           "stopLossRate": 50.06,
           "direccion": "corto"
         },
@@ -449,10 +449,10 @@
           "nombre": "Hub Group Inc",
           "units": 8.606777,
           "openRate": 18.59,
-          "currentRate": 18.2,
+          "currentRate": 18.11,
           "invertido": 159.99,
-          "pnl": 3.36,
-          "pnlPct": 2.11,
+          "pnl": 4.13,
+          "pnlPct": 2.59,
           "stopLossRate": 19.68,
           "direccion": "corto"
         },
@@ -461,10 +461,10 @@
           "nombre": "KB Home",
           "units": 4.039383,
           "openRate": 39.61,
-          "currentRate": 39.0,
+          "currentRate": 39.2,
           "invertido": 159.99,
-          "pnl": 2.46,
-          "pnlPct": 1.54,
+          "pnl": 1.66,
+          "pnlPct": 1.04,
           "stopLossRate": 41.9,
           "direccion": "corto"
         }
@@ -476,11 +476,11 @@
       "descripcion": "Tres sub-estrategias: B Trend Following 40%, C Momentum Breakout 20%, D Mean Reversion RSI(2) 40%. Entradas y salidas diarias por señal; stops trailing que solo suben.",
       "estado": "activa",
       "capitalInicialUSD": 498.25,
-      "equityActualUSD": 492.45,
-      "retornoPct": -1.16,
+      "equityActualUSD": 488.26,
+      "retornoPct": -2.01,
       "cash": 209.22,
       "invertidoUSD": 279.55,
-      "pnlNoRealizadoUSD": 3.68,
+      "pnlNoRealizadoUSD": -0.51,
       "comisionesPagadasUSD": null,
       "posicionesAbiertas": 5,
       "posiciones": [
@@ -489,10 +489,10 @@
           "nombre": "Walt Disney",
           "units": 0.581093,
           "openRate": 129.44,
-          "currentRate": 134.11,
+          "currentRate": 132.36,
           "invertido": 75.22,
-          "pnl": 2.71,
-          "pnlPct": 3.61,
+          "pnl": 1.7,
+          "pnlPct": 2.27,
           "stopLossRate": 129.56
         },
         {
@@ -500,10 +500,10 @@
           "nombre": "Palantir Technologies Inc.",
           "units": 0.326641,
           "openRate": 208.4,
-          "currentRate": 212.75,
+          "currentRate": 208.3,
           "invertido": 68.07,
-          "pnl": 1.42,
-          "pnlPct": 2.09,
+          "pnl": -0.03,
+          "pnlPct": -0.04,
           "stopLossRate": 200.26
         },
         {
@@ -511,10 +511,10 @@
           "nombre": "Amazon.com Inc",
           "units": 0.213718,
           "openRate": 268.08,
-          "currentRate": 269.23,
+          "currentRate": 268.14,
           "invertido": 57.29,
-          "pnl": 0.25,
-          "pnlPct": 0.44,
+          "pnl": 0.01,
+          "pnlPct": 0.02,
           "stopLossRate": 259.51
         },
         {
@@ -522,10 +522,10 @@
           "nombre": "Emerson Electric Co",
           "units": 0.330717,
           "openRate": 162.9,
-          "currentRate": 161.07,
+          "currentRate": 159.14,
           "invertido": 53.87,
-          "pnl": -0.61,
-          "pnlPct": -1.13,
+          "pnl": -1.24,
+          "pnlPct": -2.3,
           "stopLossRate": 155.6
         },
         {
@@ -533,10 +533,10 @@
           "nombre": "Okta Inc",
           "units": 0.097951,
           "openRate": 256.22,
-          "currentRate": 255.29,
+          "currentRate": 246.5,
           "invertido": 25.1,
-          "pnl": -0.09,
-          "pnlPct": -0.35,
+          "pnl": -0.95,
+          "pnlPct": -3.78,
           "stopLossRate": 234.03
         }
       ]
