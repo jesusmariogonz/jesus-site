@@ -25,7 +25,9 @@ import pandas as pd
 
 # 2.1: trades/profit factor alineados con el retorno de cartera y prueba de
 # mirar al futuro.
-VERSION_BACKTEST = "2.1"
+VERSION_BACKTEST = "2.2"
+# Costo total por operación (comisión + deslizamiento) para la sensibilidad.
+COSTOS_SENSIBILIDAD = (0.0005, 0.0015, 0.0025)
 # Tope por serie comprimida: una señal que cambia a diario sobre 100
 # activos puede pesar varios MB; se omiten las posiciones antes que
 # arriesgar la escritura del resultado completo.
@@ -83,6 +85,38 @@ def comparar_con_referencia(estrategia: pd.Series, precios: pd.DataFrame, costo:
         "alfa_anualizada": round(float((estrategia.mean() - beta * referencia.mean()) * periodos_por_anio), 4),
         "exceso_sharpe": round(mia["sharpe"] - ref["sharpe"], 4),
         "ratio_informacion": round(float(diferencia.mean() / desv_dif * math.sqrt(periodos_por_anio)), 4) if desv_dif > 0 else 0.0,
+    }
+
+
+def sensibilidad_costos(retorno_neto: pd.Series, pesos: pd.DataFrame, costo_usado: float,
+                        periodos_por_anio: float) -> list:
+    """La misma estrategia con otros costos: mismos pesos, solo cambia lo que
+    se paga por cada cambio de posición."""
+    cambio = pesos.diff().abs().sum(axis=1).reindex(retorno_neto.index).fillna(0.0)
+    return [
+        {"costo": c, **_resumen(retorno_neto + cambio * (costo_usado - c), periodos_por_anio)}
+        for c in COSTOS_SENSIBILIDAD
+    ]
+
+
+def comparar_misma_exposicion(estrategia: pd.Series, precios: pd.DataFrame, pesos: pd.DataFrame,
+                              periodos_por_anio: float) -> dict | None:
+    """El mercado (el universo, equiponderado) solo cuando la estrategia está
+    invertida y en la misma proporción, sin costos. Separa lo que aporta
+    elegir activos y posiciones de lo que aporta simplemente estar dentro."""
+    mercado, n = retornos_comprar_y_mantener(precios, 0.0)
+    if n == 0:
+        return None
+    expuesto = pesos.sum(axis=1).shift(1).reindex(estrategia.index).fillna(0.0)
+    igualado = mercado.reindex(estrategia.index).fillna(0.0) * expuesto
+    ref = _resumen(igualado, periodos_por_anio)
+    mia = _resumen(estrategia, periodos_por_anio)
+    return {
+        **ref,
+        "exposicion_neta_media": round(float(expuesto.mean()), 4),
+        "exposicion_bruta_media": round(float(pesos.abs().sum(axis=1).mean()), 4),
+        "exceso_sharpe": round(mia["sharpe"] - ref["sharpe"], 4),
+        "exceso_cagr": round(mia["cagr"] - ref["cagr"], 4),
     }
 
 

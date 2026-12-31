@@ -723,6 +723,8 @@ def ejecutar(payload: dict) -> dict:
             "periodos_por_anio": round(float(periodos_por_anio), 2),
             "referencia": extras.comparar_con_referencia(retorno_neto_eval, precios_eval, costo_entrada, periodos_por_anio),
             "regimen": extras.describir_regimen(precios_eval, periodos_por_anio),
+            "sensibilidad_costos": extras.sensibilidad_costos(retorno_neto_eval, pesos_eval, costo_pct + slippage_pct, periodos_por_anio),
+            "misma_exposicion": extras.comparar_misma_exposicion(retorno_neto_eval, precios_eval, pesos_eval, periodos_por_anio),
             "version_backtest": extras.VERSION_BACKTEST,
             "prueba_futuro": prueba_futuro,
             "huella_datos": extras.huella_datos(precios_eval),
