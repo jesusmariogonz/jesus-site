@@ -8,7 +8,7 @@ tags:
   - Cuba
   - Fed
   - cierre de año
-resumen: 'Wall Street llega a la última sesión del año tras tres días consecutivos de pérdidas y con el S&P 500 avanzando cerca de 8-9% en 2026. La crisis con Cuba no registró nueva escalada confirmada en las últimas 24 horas, aunque Reino Unido y Francia se negaron a respaldar los ataques de Estados Unidos en el Consejo de Seguridad de la ONU.'
+resumen: 'Wall Street cerró el año con una cuarta sesión consecutiva de pérdidas, dejando al S&P 500 con un avance de 6.14% en 2026, su ganancia anual más modesta en varios años. La ley de controles de exportación de chips a China entra en vigor mañana sin firma presidencial, mientras China extendió su propia suspensión de controles a tierras raras hasta enero de 2027.'
 imagen: /blog/portadas/mercados-hoy-fija.jpg
 ---
 
@@ -16,31 +16,31 @@ imagen: /blog/portadas/mercados-hoy-fija.jpg
 
 | Activo | Nivel | Cambio |
 |---|---|---|
-| S&P 500 | 7,331.44 | -0.84% |
-| Nasdaq Composite | 24,729.82 | -0.83% |
-| Russell 2000 | 2,645.17 | -1.53% |
-| Dow Jones | 49,962.51 | -0.98% |
-| VIX | 16.87 | — |
-| S&P/BMV IPC | — | — |
+| S&P 500 | 7,265.61 | -0.90% |
+| Nasdaq Composite | 24,493.17 | -0.96% |
+| Russell 2000 | 2,621.44 | -0.90% |
+| Dow Jones | 49,520.78 | -0.88% |
+| VIX | 17.70 | +5.23% |
+| S&P/BMV IPC | 70,550.29 | -0.11% |
 | USD/MXN | 20.0146 | — |
-| US 10Y | 5.06% | — |
+| US 10Y | 5.20% | +0.14 |
 | WTI | — | — |
 
-Niveles del cierre de ayer miércoles 30 de diciembre, confirmados en la edición de la tarde de esta serie. No logramos confirmar el cierre del S&P/BMV IPC ni del petróleo WTI de ayer con una fuente limpia, ni el cierre de mercados asiáticos o el nivel de futuros de Estados Unidos para la apertura de hoy —ver "Pendientes de esta edición".
+Niveles del cierre de hoy, jueves 31 de diciembre —la última sesión del año—, confirmados en la tabla histórica de Yahoo Finance. El USD/MXN corresponde al último cierre confirmado (ayer miércoles); el petróleo WTI de hoy no se pudo confirmar con una fuente libre de inconsistencias internas.
 
 ## Market Regime
 
-Wall Street llega a la última sesión del año, hoy jueves 31 de diciembre, tras tres sesiones consecutivas de pérdidas que llevaron al Russell 2000 a caer 1.53% ayer y al VIX a subir a 16.87, su nivel más alto en semanas. El Treasury a 10 años se mantuvo en 5.06%. Pese a esa racha reciente, el S&P 500 avanza alrededor de 8-9% en lo que va de 2026, frente a un 16.4% en 2025 —un año de rendimiento positivo pero más modesto que el anterior—, con energía como el sector más destacado del año (cerca de +42% acumulado a noviembre, según una fuente de mercado, pese a una caída de 11.3% en ese mismo mes). La crisis con Cuba no registró, hasta donde pudimos confirmar, una nueva escalada en las últimas 24 horas; la novedad más reciente es que Reino Unido y Francia se negaron a respaldar los ataques de Estados Unidos en el Consejo de Seguridad de la ONU, una ruptura inusual dentro de la OTAN. No logramos confirmar el cierre de mercados asiáticos de hoy ni el nivel de futuros de Estados Unidos para la apertura.
+Wall Street cerró el año con una cuarta sesión consecutiva de pérdidas: el S&P 500 cayó 0.90%, el Nasdaq 0.96%, el Russell 2000 0.90% y el Dow Jones 0.88%, mientras el VIX subió a 17.70 y el Treasury a 10 años saltó a 5.20%, su nivel más alto en semanas. Con ese cierre, el S&P 500 termina 2026 con un avance de 6.14% frente al cierre de 2025 (6,845.50 puntos), un rendimiento anual bastante más modesto que el 16.4% de 2025 —el índice llegó a tocar un máximo histórico de cierre de 7,818.93 el 6 de octubre, antes de una corrección en noviembre y una recuperación parcial que los últimos días de diciembre volvieron a erosionar—. El Nasdaq Composite cierra el año con un avance de 5.38%. No encontramos, con fecha de hoy ni de esta noche, ninguna novedad nueva en la crisis con Cuba; lo último confirmado sigue siendo la sesión de emergencia del Consejo de Seguridad de la ONU del martes, que cerró sin votación ni sanciones contra Estados Unidos, con Reino Unido y Francia cuestionando la base legal del ataque.
 
-Trend → ↓ (tres sesiones consecutivas de pérdidas, aunque el año cierra en terreno positivo) · Breadth → ↓ · Momentum → ↓ · Volatility → ↑ (VIX en su nivel más alto en semanas) · Rates → → (10 años en 5.06%) · USD → ↓ (el peso se deprecia, a 20.0146)
+Trend → ↓ (cuarta sesión consecutiva de pérdidas, cierra el año con la ganancia más modesta en varios años) · Breadth → ↓ · Momentum → ↓ · Volatility → ↑ (VIX sube a 17.70) · Rates → ↑ (10 años salta a 5.20%, su nivel más alto en semanas) · USD → ↓ (el peso se mantiene depreciado, cerca de 20 por dólar)
 
 ## Qué importó hoy
 
-**Wall Street cierra el año con tres sesiones consecutivas de pérdidas, pero con un 2026 que termina en terreno positivo para el S&P 500, de alrededor de 8-9%.** Es un rendimiento anual más modesto que el 16.4% de 2025, con energía como el sector más destacado del año pese a una caída de 11.3% en noviembre. No hay todavía un resumen oficial de cierre de año, ya que la sesión de hoy sigue en curso. Horizonte: Long Term.
+**Wall Street cierra 2026 con un avance de 6.14% en el S&P 500, su ganancia anual más modesta en varios años, tras una racha de cuatro sesiones consecutivas de pérdidas para cerrar diciembre.** El índice llegó a estar cerca de 8.6% de ganancia anual apenas una semana antes, el 24 de diciembre; la caída de los últimos días de diciembre recortó esa ganancia a poco más de 6%. El Nasdaq Composite cierra el año con 5.38%. Horizonte: Long Term.
 
-**La crisis diplomática con Cuba sumó un frente inusual: Reino Unido y Francia se negaron a respaldar los ataques de Estados Unidos del lunes en el Consejo de Seguridad de la ONU.** Es una ruptura poco común dentro de la alianza occidental. El Departamento de Estado de Estados Unidos elevó su alerta de viaje a Cuba y American Airlines suspendió vuelos a la isla hasta después de Año Nuevo; no encontramos, en las últimas 24 horas, una nueva escalada militar ni una respuesta cubana adicional a la ruptura de relaciones diplomáticas del martes. Horizonte: Position.
+**El Treasury a 10 años saltó a 5.20% hoy, su nivel más alto en semanas, en la última sesión del año.** No encontramos un catalizador macro específico que explique el salto; coincide con el cierre de año y la proximidad de la entrada en vigor, mañana, de la ley de controles de exportación de chips a China. Horizonte: Position.
 
-**El estatus de la suspensión china de controles de exportación a tierras raras, que según registros previos vencía el 10 de noviembre, sigue sin resolución confirmada en las fuentes consultadas.** No logramos encontrar si China la extendió o la dejó vencer; es una pregunta abierta que vale la pena resolver en próximas ediciones, en el contexto de la ley de controles de exportación de chips a China que entra en vigor el 1 de enero. Horizonte: Position.
+**La ley de controles de exportación de chips a China entra en vigor mañana, 1 de enero, sin firma presidencial activa: el presidente optó por no firmarla ni vetarla, dejándola convertirse en ley por inacción.** Por separado, China extendió su propia suspensión de controles de exportación a tierras raras —que originalmente vencía el 10 de noviembre— hasta enero de 2027, aunque los requisitos de licencia para tierras raras medias y pesadas vigentes desde abril de 2025 no forman parte de esa suspensión y se mantienen. Horizonte: Position.
 
 ## Macro
 
@@ -48,30 +48,30 @@ No hay ningún dato macro relevante confirmado para hoy, jueves 31 de diciembre,
 
 ## Tasas y bonos
 
-El Treasury a 10 años se mantuvo ayer en 5.06%. El mercado de bonos cierra hoy de forma anticipada, a las 2:00pm ET, según la recomendación de SIFMA para el último día del año; las acciones operan en horario regular.
+El Treasury a 10 años saltó hoy a 5.20%, su nivel más alto en semanas, en la última sesión del año; el mercado de bonos cerró de forma anticipada, a las 2:00pm ET.
 
 ## FX y commodities
 
-El peso mexicano se depreció ayer a 20.0146 por dólar. No logramos confirmar el cierre del petróleo WTI de ayer miércoles con una fuente limpia; la última referencia confiable disponible es la del martes 29 (cuarta caída consecutiva ese día).
+El peso mexicano se mantiene depreciado, cerca de 20.01 por dólar. No logramos confirmar el cierre del petróleo WTI de hoy con una fuente libre de inconsistencias internas.
 
 ## Sectores
 
-No logramos confirmar el desempeño sectorial detallado de la sesión de ayer.
+No logramos confirmar el desempeño sectorial detallado de la sesión de hoy.
 
 ## Swing
 
-- **Cuarta sesión consecutiva de pérdidas, a confirmar hoy:** WATCH. Wall Street lleva tres días cayendo en la última semana del año; conviene ver si la última sesión del año revierte el patrón o lo extiende.
-- **Crisis con Cuba, ahora con fractura diplomática dentro de la OTAN:** EVENT RISK. La negativa de Reino Unido y Francia a respaldar los ataques en el Consejo de Seguridad de la ONU añade una dimensión diplomática que no estaba presente en los primeros días de la crisis.
+- **Cuarto día consecutivo de pérdidas, para cerrar el año:** WATCH. La racha de cuatro sesiones llevó al S&P 500 a recortar su ganancia anual de cerca de 8.6% (24 de diciembre) a 6.14% al cierre del año; conviene ver cómo arranca enero.
+- **Crisis con Cuba, sin novedad confirmada desde el martes:** EVENT RISK. La sesión de emergencia del Consejo de Seguridad de la ONU cerró sin sanciones; no hay escalada adicional confirmada, pero la fractura diplomática con Reino Unido y Francia sigue abierta.
 
 ## Position
 
 - **Trayectoria de tasas de la Fed hacia 2027:** tesis fundamental: las minutas de la Fed, publicadas ayer, mostraron que casi todos los participantes ven más alzas probables en 2027. Catalizador: la próxima decisión, el 26-27 de enero.
-- **Controles de exportación de chips a China y tierras raras:** tesis fundamental: la ley entra en vigor mañana, 1 de enero, sin firma presidencial; el estatus de la suspensión china de controles a tierras raras sigue sin resolución confirmada.
+- **Controles de exportación de chips a China y tierras raras:** tesis fundamental: la ley entra en vigor mañana, 1 de enero, sin firma presidencial activa; China, por su parte, extendió su suspensión de controles a tierras raras hasta enero de 2027, aunque los requisitos de licencia de abril 2025 para tierras raras medias y pesadas se mantienen vigentes.
 - **Tensión geopolítica con Cuba:** tesis fundamental: la negativa de aliados de Estados Unidos a respaldar los ataques en la ONU abre una dimensión diplomática nueva, más allá del impacto inicial en mercados.
 
 ## Long Term
 
-El S&P 500 cierra 2026 con un avance aproximado de 8-9%, más modesto que el 16.4% de 2025, en un año marcado por la fortaleza del sector energético y una volatilidad creciente hacia el cierre por la crisis con Cuba y la disputa de controles de exportación con China. La trayectoria de tasas de la Fed hacia 2027 y esa disputa comercial siguen siendo los hilos de fondo más relevantes de cara al nuevo año.
+El S&P 500 cierra 2026 con un avance de 6.14%, más modesto que el 16.4% de 2025, en un año que tocó un máximo histórico en octubre antes de una corrección en noviembre y una volatilidad creciente hacia el cierre por la crisis con Cuba y la disputa de controles de exportación con China. La trayectoria de tasas de la Fed hacia 2027 y esa disputa comercial siguen siendo los hilos de fondo más relevantes de cara al nuevo año.
 
 ## Earnings y calendario
 
@@ -80,18 +80,17 @@ No encontramos confirmado ningún reporte de resultados de empresa grande o líd
 ## Riesgos
 
 - Que Cuba responda militarmente, escalando más allá de la ruptura diplomática y la fractura en la ONU.
-- Que la entrada en vigor de la ley de chips mañana coincida con una represalia china concreta, cuyo estatus de tierras raras sigue sin resolución confirmada.
-- Que la racha de pérdidas se extienda a una cuarta sesión en el último día del año.
+- Que la entrada en vigor de la ley de chips mañana coincida con una represalia china concreta, pese a la extensión de su suspensión de tierras raras.
+- Que el salto del Treasury a 10 años a 5.20% hoy sea el inicio de una presión de tasas más sostenida en enero.
 
 ## Qué vigilar mañana
 
-- El cierre final del año 2026 para el S&P 500 y los demás índices.
 - La entrada en vigor, el 1 de enero, de la ley de controles de exportación de chips a China.
 - Si Cuba o Estados Unidos toman alguna medida adicional durante el fin de semana largo.
+- Cómo arranca enero tras una racha de cuatro sesiones de pérdidas para cerrar el año.
 
 ## Pendientes de esta edición
 
-- Cierre del S&P/BMV IPC y del petróleo WTI de ayer miércoles 30 de diciembre: no logramos confirmarlos con una fuente limpia.
+- Cierre del petróleo WTI de hoy: no logramos confirmarlo con una fuente libre de inconsistencias internas.
 - Cierre de mercados asiáticos (Nikkei, Hang Seng, Shanghai) de hoy.
-- Nivel de futuros de Estados Unidos para la apertura de hoy.
-- Estatus actualizado de la suspensión china de controles de exportación a tierras raras.
+- Fecha exacta de enero de 2027 en que vence la nueva extensión china de su suspensión de controles a tierras raras.
