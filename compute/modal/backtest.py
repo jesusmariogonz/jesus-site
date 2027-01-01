@@ -41,6 +41,7 @@ from scipy import stats
 
 import extras
 import sp1500
+from fundamentales import construir_fundamentales
 from macro_data import construir_macro
 
 # ---------- Sandbox para el código de señal generado por DEVELOP ----------
@@ -140,8 +141,10 @@ def _compilar_funcion(codigo_fuente: str, nombre_funcion: str):
     # (ej. aproximar un stop-loss diario real con precios_max/min, o una
     # señal de yield con dividendos), algo que antes era imposible de
     # contestar con solo el cierre.
+    # `fundamentales` (dict de DataFrames de la SEC, ver fundamentales.py) va
+    # al final y es opcional, por la misma razón que los anteriores.
     cuerpo_indentado = "\n".join("    " + linea for linea in codigo_fuente.splitlines()) or "    pass"
-    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura):\n{cuerpo_indentado}\n"
+    fuente_completa = f"def {nombre_funcion}(precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, fundamentales):\n{cuerpo_indentado}\n"
     error = _validar_codigo_senal(fuente_completa)
     if error:
         raise ValueError(error)
@@ -382,7 +385,7 @@ def _diebold_mariano(error_tratamiento: pd.Series, error_base: pd.Series) -> dic
     }
 
 
-def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, evaluar_desde: str | None = None) -> dict:
+def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, evaluar_desde: str | None = None, fundamentales: dict | None = None) -> dict:
     """Corre comparar_pronostico (ver develop.js) y mide con Diebold-Mariano
     si 'tratamiento' pronostica mejor que 'base' sobre la misma variable
     objetivo. No usa walk-forward por bloques como el backtest de pesos --
@@ -394,7 +397,7 @@ def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, p
     el resto de la muestra sigue estando disponible para `fn_comparacion`
     por si la necesita como contexto, pero no entra al DM test."""
     try:
-        resultado = fn_comparacion(precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura)
+        resultado = fn_comparacion(precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, fundamentales or {})
     except Exception as e:
         return {"error": f"comparar_pronostico falló al ejecutarse: {e}"}
 
@@ -587,6 +590,12 @@ def ejecutar(payload: dict) -> dict:
     # riesgo nuevo para el camino existente.
     macro = construir_macro(series_macro, precios.index) if series_macro else pd.DataFrame(index=precios.index)
 
+    try:
+        fundamentales = construir_fundamentales(payload.get("fundamentales") or [], precios)
+    except ValueError as e:
+        return {"metricas": None, "nota": f"No se pudieron construir los fundamentales: {e}.", "costoUsd": 0}
+    nombres_fund = sorted(fundamentales)
+
     # Corre ANTES de que `precios` se recorte al tramo con posición (más
     # abajo, para el backtest de pesos) -- la comparación de pronósticos
     # tiene su propio criterio de qué filas usar (dropna de las 3 columnas
@@ -597,17 +606,20 @@ def ejecutar(payload: dict) -> dict:
     # correr la comparación de pronósticos para un resultado que de
     # todas formas no se va a devolver.
     comparacion_resultado = (
-        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, evaluar_desde=evaluar_desde)
+        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, evaluar_desde=evaluar_desde, fundamentales={n: x.copy() for n, x in fundamentales.items()})
         if fn_comparacion is not None and not payload.get("solo_pesos_actuales")
         else None
     )
 
-    insumos = (precios, volumen, macro, precios_max, precios_min, dividendos, precios_apertura)
+    # Los fundamentales van al final de los insumos para que la prueba de mirar
+    # al futuro también los altere.
+    insumos = (precios, volumen, macro, precios_max, precios_min, dividendos, precios_apertura,
+               *[fundamentales[n] for n in nombres_fund])
 
     def correr(datos):
         # Copias: la señal no puede alterar los datos que usa el resto.
-        p_, v_, m_, mx_, mn_, d_, a_ = (x.copy() for x in datos)
-        salida = fn_senal(p_, v_, m_, copy.deepcopy(parametros), mx_, mn_, d_, a_)
+        p_, v_, m_, mx_, mn_, d_, a_, *f_ = (x.copy() for x in datos)
+        salida = fn_senal(p_, v_, m_, copy.deepcopy(parametros), mx_, mn_, d_, a_, dict(zip(nombres_fund, f_)))
         # La señal devuelve pesos, o (pesos, distancias de stop).
         return salida if isinstance(salida, tuple) and len(salida) == 2 else (salida, None)
 

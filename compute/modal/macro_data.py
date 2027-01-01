@@ -48,6 +48,8 @@ import urllib.request
 
 import pandas as pd
 
+from cot_data import MERCADOS, serie_cot
+
 FRED_API = "https://api.stlouisfed.org/fred/series/observations"
 
 # Días de decisión de las reuniones PROGRAMADAS del FOMC (sin las de
@@ -110,6 +112,7 @@ SERIES_DISPONIBLES = {
     "UMCSENT": "Índice de confianza del consumidor (U. Michigan), mensual, se revisa un poco",
     "PAYEMS": "Nómina no agrícola, mensual, se revisa bastante",
     "GDPC1": "PIB real (trimestral, dólares encadenados), se revisa varias veces por trimestre (estimado -> 2da -> 3ra)",
+    **{serie: "Posición neta de especuladores en futuros (CFTC), semanal" for serie in MERCADOS},
 }
 
 # Series diarias de mercado, nunca revisadas -- confirmado en vivo que
@@ -244,6 +247,12 @@ def construir_macro(series_pedidas: list, fechas_backtest: pd.DatetimeIndex) -> 
     for serie_id in series_validas:
         if serie_id == "FOMC_MANANA":
             columnas[serie_id] = marcar_vispera_fomc(fechas_backtest)
+            continue
+        if serie_id in MERCADOS:
+            try:
+                columnas[serie_id] = serie_cot(serie_id, fechas_backtest)
+            except Exception:
+                columnas[serie_id] = pd.Series(index=fechas_backtest, dtype=float)
             continue
         if not api_key:
             columnas[serie_id] = pd.Series(index=fechas_backtest, dtype=float)
