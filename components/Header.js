@@ -9,7 +9,7 @@ const links = [
   { href: "/proyectos", label: "Proyectos" },
   { href: "/sobre-mi", label: "Sobre el Autor" },
   { href: "/blog", label: "Ideas" },
-  { href: "/pulso-mercado", label: "Pulso de Mercado" },
+  { href: "https://www.alfia.app/", label: "Pulso de Mercado", external: true },
   { href: "/recursos", label: "Biblioteca" },
   { href: "/the-toolkit", label: "Toolkit →", accent: true },
   { href: "/contacto", label: "Hablemos" },
@@ -28,7 +28,12 @@ export default function Header() {
           J<span className="dot">.</span>
         </Link>
         <nav className="site-nav" aria-label="Navegación principal">
-          {links.map((l) => (
+          {links.map((l) =>
+            l.external ? (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+            ) : (
             <Link
               key={l.href}
               href={l.href}
@@ -41,7 +46,8 @@ export default function Header() {
             >
               {l.label}
             </Link>
-          ))}
+            ),
+          )}
           <ThemeToggle />
         </nav>
       </div>
