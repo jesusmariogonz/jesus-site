@@ -382,7 +382,7 @@ def _diebold_mariano(error_tratamiento: pd.Series, error_base: pd.Series) -> dic
     }
 
 
-def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, evaluar_desde: str | None = None) -> dict:
+def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, evaluar_desde: str | None = None) -> dict:
     """Corre comparar_pronostico (ver develop.js) y mide con Diebold-Mariano
     si 'tratamiento' pronostica mejor que 'base' sobre la misma variable
     objetivo. No usa walk-forward por bloques como el backtest de pesos --
@@ -394,7 +394,7 @@ def _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, p
     el resto de la muestra sigue estando disponible para `fn_comparacion`
     por si la necesita como contexto, pero no entra al DM test."""
     try:
-        resultado = fn_comparacion(precios, volumen, macro, parametros, precios_max, precios_min, dividendos)
+        resultado = fn_comparacion(precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura)
     except Exception as e:
         return {"error": f"comparar_pronostico falló al ejecutarse: {e}"}
 
@@ -597,7 +597,7 @@ def ejecutar(payload: dict) -> dict:
     # correr la comparación de pronósticos para un resultado que de
     # todas formas no se va a devolver.
     comparacion_resultado = (
-        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, evaluar_desde=evaluar_desde)
+        _comparar_pronosticos(fn_comparacion, precios, volumen, macro, parametros, precios_max, precios_min, dividendos, precios_apertura, evaluar_desde=evaluar_desde)
         if fn_comparacion is not None and not payload.get("solo_pesos_actuales")
         else None
     )
