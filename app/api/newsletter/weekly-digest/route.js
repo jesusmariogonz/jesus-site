@@ -11,7 +11,9 @@ import { ensureNotifySchema, reclamarAviso } from "@/lib/db";
 
    POST /api/newsletter/weekly-digest
    body JSON: { secret, imagen, caption, edicion }
-   - secret   → NEWSLETTER_NOTIFY_SECRET (mismo que el resto del sitio)
+   - secret   → NEWSLETTER_NOTIFY_SECRET (mismo que el resto del sitio).
+                También se acepta en el encabezado X-Newsletter-Secret,
+                para clientes cuyo proxy solo puede inyectar encabezados.
    - imagen   → ruta pública de la imagen ya desplegada, ej.
                 "/blog/social/one-pager-semana-2026-09-28.jpg"
    - caption  → texto que acompaña la imagen (resumen breve + link)
@@ -21,7 +23,8 @@ import { ensureNotifySchema, reclamarAviso } from "@/lib/db";
 
 export async function POST(request) {
   const body = await request.json().catch(() => ({}));
-  const { secret, imagen, caption, edicion } = body;
+  const { imagen, caption, edicion } = body;
+  const secret = request.headers.get("x-newsletter-secret") || body.secret;
   const expected = process.env.NEWSLETTER_NOTIFY_SECRET;
 
   if (!expected) {
