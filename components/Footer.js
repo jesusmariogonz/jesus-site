@@ -3,7 +3,7 @@ import { AUTHOR } from "@/lib/site";
 
 const LINKS = [
   { href: "/blog", label: "Ideas" },
-  { href: "/pulso-mercado", label: "Pulso de Mercado" },
+  { href: "https://www.alfia.app/", label: "Pulso de Mercado", external: true },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/recursos", label: "Biblioteca" },
   { href: "/the-toolkit", label: "Toolkit" },
@@ -29,11 +29,17 @@ export default function Footer() {
         </div>
 
         <nav className="footer-links" aria-label="Navegación del pie de página">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href}>
-              {l.label}
-            </Link>
-          ))}
+          {LINKS.map((l) =>
+            l.external ? (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+            ) : (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ),
+          )}
         </nav>
       </div>
       <div className="container">
